@@ -32,9 +32,9 @@ let groups = 0;
  * Choices, with a visible instruction, and what they change, in two separate regions.
  * Every panel is in the page, in one cell, so a change never moves what follows. With `fits`, each panel keeps its own height: for steps of very different length.
  */
-function switcher({ label, names, panels, start = 0, look = "pair", fits = false }) {
+function switcher({ label, names, panels, start = 0, fits = false }) {
   const id = `choice-${++groups}`;
-  return `<div class="switcher${fits ? " fits" : ""}"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices ${look}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
+  return `<div class="switcher${fits ? " fits" : ""}"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
 <div class="stack">${list(panels, (panel, i) => `<div class="panel${i === start ? " on" : ""}" id="${id}-${i}"><p class="panel-name">${names[i]}</p>${panel}</div>`)}</div></div>`;
 }
 const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><div class="intro"><div><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p></div>${spot(id)}</div>${inner}</div></section>`;
@@ -54,7 +54,7 @@ const reviewed = (t, fixed) => `<div class="mock"><h3>${t.screen.title}</h3>
 const signal = (item) => `<div class="notice ${item.style}"><b>${item.title}</b><p>${item.body}</p><span class="act">${item.button}</span></div>
 <dl class="signs">${list(item.signs, ([sign, meaning]) => `<div><dt>${sign}</dt><dd>${meaning}</dd></div>`)}</dl><p class="strong">${item.use}</p>`;
 
-const command = (value, t) => `<div class="command"><code>${value}</code><button type="button" data-copy="${value}" data-done="${t.copied}">${t.copy}</button></div>`;
+const command = (value, t) => `<div class="command"><code>${value}</code><button type="button" class="button" data-copy="${value}" data-done="${t.copied}">${t.copy}</button></div>`;
 
 const steps = (items, t) => `<ol class="numbers">${list(items, (step) => `<li><p>${links(step.text, t)}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol>`;
 
@@ -82,8 +82,8 @@ const BODY = {
 <p class="soft">${h.need}</p>
 <div class="stage">${hero(h, art)}</div>`,
     `${section("water", "sample", teaser, `<div class="shots">${list(teaser.items, (item) => tryIt(item, t, up, item.name))}</div><p><a class="button" href="${up}${address(t, "examples")}">${teaser.more}</a></p>`)}
-${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, look: "many", names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li class="enter">${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
-${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, look: "many", names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
+${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li class="enter">${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
+${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
 <div class="card">${switcher({ label: install.label, fits: true, names: install.ways, panels: [steps(install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
@@ -104,11 +104,11 @@ ${section("lilac", "talk", talk, `<div class="card">${switcher({ label: talk.lab
   inside(t, up) {
     const { inside: n, interview, options, prototype, meaning, flow: f, system } = t;
     const all = n.groups.flatMap((group) => group.guides);
-    return [opening(n, "ask"), `<section class="band paper" id="route" aria-labelledby="route-title"><div class="in"><h2 id="route-title">${n.route.title}</h2><p>${n.route.text}</p><div class="card mist">${switcher({ label: n.route.label, look: "many", names: n.route.items.map((item) => `“${item.say}”`), panels: n.route.items.map((item) => `<p class="strong">${item.open.length ? n.route.opens.replace("{n}", item.open.length).replace("{all}", all.length) : n.route.none}</p><div class="guides">${list(n.groups, (group) => `<div><b>${group.name}</b>${list(group.guides, (guide) => `<span${item.open.includes(guide) ? ' class="open"' : ""}>${guide}</span>`)}</div>`)}</div>`) })}</div></div></section>
+    return [opening(n, "ask"), `<section class="band paper" id="route" aria-labelledby="route-title"><div class="in"><h2 id="route-title">${n.route.title}</h2><p>${n.route.text}</p><div class="card mist">${switcher({ label: n.route.label, names: n.route.items.map((item) => `“${item.say}”`), panels: n.route.items.map((item) => `<p class="strong">${item.open.length ? n.route.opens.replace("{n}", item.open.length).replace("{all}", all.length) : n.route.none}</p><div class="guides">${list(n.groups, (group) => `<div><b>${group.name}</b>${list(group.guides, (guide) => `<span${item.open.includes(guide) ? ' class="open"' : ""}>${guide}</span>`)}</div>`)}</div>`) })}</div></div></section>
 ${section("sun", "interview", interview, `<div class="card">${switcher({ label: interview.label, start: 1, names: interview.items.map((item) => item.name), panels: interview.items.map((item) => `${list(item.talk, ([question, answer]) => `<p class="say">${question}</p><p class="say me">${answer}</p>`)}<p class="strong">${item.learn}</p>`) })}<p class="soft">${interview.sample}</p></div><p>${interview.after}</p>`)}
-${section("mint", "options", options, `<div class="card" id="weights"><h3>${options.weights}</h3>${list(options.pains, (pain, i) => `<div class="weight"><p id="pain-${i}">${pain.name}</p><div class="choices pair" role="group" aria-labelledby="pain-${i}">${list(options.levels, (level, value) => `<button type="button" data-level="${value}" ${pressed(value === pain.start)}>${level}</button>`)}</div></div>`)}</div>
+${section("mint", "options", options, `<div class="card" id="weights"><h3>${options.weights}</h3>${list(options.pains, (pain, i) => `<div class="weight"><p id="pain-${i}">${pain.name}</p><div class="choices" role="group" aria-labelledby="pain-${i}">${list(options.levels, (level, value) => `<button type="button" data-level="${value}" ${pressed(value === pain.start)}>${level}</button>`)}</div></div>`)}</div>
 <div class="card ranking"><h3>${options.result}</h3><ol class="rank" id="rank" style="--count:${options.structures.length}" data-best="${options.best}" data-tied="${options.tied}">${list(options.structures, (item, i) => `<li data-scores="${item.scores}" style="--place:${i}"><b class="name">${item.name}</b><em></em><output></output><i class="meter"></i></li>`)}</ol><p id="winner" role="status"></p></div><p class="soft">${options.sample}</p><p>${options.after}</p>`)}
-${section("paper", "prototype", prototype, `<div class="card tone">${switcher({ label: prototype.label, look: "many", names: prototype.states.map((state) => state.name), panels: prototype.states.map((state) => phone(prototype, state)) })}</div>`)}
+${section("paper", "prototype", prototype, `<div class="card tone">${switcher({ label: prototype.label, names: prototype.states.map((state) => state.name), panels: prototype.states.map((state) => phone(prototype, state)) })}</div>`)}
 ${section("lilac", "meaning", meaning, `<div class="card">${switcher({ label: meaning.label, names: meaning.items.map((item) => item.name), panels: meaning.items.map(signal) })}</div>`)}
 ${section("mint", "flow", f, `<figure><div class="stage">${flow(f)}</div><figcaption class="soft">${f.caption}</figcaption></figure>`)}
 ${section("water", "system", system, `<div class="card">${switcher({ label: system.label, names: system.versions, panels: system.notes.map((note, after) => `<ul class="blues">${list(system.colors, ([name, color]) => `<li style="--c:${after ? "var(--action)" : color}"><b>${name}</b>${after ? system.token : color}</li>`)}</ul><p>${note}</p>`) })}</div><p>${system.after}</p>`)}
@@ -151,14 +151,14 @@ ${id === "home" ? `<script type="application/ld+json">${structured(t)}</script>\
 <div class="bar"><a class="brand" href="${up}${t.path}">Croqui</a>
 <nav class="menu" aria-label="${t.menu}">${list(Object.keys(PAGES), (other) => `<a href="${up}${address(t, other)}"${other === id ? ' aria-current="page"' : ""}>${t.pages[other].name}</a>`)}</nav>
 <nav class="languages" aria-label="${t.languages}">${list(LANGUAGES, (other) => other === t ? `<b aria-current="true"><abbr title="${t.name}">${t.short}</abbr></b>` : `<a href="${up}${address(other, id)}" lang="${other.lang}" hreflang="${other.lang}"><abbr title="${other.name}">${other.short}</abbr></a>`)}</nav>
-<a class="button strong small" href="${up}${t.path}#install">${t.hero.install}</a></div>
+<a class="button strong" href="${up}${t.path}#install">${t.hero.install}</a></div>
 ${top}</div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
 ${main}
 </main>
 <footer class="band mist"><div class="in"><span>${t.footer.license}</span><span class="pack"><button type="button" class="plain" id="motion" data-off="${t.play}" data-on="${t.pause}">${t.pause}</button>${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
-<dialog id="viewer" aria-label="${t.viewer.name}"><div class="viewer-bar"><p></p><a class="plain" target="_blank" rel="noopener"><span>${ending(t.viewer.tab)}</span></a><button type="button" class="button light" data-close autofocus>${t.viewer.close}</button></div><div class="viewer-body"><button type="button" class="turn" data-turn="-1" aria-label="${t.viewer.previous}">‹</button><div class="viewer-slot"></div><button type="button" class="turn" data-turn="1" aria-label="${t.viewer.next}">›</button></div></dialog>
+<dialog id="viewer" aria-label="${t.viewer.name}"><div class="viewer-bar"><p></p><a class="plain" target="_blank" rel="noopener"><span>${ending(t.viewer.tab)}</span></a><button type="button" class="button" data-close autofocus>${t.viewer.close}</button></div><div class="viewer-body"><button type="button" class="button icon turn" data-turn="-1" aria-label="${t.viewer.previous}">‹</button><div class="viewer-slot"></div><button type="button" class="button icon turn" data-turn="1" aria-label="${t.viewer.next}">›</button></div></dialog>
 <script type="application/json" id="texts">${JSON.stringify({ none: t.options.none })}</script>
 <script src="${up}scripts/main.js" defer></script>
 </body>

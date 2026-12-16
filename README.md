@@ -41,7 +41,7 @@ Click a picture to open the real thing. The people and numbers are invented.
 3. Open Croqui in the list and click **Add**.
 4. Start a new conversation and ask for something real.
 
-In the chat at claude.ai, the free plan is enough. To work with your files, use the **Code** tab of the [Claude app](https://claude.com/download), which needs a paid plan.
+It works in the chat at claude.ai. To work with your files, use the **Code** tab of the [Claude app](https://claude.com/download).
 
 <details>
 <summary><b>I prefer the Terminal</b></summary>

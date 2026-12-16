@@ -29,6 +29,15 @@ for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b/gi)) problems.push(`mai
 const tokens = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = ["--count", "--place", "--share", "--h"];
 for (const source of ["docs/styles/main.css", "site/build.mjs"]) for (const [, name] of read(source).matchAll(/var\((--[\w-]+)/g)) if (!tokens.has(name) && !set.includes(name)) problems.push(`${source}: ${name} is not defined`);
 
+// One family of buttons: the kinds are in section 4 of main.css, and a page cannot invent another.
+const KINDS = new Set(["button", "button strong", "button strong big", "button icon turn", "plain"]), used = new Set();
+for (const file of files.filter((name) => /^docs\/(?!examples\/\w+-)(.*\/)?index\.html$/.test(name))) {
+  const html = read(file);
+  for (const [tag] of html.matchAll(/<button[^>]*>/g)) { const kind = /class="([^"]*)"/.exec(tag)?.[1]; if (!(kind ? KINDS.has(kind) : tag.includes("aria-pressed"))) used.add(`${file}: ${tag} is not one of the buttons`); }
+  for (const [, kind] of html.matchAll(/class="(button(?: [^"]*)?)"/g)) if (!KINDS.has(kind)) used.add(`${file}: "${kind}" is not one of the buttons`);
+}
+problems.push(...used);
+
 // A card on a band of the inset color would make its inner surfaces look like holes.
 for (const [, tone, id] of read("site/build.mjs").matchAll(/section\("(\w+)", "(\w+)"/g)) if (tone === "mist") problems.push(`build.mjs: section ${id} uses the color of the inner surfaces`);
 

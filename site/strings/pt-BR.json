@@ -2,9 +2,9 @@
   "lang": "pt-BR",
   "locale": "pt_BR",
   "path": "pt-br/",
-  "title": "Croqui | Parceiro de design dentro do Claude Code",
+  "title": "Croqui | Parceiro de design dentro do Claude",
   "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
-  "imageAlt": "Croqui, um parceiro de design dentro do Claude Code. Um pedido de três jeitos de fazer uma tela, três opções com a melhor marcada e um robô com um caderno.",
+  "imageAlt": "Croqui, um parceiro de design dentro do Claude. Um pedido de três jeitos de fazer uma tela, três opções com a melhor marcada e um robô com um caderno.",
   "newTab": "abre em nova aba",
   "languages": "Idioma",
   "skip": "Pular para o conteúdo",
@@ -14,7 +14,7 @@
   "copied": "Copiado",
   "noscript": "Alguns exemplos precisam do JavaScript, que está desligado.",
   "hero": {
-    "title": "Um parceiro de design dentro do Claude Code",
+    "title": "Um parceiro de design dentro do Claude",
     "text": "O Croqui é um plugin gratuito para quem faz design. Conte o que precisa com as suas palavras. Ele faz uma entrevista, compara opções, monta um protótipo clicável e revisa o resultado. Você não escreve código.",
     "install": "Instalar",
     "need": "Gratuito. Funciona no chat do Claude, no aplicativo e no Terminal.",
@@ -489,7 +489,7 @@
     "title": "Instalar",
     "needTitle": "Antes de começar",
     "need": [
-      "Uma conta do Claude. No chat do claude.ai, o plano gratuito basta. A aba Code e o Terminal pedem um plano pago.",
+      "Uma conta do Claude.",
       "No chat, “Create and edit files” precisa estar ligado, em Settings, Capabilities.",
       "Para trabalhar com os seus arquivos: um computador com macOS ou Windows e <a href=\"https://claude.com/download\">o aplicativo do Claude</a>."
     ],
@@ -541,7 +541,7 @@
     "items": [
       {
         "q": "É gratuito?",
-        "a": "O Croqui é gratuito e de código aberto, com licença MIT. Pela documentação do Claude, plugins também funcionam no chat do plano gratuito, dentro do limite de uso dele. A aba Code e o Terminal pedem um plano pago. O Croqui acrescenta cerca de 260 tokens a cada conversa, e só lê o resto quando o trabalho pede."
+        "a": "O Croqui é gratuito e de código aberto, com licença MIT. Você pode usar no chat do claude.ai. A aba Code do aplicativo e o Terminal fazem parte dos planos pagos do Claude. Ele acrescenta cerca de 260 tokens a cada conversa, e só lê o resto quando o trabalho pede."
       },
       {
         "q": "O que ele faz com os meus dados?",
@@ -590,7 +590,7 @@
   },
   "name": "Português",
   "card": {
-    "offer": "Gratuito, no Claude Code",
+    "offer": "Gratuito, no Claude",
     "ask": "Me mostra três jeitos de fazer esta tela.",
     "best": "Melhor"
   },
@@ -610,7 +610,7 @@
   "pages": {
     "home": {
       "name": "Início",
-      "title": "Croqui | Parceiro de design dentro do Claude Code",
+      "title": "Croqui | Parceiro de design dentro do Claude",
       "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto."
     },
     "examples": {

@@ -4,7 +4,7 @@
 - Code name: `Croqui`
 - Slug: `croqui`
 - Identifier name: `croqui`
-- Description: a design partner inside Claude Code, in plain words.
+- Description: a design partner inside Claude, in plain words.
 - Repository: `martonpaulo/croqui` (public)
 - Landing page: <https://croqui.martonpaulo.com/>, served by GitHub Pages from `docs/`
 - License: `MIT`

@@ -2,9 +2,9 @@
   "lang": "en",
   "locale": "en_US",
   "path": "",
-  "title": "Croqui | Design partner inside Claude Code",
+  "title": "Croqui | Design partner inside Claude",
   "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste.",
-  "imageAlt": "Croqui, a design partner inside Claude Code. A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.",
+  "imageAlt": "Croqui, a design partner inside Claude. A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.",
   "newTab": "opens in a new tab",
   "languages": "Language",
   "skip": "Skip to the content",
@@ -14,7 +14,7 @@
   "copied": "Copied",
   "noscript": "Some examples need JavaScript, which is off.",
   "hero": {
-    "title": "A design partner inside Claude Code",
+    "title": "A design partner inside Claude",
     "text": "Croqui is a free plugin for people who design. Say what you need in plain words, and it interviews you, compares options, makes a prototype you can click and reviews it. You don't write code.",
     "install": "Install",
     "need": "Free. It works in the Claude chat, in the app and in the Terminal.",
@@ -489,7 +489,7 @@
     "title": "Install",
     "needTitle": "Before you start",
     "need": [
-      "A Claude account. In the chat at claude.ai, the free plan is enough. The Code tab and the Terminal need a paid plan.",
+      "A Claude account.",
       "In the chat, “Create and edit files” must be on, in Settings, Capabilities.",
       "To work with your files: a Mac or Windows computer and <a href=\"https://claude.com/download\">the Claude app</a>."
     ],
@@ -541,7 +541,7 @@
     "items": [
       {
         "q": "Is it free?",
-        "a": "Croqui is free and open source, with the MIT license. By Claude's documentation, plugins also work in the chat of the free plan, within its usage limits. The Code tab and the Terminal need a paid plan. Croqui adds about 260 tokens to each conversation, and reads the rest only when the work needs it."
+        "a": "Croqui is free and open source, with the MIT license. You can use it in the chat at claude.ai. The Code tab of the app and the Terminal are part of Claude's paid plans. It adds about 260 tokens to each conversation, and reads the rest only when the work needs it."
       },
       {
         "q": "What does it do with my data?",
@@ -590,7 +590,7 @@
   },
   "name": "English",
   "card": {
-    "offer": "Free for Claude Code",
+    "offer": "Free for Claude",
     "ask": "Show me three ways to do this screen.",
     "best": "Best"
   },
@@ -610,7 +610,7 @@
   "pages": {
     "home": {
       "name": "Home",
-      "title": "Croqui | Design partner inside Claude Code",
+      "title": "Croqui | Design partner inside Claude",
       "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste."
     },
     "examples": {

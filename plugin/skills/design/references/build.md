@@ -17,6 +17,8 @@ Deliver one HTML file with its styles and script inside, that opens with a doubl
 ## Once
 
 - Repeated pieces are one component, written once and filled with data. Content lives apart from the structure.
+- **One family of buttons:** one main, one common and one that looks like a link. Each has one look on every ground, light or dark, and one height. Before you draw another,
+  use one of these. At the end, list every button, field and card that exists, and join the ones that are almost equal.
 - A text that appears in two places comes from one place. A second language is another file of texts, never a copy of the page.
 
 ## Stay still
