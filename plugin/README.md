@@ -14,7 +14,7 @@ Start with one of these:
 
 ## Install
 
-On the Plugins page of Claude, click Add, then Add marketplace, paste `martonpaulo/croqui` and confirm. In the Terminal:
+On the Plugins page of Claude, click Add, then Add marketplace. Choose Add from a repository, paste `martonpaulo/croqui` and confirm. In the Terminal:
 
 ```sh
 claude plugin marketplace add martonpaulo/croqui

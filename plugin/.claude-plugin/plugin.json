@@ -1,7 +1,7 @@
 {
   "name": "croqui",
   "description": "A design partner for UX and UI in Claude, in plain words: interviews, options, prototypes, screen reviews, illustration, dashboards, diagrams, design systems, and a notebook that learns your taste.",
-  "version": "3.2.6",
+  "version": "3.2.7",
   "author": {
     "name": "Marton Paulo",
     "url": "https://martonpaulo.com/"
