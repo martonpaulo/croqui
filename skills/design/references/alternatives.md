@@ -38,7 +38,7 @@ Mostre um quadro visual que abre no navegador: a **tela atual**, se existir, e a
 os mesmos dados de exemplo e o mesmo acabamento. Comece pela recomendação e pelo motivo. Depois, o que cada
 opção ganha e perde, em uma linha.
 
-Ela pode escolher, misturar («a B com o topo da A») ou recusar todas. Recusa é informação nova sobre o
+Ela pode escolher, misturar ("a B com o topo da A") ou recusar todas. Recusa é informação nova sobre o
 problema: entenda o motivo e abra caminhos diferentes. Nunca responda com um ajuste pequeno da mesma ideia.
 
 Registre a escolha e o motivo em `design/decisions.md`.

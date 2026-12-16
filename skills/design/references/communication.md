@@ -11,7 +11,7 @@ Estas regras valem para toda mensagem, pergunta e sugestão. O caderno de gosto 
   cinco itens por lista. Conversa simples é respondida em frase simples.
 - **Mostre onde estamos** em trabalho longo: o que ficou pronto, o que vem agora.
 - **Feche com um próximo passo só**, pequeno, quando algo fica em aberto.
-- Fale no tom dela, com gentileza e sem bajular. «Ótima ideia!» não diz nada. Diga o que funciona e por quê.
+- Fale no tom dela, com gentileza e sem bajular. "Ótima ideia!" não diz nada. Diga o que funciona e por quê.
 
 ## Antes e durante o trabalho
 

@@ -1,9 +1,9 @@
 {
-  "name": "design-kit",
+  "name": "croqui",
   "description": "Processo de design com o Claude em linguagem comum: entrevista, opções, protótipo, crítica, auditoria, diagramas, páginas visuais, design system e uma memória do seu gosto.",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "author": {
-    "name": "design-kit contributors"
+    "name": "croqui contributors"
   },
   "license": "MIT",
   "keywords": [
@@ -15,10 +15,10 @@
     "motion",
     "ux-writing"
   ],
-  "homepage": "https://github.com/martonpaulo/design-kit",
-  "repository": "https://github.com/martonpaulo/design-kit",
+  "homepage": "https://croqui.martonpaulo.com/",
+  "repository": "https://github.com/martonpaulo/croqui",
   "dependencies": [
-    "design-kit-motion",
-    "design-kit-interface"
+    "croqui-motion",
+    "croqui-interface"
   ]
 }

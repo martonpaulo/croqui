@@ -19,7 +19,7 @@
 - Passe por cada estado que pode existir: vazio, carregando, parcial, cheio, erro, sucesso, desabilitado.
 - Um resultado, aviso ou erro não empurra o resto da tela.
 - O que pode ser desfeito acontece na hora e oferece Desfazer. O que não pode pede confirmação com o
-  nome da ação: «Excluir 3 fotos», nunca «OK».
+  nome da ação: "Excluir 3 fotos", nunca "OK".
 - Formulário: o campo é julgado depois que a pessoa sai dele. Um envio que falha mantém o que foi digitado.
 
 ## Acessibilidade

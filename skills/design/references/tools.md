@@ -19,6 +19,6 @@ Os nomes de ferramenta mudam: confira o que existe, nunca suponha.
 - Prefira o que já vem no Claude Code ou no computador. Não instale biblioteca para algo que dá para escrever em
   poucas linhas.
 - Com o sim, cuide da parte técnica e teste. Login e senha são sempre dela, na janela do próprio serviço.
-- Se ela disser não, guarde em «Processo» e não ofereça de novo.
+- Se ela disser não, guarde em "Processo" e não ofereça de novo.
 
 Protótipos e páginas não dependem de nada instalado: um arquivo, com tudo dentro. Letras da internet têm uma reserva.

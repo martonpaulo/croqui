@@ -13,7 +13,7 @@ Marque cada um: se aplica, não se aplica (com o motivo) ou dúvida para ela.
 ## Regras
 
 - Cada estado diz o que fazer agora e quem faz.
-- Falha é escrita como falha. «Parado» parece escolha de alguém. «Não foi possível salvar» diz a verdade.
+- Falha é escrita como falha. "Parado" parece escolha de alguém. "Não foi possível salvar" diz a verdade.
 - Vazio na primeira vez convida a começar. Vazio por filtro oferece limpar o filtro.
 - Carregar, selecionar ou trocar um rótulo não muda o tamanho da peça.
 - Um estado que muda a tela toda ganha uma tela. Um que muda uma parte ganha só a parte.

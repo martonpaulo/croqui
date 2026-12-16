@@ -18,12 +18,12 @@ Um diagrama existe quando ver é mais rápido que ler. Se uma frase resolve, esc
 
 - **Uma ideia por figura**, escrita em uma frase embaixo: a conclusão, não o assunto.
 - **Mostre o mecanismo.** O caminho que atravessa a caixa diz mais que o nome da caixa.
-- **Toda seta tem um verbo:** «envia», «recusa», «volta para».
+- **Toda seta tem um verbo:** "envia", "recusa", "volta para".
 - Até uns 9 elementos. Passou disso, faça uma visão geral e um detalhe.
 - Alinhe em grade. Setas em ângulo reto, sem cruzar caixa nem texto.
 - A forma diz o que a coisa é. A cor destaca **um** caminho, e nunca é o único sinal.
 - Começo e fim aparecem sem procurar. Fluxo da esquerda para a direita, ou de cima para baixo no celular.
-- Emoção em jornada só com evidência. Sem pesquisa, escreva «hipótese».
+- Emoção em jornada só com evidência. Sem pesquisa, escreva "hipótese".
 
 Faça em SVG dentro de uma página que abre no navegador, com texto de no mínimo 13 px no tamanho final, título e
 descrição para leitor de tela. Para editar em grupo, ofereça também uma versão para FigJam ou Miro em texto Mermaid,

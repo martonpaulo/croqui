@@ -24,7 +24,7 @@ clara, comece.
 ## 3. Construa
 
 Siga a [receita](recipe.md). Veja um exemplo completo em
-[example.html](example.html): use a técnica, nunca copie o tema nem as cenas.
+[docs/index.html](../../../docs/index.html): use a técnica, nunca copie o tema nem as cenas.
 
 Um arquivo HTML só, com CSS e JavaScript dentro. Se a ferramenta Artifact existir na sessão, siga as regras
 dela e publique. Sem ela, salve o arquivo e abra no navegador.
@@ -39,4 +39,4 @@ a página e peça um print. Confira:
 - [ ] Cada controle muda algo visível, também pelo teclado.
 - [ ] Contraste de texto de 4,5:1.
 - [ ] Todo o conteúdo pedido está lá. Conte os itens.
-- [ ] Cada texto lido em voz alta parece escrito por uma pessoa.
+- [ ] Os textos passaram por [textos](writing.md), com a lista da língua.

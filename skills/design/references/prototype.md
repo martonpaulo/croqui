@@ -5,7 +5,7 @@ O resultado é algo que ela clica e julga. O código é só o meio, e não apare
 ## 1. Saiba o trabalho da tela
 
 Quem usa, o que veio fazer e qual é a **uma** próxima ação. Se houver design system, leia e use só as peças
-dele. Uma peça nova é proposta à parte, com o nome «proposta».
+dele. Uma peça nova é proposta à parte, com o nome "proposta".
 
 ## 2. Liste os estados em palavras
 
@@ -19,8 +19,8 @@ de fora, e espere o sim. Em mudança pequena, só confira e siga.
 - Uma barra discreta, fora do desenho, troca de estado e de tamanho (celular e computador).
 - O que parece clicável funciona, ou diz que é ilustração.
 - Dados inventados são marcados fora da tela como exemplo.
-- **No Figma**, só quando ela pedir e houver conexão com escrita. Trabalhe em uma página nova, chamada «Rascunho
-  Claude». Nunca altere um quadro existente sem o sim para aquele quadro.
+- **No Figma**, só quando ela pedir e houver conexão com escrita. Trabalhe em uma página nova, chamada "Rascunho
+  Claude". Nunca altere um quadro existente sem o sim para aquele quadro.
 
 ## 4. Confira
 

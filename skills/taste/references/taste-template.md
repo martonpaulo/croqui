@@ -1,8 +1,8 @@
 # Meu gosto de design
 
-Lido pelo design-kit. Pode editar à mão. `teste` apareceu uma vez. `firme` foi confirmado.
+Lido pelo croqui. Pode editar à mão. `teste` apareceu uma vez. `firme` foi confirmado.
 
-Em pedido de design, use a skill `design` do design-kit sem que eu cite o nome. Sou designer: não me mostre código
+Em pedido de design, use a skill `design` do croqui sem que eu cite o nome. Sou designer: não me mostre código
 nem peça comandos.
 
 ## Conversa

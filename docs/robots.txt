@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://croqui.martonpaulo.com/sitemap.xml

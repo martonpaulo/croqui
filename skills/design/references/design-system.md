@@ -20,7 +20,7 @@ Cada decisão visual tem **um** dono:
 
 Procure: valor solto na tela, quase igual a um token; dois nomes para a mesma decisão; nome que descreve a
 aparência e não o papel; componentes quase iguais; variante, estado ou tema que falta. Antes de sugerir apagar
-algo, procure onde é usado. Se não deu para ver tudo, diga «não sei se alguém usa».
+algo, procure onde é usado. Se não deu para ver tudo, diga "não sei se alguém usa".
 
 ## Comparar com o produto publicado
 

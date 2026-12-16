@@ -38,10 +38,13 @@ blocos todos iguais.
 
 ## Interação
 
-- Mexer responde a uma pergunta: «e se isto pesar mais?», «quanto dá com 200 por mês?».
+- Mexer responde a uma pergunta: "e se isto pesar mais?", "quanto dá com 200 por mês?".
 - O resultado muda na hora, ao lado do controle.
 - Controle com a largura toda e espaço em volta. Espremido, ninguém usa.
 - A página faz sentido para quem não mexe em nada.
+- Toda mudança tem volta visível. Em vez de um botão que troca de nome, mostre os dois estados lado a lado, com o atual
+  marcado.
+- Causa e resultado ficam em blocos separados, cada um com seu título.
 
 ## Texto
 
