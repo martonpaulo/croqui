@@ -168,8 +168,8 @@ ${id === "home" ? `<script type="application/ld+json">${structured(t)}</script>\
 <a class="skip" href="#main">${t.skip}</a>
 <header class="band sky" id="top"><div class="in">
 <div class="bar"><a class="brand" href="${up}${t.path}">Croqui</a>
-<nav class="menu" aria-label="${t.menu}">${list(Object.keys(PAGES), (other) => `<a href="${up}${address(t, other)}"${other === id ? ' aria-current="page"' : ""}>${t.pages[other].name}</a>`)}</nav>
-<details class="languages"><summary aria-label="${t.languages}: ${t.name}">${GLOBE}<span>${t.name}</span>${CHEVRON}</summary><ul>${list(LANGUAGES, (other) => `<li><a href="${up}${address(other, id)}" lang="${other.lang}" hreflang="${other.lang}"${other === t ? ' aria-current="true"' : ""}>${other.name}</a></li>`)}</ul></details></div>
+<details class="languages"><summary aria-label="${t.languages}: ${t.name}">${GLOBE}<span>${t.name}</span>${CHEVRON}</summary><ul>${list(LANGUAGES, (other) => `<li><a href="${up}${address(other, id)}" lang="${other.lang}" hreflang="${other.lang}"${other === t ? ' aria-current="true"' : ""}>${other.name}</a></li>`)}</ul></details>
+<nav class="menu" aria-label="${t.menu}">${list(Object.keys(PAGES), (other) => `<a href="${up}${address(t, other)}"${other === id ? ' aria-current="page"' : ""}>${t.pages[other].name}</a>`)}</nav></div>
 ${top}</div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
