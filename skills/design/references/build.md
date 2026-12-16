@@ -21,10 +21,29 @@ Deliver one HTML file with its styles and script inside, that opens with a doubl
 
 ## Stay still
 
-- Changing an option, a tab or a state does not move what follows. Keep all versions in one cell that has the height of the tallest.
+- On option boards and pages, changing a version does not move what follows. Keep all versions in one cell with the height of the tallest.
 - Short information beside long text, such as a status or a price, never shrinks or leaves its box.
 - A hidden control is really hidden, and the keyboard focus moves to what replaced it.
 - When items wrap, the arrow between them points to the next one.
+
+## Groups and surfaces
+
+- **Choices and what they change are two regions.** Give the choices a visible label that says what to do. Leave clearly more space
+  between the two regions than inside each one, or draw a line.
+- Space shows what belongs together: small inside a group, larger between groups. Two equal spaces say nothing.
+- **An inner surface contrasts with the one that holds it**, and never repeats the color behind its container. It would look like a hole.
+- Items in one row share a baseline or a center. A symbol beside a word does not move it.
+- An inner corner is smaller than the outer one: the outer radius less the space between them.
+
+## Examples people can use
+
+An interactive example explains itself in three parts: what you do, what happens, and what it changes later. When a person needs to
+guess one of them, remove controls or add words.
+
+## Type
+
+Use few sizes and few weights, all from tokens. Digits that people compare have equal width. Balance the lines of a title. A title, a
+button and an error wrap instead of being cut. Text cut on purpose has a way to read the whole.
 
 ## Links
 

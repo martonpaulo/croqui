@@ -1,4 +1,4 @@
-// Repository rules: links resolve, names are current, the page is built, values live in tokens, versions agree.
+// Repository rules: links resolve, names are current, the page is built, values live in tokens.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -28,6 +28,9 @@ const css = read("docs/styles/main.css"), outside = css.slice(css.indexOf("/* 2.
 for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b/gi)) problems.push(`main.css: ${value} is outside the tokens`);
 const tokens = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = ["--count", "--place", "--share"];
 for (const source of ["docs/styles/main.css", "site/build.mjs"]) for (const [, name] of read(source).matchAll(/var\((--[\w-]+)/g)) if (!tokens.has(name) && !set.includes(name)) problems.push(`${source}: ${name} is not defined`);
+
+// A card on a band of the inset color would make its inner surfaces look like holes.
+for (const [, tone, id] of read("site/build.mjs").matchAll(/section\("(\w+)", "(\w+)"/g)) if (tone === "mist") problems.push(`build.mjs: section ${id} uses the color of the inner surfaces`);
 
 const plugin = JSON.parse(read(".claude-plugin/plugin.json")), market = JSON.parse(read(".claude-plugin/marketplace.json"));
 for (const name of plugin.dependencies) if (!market.plugins.some((entry) => entry.name === name)) problems.push(`plugin.json: ${name} is not in the marketplace`);

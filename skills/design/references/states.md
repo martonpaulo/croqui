@@ -14,4 +14,4 @@ Mark each one: it applies, it does not apply and why, or a question for the pers
 - A failure reads as a failure. "Stopped" sounds like a choice. "We could not save" tells the truth.
 - Empty for the first time invites the person to start. Empty because of a filter offers to clear it.
 - Loading, selecting or changing a label keeps the size of the piece.
-- A result, a notice or an error does not push the rest of the screen.
+- A message appears beside its cause. It may push what follows, but never moves the control in use.

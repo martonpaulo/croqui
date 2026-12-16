@@ -41,5 +41,5 @@ Check the size and distance of targets (Fitts), the number of choices (Hick) and
 Build one board, by the [build rules](build.md): the current screen when there is one, and the options, with the same size, data and finish.
 Start with the recommendation and its reason. When it differs from the person's own idea, say so and show the pain that decided.
 
-The person can choose, mix or refuse. A refusal is news about the problem: learn the reason and open other directions, never a small
-change of the same idea. Record the choice and the reason.
+The person can choose, mix or refuse. A refusal is news about the problem. When it has no reason, ask one question first: is it the
+organization, the look or the words? Then open other directions, never a small change of the same idea. Record the choice and the reason.

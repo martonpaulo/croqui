@@ -8,7 +8,7 @@
     "name": "English"
   },
   "here": "Português",
-  "title": "Croqui: ajuda de design dentro do Claude Code",
+  "title": "Croqui: um parceiro de design dentro do Claude Code",
   "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
   "imageAlt": "Croqui. Um cadastro comprido vira uma tela com um botão claro.",
   "newTab": "abre em nova aba",
@@ -18,13 +18,13 @@
   "play": "Ligar animações",
   "copy": "Copiar",
   "copied": "Copiado",
-  "noscript": "Os exemplos abaixo aparecem completos porque o JavaScript está desligado.",
+  "noscript": "Alguns exemplos precisam do JavaScript, que está desligado.",
   "hero": {
-    "title": "Ajuda de design dentro do Claude Code",
+    "title": "Um parceiro de design dentro do Claude Code",
     "text": "O Croqui é um plugin gratuito para quem faz design. Conte o que precisa com as suas palavras. Ele faz uma entrevista, compara opções, monta um protótipo clicável e revisa o resultado. Você não escreve código.",
     "install": "Instalar",
     "github": "Ver no GitHub",
-    "need": "Você precisa de um computador e de um plano pago do Claude.",
+    "need": "Gratuito. Você precisa de um computador e de um plano pago do Claude.",
     "scene": "Uma designer conta que as pessoas saem no cadastro. Um robô pede para ouvir mais. O formulário comprido da esquerda vira, na direita, uma tela com um botão claro.",
     "person": "As pessoas saem aqui.",
     "robot": "Me conta mais.",
@@ -47,12 +47,13 @@
       ],
       "button": "Pagar R$ 45",
       "link": "Salvar meus dados"
-    }
+    },
+    "proof": "Abrir um protótipo feito por ele"
   },
   "ask": {
     "title": "O que acontece quando você pede",
     "text": "Escolha uma frase para ver o que o Croqui faz com ela. Você não precisa decorar nenhum comando.",
-    "label": "Exemplos de pedidos",
+    "label": "Escolha um pedido",
     "items": [
       {
         "say": "As pessoas saem no meio do cadastro.",
@@ -110,9 +111,9 @@
     ]
   },
   "interview": {
-    "title": "Uma entrevista antes do desenho",
+    "title": "Ele pergunta antes de desenhar",
     "text": "Em um projeto novo, o Croqui pergunta sobre um momento real. Compare as respostas que cada pergunta recebe.",
-    "label": "Tipo de pergunta",
+    "label": "Escolha uma pergunta",
     "items": [
       {
         "name": "Opinião",
@@ -129,7 +130,7 @@
         "talk": [
           [
             "Conte a última vez que alguém desistiu.",
-            "Ontem, uma cliente no ônibus. Pediu o endereço novo, e ela não sabia."
+            "Ontem, uma cliente no ônibus. O cadastro pediu o endereço novo, e ela não sabia de cor."
           ],
           [
             "E o que ela fez?",
@@ -203,7 +204,7 @@
   "prototype": {
     "title": "Um protótipo com todos os estados",
     "text": "O protótipo abre no navegador. Ele inclui os momentos que é fácil esquecer: vazio, carregando, erro e cheio.",
-    "label": "Estado da tela",
+    "label": "Escolha um estado",
     "heading": "Pedidos de hoje",
     "states": [
       {
@@ -211,15 +212,18 @@
         "orders": [
           [
             "Ana, 6 pães",
-            "Pronto"
+            "Pronto",
+            "ready"
           ],
           [
             "Léo, 1 bolo de cenoura",
-            "No forno"
+            "No forno",
+            "oven"
           ],
           [
             "Rui, 12 sonhos",
-            "Novo"
+            "Novo",
+            "new"
           ]
         ]
       },
@@ -243,29 +247,27 @@
         "orders": [
           [
             "Maria Fernanda de Albuquerque Santos, 48 minissanduíches sem lactose",
-            "Novo"
+            "Novo",
+            "new"
           ],
           [
             "Zé, 1 pão",
-            "Pronto"
+            "Pronto",
+            "ready"
           ],
           [
             "Colégio Nossa Senhora das Dores, 300 pães",
-            "No forno"
+            "No forno",
+            "oven"
           ]
         ]
       }
-    ],
-    "real": "Um resultado de verdade",
-    "realText": "O Croqui fez este protótipo a partir do pedido abaixo, sem nenhum ajuste à mão.",
-    "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. Quem usa é a pessoa do balcão, no celular, em pé e com farinha na mão. Deve passar calma e acolhimento, nunca cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
-    "open": "Abrir o protótipo",
-    "realAlt": "Três telas do protótipo da padaria feito pelo Croqui"
+    ]
   },
   "review": {
     "title": "Revisões que já trazem a correção",
-    "text": "Mande um print ou um link. Cada problema vem com o lugar, o efeito nas pessoas e uma correção pequena.",
-    "label": "Versão da tela",
+    "text": "Mande um print ou um link. Para cada problema, você vê onde ele está, como afeta as pessoas e uma sugestão simples de correção.",
+    "label": "Escolha uma versão",
     "versions": [
       "Antes",
       "Depois"
@@ -304,8 +306,8 @@
   },
   "meaning": {
     "title": "A mesma mensagem pode passar sentimentos diferentes",
-    "text": "Cor, forma, letra e palavra são sinais. O Croqui pergunta o que as pessoas devem sentir e confere se todos os sinais dizem a mesma coisa.",
-    "label": "Sentimento",
+    "text": "Cor, forma, tipografia e texto são sinais. O Croqui pergunta o que as pessoas devem sentir e confere se todos os sinais dizem a mesma coisa.",
+    "label": "Escolha um sentimento",
     "items": [
       {
         "name": "Calma",
@@ -359,7 +361,7 @@
         "button": "Resolver agora",
         "signs": [
           [
-            "Vermelho cheio",
+            "Vermelho intenso",
             "perigo"
           ],
           [
@@ -395,9 +397,9 @@
     }
   },
   "system": {
-    "title": "Um design system com uma resposta só",
+    "title": "Um design system sem respostas repetidas",
     "text": "Cole um link do Figma. O Croqui procura valores quase iguais, nomes repetidos e variantes que faltam. Ele também compara o design com o produto publicado.",
-    "label": "Azuis antes e depois",
+    "label": "Escolha uma versão",
     "versions": [
       "Antes",
       "Depois"
@@ -425,12 +427,12 @@
       "Quatro azuis quase iguais, um em cada componente.",
       "Um azul, com um nome que diz para que serve. Uma mudança chega aos quatro lugares."
     ],
-    "after": "No Figma, o Croqui só lê. Ele muda algo apenas depois do seu sim, e trabalha em uma página separada. Você conecta o Figma uma vez, com o seu login."
+    "after": "O Croqui lê o seu arquivo do Figma e não mexe em nada. Se você pedir para ele desenhar lá, ele usa uma página separada e pergunta antes de mudar um frame que já existe."
   },
   "talk": {
     "title": "Respostas curtas e perguntas claras",
     "text": "O Croqui começa pelo resultado. Quando precisa de uma decisão, mostra as opções, o que você perde em cada uma e qual ele recomenda.",
-    "label": "Jeito de responder",
+    "label": "Escolha uma resposta",
     "items": [
       {
         "name": "Resposta comum de IA",
@@ -445,44 +447,29 @@
   },
   "taste": {
     "title": "Um caderno com o seu gosto",
-    "text": "O Croqui aprende com as suas reações. Quando uma delas vale para outros trabalhos, ele mostra a regra e guarda depois do seu sim. Reaja às amostras para ver o caderno encher.",
-    "like": "Gostei",
-    "dislike": "Não gostei",
-    "undo": "Desfazer",
-    "again": "Começar de novo",
-    "notebook": "Caderno",
-    "empty": "Ainda em branco.",
-    "end": "Essas foram as quatro amostras.",
-    "use": "Usar",
-    "avoid": "Evitar",
-    "samples": [
+    "text": "Diga o que achou do trabalho. O Croqui anota o que deve durar e usa na próxima vez.",
+    "label": "Escolha algo que você diria",
+    "kept": "O caderno guarda",
+    "next": "Na próxima vez",
+    "items": [
       {
-        "style": "grey",
-        "html": "<strong>Fundo cinza</strong><span>com texto cinza-escuro</span>",
-        "like": "fundo cinza",
-        "dislike": "fundo cinza"
+        "say": "Esse cinza é triste. Nunca mais usa.",
+        "kept": "Evitar fundo cinza. Por quê: passa tristeza.",
+        "next": "A página nova já vem com um fundo quente, sem você pedir."
       },
       {
-        "style": "idea",
-        "html": "<span>Uma ideia<br>por tela</span>",
-        "like": "uma ideia por tela",
-        "dislike": "telas com uma ideia só"
+        "say": "Adoro uma ideia por tela.",
+        "kept": "Uma ideia por tela, com espaço em volta.",
+        "next": "Uma página longa já aparece dividida."
       },
       {
-        "style": "joke",
-        "html": "<span>Opa! Deu ruim por aqui. 🙈</span>",
-        "like": "humor em mensagens de erro",
-        "dislike": "piada em mensagens de erro"
-      },
-      {
-        "style": "sharp",
-        "html": "<strong>Canto reto, borda grossa</strong>",
-        "like": "cantos retos e bordas grossas",
-        "dislike": "cantos retos e bordas grossas"
+        "say": "Você pergunta demais.",
+        "kept": "No máximo uma pergunta antes de começar.",
+        "next": "Ele faz uma primeira versão e pergunta depois que você vê."
       }
     ],
     "after": [
-      "Você também pode mudar o jeito de ele trabalhar. Diga “pergunta menos”, ou explique o seu processo e diga “guarda isso como um guia”.",
+      "Diga “sempre” ou “nunca” e ele guarda a regra e mostra para você. Quando ele mesmo percebe um padrão, pergunta antes. Você também pode explicar como trabalha e dizer “guarda isso como um guia”.",
       "O caderno é um arquivo de texto no seu computador. Peça para ver, mudar ou apagar qualquer linha. As atualizações do Croqui não mexem nele."
     ]
   },
@@ -490,11 +477,10 @@
     "title": "Instalar",
     "needTitle": "Antes de começar",
     "stepsTitle": "Passos",
-    "okTitle": "Deu certo se",
     "need": [
       "Um computador com macOS ou Windows.",
       "Um plano pago do Claude. O plano gratuito não inclui o Claude Code.",
-      "O <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a>, a ferramenta da Anthropic.",
+      "O Claude Code no Terminal. É a sua primeira vez? Siga o <a href=\"https://code.claude.com/docs/en/terminal-guide\">guia da Anthropic para iniciantes</a>, em inglês.",
       "O <a href=\"https://git-scm.com/downloads\">Git</a>, um programa gratuito que baixa o plugin. Muitos Macs já têm."
     ],
     "steps": [
@@ -506,15 +492,18 @@
         "command": "claude plugin marketplace add martonpaulo/croqui"
       },
       {
-        "text": "Faça o mesmo com esta.",
+        "text": "Faça o mesmo com esta. Deu certo se aparecer “Successfully installed plugin”.",
         "command": "claude plugin install croqui@croqui"
       },
       {
-        "text": "Abra o Claude Code e escreva “Prepara o Croqui”. Ele cria o seu caderno e pergunta antes de mudar qualquer coisa."
+        "text": "Na mesma janela, digite isto e aperte Enter. Entre na sua conta, se ele pedir.",
+        "command": "claude"
+      },
+      {
+        "text": "Escreva “Prepara o Croqui”. Ele cria o seu caderno e, depois do seu sim, ajusta o Claude para ler o caderno em toda conversa."
       }
     ],
-    "ok": "o Terminal mostra “Successfully installed plugin: croqui@croqui”.",
-    "app": "Usa o aplicativo do Claude? Instale uma vez pelo Terminal. A aba Code do aplicativo usa os mesmos plugins.",
+    "app": "Prefere o aplicativo do Claude? Você ainda precisa do Claude Code no Terminal para os passos 2 e 3. Depois disso, o Croqui também funciona na aba Code.",
     "phone": "Está no celular? Mande esta página para o seu computador primeiro."
   },
   "faq": {
@@ -522,7 +511,7 @@
     "items": [
       {
         "q": "É gratuito?",
-        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 900 tokens a cada conversa, mais o seu caderno, e só lê os guias maiores quando o trabalho pede."
+        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 800 tokens a cada conversa, mais o seu caderno, e só lê os guias maiores quando o trabalho pede."
       },
       {
         "q": "O que vem junto?",
@@ -538,7 +527,7 @@
       },
       {
         "q": "Como eu removo?",
-        "a": "Peça ao Claude: “Desinstala o plugin Croqui.” O seu caderno continua na pasta croqui do seu computador até você apagar."
+        "a": "Peça ao Claude: “Desfaz a preparação do Croqui e desinstala, com os dois plugins que vieram junto.” O seu caderno continua na pasta croqui do seu computador até você apagar."
       },
       {
         "q": "Quem inspirou?",
@@ -554,5 +543,12 @@
     "title": "Esta página não existe",
     "text": "O endereço pode estar errado, ou a página mudou de lugar.",
     "link": "Ir para o Croqui"
+  },
+  "sample": {
+    "title": "Um protótipo feito por ele",
+    "text": "O Croqui fez isto a partir do pedido abaixo, com o Claude Opus 5.5 e sem nenhum ajuste à mão.",
+    "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. Quem usa é a pessoa do balcão, no celular, em pé e com farinha na mão. Deve passar calma e acolhimento, nunca cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
+    "alt": "Três telas do protótipo da padaria feito pelo Croqui",
+    "open": "Abrir o protótipo"
   }
 }

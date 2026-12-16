@@ -33,7 +33,7 @@ remembering in every conversation, follow [setup](references/setup.md).
    - Your own conclusion: show the line and save it after a yes.
    - A reaction to this piece only: do not save it.
 
-After the first rule is saved, ask once if the person wants it remembered in every conversation.
+After the first rule is saved in the notebook, ask once if the person wants it remembered in every conversation.
 
 ## Format
 
@@ -68,7 +68,8 @@ finds it. A guide with the name of a built-in one replaces it.
 
 ## What the person can ask
 
-- "What do you know about my taste?": the rules by subject, in plain words. When there are none, say so.
+- "What do you know about my taste?": the rules by subject, in plain words. When there are none, or the
+  notebook does not open, say that you have nothing saved that you can see, and ask for one thing they love and one they avoid.
 - "Clean it up": join repeated rules, point out contradictions, ask about old `trying` ones, and suggest plugins to turn off.
   Keep the notebook short, because every conversation reads it. Change it after a yes.
 - "Forget this": show the lines that leave, and delete them after a yes.

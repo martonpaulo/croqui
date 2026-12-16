@@ -38,5 +38,5 @@ Color, shape and type come from the subject or the brand, never from this guide.
 
 ## 4. Deliver
 
-Save it and open it. If the person wants a link, offer to publish it. The first version is rarely the last: ask what they would
+Save it and open it. If the person wants a link, follow [publish](publish.md). The first version is rarely the last: ask what they would
 change first. When it will go to other people, offer a [second look](second-look.md).

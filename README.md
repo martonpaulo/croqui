@@ -62,8 +62,8 @@ You can change almost everything: the steps, the formats, the number of question
 
 | Plugin | What it does | Cost in every conversation |
 | --- | --- | --- |
-| `croqui` | the design process and the notebook | about 300 tokens |
-| `croqui-motion` | motion, by [Emil Kowalski](https://github.com/emilkowalski/skills) | about 350 tokens |
+| `croqui` | the design process and the notebook | about 260 tokens |
+| `croqui-motion` | motion, by [Emil Kowalski](https://github.com/emilkowalski/skills) | about 340 tokens |
 | `croqui-interface` | color, type, layout and accessibility, by [Jakub Krehel](https://github.com/jakubkrehel/skills) | about 210 tokens |
 
 Your notebook is added to that. The longer guides are read only when the work needs them.
@@ -76,10 +76,11 @@ claude plugin update croqui@croqui
 ```
 
 ```sh
-claude plugin uninstall croqui@croqui
+claude plugin uninstall croqui@croqui --prune
 ```
 
-Your notebook stays in the `croqui` folder of your computer until you delete it.
+To also remove what Croqui changed in Claude, ask it first: "Undo the Croqui setup." Your notebook stays in the `croqui` folder of your
+computer until you delete it.
 
 ## Learn more
 

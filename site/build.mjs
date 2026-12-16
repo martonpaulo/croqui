@@ -9,6 +9,7 @@ import { flow, hero } from "./scenes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://croqui.martonpaulo.com/";
+const FONTS = "https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700&display=swap";
 const REPOSITORY = "https://github.com/martonpaulo/croqui";
 const LANGUAGES = fs.readdirSync(path.join(ROOT, "site/strings")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, "site/strings", file), "utf8")));
 
@@ -21,15 +22,18 @@ const links = (html, t) => html.replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, hre
 const pressed = (on) => `aria-pressed="${on}"`;
 
 let groups = 0;
-/** Choices and one panel for each. Every panel is in the page, in one cell, so a change never moves what follows. */
+/**
+ * Choices, with a visible instruction, and what they change, in two separate regions.
+ * Every panel is in the page, in one cell, so a change never moves what follows.
+ */
 function switcher({ label, names, panels, start = 0, look = "pair" }) {
   const id = `choice-${++groups}`;
-  return `<div class="switcher"><div class="choices ${look}" role="group" aria-label="${label}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div>
+  return `<div class="switcher"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices ${look}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
 <div class="stack">${list(panels, (panel, i) => `<div class="panel${i === start ? " on" : ""}" id="${id}-${i}"><p class="panel-name">${names[i]}</p>${panel}</div>`)}</div></div>`;
 }
 const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p>${inner}</div></section>`;
 
-const order = ([name, status]) => `<li class="order"><span>${name}</span><b>${status}</b></li>`;
+const order = ([name, status, tone]) => `<li class="order"><span>${name}</span><b class="${tone}">${status}</b></li>`;
 const phone = (t, state) => `<div class="phone"><div class="screen"><h3>${t.heading}</h3>${
   state.orders ? `<ul>${list(state.orders, order)}</ul>`
   : state.loading ? `<p class="hidden">${state.status}</p>${'<div class="bone"></div>'.repeat(state.loading)}`
@@ -54,7 +58,7 @@ function structured(t) {
 function page(t) {
   groups = 0;
   const up = "../".repeat(t.path.split("/").length - 1), image = `${SITE}${t.path}social.png`;
-  const { hero: h, ask, interview, options, prototype, review, meaning, flow: f, system, talk, taste, install, faq } = t;
+  const { hero: h, sample, ask, interview, options, prototype, review, meaning, flow: f, system, talk, taste, install, faq } = t;
   return `<!doctype html>
 <!-- Written by site/build.mjs. Edit site/, then build. -->
 <html lang="${t.lang}">
@@ -72,7 +76,7 @@ ${list(LANGUAGES, (other) => `<link rel="alternate" hreflang="${other.lang}" hre
 <meta name="theme-color" content="#cfe6ff">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700&display=swap">
+<link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${up}styles/main.css">
 <script>document.documentElement.className = "js"</script>
 <script type="application/ld+json">${structured(t)}</script>
@@ -80,30 +84,28 @@ ${list(LANGUAGES, (other) => `<link rel="alternate" hreflang="${other.lang}" hre
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="band sky" id="top"><div class="in">
-<nav class="bar" aria-label="${t.languages}"><b class="brand">Croqui</b><span class="languages"><b aria-current="page">${t.here}</b><a href="${up}${t.other.path || (up ? "" : "./")}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></span></nav>
+<nav class="bar" aria-label="${t.languages}"><b class="brand">Croqui</b><span class="languages">${external(REPOSITORY, "GitHub", t)}<b aria-current="page">${t.here}</b><a href="${up}${t.other.path || (up ? "" : "./")}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></span></nav>
 <h1>${h.title}</h1><p>${h.text}</p>
-<div class="actions"><a class="button strong" href="#install">${h.install}</a>${external(REPOSITORY, h.github, t, "button")}<button type="button" class="button quiet" id="motion" data-off="${t.play}" data-on="${t.pause}">${t.pause}</button></div>
+<div class="actions"><a class="button strong" href="#install">${h.install}</a>${external(`${up}examples/bakery-${t.lang}.html`, h.proof, t, "button")}<button type="button" class="button quiet" id="motion" data-off="${t.play}" data-on="${t.pause}">${t.pause}</button></div>
 <p class="soft">${h.need}</p>
 <div class="stage">${hero(h)}</div></div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
+${section("water", "sample", sample, `<div class="card"><p class="say">${sample.request}</p><img src="${up}images/bakery-${t.lang}.png" width="1200" height="900" alt="${sample.alt}"><p>${external(`${up}examples/bakery-${t.lang}.html`, sample.open, t, "button strong")}</p></div>`)}
 ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, look: "many", names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li>${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
 ${section("sun", "interview", interview, `<div class="card">${switcher({ label: interview.label, start: 1, names: interview.items.map((item) => item.name), panels: interview.items.map((item) => `${list(item.talk, ([question, answer]) => `<p class="say">${question}</p><p class="say me">${answer}</p>`)}<p class="strong">${item.learn}</p>`) })}<p class="soft">${interview.sample}</p></div><p>${interview.after}</p>`)}
 ${section("mint", "options", options, `<form class="card" id="weights"><h3>${options.weights}</h3>${list(options.pains, (pain, i) => `<label for="pain-${i}">${pain.name}<output for="pain-${i}">${options.levels[pain.start]}</output></label><input type="range" id="pain-${i}" min="0" max="${options.levels.length - 1}" value="${pain.start}" aria-valuetext="${options.levels[pain.start]}">`)}</form>
-<div class="card"><h3>${options.result}</h3><ol class="rank" id="rank" style="--count:${options.structures.length}">${list(options.structures, (item, i) => `<li data-scores="${item.scores}" style="--place:${i}"><b><span>${item.name}</span><output></output></b><i class="meter"></i></li>`)}</ol><p class="strong" id="winner" role="status"></p></div><p class="soft">${options.sample}</p><p>${options.after}</p>`)}
-${section("lilac", "prototype", prototype, `<div class="card tone">${switcher({ label: prototype.label, look: "many", names: prototype.states.map((state) => state.name), panels: prototype.states.map((state) => phone(prototype, state)) })}</div>
-<div class="card"><h3>${prototype.real}</h3><p>${prototype.realText}</p><p class="say">${prototype.request}</p><img src="${up}images/bakery-${t.lang}.png" width="1200" height="900" loading="lazy" alt="${prototype.realAlt}"><p>${external(`${up}examples/bakery-${t.lang}.html`, prototype.open, t, "button strong")}</p></div>`)}
+<div class="card ranking"><h3>${options.result}</h3><ol class="rank" id="rank" style="--count:${options.structures.length}">${list(options.structures, (item, i) => `<li data-scores="${item.scores}" style="--place:${i}"><b><span>${item.name}</span><output></output></b><i class="meter"></i></li>`)}</ol><p class="strong" id="winner" role="status"></p></div><p class="soft">${options.sample}</p><p>${options.after}</p>`)}
+${section("paper", "prototype", prototype, `<div class="card tone">${switcher({ label: prototype.label, look: "many", names: prototype.states.map((state) => state.name), panels: prototype.states.map((state) => phone(prototype, state)) })}</div>`)}
 ${section("peach", "review", review, `<div class="card">${switcher({ label: review.label, names: review.versions, panels: [reviewed(review, false), reviewed(review, true)] })}</div><p>${review.after}</p>`)}
-${section("paper", "meaning", meaning, `<div class="card mist">${switcher({ label: meaning.label, names: meaning.items.map((item) => item.name), panels: meaning.items.map(signal) })}</div>`)}
-${section("water", "flow", f, `<figure><div class="stage">${flow(f)}</div><figcaption class="soft">${f.caption}</figcaption></figure>`)}
+${section("lilac", "meaning", meaning, `<div class="card">${switcher({ label: meaning.label, names: meaning.items.map((item) => item.name), panels: meaning.items.map(signal) })}</div>`)}
+${section("mint", "flow", f, `<figure><div class="stage">${flow(f)}</div><figcaption class="soft">${f.caption}</figcaption></figure>`)}
 ${section("sky", "system", system, `<div class="card">${switcher({ label: system.label, names: system.versions, panels: system.notes.map((note, after) => `<ul class="blues">${list(system.colors, ([name, color]) => `<li style="--c:${after ? "var(--action)" : color}"><b>${name}</b>${after ? system.token : color}</li>`)}</ul><p>${note}</p>`) })}</div><p>${system.after}</p>`)}
 ${section("peach", "talk", talk, `<div class="card">${switcher({ label: talk.label, start: 1, names: talk.items.map((item) => item.name), panels: talk.items.map((item) => `<div class="say pile">${item.html}</div>`) })}</div><p>${talk.after}</p>`)}
-${section("sun", "taste", taste, `<div class="card sides" id="notebook" data-use="${taste.use}" data-avoid="${taste.avoid}"><div class="pile"><div class="stack">${list([...taste.samples, { style: "end", html: `<strong>${taste.end}</strong>` }], (item, i) => `<div class="panel sample ${item.style}${i ? "" : " on"}"${item.like ? ` data-like="${item.like}" data-dislike="${item.dislike}"` : ""}>${item.html}</div>`)}</div>
-<div class="choices many"><button type="button" data-vote="like">${taste.like}</button><button type="button" data-vote="dislike">${taste.dislike}</button><button type="button" id="undo" disabled>${taste.undo}</button><button type="button" id="again" hidden>${taste.again}</button></div></div>
-<div><h3>${taste.notebook}</h3><ul class="paper-lines" id="lines" aria-live="polite"><li>${taste.empty}</li></ul></div></div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
+${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, look: "many", names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><p class="paper-lines">${item.kept}</p></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><h2 id="install-title">${install.title}</h2><p>${install.phone}</p>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
-<div class="card"><h3>${install.stepsTitle}</h3><ol class="numbers">${list(install.steps, (step) => `<li><p>${step.text}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol><p><strong>${install.okTitle}</strong> ${install.ok}</p></div><p>${install.app}</p></div></section>
+<div class="card"><h3>${install.stepsTitle}</h3><ol class="numbers">${list(install.steps, (step) => `<li><p>${step.text}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol></div><p>${install.app}</p></div></section>
 <section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><h2 id="questions-title">${faq.title}</h2><div class="questions">${list(faq.items, (item) => `<details><summary>${item.q}</summary><p>${links(item.a, t)}</p></details>`)}</div></div></section>
 </main>
 <footer class="band mist"><div class="in"><span>${t.footer.license}</span>${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</div></footer>
@@ -120,12 +122,12 @@ const problems = others.flatMap((t) => {
   const mine = new Set(keys(t)), theirs = new Set(keys(base));
   return [...theirs].filter((key) => !mine.has(key)).map((key) => `${t.lang} lacks ${key}`).concat([...mine].filter((key) => !theirs.has(key)).map((key) => `${base.lang} lacks ${key}`));
 });
-const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/styles/main.css"></head>
+const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="/styles/main.css"></head>
 <body>${list(LANGUAGES, (t, i) => `<main class="band ${i ? "paper" : "sky"}" lang="${t.lang}"><div class="in"><${i ? "h2" : "h1"}>${t.lost.title}</${i ? "h2" : "h1"}><p>${t.lost.text}</p><p><a class="button strong" href="/${t.path}">${t.lost.link}</a></p></div></main>`.replace(/main/g, i ? "section" : "main"))}</body></html>\n`;
 if (process.argv.includes("--cards")) {
   const folder = path.join(ROOT, ".scratch/cards");
   fs.mkdirSync(folder, { recursive: true });
-  for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700&display=swap"><link rel="stylesheet" href="../../docs/styles/main.css">
+  for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="../../docs/styles/main.css">
 <style>html{scrollbar-gutter:auto}body{display:grid;grid-template-rows:auto 1fr;gap:26px;width:1200px;height:630px;padding:44px 56px 0;background:var(--sky);overflow:hidden}header{display:flex;justify-content:space-between;align-items:end}b{font:700 76px/1 var(--display)}p{font-size:34px;line-height:1.25}span{font-size:26px;color:var(--soft)}.stage{--tone:#8fcaff;border-radius:40px 40px 0 0}.stage svg{display:block!important;margin-top:-6px}.stage .tall{display:none!important}</style>
 <header><div><b>Croqui</b><p>${t.hero.title}</p></div><span>croqui.martonpaulo.com</span></header><div class="stage">${hero(t.hero)}</div></html>`);
 }

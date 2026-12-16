@@ -9,4 +9,5 @@ every conversation.
 | --- | --- | --- |
 | Draw in Paper, pen.dev, Figma or Penpot | `diego3g/craft` | adds its instructions to every conversation |
 | Large technical diagrams | `tt-a1i/archify` | needs Node.js |
+| A short launch video | `latent-spaces/brag` | makes a video file |
 | Visual explanations of code and plans | `nicobailon/visual-explainer` | made for developers |

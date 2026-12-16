@@ -25,7 +25,7 @@ Read the copy around it and the voice guide first. An intentional voice is not a
 
 ## Text that sounds generated
 
-Before you write or review more than one sentence, read the list of the language: [English](words/en.md) or
+Before you write or review a headline, or more than one sentence, read the list of the language: [English](words/en.md) or
 [Brazilian Portuguese](words/pt-BR.md). In another language, apply the same ideas to its own clichés. Words the person asked to avoid
 are in the notebook, and win.
 

@@ -22,7 +22,7 @@ When agents are not available, review it yourself from zero, in the order a visi
 - **The first screen shows a real result**, not only the idea of one.
 - **The example that proves a quality has that quality.** A state called "full" holds the longest text without breaking.
 - **The text describes what really happens,** limits included.
-- **The shared link is right:** title, description, image, a valid certificate and every language.
+- **The shared link is right,** as in [publish](publish.md#after).
 
 ## 3. Decide
 

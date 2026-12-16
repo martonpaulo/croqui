@@ -27,7 +27,21 @@ A diagram exists when seeing is faster than reading. When one sentence is enough
 Draw it as SVG by the [build rules](build.md), with a title and a description for screen readers. Text stays readable at the final
 size. For a group that will edit it, offer a Mermaid version for FigJam or Miro.
 
-## 3. Motion
+## 3. When it is about numbers
+
+Use a chart, and Claude's own chart skill when the session has one.
+
+| To show | Chart |
+| --- | --- |
+| which is larger | bars, sorted, from zero |
+| how it changed | a line |
+| the parts of one whole | one divided bar |
+| a relation | points |
+| one number | the number, large, with what it is compared to |
+
+The title says what the numbers mean. Put names beside the data instead of a legend. Show the source, the date and what is missing.
+
+## 4. Motion
 
 Animate only a process: one step at a time with back and next, or a dot that follows the path and never covers a label. Follow
 [motion](motion.md). Stopped, the drawing still makes sense.

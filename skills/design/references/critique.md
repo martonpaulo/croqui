@@ -39,6 +39,11 @@ the smallest fix, the severity and how sure you are. For copy, give the full cur
 
 Close with what works and must stay, and what you did not check. A heuristic review does not replace a test with users.
 
+## Only what changed
+
+When the person asks about a new version, compare it with the previous one. Say which problems the change created, which it made worse
+and which were already there. The verdict counts the first two. Look also for what disappeared: a label, a focus, a message, a state.
+
 ### Severity
 
 Nielsen's scale: 4 prevents the task, 3 is a major problem, 2 is a minor problem, 1 is cosmetic, 0 is not a problem.

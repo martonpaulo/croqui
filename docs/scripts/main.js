@@ -31,21 +31,6 @@
   form.addEventListener("submit", (event) => event.preventDefault());
   rank();
 
-  // Notebook: one vote per sample, with undo and a new start.
-  const notebook = byId("notebook"), samples = all(".sample", notebook), votes = all("[data-vote]", notebook), lines = byId("lines"), empty = lines.innerHTML, undo = byId("undo"), again = byId("again");
-  let saved = [];
-  function write() {
-    const done = saved.length === samples.length - 1;
-    samples.forEach((sample, i) => sample.classList.toggle("on", i === saved.length));
-    votes.forEach((button) => { button.hidden = done; });
-    again.hidden = !done;
-    undo.disabled = !saved.length;
-    lines.innerHTML = saved.map((vote, i) => `<li><b class="${vote}">${vote === "like" ? notebook.dataset.use : notebook.dataset.avoid}</b> ${samples[i].dataset[vote]}</li>`).join("") || empty;
-  }
-  votes.forEach((button) => button.addEventListener("click", () => { saved.push(button.dataset.vote); write(); if (button.hidden) again.focus(); }));
-  undo.addEventListener("click", () => { saved.pop(); write(); if (undo.disabled) votes[0].focus(); });
-  again.addEventListener("click", () => { saved = []; write(); votes[0].focus(); });
-
   for (const button of all("[data-copy]")) {
     const label = button.textContent;
     button.addEventListener("click", async () => {

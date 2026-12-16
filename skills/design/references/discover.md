@@ -4,7 +4,8 @@ The result is a brief that explains why the design must exist. No solution appea
 
 ## 1. Gather what exists
 
-Read what the person has: research, transcripts, metrics, the current screen, brand rules. Never ask what a file answers.
+Read what the person has: research, transcripts, metrics, the current screen, brand rules. Raw material goes through
+[research](research.md#read-what-people-said) first. Never ask what a file answers.
 
 ## 2. Interview
 
@@ -40,7 +41,8 @@ Show it and wait for a yes:
 - the situations where the pain appears, and the pains, worst first;
 - how we will know it is solved, with today's number when there is one;
 - the idea and the feeling the design must carry;
-- limits, and what stays out;
+- who it is for, never "everyone";
+- limits, what stays out, and what it will never do;
 - the riskiest hypotheses, and a short test with real users: who, three to five tasks, and what would prove us wrong.
 
 Save it as `design/brief.md`.
