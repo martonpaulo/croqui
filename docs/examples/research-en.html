@@ -12,16 +12,15 @@
   --big: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem); --mid: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
   --lead: clamp(1.2rem, 1.1rem + .5vw, 1.5rem); --text: clamp(1.0625rem, 1rem + .25vw, 1.25rem);
   --s1: .5rem; --s2: 1rem; --s3: 2rem; --s4: 4rem; --s5: clamp(4rem, 8vw, 7.5rem);
-  --round: 14px; --phone-in: 27px; --phone-out: 38px; --wide: 78rem; --wider: 90rem;
+  --round: 14px; --phone-in: 27px; --phone-out: 38px; --wide: 90rem;
 }
 * { box-sizing: border-box; margin: 0; }
 body { background: var(--page); color: var(--ink); font: 500 var(--text)/1.5 var(--face); }
 svg { display: block; width: 100%; height: auto; font-family: var(--face); }
-h1, h2, h3 { line-height: 1.12; text-wrap: balance; letter-spacing: -.015em; font-weight: 700; }
+h1, h2, h3 { line-height: 1.12; text-wrap: pretty; letter-spacing: -.015em; font-weight: 700; }
 h1 { font-size: var(--big); line-height: 1.04; }
 h2 { font-size: var(--mid); }
 h3 { font-size: var(--lead); line-height: 1.25; }
-p { text-wrap: pretty; max-width: 36em; }
 section, footer { padding: var(--s5) clamp(1.25rem, 5vw, 5rem); }
 .in { max-width: var(--wide); margin: 0 auto; width: 100%; }
 .lead { font-size: var(--lead); line-height: 1.4; }
@@ -34,7 +33,7 @@ section, footer { padding: var(--s5) clamp(1.25rem, 5vw, 5rem); }
 .sheet { background: var(--sheet); }
 
 .hero { min-height: 100svh; display: grid; align-items: center; padding-block: var(--s3); }
-.hero .split { max-width: var(--wider); grid-template-columns: 5fr 8fr; gap: var(--s3); }
+.hero .split {grid-template-columns: 5fr 8fr; gap: var(--s3); }
 .hero .stack > * + * { margin-top: var(--s3); }
 
 .pains { display: grid; gap: var(--s5); margin-top: var(--s3); }
@@ -253,7 +252,7 @@ function limb(p, blunt = true) {
   });
   return [...l, ...r];
 }
-const svg = (w, h, title, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}">${body}</svg>`;
+const svg = (w, h, title, body) => `<svg viewBox="20 0 ${w - 40} ${h}" overflow="visible" role="img" aria-label="${title}">${body}</svg>`;
 const word = (x, y, s, size, fill = C.ink, anchor = 'middle') =>
   `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" text-anchor="${anchor}">${s}</text>`;
 
@@ -346,7 +345,7 @@ const shirtStripes = (fill) => [-206, -188, -170, -152, -136].map((y) => P(limb(
 const SHADOW = '#174339';
 const scenes = {
   wall: () => svg(760, 620, 'A borrower with car keys in hand looks at a wall of tools. Where the drill should hang there is only its painted outline.',
-    ground(20, 742, 592, C.kraft) + P(box(60, 24, 650, 440), C.board, 1.6, 60) + holes(88, 52, 690, 446, 38, C.boardDark) +
+    ground(20, 740, 592, C.kraft) + P(box(60, 24, 650, 440), C.board, 1.6, 60) + holes(88, 52, 690, 446, 38, C.boardDark) +
     at(172, 128, 1.1, 1, tool.saw) + at(350, 134, 1.1, 1, tool.hammer) + at(142, 344, 1.15, 1, tool.wrench) + at(480, 120, 1, 1, tool.sander) + at(640, 130, 1, 1, tool.ladder) +
     at(306, 312, 1.75, 1, () => painted('drill', SHADOW)) + at(306, 312, 1, 1, () => P(limb([[-28, -76, 6], [-28, -92, 7]]), C.steel, 0.8, 8) + P(limb([[38, -70, 6], [38, -86, 7]]), C.steel, 0.8, 8)) +
     at(570, 590, 1.12, -1, () => person({
@@ -382,7 +381,7 @@ const scenes = {
       held: at(-30, -112, -0.8, -1, tool.hammer),
     }))),
   parking: () => svg(520, 430, 'A borrower stands beside a car in a parking lot and watches a video on a phone. The sander sits on the hood.',
-    ground(16, 504, 398, C.steel) +
+    ground(20, 500, 398, C.steel) +
     P([[26, 366, 1], [22, 300], [40, 276], [86, 268, 1], [112, 206], [132, 194], [226, 194], [246, 206], [272, 268, 1], [338, 278], [350, 300], [350, 366, 1]], C.blue, 1.5, 22) +
     P([[106, 266, 1], [128, 214, 1], [174, 212, 1], [174, 266, 1]], C.paper, 0, 20) + P([[186, 266, 1], [186, 212, 1], [226, 214, 1], [250, 266, 1]], C.paper, 0, 20) +
     P(limb([[188, 290, 6], [212, 290, 6]]), C.ink, 0, 9) + P(ell(334, 306, 9, 11), C.yellow, 0.5, 6) + P(box(20, 340, 336, 12), C.ink, 0.7, 40) +

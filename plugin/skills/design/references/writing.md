@@ -22,6 +22,8 @@ Read the copy around it and the voice guide first. An intentional voice is not a
 - Short sentences: about 20 words is a good limit for an instruction, and 25 for an explanation. A brand with its own voice can decide otherwise.
 - The condition comes before the action: "If the payment fails, try another card." One instruction per sentence.
 - Say who does it: "We sent the receipt", not "The receipt was sent". An action is a verb: "check the order", not "perform a check of the order".
+- Name a menu or a button as the reader sees it, in the language of the text. Take the words from the product or its help pages, never translate them yourself.
+- Ask only for what is not obvious. Nobody needs to read that a desktop app needs a computer.
 - Avoid gender when it does not matter.
 - Use the punctuation and quotation marks of the language.
 - Check plurals, long names, cut text and translations longer than the original.

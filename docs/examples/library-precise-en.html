@@ -57,7 +57,7 @@ button { cursor: pointer; }
 .bench select { min-height: 32px; padding: 0 var(--s2); color: var(--ink); background: var(--paper); border: var(--rule); }
 
 /* The app */
-.phone { container-type: inline-size; width: var(--phone-width); max-width: 100%; min-height: var(--phone-height); margin: 0 auto; background: var(--paper); border: var(--rule); border-radius: var(--phone-radius); overflow: hidden; }
+.phone { container-type: inline-size; width: var(--phone-width); max-width: 100%; height: var(--phone-height); margin: 0 auto; background: var(--paper); border: var(--rule); border-radius: var(--phone-radius); position: relative; overflow: hidden auto; scrollbar-width: none; }
 .screen { padding: var(--s5) var(--s4); }
 .today { font-size: var(--size-note); color: var(--ink-quiet); }
 h1 { font-size: var(--size-title); line-height: 1.1; letter-spacing: -.02em; margin: var(--s1) 0 var(--s2); }
@@ -101,7 +101,7 @@ h2 { font-size: var(--size-body); font-weight: var(--regular); overflow-wrap: br
   body { display: block; padding-block: 0; background: var(--paper); }
   .bench { padding-block: var(--s3); background: var(--ground); }
   .size { display: none !important; }
-  .phone { width: 100%; border-width: 1px 0 0; border-radius: 0; }
+  .phone { width: 100%; height: auto; min-height: var(--phone-height); border-width: 1px 0 0; border-radius: 0; }
 }
 @media (min-width: 1000px) and (min-height: 1050px) { .phone { zoom: 1.25; } }
 </style>
@@ -170,6 +170,7 @@ function reset(next) {
   loans = LOANS.map(l => ({ ...l, status: 'due', error: false }));
   $('status').textContent = '';
   draw();
+  $('screen').parentElement.scrollTop = 0;
 }
 
 const isLate = l => l.status !== 'renewed' && time(l.due) < time(TODAY);

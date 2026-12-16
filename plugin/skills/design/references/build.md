@@ -16,10 +16,35 @@ Deliver one HTML file with its styles and script inside, that opens with a doubl
 
 ## Once
 
+This is true for a prototype too, not only for a product. A second version of the same piece is where a design starts to fall apart.
+
 - Repeated pieces are one component, written once and filled with data. Content lives apart from the structure.
 - **One family of buttons:** one main, one common and one that looks like a link. Each has one look on every ground, light or dark, and one height. Before you draw another,
   use one of these. At the end, list every button, field and card that exists, and join the ones that are almost equal.
 - A text that appears in two places comes from one place. A second language is another file of texts, never a copy of the page.
+
+## One width
+
+- A page has **one content width and one left edge**, the same in every section, from the title to the last note.
+- **Text fills the width of its column.** Never give a paragraph, a title or a note a width limit of its own: no `max-width`, no `ch`. The hole it leaves on the right looks like a mistake.
+- When lines become too long to read, change the layout: a narrower page, a second column, or a picture beside the text.
+- Measure it: at 1440 and at 2500 wide, the left and the right edges of every section are equal.
+
+## The phone is a design of its own
+
+Do not only let the desktop version shrink. At 375 and at 412 wide, look at each screen and decide:
+
+- A drawing and its title share one row, or the drawing has the whole width. Never a small drawing alone with a hole beside it.
+- A button that fills the width has its text in the center. Buttons of the same group have the same width.
+- The menu shows every option without cutting a word, in even rows.
+- Short things stay side by side. Only what does not fit goes below.
+- Spaces get smaller together, by the same scale. Nothing touches the edge of the screen.
+
+## Show it, do not fold it
+
+Short content stays open on the page. A toggle that hides three lines costs a click and tells nobody what is inside. Fold only something long that few people need, and say in the label what is there.
+
+Text in its own font appears once. Never show a first font that changes a moment later: load the font before the text, or keep the first one.
 
 ## Stay still
 

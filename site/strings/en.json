@@ -2,8 +2,8 @@
   "lang": "en",
   "locale": "en_US",
   "path": "",
-  "title": "Croqui | Design partner inside Claude",
-  "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste.",
+  "title": "Croqui | Claude plugin for UX and UI design",
+  "description": "A free Claude plugin for UX and UI design. Say what you need in plain words. Croqui interviews you, compares options, makes prototypes, reviews screens and learns your taste.",
   "imageAlt": "Croqui, a design partner inside Claude. A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.",
   "newTab": "opens in a new tab",
   "languages": "Language",
@@ -40,8 +40,7 @@
       ],
       "button": "Pay $18",
       "link": "Save my data"
-    },
-    "proof": "Open a prototype it made"
+    }
   },
   "ask": {
     "title": "What happens when you ask",
@@ -104,7 +103,7 @@
     ]
   },
   "interview": {
-    "title": "It asks before it designs",
+    "title": "What it asks before it designs",
     "text": "In a new project, Croqui asks about a real moment. Compare the answers that each question gets.",
     "label": "Choose a question",
     "items": [
@@ -137,7 +136,7 @@
     "after": "The answers become people, a journey and a list of pains. Each statement is marked as <strong>evidence</strong> or <strong>hypothesis</strong>, because a persona made by AI doesn't replace research with users."
   },
   "options": {
-    "title": "Options compared by what they solve",
+    "title": "How it compares options",
     "text": "Croqui proposes three structures for the same screen and scores how well each one removes the pains.",
     "weights": "How much does each pain matter to you?",
     "result": "How much each structure solves",
@@ -277,7 +276,7 @@
     ]
   },
   "review": {
-    "title": "Reviews with the fix included",
+    "title": "How it reviews a screen",
     "text": "Send a screenshot or a link. For each problem, you see where it is, how it affects people and a small fix.",
     "label": "Choose a version",
     "versions": [
@@ -317,7 +316,7 @@
     "after": "For a whole product, ask for an <strong>audit</strong>. Croqui goes through the flows, groups problems that share a cause and separates what to fix now from what can wait. It also says what it couldn't check."
   },
   "meaning": {
-    "title": "The same message can feel different",
+    "title": "How the tone changes a message",
     "text": "Color, shape, type and words are signs. Croqui asks what people should feel, then checks if every sign says the same thing.",
     "label": "Choose a feeling",
     "items": [
@@ -409,7 +408,7 @@
     }
   },
   "system": {
-    "title": "One answer for every design decision",
+    "title": "How it cleans up a design system",
     "text": "Paste a Figma link. Croqui looks for values that are almost equal, repeated names and missing variants. It also compares the design with the published product.",
     "label": "Choose a version",
     "versions": [
@@ -442,7 +441,7 @@
     "after": "Croqui reads your Figma file and leaves it alone. If you ask it to draw there, it uses a separate page and asks before it changes a frame that already exists."
   },
   "talk": {
-    "title": "Short answers, clear questions",
+    "title": "How Croqui talks to you",
     "text": "Croqui starts with the result. When it needs a decision, it shows the options, what each one costs and the one it recommends.",
     "label": "Choose an answer",
     "items": [
@@ -490,8 +489,8 @@
     "needTitle": "Before you start",
     "need": [
       "A Claude account.",
-      "In the chat, “Create and edit files” must be on, in Settings, Capabilities.",
-      "To work with your files: a Mac or Windows computer and <a href=\"https://claude.com/download\">the Claude app</a>."
+      "In the chat: “Create and edit files” on, in Settings, Capabilities.",
+      "To work with your files: <a href=\"https://claude.com/download\">the Claude app</a> on your computer."
     ],
     "phone": "No Terminal and no code. It takes about two minutes.",
     "label": "Choose how you prefer to install",
@@ -558,7 +557,7 @@
       },
       {
         "q": "What comes with it?",
-        "a": "Two collections by other authors, also with the MIT license: motion by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and color, type, layout and accessibility by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Croqui uses only the design parts, in a fixed version."
+        "a": "Two collections by other authors, also with the MIT license: motion by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and color, type, layout and accessibility by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Croqui uses only the design parts, in a fixed version. The projects that inspired it are in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">credits</a>."
       },
       {
         "q": "Do I need Figma?",
@@ -571,10 +570,6 @@
       {
         "q": "How do I remove it?",
         "a": "Did you install it on the site or in the app? First write “Undo the Croqui setup”. Then open the Plugins page of Claude, open Croqui and remove it there. If you used the Terminal, ask Claude: “Uninstall Croqui.” Your notebook stays in the croqui folder until you delete it."
-      },
-      {
-        "q": "Who inspired it?",
-        "a": "Croqui builds on ideas from several open projects. They are listed in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">credits</a>."
       }
     ]
   },
@@ -594,7 +589,6 @@
     "ask": "Show me three ways to do this screen.",
     "best": "Best"
   },
-  "short": "EN",
   "menu": "Pages",
   "viewer": {
     "name": "Viewer",
@@ -609,23 +603,23 @@
   },
   "pages": {
     "home": {
-      "name": "Home",
-      "title": "Croqui | Design partner inside Claude",
-      "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste."
+      "name": "Meet Croqui",
+      "title": "Croqui | Claude plugin for UX and UI design",
+      "description": "A free Claude plugin for UX and UI design. Say what you need in plain words. Croqui interviews you, compares options, makes prototypes, reviews screens and learns your taste."
     },
     "examples": {
-      "name": "Examples",
-      "title": "Examples | Croqui",
+      "name": "In practice",
+      "title": "UX and UI design examples made in Claude | Croqui",
       "description": "Real work made by Croqui: the same app for two tastes, a form redesign, a dashboard that says what to do, and research turned into a page."
     },
     "signs": {
-      "name": "AI look",
-      "title": "Does it look made by AI? | Croqui",
+      "name": "Looks like AI?",
+      "title": "12 signs that a design looks made by AI | Croqui",
       "description": "Twelve signs that make a screen look generated, each with a before and an after, and what to use instead."
     },
     "inside": {
-      "name": "Inside",
-      "title": "What is inside Croqui",
+      "name": "How it works",
+      "title": "How a design plugin for Claude works | Croqui",
       "description": "See each part of Croqui work: interview, options, states, diagrams, design systems, and the skills it uses from other authors."
     }
   },
@@ -849,7 +843,7 @@
     ]
   },
   "inside": {
-    "title": "What is inside Croqui",
+    "title": "How Croqui works",
     "text": "Croqui is a set of short guides. Claude opens only the ones your request needs. Here you see each part work.",
     "groups": [
       {
@@ -1117,9 +1111,9 @@
     }
   },
   "teaser": {
-    "title": "The result has your style",
+    "title": "Examples of what it makes",
     "text": "The first two pictures are the same request, made for two different taste notebooks.",
-    "more": "See the complete examples",
+    "more": "See all of them in practice",
     "items": [
       {
         "image": "library-warm",
@@ -1145,12 +1139,12 @@
     ]
   },
   "examples": {
-    "title": "Examples",
+    "title": "In practice",
     "text": "Croqui made everything on this page with Claude Opus 5.5. The requests are slightly shortened, and the people and numbers are invented. Nobody changed the design by hand.",
     "items": [
       {
         "id": "two-tastes",
-        "title": "One request, two tastes",
+        "title": "The same library app for two people",
         "request": "Make a prototype of the first screen of a library app, for a phone: my borrowed books, when each one is due, and how to renew. I have four books and one is late. Follow my taste.",
         "shots": [
           {
@@ -1187,7 +1181,7 @@
       },
       {
         "id": "six-styles",
-        "title": "One character, six styles",
+        "title": "Illustration styles for a plant app",
         "request": "I want to compare illustration styles for a plant app. Show me the same character in six very different styles. She waters the neighbors' plants when they travel.",
         "shots": [
           {
@@ -1208,7 +1202,7 @@
       },
       {
         "id": "redesign",
-        "title": "A form that people hated",
+        "title": "A new time-off form",
         "request": "People in my company hate this screen. They use it to ask for days off, two or three times a year, on their phone. Tell me what is wrong with it, then redesign it.",
         "shots": [
           {
@@ -1216,7 +1210,7 @@
             "name": "Before",
             "alt": "Old form with codes, small fields and the message ERR_VAL_0032",
             "file": "leave-before",
-            "action": "See the old one",
+            "action": "See how it was",
             "old": true
           },
           {
@@ -1229,15 +1223,15 @@
         ],
         "notesTitle": "What it found, worst first",
         "notes": [
-          "The error did not say which field to fix.",
-          "The form asked for three codes that the company already has.",
+          "The error did not say which field to fix. Now each message says what to do.",
+          "The form asked for three codes that the company already has. Now they come filled in.",
           "People counted the days by hand. Now they tap two dates.",
           "Five small buttons competed. Now one says what it does."
         ]
       },
       {
         "id": "dashboard",
-        "title": "A dashboard that looked made by AI",
+        "title": "A dashboard for a shoe store",
         "request": "Does this look made by AI? Say which signs you see. Then make the version that really helps the owner of the store. The notes with the December numbers and the reason of each return are attached.",
         "shots": [
           {
@@ -1245,27 +1239,27 @@
             "name": "Before",
             "alt": "Purple dashboard with four equal cards, rainbow bars, a ring and a comment",
             "file": "dashboard-before",
-            "action": "See the old one",
+            "action": "See how it was",
             "old": true
           },
           {
             "image": "dashboard-after",
             "name": "After",
-            "alt": "Page that explains that a shoe comes back because it is too small, with two actions",
+            "alt": "Page with a foot that does not fit in a red shoe, the reason of the returns and two things to do",
             "file": "dashboard-after",
             "action": "Try the prototype"
           }
         ],
         "notesTitle": "What changed",
         "notes": [
-          "The old one showed 41% more returns in green, as good news.",
-          "The new one starts with the problem, the cause and two things to do.",
-          "It removed two charts, because there was no data behind them."
+          "Before, 41% more returns appeared in green, as good news.",
+          "Now it starts with the problem, the cause and two things to do.",
+          "Two charts left, because there was no data behind them."
         ]
       },
       {
         "id": "research",
-        "title": "From notes to a presentation",
+        "title": "Five interviews turned into a page to present",
         "request": "Turn these five interviews into an illustrated page that I can present to the team of the tool library tomorrow: what hurts people, and what we should try first.",
         "shots": [
           {
@@ -1292,7 +1286,7 @@
       },
       {
         "id": "bakery",
-        "title": "Orders with flour on your hands",
+        "title": "An order list for a bakery",
         "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm, cute and calm, never like office software. You choose the rest, do not ask me anything.",
         "shots": [
           {

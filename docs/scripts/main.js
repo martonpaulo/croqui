@@ -72,7 +72,7 @@
 
   // Motion follows the system until the person uses the button.
   const motion = byId("motion"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const still = (value) => { document.documentElement.classList.toggle("still", value); motion.textContent = value ? motion.dataset.off : motion.dataset.on; };
+  const still = (value) => { document.documentElement.classList.toggle("still", value); motion.title = value ? motion.dataset.off : motion.dataset.on; motion.setAttribute("aria-label", motion.title); };
   motion.addEventListener("click", () => still(!document.documentElement.classList.contains("still")));
   reduced.addEventListener("change", () => still(reduced.matches));
   still(reduced.matches);

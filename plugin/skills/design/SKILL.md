@@ -121,7 +121,16 @@ brief, choose the direction, approve the result.
 
 ## Before you show it
 
-Look at the result as people will see it, and fix what you would criticize. Say what you could not check. When a tool is
+Look at the result as people will see it, and fix what you would criticize. For anything built, always go through these, at a phone and at a large width:
+
+1. One content width and one left edge. Every text fills its column.
+2. One family of buttons, fields and cards, each with one look.
+3. Nothing cut, glued to an edge, or out of line with its neighbors.
+4. No state changes the size of the piece around it.
+5. The phone version was designed, not only squeezed.
+6. It is alive: color from the subject, something to look at, one strong contrast, generous margins. Correct and dull is not ready.
+
+Say what you could not check. When a tool is
 missing, follow [tools](references/tools.md).
 
 **Before something goes to other people**, offer a [second look](references/second-look.md). Who made the work is not a good judge of it.

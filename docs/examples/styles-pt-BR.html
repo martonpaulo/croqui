@@ -13,7 +13,7 @@
   --strong: 600;
   --space-1: .25rem; --space-2: .5rem; --space-3: .75rem; --space-4: 1rem; --space-5: 1.5rem; --space-6: 2.5rem; --space-7: 4.5rem;
   --radius-frame: 1rem; --radius-small: .5rem; --tap: 2.75rem; --line: 1px solid var(--edge);
-  --width-page: 78rem; --width-text: 38rem; --mini-w: 4.5rem;
+  --width-page: 78rem; --mini-w: 4.5rem;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -27,7 +27,7 @@ button, input { font: inherit; color: inherit; }
 button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-header p { max-width: var(--width-text); margin-top: var(--space-3); color: var(--text-soft); }
+header p { margin-top: var(--space-3); color: var(--text-soft); }
 .board { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: var(--space-4) var(--space-5); margin: var(--space-6) 0; padding: 0; list-style: none; }
 .card { display: grid; grid-template-rows: subgrid; grid-row: span 5; margin-bottom: var(--space-6); }
 .frame { display: block; width: 100%; padding: 0; border: 0; border-radius: var(--radius-frame); background: var(--frame); overflow: hidden; cursor: zoom-in; }
@@ -46,11 +46,11 @@ header p { max-width: var(--width-text); margin-top: var(--space-3); color: var(
 .vote label:has(:checked) { background: var(--action); border-color: var(--action); color: var(--on-action); font-weight: var(--strong); }
 .vote label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .end { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-6); padding-top: var(--space-6); border-top: var(--line); }
-.end p { margin-top: var(--space-3); max-width: var(--width-text); }
+.end p { margin-top: var(--space-3); }
 .marks { margin-top: var(--space-3); }
 .marks div { display: grid; grid-template-columns: 5rem 1fr; padding: var(--space-2) 0; border-bottom: var(--line); }
 .marks dt { font-weight: var(--strong); }
-.note { margin-top: var(--space-6); color: var(--text-soft); font-size: var(--size-note); max-width: var(--width-text); }
+.note { margin-top: var(--space-6); color: var(--text-soft); font-size: var(--size-note); }
 dialog { width: min(96vw, 46rem); max-height: 96vh; padding: var(--space-4); border: 0; border-radius: var(--radius-frame); color: var(--text); background: var(--page); }
 dialog::backdrop { background: rgb(16 30 24 / .7); }
 .big { border-radius: var(--radius-small); background: var(--frame); }
@@ -60,6 +60,16 @@ dialog::backdrop { background: rgb(16 30 24 / .7); }
 .bar button { min-height: var(--tap); padding: 0 var(--space-4); border: var(--line); border-radius: var(--radius-small); background: var(--page); }
 .bar button:hover { border-color: var(--action); }
 .bar .close { margin-left: auto; background: var(--action); border-color: var(--action); color: var(--on-action); }
+/* Phone: smaller spaces, and the large drawing uses the whole screen width. */
+@media (max-width: 40rem) {
+  :root { --space-5: 1rem; --space-6: 2rem; --space-7: 3rem; }
+  dialog { width: 100%; max-width: 100%; padding: 0 0 var(--space-4); }
+  .big { border-radius: 0; }
+  .big svg { height: min(74vh, 110vw); }
+  .bar { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0 var(--space-4); }
+  .bar h2 { grid-column: 1 / -1; }
+  .bar .close { margin-left: 0; }
+}
 </style>
 </head>
 <body>

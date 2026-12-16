@@ -6,123 +6,208 @@
 <title>Vento needs attention: SalesFlow, December</title>
 <style>
 :root{
-  --page:#eceff0; --surface:#fff; --ink:#182226; --soft:#536066; --line:#d3dadd;
-  --alert:#c0351b; --good:#1c6b4a; --box:#849299; --note:#f3f5f6;
-  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px;
+  --sky:#c3daef; --paper:#fff; --tint:#e9f1f9; --line:#cddaea;
+  --ink:#131d42; --soft:#46527a;
+  --box:#2549a9; --box-lid:#18347f; --box-label:#dfeafa;
+  --alert:#cb3015; --alert-lid:#982009; --good:#14664a;
+  --side:1.25rem;
+  --title:"Avenir Next Condensed","Roboto Condensed",Bahnschrift,"Arial Narrow",sans-serif;
 }
 *{box-sizing:border-box}
-body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{margin:0;text-wrap:pretty;background:var(--paper);color:var(--ink);font:500 1rem/1.45 "Avenir Next","Segoe UI",Roboto,system-ui,sans-serif;font-variant-numeric:tabular-nums}
 h1,h2,h3,p,ol,figure{margin:0;padding:0}
-.wrap{max-width:1168px;margin:0 auto;padding:var(--s3) var(--s4) var(--s4)}
-header{display:flex;justify-content:space-between;gap:var(--s3);font-size:14px;color:var(--soft);padding-bottom:var(--s3)}
-header strong{color:var(--ink);font-weight:600}
-h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
-h2{font-size:18px;line-height:1.3;font-weight:600}
+h1,h2,.group b{font-family:var(--title);text-wrap:balance}
+h1{font-size:2.875rem;line-height:.96;font-weight:800;letter-spacing:-.01em}
+h2{font-size:1.875rem;line-height:1.05;font-weight:700}
+h3{font-size:1.0625rem;line-height:1.3;font-weight:700}
 
-.problem{background:var(--surface);border-radius:12px;padding:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:var(--s5);grid-template-areas:"say do" "chart do";row-gap:var(--s4)}
-.say{grid-area:say}
-.say p{margin-top:var(--s2);max-width:62ch}
-.do{grid-area:do}
-.chart{grid-area:chart;align-self:end}
+/* The blue scene is the stockroom. The white part is where you work. */
+.page{display:grid;overflow-x:clip;grid-template-columns:minmax(0,1fr) 10.5rem;grid-template-areas:"head art" "title art" "text text" "do do" "chart chart" "month month" "foot foot"}
+main,.say{display:contents}
+.scene{grid-area:1/1/4/3;background:var(--sky)}
 
-.do ol{list-style:none;margin-top:var(--s3);display:grid;gap:var(--s4)}
-.do h3{font-size:16px;font-weight:600}
-.do li>p{font-size:15px;color:var(--soft)}
-.notice{background:var(--note);border-radius:8px;padding:var(--s3);margin:var(--s2) 0}
-button{font:inherit;font-weight:600;width:100%;min-height:44px;border:0;border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
-button:hover{background:#2d3b41}
-button:focus-visible{outline:3px solid var(--alert);outline-offset:3px}
-.do .status{font-size:14px;color:var(--ink)}
-.status:not(:empty){margin-top:var(--s2)}
+header{grid-area:head;padding:1rem 0 0 var(--side);font-size:.9375rem;line-height:1.35}
+header strong{display:block;font:800 1.375rem/1.3 var(--title)}
+h1{grid-area:title;padding:1.25rem 0 1rem var(--side)}
+header,h1{position:relative;z-index:1}
+.lead{grid-area:text;padding:1rem var(--side) 1.25rem;font-size:1.0625rem;border-top:6px solid var(--paper)}
+.art{grid-area:art;align-self:end;margin:0 -.25rem 0 -1.25rem}
+.art svg{display:block;width:100%;height:auto;overflow:visible}
 
-.shelf{display:flex;gap:var(--s4);align-items:flex-end}
-.group{flex:none}
-.group p{font-size:14px;line-height:1.35;min-height:66px;color:var(--soft);margin-bottom:var(--s2)}
-.group b{display:block;font-size:24px;line-height:1.15;font-weight:600;color:var(--ink)}
-.small b{color:var(--alert)}
-.other{width:108px}
-.boxes{display:grid;grid-template-rows:repeat(10,11px);grid-auto-flow:column;grid-auto-columns:15px;gap:4px}
-/* One box is one pair. The line near the top is the lid. */
-.boxes i{border-radius:1px;background:linear-gradient(transparent 3px,#fff 3px 4px,transparent 4px) var(--box)}
-.small i{background-color:var(--alert)}
-.other i{background:linear-gradient(transparent 2px,var(--alert) 2px 3px,transparent 3px);border:1.5px solid var(--alert)}
-figcaption{font-size:14px;color:var(--soft);margin-top:var(--s3)}
+.do{grid-area:do;padding:1.625rem var(--side) 2.25rem}
+.do ol{list-style:none;margin-top:1.25rem;display:grid;gap:1.75rem}
+.do li>p{margin-top:.125rem;color:var(--soft)}
+.do .notice{margin:.75rem 0;padding:1rem 1.125rem;background:var(--tint);border-radius:4px;color:var(--ink);font-size:1.125rem;line-height:1.35}
+button{font:inherit;font-size:1.0625rem;font-weight:700;width:100%;min-height:3.25rem;border:0;border-radius:4px;background:var(--box);color:#fff;cursor:pointer}
+button:hover{background:var(--box-lid)}
+button:active{background:var(--ink)}
+button:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.do .status{color:var(--ink);font-size:.9375rem}
+.do .status:not(:empty){margin-top:.625rem}
 
-.month{padding:var(--s4) var(--s5) 0}
-table{width:100%;border-collapse:collapse;margin-top:var(--s2)}
-th,td{text-align:right;font-weight:400;padding:7px 0;border-top:1px solid var(--line)}
-thead th{font-size:14px;color:var(--soft);border:0}
+.chart{grid-area:chart;background:var(--sky);padding:1.75rem var(--side) 1.5rem}
+.fit{container-type:inline-size}
+.shelf{--b:calc(100cqw/20);display:grid;gap:1.5rem}
+.group p{display:flex;align-items:baseline;gap:.5rem;margin-bottom:.5rem;line-height:1.25}
+.group b{font-size:2.25rem;line-height:.9;font-weight:800}
+.small b{font-size:3.5rem;color:var(--alert)}
+/* One box is one pair: a lid, a body and a paper label. The grid is upside down, so the pile starts on the shelf. */
+.boxes{display:grid;grid-template-columns:repeat(20,var(--b));grid-auto-rows:calc(var(--b)*.6);transform:scaleY(-1);border-top:6px solid var(--paper)}
+.boxes i{margin:0 1px 1.5px;border-radius:1px;transform:scaleY(-1);
+  --body:var(--box);--lid:var(--box-lid);--tag:var(--box-label);
+  background:linear-gradient(var(--tag),var(--tag)) 50% 78%/44% 28% no-repeat,linear-gradient(var(--lid) 32%,var(--body) 32%)}
+.small i{--body:var(--alert);--lid:var(--alert-lid);--tag:#ffe9e2}
+.other i{--body:#fff;--lid:var(--alert);--tag:transparent;box-shadow:inset 0 0 0 1.5px var(--alert)}
+figcaption{margin-top:.875rem;font-size:.9375rem}
+
+.month{grid-area:month;padding:2rem var(--side) 1rem}
+table{width:100%;border-collapse:collapse;margin-top:1rem}
+th,td{text-align:right;font-weight:500;padding:.625rem 0;border-top:1px solid var(--line);vertical-align:baseline}
+thead th{font-size:.875rem;color:var(--soft);border:0;padding:0 0 .5rem}
 th:first-child{text-align:left}
-td:nth-child(2){font-weight:600}
+th+th,td{padding-left:.5rem!important}
+tbody th{font-weight:600}
+td:nth-child(2){font-family:var(--title);font-size:1.375rem;white-space:nowrap;line-height:1.2;font-weight:700}
 td:nth-child(3){color:var(--soft)}
-td span{display:inline-block;width:68px;margin-left:var(--s2);color:var(--good);font-weight:600}
-.worse span{color:var(--alert)}
-footer{font-size:14px;color:var(--soft);padding:var(--s3) var(--s5) 0}
+td span{display:block;color:var(--good);font-weight:700;font-size:.9375rem;line-height:1.2}
+.worse td:nth-child(2),.worse span{color:var(--alert)}
+footer{grid-area:foot;padding:0 var(--side) 1.5rem;font-size:.875rem;color:var(--soft)}
 
-@media (max-width:1170px){
-  .problem{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "do" "chart";row-gap:var(--s5)}
+@media (max-width:359px){
+  h1{font-size:2.375rem}
+  .page{grid-template-columns:minmax(0,1fr) 8.5rem}
+  table{font-size:.875rem}
+  td:nth-child(2){font-size:1.25rem}
+  thead th{font-size:.75rem}
 }
-@media (max-width:840px){
-  .wrap{padding:var(--s3) 0 var(--s4)}
-  header{padding:0 20px var(--s3)}
-  h1{font-size:28px}
-  .problem{border-radius:0;padding:var(--s4) 20px}
-  .chart{align-self:auto}
-  .shelf{display:grid;gap:20px}
-  .other{width:auto}
-  .group p{min-height:0;display:flex;align-items:baseline;gap:var(--s2)}
-  .boxes{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(20,minmax(0,1fr));grid-auto-rows:11px}
-  .month{padding:var(--s4) 20px 0}
-  td span{display:block;width:auto;margin:0;font-size:14px;line-height:1.2}
-  th,td{vertical-align:top}
-  footer{padding:var(--s3) 20px 0}
+
+@media (min-width:700px){
+  :root{--side:2.5rem}
+  .page{grid-template-columns:minmax(0,1fr) 22rem;grid-template-areas:"head head" "say art" "do do" "chart chart" "month month" "foot foot"}
+  .scene{grid-area:1/1/3/3}
+  header{display:flex;align-items:baseline;gap:1.25rem;padding-top:1.25rem}
+  .say{display:block;grid-area:say;align-self:center;padding:2rem 0 2.25rem var(--side)}
+  h1{font-size:4rem;line-height:.94;padding:0}
+  .lead{padding:1.125rem 0 0;border:0;font-size:1.125rem}
+  .art{margin:0 var(--side) 0 0}
+  .do ol{grid-template-columns:1fr 1fr;gap:2.5rem}
+  .chart{padding:1.25rem var(--side)}
+  /* The middle group is as wide as its words. The other two take 10 and 20 boxes. */
+  .shelf{--gap:2rem;--words:8.5rem;--b:calc((100cqw - 2*var(--gap) - var(--words))/30);display:flex;gap:var(--gap);align-items:flex-end;border-bottom:6px solid var(--paper)}
+  .other{width:var(--words)}
+  .group p{display:block;min-height:6rem}
+  .group b{display:flex;align-items:flex-end;height:3.125rem;margin-bottom:.375rem}
+  .boxes{grid-template-columns:none;grid-auto-columns:var(--b);grid-template-rows:repeat(10,calc(var(--b)*.56));grid-auto-flow:column;border:0}
+  th:nth-child(n+2){width:21%}
+  th:last-child{width:32%}
+  td span{display:inline-block;width:4.75rem;font-size:1rem}
 }
-@media (min-width:841px){
-  table{table-layout:fixed}
+
+@media (min-width:1200px){
+  .page{min-height:100vh;grid-template-columns:minmax(0,1fr) 24rem 26rem;grid-template-rows:auto 1fr auto;grid-template-areas:"head head do" "say art do" "chart chart month"}
+  .scene{grid-area:1/1/3/3}
+  .chart{border-top:6px solid var(--paper)}
+  .art svg{margin-top:-5rem}
+  .do{padding:1.5rem 2rem}
+  .do ol{grid-template-columns:1fr;gap:1.75rem}
+  .month{border-top:1px solid var(--line);padding:1.25rem 2rem 2.75rem}
+  h2{font-size:1.625rem}
+  table{margin-top:.75rem}
+  th,td{padding:.25rem 0}
+  thead th{padding-bottom:.25rem}
+  th:nth-child(n+2){width:auto}
+  td:nth-child(2){font-size:1.375rem}
+  td span{display:block;width:auto;font-size:.9375rem}
+  footer{grid-area:month;place-self:end start;padding:0 2rem 1rem}
 }
-@media (max-width:360px){
-  table{font-size:14px}
-  thead th{font-size:12px}
-  th+th,td{padding-left:var(--s2)}
+
+@media (min-width:1800px){
+  html{font-size:20px}
+  :root{--side:3rem}
+  .page{grid-template-columns:minmax(0,1fr) 25.25rem 42rem}
+  .say{padding-top:.5rem;padding-bottom:1rem}
+  h1{font-size:5.75rem}
+  h2{font-size:1.875rem}
+  .do{padding:1.75rem var(--side)}
+  .do ol{grid-template-columns:1.15fr 1fr;gap:2.5rem}
+  .month{padding:1.5rem var(--side) 3rem}
+  th,td{padding:.5rem 0}
+  th:nth-child(n+2){width:21%}
+  th:last-child{width:32%}
+  td:nth-child(2){font-size:1.5rem}
+  td span{display:inline-block;width:4.75rem;font-size:1rem}
+  footer{padding:0 var(--side) 1.25rem}
 }
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="page">
+  <div class="scene"></div>
   <header><strong>SalesFlow</strong><span>December, compared with November</span></header>
   <main>
-    <div class="problem">
-      <section class="say">
-        <h1>Vento is coming back because it is too small</h1>
-        <p>Customers returned 118 pairs of the new running shoe, and 96 of them said “too small”. The other shoes have the usual number of returns.</p>
-      </section>
+    <section class="say">
+      <h1>Vento is coming back because it is too small</h1>
+      <p class="lead">Customers returned 118 pairs of the new running shoe, and 96 of them said “too small”. The other shoes have the usual number of returns.</p>
+    </section>
 
-      <section class="do" aria-labelledby="do-title">
-        <h2 id="do-title">What to do</h2>
-        <ol>
-          <li>
-            <h3>1. Today, warn the next buyers</h3>
-            <p>Add this above the sizes on the Vento page:</p>
-            <p class="notice" id="notice">This shoe runs small. If you are between two sizes, choose the larger one.</p>
-            <button type="button" id="copy">Copy the notice</button>
-            <p class="status" id="status" role="status"></p>
-          </li>
-          <li>
-            <h3>2. Check the size before you reorder</h3>
-            <p>Measure a pair against your size chart. If it is wrong, talk to the supplier.</p>
-          </li>
-        </ol>
-      </section>
+    <div class="art">
+      <svg viewBox="0 0 500 540" role="img" aria-label="A foot that does not fit in a Vento shoe: the heel hangs out at the back.">
+        <!-- leg and foot -->
+        <path fill="#8b5638" d="M262-1600H500V-420C500-280 462-130 446 0H294C292-130 262-280 262-420Z"/>
+        <path fill="#764528" d="M500-1600V-420C500-280 462-130 446 0H414C424-130 456-280 456-420V-1600Z"/>
+        <path fill="#fff" d="M287-26H454C446 70 424 150 428 190C432 226 464 250 462 284C458 318 420 338 382 330L300 372H180L196 296C250 262 296 226 298 172C302 110 292 50 287-26Z"/>
+        <path fill="#d3e0ef" d="M454-26C446 70 424 150 428 190C432 226 464 250 462 284L436 262C404 214 400 170 404 130C410 70 418 20 418-26Z"/>
+        <path fill="#2549a9" d="M438 226C450 244 464 260 462 284C458 318 424 337 390 331Q420 286 438 226Z"/>
+        <path fill="#2549a9" d="M288-6H452L450 16H290ZM291 34H447L444 56H293Z"/>
+        <!-- shoe -->
+        <path fill="#982009" d="M214 262C228 248 248 250 254 264L270 330L200 330Z"/>
+        <path fill="#cb3015" d="M70 392C66 360 84 344 118 338C160 330 188 304 214 272C226 292 244 318 274 330C306 342 336 338 360 322C372 318 380 328 378 344C376 362 380 378 382 396Z"/>
+        <path fill="#982009" d="M70 392C66 360 84 344 118 338C136 350 144 370 142 394Z"/>
+        <path fill="#982009" d="M332 336C344 333 352 328 360 322C372 318 380 328 378 344C376 362 380 378 382 396H326C338 378 340 356 332 336Z"/>
+        <g fill="none" stroke="#fff" stroke-linecap="round">
+          <path stroke-width="8" d="M176 320L200 338M194 301L219 320M211 281L237 301"/>
+          <path stroke-width="7" d="M172 378C214 380 240 350 296 356M196 388C236 390 262 368 312 372"/>
+        </g>
+        <path fill="#fff" d="M64 388C150 396 300 396 388 386C394 400 392 414 384 424H92C72 418 60 404 64 388Z"/>
+        <path fill="#131d42" d="M78 414C84 420 90 424 98 430H376C384 428 388 420 390 412C300 420 160 420 78 414Z"/>
+        <!-- box -->
+        <path fill="#2549a9" d="M34 470H466V540H34Z"/>
+        <path fill="#131d42" opacity=".35" d="M34 470H466V478H34Z"/>
+        <path fill="#18347f" d="M24 430H476V470H24Z"/>
+        <path fill="#fff" d="M252 486H446V530H252Z"/>
+        <text x="264" y="518" font-size="31" font-weight="800" fill="#131d42" style="font-family:var(--title)">Vento</text>
+        <path fill="#131d42" d="M362 494h4v28h-4zM369 494h2v28h-2zM374 494h6v28h-6zM383 494h2v28h-2zM388 494h3v28h-3zM395 494h6v28h-6zM404 494h2v28h-2zM409 494h4v28h-4zM417 494h2v28h-2zM422 494h5v28h-5zM430 494h2v28h-2zM435 494h3v28h-3z"/>
+      </svg>
+    </div>
 
-      <figure class="chart">
+    <section class="do" aria-labelledby="do-title">
+      <h2 id="do-title">What to do</h2>
+      <ol>
+        <li>
+          <h3>1. Today, warn the next buyers</h3>
+          <p>Add this above the sizes on the Vento page:</p>
+          <p class="notice" id="notice">This shoe runs small. If you are between two sizes, choose the larger one.</p>
+          <button type="button" id="copy">Copy the notice</button>
+          <p class="status" id="status" role="status"></p>
+        </li>
+        <li>
+          <h3>2. Check the size before you reorder</h3>
+          <p>Measure a pair against your size chart. If it is wrong, talk to the supplier.</p>
+        </li>
+      </ol>
+    </section>
+
+    <figure class="chart">
+      <div class="fit">
         <div class="shelf" role="img" aria-label="Of 310 pairs of Vento sold in December, 96 were returned as too small, 22 were returned for another reason or with no reason, and 192 were not returned.">
           <div class="group small"><p><b>96</b> returned: “too small”</p><div class="boxes" data-pairs="96"></div></div>
           <div class="group other"><p><b>22</b> returned: other or no reason</p><div class="boxes" data-pairs="22"></div></div>
           <div class="group kept"><p><b>192</b> not returned</p><div class="boxes" data-pairs="192"></div></div>
         </div>
-        <figcaption>Each box is one of the 310 pairs of Vento sold in December.</figcaption>
-      </figure>
-    </div>
+      </div>
+      <figcaption>Each box is one of the 310 pairs of Vento sold in December.</figcaption>
+    </figure>
 
     <section class="month" aria-labelledby="month-title">
       <h2 id="month-title">Sales are up, and only returns got worse</h2>

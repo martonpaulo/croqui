@@ -41,6 +41,8 @@ Check the size and distance of targets (Fitts), the number of choices (Hick) and
 
 ## 5. Show
 
+The board is a page that people will present: give it the color, the pictures and the margins of [finish](finish.md#alive-not-only-correct).
+
 Build one board, by the [build rules](build.md) and with the same [finish](finish.md) in every option: the current screen when there is one, and the options, with the same size, data and finish.
 Each one has a short name and one line that says what changes for the people who use it.
 Start with the recommendation and its reason. When it differs from the person's own idea, say so and show the pain that decided.

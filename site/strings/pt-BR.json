@@ -2,8 +2,8 @@
   "lang": "pt-BR",
   "locale": "pt_BR",
   "path": "pt-br/",
-  "title": "Croqui | Parceiro de design dentro do Claude",
-  "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
+  "title": "Croqui | Plugin do Claude para design de UX e UI",
+  "description": "Plugin gratuito do Claude para design de UX e UI. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
   "imageAlt": "Croqui, um parceiro de design dentro do Claude. Um pedido de três jeitos de fazer uma tela, três opções com a melhor marcada e um robô com um caderno.",
   "newTab": "abre em nova aba",
   "languages": "Idioma",
@@ -40,8 +40,7 @@
       ],
       "button": "Pagar R$ 45",
       "link": "Salvar meus dados"
-    },
-    "proof": "Abrir um protótipo feito por ele"
+    }
   },
   "ask": {
     "title": "O que acontece quando você pede",
@@ -104,7 +103,7 @@
     ]
   },
   "interview": {
-    "title": "Ele pergunta antes de desenhar",
+    "title": "O que ele pergunta antes de desenhar",
     "text": "Em um projeto novo, o Croqui pergunta sobre um momento real. Compare as respostas que cada pergunta recebe.",
     "label": "Escolha uma pergunta",
     "items": [
@@ -137,7 +136,7 @@
     "after": "As respostas viram pessoas, uma jornada e uma lista de dores. Cada afirmação aparece como <strong>evidência</strong> ou <strong>hipótese</strong>, porque uma persona feita por IA não substitui a pesquisa com usuários."
   },
   "options": {
-    "title": "Opções comparadas pelo que resolvem",
+    "title": "Como ele compara opções",
     "text": "O Croqui propõe três estruturas para a mesma tela e dá nota a cada uma pelas dores que ela resolve.",
     "weights": "Quanto cada dor importa para você?",
     "result": "Quanto cada estrutura resolve",
@@ -277,7 +276,7 @@
     ]
   },
   "review": {
-    "title": "Revisões que já trazem a correção",
+    "title": "Como ele revisa uma tela",
     "text": "Mande um print ou um link. Para cada problema, você vê onde ele está, como afeta as pessoas e uma sugestão simples de correção.",
     "label": "Escolha uma versão",
     "versions": [
@@ -317,7 +316,7 @@
     "after": "Para um produto inteiro, peça uma <strong>auditoria</strong>. O Croqui percorre os fluxos, junta os problemas com a mesma causa e separa o que corrigir agora do que pode esperar. Ele também diz o que não conseguiu verificar."
   },
   "meaning": {
-    "title": "A mesma mensagem pode passar sentimentos diferentes",
+    "title": "Como o tom muda uma mensagem",
     "text": "Cor, forma, tipografia e texto são sinais. O Croqui pergunta o que as pessoas devem sentir e confere se todos os sinais dizem a mesma coisa.",
     "label": "Escolha um sentimento",
     "items": [
@@ -409,7 +408,7 @@
     }
   },
   "system": {
-    "title": "Um design system sem valores quase iguais",
+    "title": "Como ele organiza um design system",
     "text": "Cole um link do Figma. O Croqui procura valores quase iguais, nomes repetidos e variantes que faltam. Ele também compara o design com o produto publicado.",
     "label": "Escolha uma versão",
     "versions": [
@@ -442,7 +441,7 @@
     "after": "O Croqui lê o seu arquivo do Figma e não mexe em nada. Se você pedir para ele desenhar lá, ele usa uma página separada e pergunta antes de mudar um frame que já existe."
   },
   "talk": {
-    "title": "Respostas curtas e perguntas claras",
+    "title": "Como o Croqui fala com você",
     "text": "O Croqui começa pelo resultado. Quando precisa de uma decisão, mostra as opções, o que você perde em cada uma e qual ele recomenda.",
     "label": "Escolha uma resposta",
     "items": [
@@ -490,8 +489,8 @@
     "needTitle": "Antes de começar",
     "need": [
       "Uma conta do Claude.",
-      "No chat, “Create and edit files” precisa estar ligado, em Settings, Capabilities.",
-      "Para trabalhar com os seus arquivos: um computador com macOS ou Windows e <a href=\"https://claude.com/download\">o aplicativo do Claude</a>."
+      "No chat: “Criar e editar arquivos” ativado, em Configurações, Funcionalidades.",
+      "Para trabalhar com os seus arquivos: <a href=\"https://claude.com/download\">o aplicativo do Claude</a> no computador."
     ],
     "phone": "Sem Terminal e sem código. Leva uns dois minutos.",
     "label": "Escolha como prefere instalar",
@@ -504,11 +503,11 @@
         "text": "Abra <a href=\"https://claude.ai/customize/plugins\">a página Plugins do Claude</a>. No aplicativo, ela fica no menu lateral."
       },
       {
-        "text": "Clique em Add e depois em Add marketplace. Cole isto e confirme.",
+        "text": "Clique em Adicionar, depois em Adicionar marketplace. Escolha Adicionar de um repositório, cole isto e confirme.",
         "command": "martonpaulo/croqui"
       },
       {
-        "text": "Abra o Croqui na lista e clique em Add."
+        "text": "Abra o Croqui na lista e clique em Adicionar."
       },
       {
         "text": "Comece uma conversa nova e peça algo de verdade. Na aba Code do aplicativo, escreva antes “Prepara o Croqui”, para criar o seu caderno de gosto. Se o Claude ainda não conhecer o Croqui, espere um minuto, feche o aplicativo e abra de novo."
@@ -558,7 +557,7 @@
       },
       {
         "q": "O que vem junto?",
-        "a": "Duas coleções de outros autores, também com licença MIT: animação, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e cor, tipografia, layout e acessibilidade, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. O Croqui usa só as partes de design, em uma versão fixa."
+        "a": "Duas coleções de outros autores, também com licença MIT: animação, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e cor, tipografia, layout e acessibilidade, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. O Croqui usa só as partes de design, em uma versão fixa. Os projetos que o inspiraram estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">créditos</a>."
       },
       {
         "q": "Preciso do Figma?",
@@ -571,10 +570,6 @@
       {
         "q": "Como eu removo?",
         "a": "Instalou pelo site ou aplicativo? Escreva antes “Desfaz a preparação do Croqui”. Depois abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui até você apagar."
-      },
-      {
-        "q": "Quem inspirou?",
-        "a": "O Croqui usa ideias de vários projetos abertos. Eles estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">créditos</a>."
       }
     ]
   },
@@ -594,7 +589,6 @@
     "ask": "Me mostra três jeitos de fazer esta tela.",
     "best": "Melhor"
   },
-  "short": "PT",
   "menu": "Páginas",
   "viewer": {
     "name": "Visualizador",
@@ -609,23 +603,23 @@
   },
   "pages": {
     "home": {
-      "name": "Início",
-      "title": "Croqui | Parceiro de design dentro do Claude",
-      "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto."
+      "name": "Conheça",
+      "title": "Croqui | Plugin do Claude para design de UX e UI",
+      "description": "Plugin gratuito do Claude para design de UX e UI. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto."
     },
     "examples": {
-      "name": "Exemplos",
-      "title": "Exemplos | Croqui",
+      "name": "Na prática",
+      "title": "Exemplos de design de UX e UI feitos no Claude | Croqui",
       "description": "Trabalhos feitos pelo Croqui: o mesmo aplicativo para dois gostos, um formulário redesenhado, um dashboard que diz o que fazer e uma pesquisa que virou página."
     },
     "signs": {
-      "name": "Cara de IA",
-      "title": "Isso tem cara de IA? | Croqui",
+      "name": "Cara de IA?",
+      "title": "12 sinais de que um design tem cara de IA | Croqui",
       "description": "Doze sinais que deixam uma tela com cara de IA, cada um com antes, depois e o que usar no lugar."
     },
     "inside": {
-      "name": "Por dentro",
-      "title": "O Croqui por dentro",
+      "name": "Como funciona",
+      "title": "Como funciona um plugin de design para o Claude | Croqui",
       "description": "Veja cada parte do Croqui funcionando: entrevista, opções, estados, diagramas, design system e as skills de outros autores que ele usa."
     }
   },
@@ -849,7 +843,7 @@
     ]
   },
   "inside": {
-    "title": "O Croqui por dentro",
+    "title": "Como o Croqui funciona",
     "text": "O Croqui é um conjunto de guias curtos. O Claude abre só os guias de que o seu pedido precisa. Aqui você vê cada parte funcionando.",
     "groups": [
       {
@@ -1117,9 +1111,9 @@
     }
   },
   "teaser": {
-    "title": "O resultado tem o seu estilo",
+    "title": "Exemplos do que ele faz",
     "text": "As duas primeiras imagens são o mesmo pedido, feito para dois cadernos de gosto diferentes.",
-    "more": "Ver os exemplos completos",
+    "more": "Ver todos na prática",
     "items": [
       {
         "image": "library-warm",
@@ -1145,12 +1139,12 @@
     ]
   },
   "examples": {
-    "title": "Exemplos",
+    "title": "Na prática",
     "text": "O Croqui fez tudo nesta página com o Claude Opus 5.5. Os pedidos estão um pouco resumidos, e as pessoas e os números são inventados. Ninguém mexeu no design à mão.",
     "items": [
       {
         "id": "two-tastes",
-        "title": "Um pedido, dois gostos",
+        "title": "O mesmo app de biblioteca para duas pessoas",
         "request": "Faz um protótipo da primeira tela de um aplicativo de biblioteca, para celular: meus livros emprestados, quando cada um vence e como renovar. Tenho quatro livros, e um está atrasado. Segue o meu gosto.",
         "shots": [
           {
@@ -1187,7 +1181,7 @@
       },
       {
         "id": "six-styles",
-        "title": "Uma personagem, seis estilos",
+        "title": "Estilos de ilustração para um app de plantas",
         "request": "Quero avaliar estilos de ilustração para um aplicativo de plantas. Me mostra a mesma personagem em seis estilos bem diferentes, para eu comparar. Ela cuida das plantas dos vizinhos quando eles viajam.",
         "shots": [
           {
@@ -1208,7 +1202,7 @@
       },
       {
         "id": "redesign",
-        "title": "Um formulário que todo mundo odiava",
+        "title": "Um novo formulário de folga",
         "request": "As pessoas da minha empresa odeiam esta tela. Elas usam para pedir folga, duas ou três vezes por ano, no celular. Me diz o que está errado e depois redesenha.",
         "shots": [
           {
@@ -1216,7 +1210,7 @@
             "name": "Antes",
             "alt": "Formulário antigo com códigos, campos pequenos e a mensagem ERR_VAL_0032",
             "file": "leave-before",
-            "action": "Ver o antigo",
+            "action": "Ver como era",
             "old": true
           },
           {
@@ -1229,15 +1223,15 @@
         ],
         "notesTitle": "O que ele achou, do mais grave para o menos grave",
         "notes": [
-          "O erro não dizia qual campo arrumar.",
-          "O formulário pedia três códigos que a empresa já tem.",
+          "O erro não dizia qual campo arrumar. Agora cada mensagem diz o que fazer.",
+          "O formulário pedia três códigos que a empresa já tem. Agora eles vêm preenchidos.",
           "A pessoa contava os dias na mão. Agora ela toca em duas datas.",
           "Cinco botões pequenos disputavam atenção. Agora um só diz o que faz."
         ]
       },
       {
         "id": "dashboard",
-        "title": "Um dashboard com cara de IA",
+        "title": "Um dashboard para uma loja de calçados",
         "request": "Isso tem cara de IA? Me diz quais sinais você vê. Depois faz a versão que ajuda de verdade quem cuida da loja. Junto vão as anotações com os números de dezembro e o motivo de cada devolução.",
         "shots": [
           {
@@ -1245,27 +1239,27 @@
             "name": "Antes",
             "alt": "Dashboard roxo com quatro cartões iguais, barras coloridas, uma rosca e um comentário",
             "file": "dashboard-before",
-            "action": "Ver o antigo",
+            "action": "Ver como era",
             "old": true
           },
           {
             "image": "dashboard-after",
             "name": "Depois",
-            "alt": "Página que explica que um tênis está voltando porque fica pequeno, com duas ações",
+            "alt": "Página com um pé que não cabe num tênis vermelho, o motivo das devoluções e duas coisas a fazer",
             "file": "dashboard-after",
             "action": "Testar o protótipo"
           }
         ],
         "notesTitle": "O que mudou",
         "notes": [
-          "O antigo mostrava 41% mais devoluções em verde, como boa notícia.",
-          "O novo começa pelo problema, pela causa e por duas coisas a fazer.",
-          "Ele tirou dois gráficos, porque não havia dados por trás deles."
+          "Antes, 41% mais devoluções apareciam em verde, como boa notícia.",
+          "Agora, ele começa pelo problema, pela causa e por duas coisas a fazer.",
+          "Dois gráficos saíram, porque não havia dados por trás deles."
         ]
       },
       {
         "id": "research",
-        "title": "De anotações a uma apresentação",
+        "title": "Cinco entrevistas transformadas em página para apresentar",
         "request": "Transforma estas cinco entrevistas numa página ilustrada para eu apresentar amanhã ao time da biblioteca de ferramentas: o que incomoda as pessoas e o que devemos testar primeiro.",
         "shots": [
           {
@@ -1292,7 +1286,7 @@
       },
       {
         "id": "bakery",
-        "title": "Pedidos com farinha nas mãos",
+        "title": "A lista de pedidos de uma padaria",
         "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. A pessoa do balcão usa no celular, em pé e com farinha nas mãos. Deve ser acolhedor, fofo e calmo, nunca com cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
         "shots": [
           {

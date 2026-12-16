@@ -14,6 +14,7 @@ asks for it. Otherwise use the alternative.
 | A large shadow under every card | a thin border, or a small difference of tone |
 | **A thick colored line on one side of a box** | the whole surface in a soft tone, an icon with a word, or just space |
 | A small label in capitals above every title | a title that says enough alone |
+| A title in two balanced halves: "One request, two tastes", "Short answers, clear questions" | a title that names the thing: "The same app for two people" |
 | Emoji as icons or inside titles | one icon family, only where an icon helps |
 | A star or a magic wand that says "AI" | the name of what it does |
 | A color for each label, with no system | neutral labels, and color only for the states that need attention |
@@ -26,4 +27,4 @@ asks for it. Otherwise use the alternative.
 
 Screens with numbers have more signs of their own, in [dashboard](dashboard.md). Words have theirs in [writing](writing.md).
 
-Removing signs is not a style. After it, the work still needs an idea: go back to the first step of [finish](finish.md).
+**Removing signs is not a style.** Gray, flat and empty is the other way to look like nobody was there. After this list, go back to [Alive, not only correct](finish.md#alive-not-only-correct).

@@ -1,7 +1,7 @@
 {
   "name": "croqui",
-  "description": "A design partner in plain words: interviews, options, prototypes, reviews, illustration styles, dashboards, diagrams, pages to present, design systems, and a notebook that learns your taste.",
-  "version": "3.1.1",
+  "description": "A design partner for UX and UI in Claude, in plain words: interviews, options, prototypes, screen reviews, illustration, dashboards, diagrams, design systems, and a notebook that learns your taste.",
+  "version": "3.1.2",
   "author": {
     "name": "croqui contributors"
   },
@@ -10,8 +10,15 @@
     "design",
     "ux",
     "ui",
-    "illustration",
+    "ux-design",
+    "ui-design",
     "prototype",
+    "wireframe",
+    "design-system",
+    "design-review",
+    "illustration",
+    "dashboard",
+    "user-research",
     "personas",
     "figma",
     "accessibility",

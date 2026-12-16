@@ -29,8 +29,18 @@ for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b/gi)) problems.push(`mai
 const tokens = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = ["--count", "--place", "--share", "--h"];
 for (const source of ["docs/styles/main.css", "site/build.mjs"]) for (const [, name] of read(source).matchAll(/var\((--[\w-]+)/g)) if (!tokens.has(name) && !set.includes(name)) problems.push(`${source}: ${name} is not defined`);
 
+// Text fills its column: no text has a width limit of its own, in the site or in the examples.
+const TEXT = /(^|[\s>+~(])(p|h[1-6]|li|small|blockquote|figcaption|dd)(:[\w-]+(\([^)]*\))?)*$|\.(lead|note|intro|text|copy|caption|subtitle|description)\b[^\s]*$/;
+for (const file of files.filter((name) => /^docs\/.*\.(css|html)$/.test(name))) {
+  const styles = file.endsWith(".css") ? read(file) : [...read(file).matchAll(/<style>([\s\S]*?)<\/style>/g)].map(([, inner]) => inner).join("\n");
+  for (const [, selectors, , value] of styles.matchAll(/([^{}]+)\{([^{}]*?)\bmax-(?:width|inline-size):\s*([^;}]+)/g)) {
+    if (/^(none|100%)$/.test(value.trim())) continue;
+    if (/\dch\b/.test(value) || selectors.split(",").some((selector) => TEXT.test(selector.trim()))) problems.push(`${file}: ${selectors.trim().split("\n").pop()} limits the width of a text (${value.trim()})`);
+  }
+}
+
 // One family of buttons: the kinds are in section 4 of main.css, and a page cannot invent another.
-const KINDS = new Set(["button", "button strong", "button strong big", "button icon turn", "plain"]), used = new Set();
+const KINDS = new Set(["button", "button strong", "button strong big", "button icon", "button icon turn", "plain"]), used = new Set();
 for (const file of files.filter((name) => /^docs\/(?!examples\/\w+-)(.*\/)?index\.html$/.test(name))) {
   const html = read(file);
   for (const [tag] of html.matchAll(/<button[^>]*>/g)) { const kind = /class="([^"]*)"/.exec(tag)?.[1]; if (!(kind ? KINDS.has(kind) : tag.includes("aria-pressed"))) used.add(`${file}: ${tag} is not one of the buttons`); }

@@ -3,13 +3,14 @@
   "owner": {
     "name": "croqui contributors"
   },
-  "description": "Design with Claude, in plain words.",
+  "description": "A Claude plugin for UX and UI design, in plain words.",
   "plugins": [
     {
       "name": "croqui",
       "source": "./plugin",
-      "description": "A design partner in plain words: interviews, options, prototypes, reviews, illustration styles, dashboards, diagrams, pages to present, design systems, and a notebook that learns your taste.",
-      "homepage": "https://croqui.martonpaulo.com/"
+      "description": "A design partner for UX and UI in Claude, in plain words: interviews, options, prototypes, screen reviews, illustration, dashboards, diagrams, design systems, and a notebook that learns your taste.",
+      "homepage": "https://croqui.martonpaulo.com/",
+      "category": "design"
     }
   ]
 }
