@@ -499,7 +499,7 @@
         "text": "Abra <a href=\"https://croqui.martonpaulo.com/install/\">o Croqui na loja do Claude</a> e clique em Adicionar. Você também pode procurar por Croqui na página Plugins."
       },
       {
-        "text": "Comece uma conversa nova e peça algo de verdade. Na aba Code do aplicativo, escreva antes “Prepara o Croqui”, para criar o seu caderno de gosto."
+        "text": "Comece uma conversa nova e peça algo de verdade. Para usar na aba Code, feche o aplicativo e abra de novo antes. Lá, “Prepara o Croqui” cria o seu caderno de gosto."
       }
     ],
     "terminalNeed": "Você precisa do <a href=\"https://code.claude.com/docs/pt/setup\">Claude Code</a> e do <a href=\"https://git-scm.com/downloads\">Git</a>.",

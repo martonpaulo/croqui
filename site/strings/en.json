@@ -499,7 +499,7 @@
         "text": "Open <a href=\"https://croqui.martonpaulo.com/install/\">Croqui in the directory of Claude</a> and click Add. You can also search for Croqui on the Plugins page."
       },
       {
-        "text": "Start a new conversation and ask for something real. In the Code tab of the app, write “Prepare Croqui” first, to create your taste notebook."
+        "text": "Start a new conversation and ask for something real. To use it in the Code tab, close the app and open it again first. There, “Prepare Croqui” creates your taste notebook."
       }
     ],
     "terminalNeed": "You need <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a> and <a href=\"https://git-scm.com/downloads\">Git</a>.",

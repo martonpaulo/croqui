@@ -43,7 +43,8 @@ Click a picture to open the real thing. The people and numbers are invented.
 1. Open [Croqui in the directory of Claude](https://croqui.martonpaulo.com/install/) and click **Add**. You can also search for Croqui on the Plugins page.
 2. Start a new conversation and ask for something real.
 
-It works in the chat at claude.ai. To work with your files, use the **Code** tab of the [Claude app](https://claude.com/download).
+It works in the chat at claude.ai. To work with your files, use the **Code** tab of the [Claude app](https://claude.com/download). Close the app and open it again after you add Croqui, so that
+the Code tab receives it. To check, type `/croqui` there.
 
 In the Terminal, it is one line:
 
