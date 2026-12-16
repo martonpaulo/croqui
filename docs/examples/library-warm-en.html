@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My books: library app prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Young+Serif&display=swap">
+<style>
+:root {
+  /* color */
+  --wall: #f2dfb9;
+  --paper: #fbf2de;
+  --slip: #fffaf0;
+  --desk: #d9bb88;
+  --note: #f3dcae;
+  --ink: #3b2417;
+  --ink-soft: #664a37;
+  --line: #a98559;
+  --wood: #a96f3d;
+  --wood-edge: #7f4d27;
+  --grain: #95602f;
+  --action: #1f5844;
+  --action-pressed: #16412f;
+  --on-action: #fffaf0;
+  --danger: #a12a1b;
+  --danger-soft: #f7d6c3;
+  /* type */
+  --title: "Young Serif", "Iowan Old Style", Georgia, serif;
+  --text: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  --size-text: 1.25rem;
+  --size-title: 1.5rem;
+  --size-hero: 2rem;
+  /* space */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 20px; --s5: 32px; --s6: 48px;
+  /* shape */
+  --radius-cover: 3px 8px 8px 3px;
+  --radius: 14px;
+  --radius-phone: 44px;
+  --border: 2px;
+  --shadow-cover: 0 10px 18px -8px rgb(59 36 23 / .5);
+  --shadow-phone: 0 30px 60px -24px rgb(59 36 23 / .5);
+  /* size */
+  --touch: 52px;
+  --button: 60px;
+  --bar: 64px;
+  --board: 20px;
+  --slip-height: 82px;
+  --cover-small: 112px;
+  --phone-width: 390px;
+  --phone-height: 844px;
+  /* duration */
+  --quick: 140ms;
+  --move: 280ms;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { color: var(--ink); background: var(--desk); }
+body { margin: 0; font: 500 var(--size-text)/1.35 var(--text); font-variant-numeric: lining-nums; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+ul { list-style: none; }
+h1, h2, h3 { font-family: var(--title); font-weight: 400; line-height: 1.15; text-wrap: balance; }
+button, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+h2:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Prototype controls, outside the design */
+.controls { height: var(--bar); display: flex; align-items: center; justify-content: center; gap: var(--s4); padding: 0 var(--s4); }
+.controls label { display: flex; align-items: center; gap: var(--s2); min-width: 0; }
+.controls select { min-height: 44px; min-width: 0; padding: 0 var(--s2); border: var(--border) solid var(--ink-soft); border-radius: var(--s2); background: var(--paper); }
+.width-control { display: none !important; }
+
+/* Screen */
+.phone { height: calc(100dvh - var(--bar)); background: var(--paper); }
+.screen { height: 100%; overflow-y: auto; container-type: size; scrollbar-width: none; background: var(--paper); position: relative; }
+.screen::-webkit-scrollbar { display: none; }
+
+.wall { background: var(--wall); padding: var(--s4) var(--s4) 0; }
+.top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--s3); }
+.top h1 { font-size: var(--size-title); }
+
+.stage { display: grid; justify-items: center; padding-top: var(--s4); }
+.standing { position: relative; padding-top: var(--slip-height); height: clamp(290px, 49cqh, 480px); }
+.standing .cover { height: 100%; width: auto; position: relative; }
+.cover { display: block; aspect-ratio: 2 / 3; border-radius: var(--radius-cover); box-shadow: var(--shadow-cover); }
+.slip {
+  position: absolute; top: 0; left: 50%; width: 172px; height: calc(var(--slip-height) + var(--s4));
+  transform: translateX(-50%) rotate(-2deg); background: var(--slip); border: 1px solid var(--line);
+  border-radius: var(--s1) var(--s1) 0 0; padding: var(--s1) var(--s2); text-align: center; line-height: 1.3;
+}
+.slip-title { border-bottom: 1px solid var(--line); }
+.stamps { display: grid; grid-auto-flow: column; justify-content: center; gap: var(--s3); padding-top: var(--s2); white-space: nowrap; }
+.stamp { color: var(--ink); font: 400 var(--size-title)/1.2 var(--title); transform: rotate(-3deg); }
+.stamp.late { color: var(--danger); }
+.stamp.old { font-size: var(--size-text); line-height: 1.5; color: var(--ink-soft); text-decoration: line-through; }
+.stamp.new { color: var(--action); animation: stamp var(--move) cubic-bezier(.2, .9, .3, 1) both; }
+@keyframes stamp { from { opacity: 0; transform: scale(1.7) rotate(6deg); } }
+.arrive { animation: arrive var(--move) cubic-bezier(.2, .8, .3, 1) both; }
+@keyframes arrive { from { opacity: 0; transform: translateY(32px); } }
+
+.board { display: block; height: var(--board); margin: 0 calc(var(--s4) * -1); background: var(--wood); border-bottom: 5px solid var(--wood-edge); }
+.board svg { display: block; width: 100%; height: 100%; }
+
+.now { padding: var(--s4) var(--s4) var(--s5); }
+.now .state { font: 400 var(--size-title)/1.3 var(--title); }
+.now h2 { font-size: var(--size-hero); }
+.state { display: flex; align-items: center; gap: var(--s2); font-weight: 700; }
+.state svg { width: 24px; height: 24px; flex: none; }
+.state.late { color: var(--danger); }
+.state.done { color: var(--action); }
+.now .when { margin-top: var(--s2); }
+.act { display: flex; gap: var(--s3); margin-top: var(--s4); }
+
+.button {
+  min-height: var(--touch); padding: var(--s2) var(--s4); border-radius: var(--radius); cursor: pointer;
+  border: var(--border) solid var(--action); background: transparent; color: var(--action); font-weight: 700; line-height: 1.2;
+  transition: background-color var(--quick), transform var(--quick);
+}
+.button:active { transform: scale(.98); }
+.button.main { flex: 1; min-height: var(--button); background: var(--action); color: var(--on-action); }
+.act .button { min-height: var(--button); }
+.button.main:active { background: var(--action-pressed); }
+@media (hover: hover) {
+  .button:hover { background: var(--note); }
+  .button.main:hover { background: var(--action-pressed); }
+}
+.note { margin-top: var(--s4); padding: var(--s3) var(--s4); border-radius: var(--radius); background: var(--note); }
+.note.error { background: var(--danger-soft); margin-top: var(--s3); scroll-margin-bottom: var(--s4); }
+.now h2.long { font-size: var(--size-title); }
+
+.others { padding: 0 var(--s4) var(--s6); }
+.others > h2 { font-size: var(--size-title); padding-bottom: var(--s4); }
+.row { display: grid; grid-template-columns: var(--cover-small) 1fr; gap: var(--s4); align-items: start; padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.row .cover { width: var(--cover-small); height: auto; }
+.row h3 { font-size: var(--size-title); padding-bottom: var(--s2); }
+.row .button { margin-top: var(--s3); }
+.row .reason { margin-top: var(--s2); color: var(--ink-soft); }
+
+.empty .stage { height: 46cqh; align-items: end; }
+.empty .now p { margin-top: var(--s3); }
+
+@media (min-width: 600px) {
+  .width-control { display: flex !important; }
+  body { min-height: 100vh; display: grid; align-content: center; justify-items: center; }
+  .phone { width: var(--phone-width); height: min(var(--phone-height), calc(100vh - var(--bar) - var(--s4))); border: 10px solid var(--ink); border-radius: var(--radius-phone); overflow: hidden; box-sizing: content-box; box-shadow: var(--shadow-phone); margin-bottom: var(--s4); }
+  .phone.narrow { --phone-width: 320px; }
+}
+@media (min-width: 600px) and (max-height: 950px) { .phone { height: calc(100vh - var(--bar) - var(--s5) - var(--s2)); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Prototype controls">
+  <label>Invented example <select id="scenario">
+    <option value="late">One book late</option>
+    <option value="fails">Renewal fails</option>
+    <option value="reserved">Late and reserved</option>
+    <option value="empty">No books</option>
+  </select></label>
+  <label class="width-control">Width <select id="width">
+    <option value="">390</option>
+    <option value="narrow">320</option>
+  </select></label>
+</div>
+
+<div class="phone" id="phone"><main class="screen" id="screen"></main></div>
+<p class="sr" role="status" id="status"></p>
+
+<script>
+/* Example data. The books exist. The loans, dates and reservations are invented, and "today" is fixed. */
+const TODAY = new Date(2026, 11, 16);
+const LOAN_DAYS = 21;
+const LOANS = [
+  { id: "time",  title: "The Time Machine", author: "H. G. Wells", due: new Date(2026, 11, 13) },
+  { id: "sea",   title: "Twenty Thousand Leagues Under the Sea", author: "Jules Verne", due: new Date(2026, 11, 18) },
+  { id: "pride", title: "Pride and Prejudice", author: "Jane Austen", due: new Date(2026, 11, 29), reserved: true },
+  { id: "moby",  title: "Moby-Dick", author: "Herman Melville", due: new Date(2027, 0, 5) },
+];
+
+const TEXT = {
+  app: "My books",
+  count: (n, late) => `${n} borrowed${late ? `, ${late} late` : ""}`,
+  slip: "Due back",
+  late: n => `${n} ${n === 1 ? "day" : "days"} late`,
+  left: n => n === 0 ? "Due today" : n === 1 ? "Due tomorrow" : `Due in ${n} days`,
+  wasDue: d => `It was due on ${d}.`,
+  returnBy: d => `Return it by ${d}.`,
+  renewed: "Renewed",
+  renew: d => `Renew until ${d}`,
+  next: "Show next book",
+  undo: "Undo",
+  retry: "Try again",
+  failed: "We couldn’t renew this book. Check your connection, then try again.",
+  reserved: "Another reader is waiting for this book, so you can’t renew it.",
+  others: "Also borrowed",
+  by: a => `by ${a}`,
+  emptyTitle: "No books to return",
+  emptyText: "When you borrow a book, it stands here with its return date.",
+  undone: t => `${t}: renewal undone.`,
+};
+
+/* Covers: original cut-paper drawings, 200 by 300 */
+const type = (lines, y, size, fill, step = size * 1.04) =>
+  lines.map((l, i) => `<text x="16" y="${y + i * step}" font-size="${size}" fill="${fill}">${l}</text>`).join("");
+const ticks = Array.from({ length: 12 }, (_, i) =>
+  `<path d="M100 130v${i % 3 ? 7 : 14}" transform="rotate(${i * 30} 100 190)" stroke="#8c3a17" stroke-width="${i % 3 ? 3 : 5}" stroke-linecap="round"/>`).join("");
+const feather = (angle, scale) => `<g transform="translate(100 318) rotate(${angle}) scale(${scale})">
+  <path d="M0 0V-110" stroke="#d9a441" stroke-width="3"/><path d="M0-84C-30-104-27-160 0-182 27-160 30-104 0-84Z" fill="#2c7a5e"/>
+  <path d="M0-98C-19-112-17-148 0-164 17-148 19-112 0-98Z" fill="#e3b04b"/><circle cy="-128" r="11" fill="#1d5c78"/><circle cy="-125" r="5" fill="#2a1030"/></g>`;
+const COVERS = {
+  time: `<rect width="200" height="300" fill="#17424b"/>
+    <circle cx="100" cy="190" r="92" fill="#20565d"/><circle cx="100" cy="190" r="79" fill="#c8632b"/><circle cx="100" cy="190" r="68" fill="#f0b048"/>
+    ${ticks}<path d="M100 190V150M100 190l26 15" stroke="#17323a" stroke-width="6" stroke-linecap="round"/><circle cx="100" cy="190" r="6" fill="#17323a"/>
+    <path d="M0 236c34-20 62-12 96 4s70 12 104-10v70H0Z" fill="#8c3a17"/><path d="M0 262c48-18 90 8 128 4s52-14 72-12v46H0Z" fill="#17323a"/>
+    ${type(["The Time", "Machine"], 42, 34, "#fbeccb")}${type(["H. G. Wells"], 286, 19, "#fbeccb")}`,
+  sea: `<rect width="200" height="300" fill="#8fc3bd"/>
+    <path d="M0 122q25-16 50 0t50 0 50 0 50 0v178H0Z" fill="#3f8f95"/><path d="M0 168q25-14 50 0t50 0 50 0 50 0v132H0Z" fill="#1f6475"/><path d="M0 232q25-14 50 0t50 0 50 0 50 0v68H0Z" fill="#123f54"/>
+    <path d="M22 196c22-30 120-34 154 0-34 32-132 32-154 0Z" fill="#e2a33c"/><path d="M84 174l8-16h30l8 16Z" fill="#c47f22"/><path d="M26 196L8 180v32Z" fill="#c47f22"/>
+    <circle cx="138" cy="195" r="13" fill="#123f54"/><circle cx="138" cy="195" r="8" fill="#fff0c2"/><circle cx="104" cy="195" r="7" fill="#123f54"/><circle cx="80" cy="195" r="7" fill="#123f54"/>
+    <path d="M150 300c-4-30 30-34 24-58-3-12-18-10-17 1" fill="none" stroke="#d9573f" stroke-width="13" stroke-linecap="round"/>
+    <path d="M186 300c-6-20 6-30 8-44" fill="none" stroke="#d9573f" stroke-width="12" stroke-linecap="round"/>
+    ${type(["Twenty", "Thousand", "Leagues"], 33, 28, "#123f54", 27)}${type(["Under the Sea"], 108, 20, "#123f54")}${type(["Jules Verne"], 284, 19, "#fff0c2")}`,
+  pride: `<rect width="200" height="300" fill="#f0b9a4"/>
+    ${[-62, 62, -42, 42, -21, 21, 0].map((a, i) => feather(a, i === 6 ? 1.02 : .98)).join("")}
+    <path d="M0 262h200v38H0Z" fill="#6b1f3a"/>
+    ${type(["Pride and", "Prejudice"], 42, 36, "#6b1f3a")}${type(["Jane Austen"], 287, 19, "#fbe3c8")}`,
+  moby: `<rect width="200" height="300" fill="#d94f36"/><circle cx="146" cy="132" r="38" fill="#f2b04a"/>
+    <path d="M80 262c12-40 12-62 8-84-26 4-58-8-70-44 30-8 62 2 80 28 14-28 46-42 80-36-6 38-38 54-70 52-2 24 2 50 18 84Z" fill="#fff6e2"/>
+    <path d="M98 178c2 26 0 56-4 84h32c-16-34-20-60-18-84Z" fill="#e7d5b4"/>
+    <path d="M0 238q20-18 40 0t40 0 40 0 40 0 40 0v62H0Z" fill="#1e4a63"/><path d="M0 262q20-14 40 0t40 0 40 0 40 0 40 0v38H0Z" fill="#12303f"/>
+    ${type(["Moby-", "Dick"], 46, 42, "#fff6e2")}${type(["H. Melville"], 289, 19, "#fff6e2")}`,
+};
+const cover = id => `<svg class="cover" viewBox="0 0 200 300" aria-hidden="true" font-family="Young Serif, Iowan Old Style, Georgia, serif">${COVERS[id]}
+  <path d="M9 0V300" stroke="#000" stroke-opacity=".16" stroke-width="2"/><path d="M12 0V300" stroke="#fff" stroke-opacity=".16" stroke-width="2"/></svg>`;
+const BOARD = `<span class="board" aria-hidden="true"><svg viewBox="0 0 390 20" preserveAspectRatio="none" fill="none" stroke="var(--grain)" stroke-width="1.5"><path d="M0 6c90 5 140-4 220 1s120 2 170-2M0 14c60-4 130 3 190 0s130-3 200 2"/></svg></span>`;
+const ICONS = {
+  late: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 7v6M12 16.8v.1"/></svg>`,
+  done: `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.5l5.5 5.5L20 6.500"/></svg>`,
+};
+
+/* Dates */
+const DAYS = ["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
+const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+const day = d => `${d.getDate()} ${MONTHS[d.getMonth()]}`;
+const short = d => `${d.getDate()} ${MONTHS[d.getMonth()].slice(0, 3)}`;
+const full = d => `${DAYS[d.getDay()]} ${day(d)}`;
+const daysLeft = d => Math.round((d - TODAY) / 864e5);
+/* A late book counts from today. The others count from the date they already have. */
+const extended = d => { const n = new Date(Math.max(d, TODAY)); n.setDate(n.getDate() + LOAN_DAYS); return n; };
+
+/* State */
+const $ = id => document.getElementById(id);
+const screen = $("screen");
+let loans, order, failNext, failed, lockedUntil = 0;
+
+function start() {
+  const kind = $("scenario").value;
+  loans = kind === "empty" ? [] : LOANS.map(b => ({ ...b, reserved: b.reserved || (kind === "reserved" && b.id === "time") }));
+  failNext = kind === "fails";
+  failed = null;
+  sort();
+  draw();
+  screen.scrollTop = 0;
+}
+const dueOf = b => b.renewedTo || b.due;
+const sort = () => { order = [...loans].sort((a, b) => dueOf(a) - dueOf(b)).map(b => b.id); };
+const find = id => loans.find(b => b.id === id);
+
+function info(b) {
+  if (b.renewedTo) return { kind: "done", head: TEXT.renewed, when: TEXT.returnBy(full(b.renewedTo)) };
+  const n = daysLeft(b.due);
+  return n < 0 ? { kind: "late", head: TEXT.late(-n), when: TEXT.wasDue(full(b.due)) }
+               : { kind: "", head: TEXT.left(n), when: TEXT.returnBy(full(b.due)) };
+}
+const stateLine = i => `<p class="state ${i.kind}">${ICONS[i.kind] || ""}${i.head}</p>`;
+const error = b => failed === b.id ? `<p class="note error">${TEXT.failed}</p>` : "";
+const button = (act, b, label, main) =>
+  `<button class="button ${main ? "main" : ""}" data-act="${act}" data-id="${b.id}" aria-label="${label}: ${b.title}">${label}</button>`;
+
+function hero(b) {
+  const i = info(b);
+  const stamps = b.renewedTo
+    ? `<span class="stamp old">${short(b.due)}</span><span class="stamp new">${short(b.renewedTo)}</span>`
+    : `<span class="stamp ${i.kind}">${short(b.due)}</span>`;
+  const act = b.renewedTo ? `<div class="act">${button("next", b, TEXT.next, true)}${button("undo", b, TEXT.undo)}</div>`
+    : b.reserved ? `<p class="note">${TEXT.reserved}</p>`
+    : `<div class="act">${button("renew", b, failed === b.id ? TEXT.retry : TEXT.renew(day(extended(b.due))), true)}</div>${error(b)}`;
+  return { stamps, words: `<h2 tabindex="-1" id="current" class="${b.title.length > 24 ? "long" : ""}">${b.title}</h2><p>${TEXT.by(b.author)}</p>
+    <div class="when">${stateLine(i)}<p>${i.when}</p></div>${act}` };
+}
+function row(b) {
+  const i = info(b);
+  const act = b.renewedTo ? button("undo", b, TEXT.undo)
+    : b.reserved ? `<p class="reason">${TEXT.reserved}</p>`
+    : button("renew", b, failed === b.id ? TEXT.retry : TEXT.renew(short(extended(b.due)))) + error(b);
+  return `${cover(b.id)}<div><h3>${b.title}</h3>${stateLine(i)}<p>${i.when}</p>${act}</div>`;
+}
+const countText = () => TEXT.count(loans.length, loans.filter(b => daysLeft(dueOf(b)) < 0).length);
+
+function draw(arriving) {
+  if (!loans.length) {
+    screen.innerHTML = `<div class="empty"><div class="wall"><div class="top"><h1>${TEXT.app}</h1></div><div class="stage"></div>${BOARD}</div>
+      <div class="now"><h2>${TEXT.emptyTitle}</h2><p>${TEXT.emptyText}</p></div></div>`;
+    return;
+  }
+  const [first, ...rest] = order.map(find);
+  const h = hero(first);
+  screen.innerHTML = `<div class="wall"><div class="top"><h1>${TEXT.app}</h1><p id="count">${countText()}</p></div>
+    <div class="stage"><div class="standing ${arriving ? "arrive" : ""}"><div class="slip" aria-hidden="true"><div class="slip-title">${TEXT.slip}</div><div class="stamps" id="stamps">${h.stamps}</div></div>${cover(first.id)}</div></div>${BOARD}</div>
+    <section class="now" id="now">${h.words}</section>
+    <section class="others"><h2>${TEXT.others}</h2><ul>${rest.map(b => `<li class="row" id="row-${b.id}">${row(b)}</li>`).join("")}</ul></section>`;
+}
+/* Change only the book in use, so nothing else moves */
+function update(b) {
+  if (b.id === order[0]) {
+    const h = hero(b);
+    $("stamps").innerHTML = h.stamps;
+    $("now").innerHTML = h.words;
+  } else $(`row-${b.id}`).innerHTML = row(b);
+  $("count").textContent = countText();
+  screen.querySelector(`button[data-id="${b.id}"]`).focus({ preventScroll: true });
+}
+function say(text) { $("status").textContent = ""; setTimeout(() => { $("status").textContent = text; }, 50); }
+
+screen.addEventListener("click", e => {
+  const el = e.target.closest("button[data-act]");
+  if (!el || Date.now() < lockedUntil) return;
+  lockedUntil = Date.now() + 400; /* A double tap must not also press the button that replaces this one */
+  const b = find(el.dataset.id);
+  if (el.dataset.act === "next") {
+    sort(); draw(true); screen.scrollTop = 0; $("current").focus({ preventScroll: true });
+    return;
+  }
+  if (el.dataset.act === "renew" && failNext) { failNext = false; failed = b.id; update(b); screen.querySelector(".error").scrollIntoView({ block: "nearest" }); say(TEXT.failed); return; }
+  if (failed === b.id) failed = null;
+  b.renewedTo = el.dataset.act === "renew" ? extended(b.due) : null;
+  update(b);
+  say(b.renewedTo ? `${b.title}: ${TEXT.renewed}. ${info(b).when}` : TEXT.undone(b.title));
+});
+$("scenario").addEventListener("change", start);
+$("width").addEventListener("change", e => $("phone").classList.toggle("narrow", e.target.value === "narrow"));
+start();
+</script>
+</body>
+</html>

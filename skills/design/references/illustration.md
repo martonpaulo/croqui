@@ -19,6 +19,8 @@ recipe of the chosen one. The samples are long files: show them, do not read the
 | Sketch | lively, human, in progress | [recipe](illustration-styles/sketch.md) | [image](illustration-styles/sketch.svg) |
 | Cut paper | handmade, playful, strong | [recipe](illustration-styles/cut-paper.md) | [image](illustration-styles/cut-paper.svg) |
 
+To compare many styles, follow the [style board](style-board.md).
+
 The brand and the notebook come before this table, and any other style is welcome. For a new one, draw the **same scene** in two or three very different styles and show them side by side, large and small. A name such as "flat" means something else to
 each person. Useful families: flat picture book, ink sketch with loose color, cut paper, soft volumes, line only, pixel, isometric, pencil and watercolor.
 
@@ -44,7 +46,22 @@ children's book would, and redraw them. Four rounds are normal for a character. 
 
 Say when you could not see the render. A character drawn without looking is a draft.
 
-## 5. When this is not enough
+## 5. A cast that lasts
+
+When the same characters will appear for months:
+
+- Make a character sheet: front, side, three feelings, the hands, the colors, and what never changes.
+- Keep the approved drawings as editable files in one folder, with reusable parts. Start the next scene from them, never from a description.
+- Test it: from the sheet alone, with no memory of the conversation, the character must come out the same.
+
+## 6. When the image replaces the words
+
+In a game, a lesson, a sign or an icon, a wrong guess is an error.
+
+- Draw the confusing pairs together, such as "writes" and "holds a pen", and change only what makes the difference.
+- Show the drawings without text to people who do not know the project, and ask what they see. Write down the wrong answers, and draw those again.
+
+## 7. When this is not enough
 
 For painted or very specific styles, or a large cast, look at the [known list](known-extras.md) and follow
 [extras](extras.md#borrow-without-installing). When the project can pay for it, an illustrator is a good answer. Offer to write the brief.

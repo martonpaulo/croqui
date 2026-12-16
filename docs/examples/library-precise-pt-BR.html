@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Livros emprestados, protótipo</title>
+<style>
+:root {
+  color-scheme: light;
+  /* color */
+  --paper: #fff;
+  --ink: #000;
+  --ink-quiet: #595959;
+  --line: #c4c4c4;
+  --signal: #d0021b;
+  --bench: #ececec;
+  /* type */
+  --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --size-title: 1.75rem;
+  --size-body: 1rem;
+  --size-note: .8125rem;
+  --leading: 1.25;
+  --regular: 400;
+  --strong: 700;
+  /* space */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 20px;
+  --s5: 32px;
+  --s6: 48px;
+  /* size */
+  --target: 48px;
+  --col-date: 5rem;
+  --col-action: 5.5rem;
+  --phone-width: 375px;
+  --phone-height: 740px;
+  --bar: .625rem;
+  /* border */
+  --hair: 1px solid var(--line);
+  --rule: 1px solid var(--ink);
+  --focus: 3px solid var(--ink);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+[hidden] { display: none !important; }
+body { font: var(--regular) var(--size-body)/var(--leading) var(--font); color: var(--ink); background: var(--bench); }
+button, select { font: inherit; color: inherit; border-radius: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: var(--focus); outline-offset: 2px; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+/* Prototype controls, outside the design */
+.bench { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s4); padding: var(--s3) var(--s4); font-size: var(--size-note); }
+.bench label { display: flex; align-items: center; gap: var(--s2); }
+.bench select { min-height: 32px; padding: 0 var(--s2); background: var(--paper); border: var(--rule); }
+
+/* The app */
+.phone { container-type: inline-size; width: var(--phone-width); max-width: 100%; min-height: var(--phone-height); margin: 0 auto var(--s5); background: var(--paper); border: var(--rule); }
+.screen { padding: var(--s5) var(--s4); }
+.today { font-size: var(--size-note); color: var(--ink-quiet); }
+h1 { font-size: var(--size-title); line-height: 1.1; letter-spacing: -.02em; margin: var(--s1) 0 var(--s2); }
+.late { color: var(--signal); font-weight: var(--strong); }
+
+.grid { display: grid; grid-template-columns: var(--col-date) minmax(0, 1fr) var(--col-action); column-gap: var(--s3); }
+.heads { margin-top: var(--s5); padding-bottom: var(--s2); border-bottom: var(--rule); font-size: var(--size-note); color: var(--ink-quiet); }
+ul { list-style: none; }
+.row { padding: var(--s3) 0; border-bottom: var(--hair); min-height: calc(var(--target) + 2 * var(--s3)); }
+.row:last-child { border-bottom: var(--rule); }
+.date { font-weight: var(--strong); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.note { font-size: var(--size-note); color: var(--ink-quiet); }
+.note.late { color: var(--signal); }
+h2 { font-size: var(--size-body); font-weight: var(--regular); overflow-wrap: break-word; }
+.error { grid-column: 1 / -1; margin-top: var(--s2); font-size: var(--size-note); color: var(--signal); }
+
+/* Side padding is smaller than in app.html: the Portuguese labels are longer. The button keeps its size. */
+.act { width: 100%; min-height: var(--target); padding: var(--s1); background: var(--paper); border: var(--rule); line-height: 1.2; }
+.act small { display: block; font-size: var(--size-note); }
+.act:hover { background: var(--ink); color: var(--paper); }
+.act.urgent { background: var(--signal); border-color: var(--signal); color: var(--paper); }
+.act.urgent:hover, .act.urgent:active { background: var(--ink); border-color: var(--ink); }
+.act.undo { border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.act[aria-disabled=true] { background: var(--paper); border-color: var(--line); color: var(--ink-quiet); cursor: default; }
+.all { margin-top: var(--s4); }
+.rule { margin-top: var(--s3); }
+
+.notice { margin-top: var(--s4); padding: var(--s3) 0; border-block: var(--rule); }
+.notice .act { margin-top: var(--s3); }
+.blank { margin-top: var(--s5); padding-top: var(--s4); border-top: var(--rule); }
+.blank p + p { margin-top: var(--s2); }
+.bar { display: block; height: var(--bar); margin: var(--s1) 0 var(--s2); background: var(--bench); }
+.bar.short { width: 60%; }
+
+@container (max-width: 340px) {
+  .screen { padding-inline: var(--s3); --col-date: 4.75rem; --col-action: 5rem; }
+  .grid { column-gap: var(--s2); }
+}
+@media (max-width: 480px) {
+  body { background: var(--paper); }
+  .bench { background: var(--bench); }
+  .size { display: none !important; }
+  .phone { width: 100%; border-width: 1px 0 0; margin-bottom: 0; }
+}
+@media (min-width: 1000px) and (min-height: 1050px) { .phone { zoom: 1.25; } }
+</style>
+</head>
+<body>
+
+<aside class="bench" aria-label="Controles do protótipo">
+  <label>Situação
+    <select id="state">
+      <option value="normal">Quatro livros, um atrasado</option>
+      <option value="fail">A renovação falha uma vez</option>
+      <option value="offline">Sem conexão</option>
+      <option value="loading">Carregando</option>
+      <option value="empty">Nenhum livro</option>
+    </select>
+  </label>
+  <label class="size">Largura
+    <select id="width">
+      <option>320</option><option selected>375</option><option>430</option>
+    </select>
+  </label>
+  <span>Dados de exemplo</span>
+</aside>
+
+<div class="phone"><main class="screen" id="screen"></main></div>
+<p class="unseen" role="status" id="status"></p>
+
+<script>
+// Content: example loans, with a fixed "today" so the prototype always reads the same.
+const TODAY = '2026-12-16';
+const RENEWAL_DAYS = 21;
+const LOANS = [
+  { id: 'cities', title: 'As cidades invisíveis', author: 'Italo Calvino', due: '2026-12-12' },
+  { id: 'jekyll', title: 'O médico e o monstro', author: 'Robert Louis Stevenson', due: '2026-12-18' },
+  { id: 'things', title: 'O design do dia a dia', author: 'Don Norman', due: '2026-12-29', reserved: true },
+  { id: 'darkness', title: 'A mão esquerda da escuridão', author: 'Ursula K. Le Guin', due: '2027-01-04' },
+];
+const T = {
+  title: 'Livros emprestados',
+  heads: ['Devolver até', 'Livro', 'Renovar'],
+  rule: 'Cada renovação dá mais 3 semanas. Se o livro está atrasado, elas contam a partir de hoje.',
+  rowError: due => `Não conseguimos renovar este livro. O prazo continua sendo ${due}. Tente de novo.`,
+  allError: 'Não conseguimos renovar seus livros. Os prazos continuam os mesmos. Tente de novo.',
+  offline: 'Sem conexão. Estes prazos foram salvos hoje, às 9h10. Para renovar, conecte-se à internet.',
+  emptyTitle: 'Você não está com nenhum livro.',
+  emptyText: 'Quando você pegar um livro na biblioteca, ele aparece aqui com o prazo de devolução.',
+};
+
+const DAY = 864e5;
+const WEEKDAYS = 'domingo segunda terça quarta quinta sexta sábado'.split(' ');
+const $ = id => document.getElementById(id);
+const time = iso => Date.parse(iso);
+const two = n => String(n).padStart(2, '0');
+const short = t => `${two(new Date(t).getUTCDate())}/${two(new Date(t).getUTCMonth() + 1)}`;
+const weekday = t => WEEKDAYS[new Date(t).getUTCDay()];
+const days = n => `${n} ${n === 1 ? 'dia' : 'dias'}`;
+const renewedDate = loan => Math.max(time(loan.due), time(TODAY)) + RENEWAL_DAYS * DAY;
+
+let state, loans, failNext, allError, run = 0;
+
+function reset(next) {
+  run++;
+  state = next;
+  failNext = next === 'fail';
+  allError = false;
+  loans = LOANS.map(l => ({ ...l, status: 'due', error: false }));
+  $('status').textContent = '';
+  draw();
+}
+
+const isLate = l => l.status !== 'renewed' && time(l.due) < time(TODAY);
+const waiting = () => loans.filter(l => !l.reserved && l.status !== 'renewed');
+
+function action(l) {
+  if (l.reserved) return `<p class="note">Não dá para renovar: já foi reservado</p>`;
+  const to = short(renewedDate(l));
+  if (l.status === 'renewed')
+    return `<button class="act undo" id="${l.id}" aria-label="Desfazer a renovação de ${l.title}">Desfazer</button>`;
+  if (l.status === 'busy')
+    return `<button class="act" id="${l.id}" aria-disabled="true" aria-label="Renovando… ${l.title}"><small>Renovando…</small></button>`;
+  const off = state === 'offline';
+  return `<button class="act ${isLate(l) && !off ? 'urgent' : ''}" id="${l.id}" ${off ? 'aria-disabled="true"' : ''}
+    aria-label="Renovar até ${to}: ${l.title}">Renovar<small>até ${to}</small></button>`;
+}
+
+function row(l) {
+  const done = l.status === 'renewed';
+  const t = done ? renewedDate(l) : time(l.due);
+  const left = Math.round((t - time(TODAY)) / DAY);
+  const when = done ? 'Renovado' : left < 0 ? `${days(-left)} de atraso` : `em ${days(left)}`;
+  return `<li class="row grid">
+    <div><p class="date"><span class="unseen">Devolver até </span>${short(t)}</p><p class="note ${isLate(l) ? 'late' : ''}">${when}</p></div>
+    <div><h2>${l.title}</h2><p class="note">${l.author}</p></div>
+    <div>${action(l)}</div>
+    ${l.error ? `<p class="error">${T.rowError(short(t))}</p>` : ''}
+  </li>`;
+}
+
+function allButton() {
+  const n = waiting().length;
+  const busy = loans.some(l => l.status === 'busy');
+  const off = state === 'offline' || busy;
+  const label = busy ? 'Renovando…' : n === 0 ? 'Desfazer todas as renovações' : n === 1 ? 'Renovar o último' : `Renovar os ${n}`;
+  return `<button class="act all ${n === 0 ? 'undo' : ''}" id="all" ${off ? 'aria-disabled="true"' : ''}>${label}</button>
+    ${allError ? `<p class="error">${T.allError}</p>` : ''}`;
+}
+
+const heads = () => `<div class="heads grid" aria-hidden="true">${T.heads.map(h => `<span>${h}</span>`).join('')}</div>`;
+
+function body() {
+  if (state === 'empty') return `<div class="blank"><p>${T.emptyTitle}</p><p class="note">${T.emptyText}</p></div>`;
+  if (state === 'loading') {
+    const bars = '<div><span class="bar"></span><span class="bar short"></span></div>';
+    return `<p class="note">Carregando seus livros…</p>${heads()}<div aria-hidden="true">${`<div class="row grid">${bars.repeat(3)}</div>`.repeat(4)}</div>`;
+  }
+  const late = loans.filter(isLate).length;
+  return `<p>${late ? `<span class="late">${late} ${late === 1 ? 'atrasado' : 'atrasados'}</span>, ${loans.length - late} no prazo` : `${loans.length} no prazo`}</p>
+    ${state === 'offline' ? `<div class="notice"><p class="note">${T.offline}</p><button class="act" id="retry">Tentar conectar</button></div>` : ''}
+    ${heads()}<ul>${loans.map(row).join('')}</ul>
+    ${allButton()}<p class="note rule">${T.rule}</p>`;
+}
+
+function draw() {
+  const focused = document.activeElement?.id;
+  $('screen').innerHTML = `<p class="today">Hoje, ${weekday(time(TODAY))}, ${short(time(TODAY))}</p><h1>${T.title}</h1>${body()}`;
+  if (focused) $(focused)?.focus({ preventScroll: true });
+}
+
+function renew(list, fromAll) {
+  const mine = run;
+  allError = false;
+  list.forEach(l => { l.status = 'busy'; l.error = false; });
+  draw();
+  setTimeout(() => {
+    if (mine !== run) return;
+    const failed = failNext;
+    failNext = false;
+    list.forEach(l => { l.status = failed ? 'due' : 'renewed'; l.error = failed && !fromAll; });
+    allError = failed && fromAll;
+    $('status').textContent = failed ? (fromAll ? T.allError : T.rowError(short(time(list[0].due))))
+      : list.map(l => `${l.title}: renovado até ${short(renewedDate(l))}.`).join(' ');
+    draw();
+  }, 600);
+}
+
+function undo(list) {
+  list.forEach(l => { l.status = 'due'; });
+  $('status').textContent = list.map(l => `${l.title}: renovação desfeita. O prazo voltou a ser ${short(time(l.due))}.`).join(' ');
+  draw();
+}
+
+$('screen').addEventListener('click', e => {
+  const button = e.target.closest('button');
+  if (!button || button.getAttribute('aria-disabled')) return;
+  if (button.id === 'retry') { $('state').value = 'normal'; return reset('normal'); }
+  if (button.id === 'all') {
+    const list = waiting();
+    return list.length ? renew(list, true) : undo(loans.filter(l => l.status === 'renewed'));
+  }
+  const loan = loans.find(l => l.id === button.id);
+  loan.status === 'renewed' ? undo([loan]) : renew([loan], false);
+});
+$('state').addEventListener('change', e => reset(e.target.value));
+$('width').addEventListener('change', e => document.documentElement.style.setProperty('--phone-width', `${e.target.value}px`));
+reset('normal');
+</script>
+</body>
+</html>

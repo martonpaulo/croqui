@@ -26,7 +26,7 @@ if (/^- /m.test(read("skills/taste/references/notebook-template.md"))) problems.
 
 const css = read("docs/styles/main.css"), outside = css.slice(css.indexOf("/* 2. Base */"));
 for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b/gi)) problems.push(`main.css: ${value} is outside the tokens`);
-const tokens = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = ["--count", "--place", "--share"];
+const tokens = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = ["--count", "--place", "--share", "--h"];
 for (const source of ["docs/styles/main.css", "site/build.mjs"]) for (const [, name] of read(source).matchAll(/var\((--[\w-]+)/g)) if (!tokens.has(name) && !set.includes(name)) problems.push(`${source}: ${name} is not defined`);
 
 // A card on a band of the inset color would make its inner surfaces look like holes.

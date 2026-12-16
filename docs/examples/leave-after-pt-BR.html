@@ -1,0 +1,452 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedir folga</title>
+<style>
+:root{
+  --ink:#1f2d3a; --ink-soft:#566575; --page:#edf1f5; --card:#fff; --line:#d3dbe3; --control-line:#7a8997;
+  --action:#1b5e9e; --action-press:#154b7f; --on-action:#fff; --picked:#cfe2f5; --picked-rest:#eaf2fa;
+  --danger:#b3261e; --warn-bg:#fff1d6; --warn-ink:#6b4400; --stage:#dde3e9;
+  --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --size-small:.875rem; --size-body:1rem; --size-title:1.625rem;
+  --weight-strong:600;
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
+  --radius-small:8px; --radius:14px; --radius-frame:28px;
+  --touch:48px; --day:42px; --column:480px; --phone:375px; --phone-height:760px;
+  --focus:3px solid var(--action);
+  --shadow:0 12px 40px rgb(31 45 58 / .14);
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{scroll-padding-bottom:120px}
+body{margin:0;background:var(--page);color:var(--ink);font:var(--size-body)/1.45 var(--font)}
+h1,h2,p,dl,dd,fieldset{margin:0;padding:0;border:0}
+h1{font-size:var(--size-title);line-height:1.2;font-weight:var(--weight-strong);text-wrap:balance}
+h1:focus{outline:0}
+h2,.label{display:block;font-size:var(--size-body);font-weight:var(--weight-strong)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:var(--focus);outline-offset:2px}
+.soft{color:var(--ink-soft);font-size:var(--size-small)}
+
+/* Prototype controls: outside the design */
+.proto{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--space-1) var(--space-4);
+  padding:var(--space-2) var(--space-4);background:var(--ink);color:var(--on-action);font-size:var(--size-small)}
+.proto :focus-visible{outline-color:var(--on-action)}
+.proto label{display:flex;align-items:center;gap:var(--space-2)}
+.proto select,.proto button{min-height:32px;background:transparent;color:inherit;border:1px solid var(--control-line);
+  border-radius:var(--radius-small);padding:0 var(--space-2)}
+.proto option{color:var(--ink);background:var(--card)}
+#size{display:none}
+
+/* Screen */
+.screen{display:flex;flex-direction:column;min-height:calc(100vh - 80px);min-height:calc(100dvh - 80px);background:var(--page)}
+.top{display:flex;justify-content:space-between;align-items:center;padding:0 var(--space-4);min-height:var(--touch)}
+.column{width:100%;max-width:var(--column);margin:0 auto;padding-inline:var(--space-4)}
+.stack{display:grid;gap:var(--space-6);padding-bottom:var(--space-8)}
+.group{display:grid;gap:var(--space-2);min-width:0}
+.text-button{min-height:var(--touch);min-width:var(--touch);flex:none;padding:0;border:0;background:none;text-align:right;color:var(--action);font-weight:var(--weight-strong);
+  text-decoration:underline;text-underline-offset:3px}
+.field{width:100%;min-height:var(--touch);padding:var(--space-3);background:var(--card);border:1px solid var(--control-line);border-radius:var(--radius-small)}
+textarea.field{display:block;resize:vertical}
+.field[aria-invalid=true]{border:2px solid var(--danger)}
+.error{color:var(--danger);font-weight:var(--weight-strong)}
+.card{background:var(--card);border-radius:var(--radius);padding:var(--space-3)}
+
+/* Calendar */
+.picked{display:flex;align-items:center;justify-content:space-between;gap:var(--space-2);min-height:var(--touch)}
+.month{display:flex;align-items:center;justify-content:space-between}
+.month button{width:var(--touch);height:var(--touch);border:0;background:none;border-radius:50%;color:var(--action)}
+.month svg{display:block;margin:auto}
+table{width:100%;border-collapse:separate;border-spacing:0 2px;table-layout:fixed}
+th{padding-bottom:var(--space-1);font-size:var(--size-small);font-weight:400;color:var(--ink-soft)}
+td{padding:0}
+td button{position:relative;display:block;width:100%;height:var(--day);padding:0;border:0;background:none;border-radius:var(--radius-small);
+  font-variant-numeric:tabular-nums}
+td.rest button,td.other button{color:var(--ink-soft)}
+td.other button{font-size:var(--size-small)}
+td.in{background:var(--picked)}
+td.in.rest{background:var(--picked-rest)}
+td.first{border-radius:var(--radius-small) 0 0 var(--radius-small)}
+td.last{border-radius:0 var(--radius-small) var(--radius-small) 0}
+td.first.last{border-radius:var(--radius-small)}
+td.end button{background:var(--action);color:var(--on-action);font-weight:var(--weight-strong)}
+td button:focus-visible{z-index:1}
+td [aria-current]::after{content:"";position:absolute;left:50%;bottom:5px;width:16px;height:2px;margin-left:-8px;background:currentColor}
+@media(hover:hover){td:not(.end) button:hover{background:var(--picked)}}
+
+/* Total and balance */
+.total{display:flex;justify-content:space-between;align-items:center;gap:var(--space-3)}
+.pips{display:flex;gap:var(--space-1);margin-block:var(--space-2)}
+.pips i{flex:1;height:12px;border-radius:3px;border:1px solid var(--action);
+  background:linear-gradient(90deg,var(--action) var(--used),transparent var(--used))}
+.warning{background:var(--warn-bg);color:var(--warn-ink);border-radius:var(--radius-small);padding:var(--space-3)}
+.correct{display:grid;gap:var(--space-2);padding-top:var(--space-2)}
+.correct .field{max-width:120px}
+details{border-block:1px solid var(--line)}
+summary{min-height:var(--touch);padding-block:var(--space-3);cursor:pointer;font-weight:var(--weight-strong)}
+summary span{display:block;font-weight:400}
+details .stack{gap:var(--space-4);padding-bottom:var(--space-4)}
+
+/* Action */
+.action{position:sticky;bottom:0;margin-top:auto;background:var(--card);border-top:1px solid var(--line);
+  padding-block:var(--space-3) max(var(--space-3),env(safe-area-inset-bottom))}
+.action .error:not(:empty),.action .warning{margin-bottom:var(--space-2)}
+.main,.second{width:100%;min-height:var(--touch);padding:var(--space-2) var(--space-4);border-radius:var(--radius-small);font-weight:var(--weight-strong)}
+.main{border:1px solid var(--action);background:var(--action);color:var(--on-action)}
+.main:hover,.main:active{background:var(--action-press)}
+.second{border:1px solid var(--control-line);background:var(--card)}
+@media(max-width:359px){#picked{min-height:2.9em}}
+@media(max-height:480px){.action{position:static}}
+
+/* Result */
+.tick{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--action);color:var(--on-action)}
+.receipt div{display:grid;grid-template-columns:7.5rem 1fr;gap:var(--space-3);padding-block:var(--space-2)}
+.receipt div+div{border-top:1px solid var(--line)}
+.receipt dt{color:var(--ink-soft)}
+.receipt dd{overflow-wrap:anywhere}
+.slot{border:1px dashed var(--control-line);border-radius:var(--radius-small);padding:var(--space-3);color:var(--ink-soft)}
+
+dialog{width:min(340px,calc(100vw - 32px));border:0;border-radius:var(--radius);padding:var(--space-6);color:var(--ink);box-shadow:var(--shadow)}
+dialog::backdrop{background:rgb(31 45 58 / .5)}
+dialog .text-button{text-align:center}
+dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
+
+@media(min-width:700px){
+  #size{display:block}
+  body[data-size=phone]{background:var(--stage)}
+  body[data-size=phone] .screen{width:var(--phone);height:min(var(--phone-height),calc(100vh - 110px));min-height:0;margin:var(--space-6) auto;
+    overflow:auto;scrollbar-width:none;border-radius:var(--radius-frame);box-shadow:var(--shadow);scroll-padding-bottom:120px}
+}
+</style>
+</head>
+<body data-size="phone">
+
+<aside class="proto" aria-label="Controles do protótipo">
+  <label>Estado do protótipo
+    <select id="state">
+      <option value="start">Início</option>
+      <option value="week">Datas escolhidas</option>
+      <option value="over">Acima do saldo</option>
+      <option value="missing">Envio sem datas</option>
+      <option value="failed">Falha no envio</option>
+      <option value="sent">Pedido enviado</option>
+      <option value="draft">Rascunho salvo</option>
+    </select>
+  </label>
+  <button id="size" type="button">Ver em tela larga</button>
+  <span>Dados de exemplo. Nada é enviado.</span>
+</aside>
+
+<div class="screen" id="screen">
+  <form id="form" novalidate style="display:contents">
+    <div class="top column"><span class="soft">Portal do RH</span><button class="text-button" type="button" id="cancel">Cancelar</button></div>
+    <main class="column stack">
+      <div class="group"><h1 tabindex="-1">Pedir folga</h1><p id="intro"></p></div>
+
+      <div class="group">
+        <label class="label" for="type">Tipo de ausência</label>
+        <select class="field" id="type">
+          <option value="V01">Férias (V01)</option>
+          <option value="A01">A01 (nome a definir com o RH)</option>
+          <option value="A02">A02 (nome a definir com o RH)</option>
+          <option value="A07-B">A07-B (nome a definir com o RH)</option>
+        </select>
+      </div>
+
+      <section class="group" aria-labelledby="when">
+        <div class="picked"><div><h2 id="when">Quais dias?</h2><p id="picked" role="status"></p></div><button class="text-button" type="button" id="clear">Limpar</button></div>
+        <div class="card">
+          <div class="month">
+            <button type="button" id="prev" aria-label="Mês anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 5-5 5 5 5"/></svg></button>
+            <strong id="month" aria-live="polite"></strong>
+            <button type="button" id="next" aria-label="Próximo mês"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 5 5 5-5 5"/></svg></button>
+          </div>
+          <table aria-labelledby="month" aria-describedby="picked">
+            <thead><tr id="weekdays"></tr></thead>
+            <tbody id="days"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="group" aria-label="Total e saldo">
+        <div class="total">
+          <div><p class="label" id="total"></p><p class="soft" id="total-note"></p></div>
+          <button class="text-button" type="button" id="correct" aria-expanded="false" aria-controls="correct-box" aria-describedby="total">Alterar</button>
+        </div>
+        <div class="correct" id="correct-box" hidden>
+          <label for="total-input">Total de dias</label>
+          <input class="field" id="total-input" inputmode="decimal" autocomplete="off" aria-describedby="total-help total-error">
+          <p class="soft" id="total-help">Altere se houver feriado ou meio período nessas datas.</p>
+          <p class="error" id="total-error" role="alert"></p>
+        </div>
+        <div>
+          <div class="pips" id="pips" aria-hidden="true"></div>
+          <p id="balance"></p>
+        </div>
+      </section>
+
+      <div class="group">
+        <label class="label" for="comments">Observações (opcional)</label>
+        <textarea class="field" id="comments" rows="2"></textarea>
+      </div>
+
+      <details id="work">
+        <summary>Seus dados de trabalho<span class="soft">O portal já preencheu para você.</span></summary>
+        <div class="stack" id="work-fields"></div>
+      </details>
+      <p class="soft">Formulário 12-B</p>
+    </main>
+    <div class="action"><div class="column">
+      <p class="warning" id="over" role="status" hidden></p>
+      <p class="error" id="send-error" role="alert"></p>
+      <button class="main" id="send">Enviar pedido</button>
+    </div></div>
+  </form>
+
+  <div id="result" hidden>
+    <div class="top column"><span class="soft">Portal do RH</span></div>
+    <main class="column stack">
+      <div class="tick" id="tick"><svg width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg></div>
+      <div class="group"><h1 tabindex="-1" id="result-title"></h1><p id="result-text"></p></div>
+      <dl class="card receipt" id="receipt"></dl>
+      <p class="slot" id="slot">A definir com o RH: quem responde a este pedido e até quando.</p>
+      <div class="group">
+        <button class="main" type="button" id="continue">Continuar o rascunho</button>
+        <button class="second" type="button" id="again">Começar um novo pedido</button>
+      </div>
+    </main>
+  </div>
+</div>
+
+<dialog id="leave" aria-labelledby="leave-title">
+  <h2 id="leave-title">Salvar este pedido como rascunho?</h2>
+  <p>Você pode terminar depois.</p>
+  <div class="buttons">
+    <button class="main" type="button" id="save">Salvar rascunho</button>
+    <button class="second" type="button" id="discard">Descartar pedido</button>
+    <button class="text-button" type="button" id="stay">Continuar editando</button>
+  </div>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id);
+const BALANCE = 14;
+// Example values. In the product they come from the signed-in account.
+const WORK = [
+  {id:'employee', label:'Matrícula', value:'10482', missing:'Digite a sua matrícula.'},
+  {id:'cost', label:'Centro de custo', value:'CC-310', missing:'Digite o seu centro de custo.'},
+  {id:'manager', label:'Matrícula da chefia', value:'10077', missing:'Digite a matrícula da sua chefia.'},
+];
+
+const fmt = o => new Intl.DateTimeFormat('pt-BR', o);
+const SHORT = fmt({weekday:'short', day:'2-digit', month:'2-digit'});
+const FULL = fmt({weekday:'short', day:'2-digit', month:'2-digit', year:'numeric'});
+const LONG = fmt({weekday:'long', day:'numeric', month:'long', year:'numeric'});
+const MONTH = fmt({month:'long', year:'numeric'});
+const NUMBER = new Intl.NumberFormat('pt-BR');
+const capital = t => t.replace(/^./, c => c.toUpperCase());
+const show = (d, f = SHORT) => f.format(d).replace('.', '');
+const day = (y, m, d) => new Date(y, m, d);
+const add = (d, n) => day(d.getFullYear(), d.getMonth(), d.getDate() + n);
+const same = (a, b) => a && b && +a === +b;
+const rest = d => d.getDay() % 6 === 0;
+const key = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].join('-');
+const days = n => `${NUMBER.format(n)} ${n > 0 && n < 2 ? 'dia' : 'dias'}`;
+const now = new Date(), today = day(now.getFullYear(), now.getMonth(), now.getDate());
+
+let s;
+const last = () => s.end || s.start;
+function span(all) {
+  let n = 0;
+  if (s.start) for (let d = s.start; d <= last(); d = add(d, 1)) if (all || !rest(d)) n++;
+  return n;
+}
+// The typed total wins over the calculated one. NaN means it cannot be read.
+const total = () => s.typed === null ? span() : s.typed.trim() === '' ? NaN : Number(s.typed.trim().replace(',', '.'));
+const validTotal = () => total() > 0 && total() <= span(true);
+const left = n => Math.round((BALANCE - n) * 100) / 100;
+
+function drawCalendar() {
+  const first = day(s.view.getFullYear(), s.view.getMonth(), 1);
+  const start = add(first, -first.getDay());
+  const grid = [...Array(42)].map((_, i) => add(start, i));
+  if (!grid.some(d => same(d, s.focus))) s.focus = first;
+  $('month').textContent = capital(MONTH.format(first));
+  $('days').innerHTML = [0,1,2,3,4,5].map(w => '<tr>' + grid.slice(w * 7, w * 7 + 7).map(d => {
+    const isFirst = same(d, s.start), isLast = same(d, last()), inside = s.start && d >= s.start && d <= last();
+    const other = d.getMonth() !== first.getMonth();
+    const cls = [rest(d) && 'rest', other && 'other', inside && 'in', isFirst && 'first', isLast && 'last', (isFirst || isLast) && 'end'].filter(Boolean).join(' ');
+    const text = other && d.getDate() === 1 ? `1º ${show(d, fmt({month:'short'}))}` : d.getDate();
+    return `<td class="${cls}"><button type="button" data-day="${key(d)}" tabindex="${same(d, s.focus) ? 0 : -1}" aria-pressed="${!!inside}"
+      ${same(d, today) ? 'aria-current="date"' : ''} aria-label="${LONG.format(d)}">${text}</button></td>`;
+  }).join('') + '</tr>').join('');
+}
+const focusDay = () => $('days').querySelector('[tabindex="0"]').focus();
+
+function drawSummary() {
+  const n = total(), ok = validTotal(), vacation = $('type').value === 'V01';
+  $('picked').className = s.dateError ? 'error' : '';
+  $('picked').textContent = s.dateError || (!s.start ? 'Toque no primeiro e no último dia.'
+    : s.end ? `${capital(show(s.start))} a ${show(s.end)}` : `${capital(show(s.start))}, ou toque no último dia.`);
+  $('clear').style.visibility = s.start ? 'visible' : 'hidden';
+  $('total').textContent = s.start && !Number.isNaN(n) ? `Total: ${days(n)}` : 'Total';
+  $('total-note').textContent = !s.start ? 'Aparece quando você escolher as datas.' : s.typed === null ? 'Fim de semana não conta.' : 'Alterado por você.';
+  $('correct').style.visibility = s.start ? 'visible' : 'hidden';
+  const used = ok && vacation ? n : 0, after = left(used);
+  $('pips').innerHTML = [...Array(BALANCE)].map((_, i) => `<i style="--used:${Math.max(0, Math.min(1, used - i)) * 100}%"></i>`).join('');
+  $('balance').textContent = used && after >= 0 ? `Saldo depois do pedido: ${NUMBER.format(after)} de ${days(BALANCE)}` : `Seu saldo é de ${days(BALANCE)}.`;
+  $('over').hidden = after >= 0;
+  $('over').textContent = after < 0 ? `O pedido passa do seu saldo em ${days(-after)}.` : '';
+  $('send').textContent = s.sending ? 'Enviando…' : s.sendError ? 'Tentar de novo' : ok ? `Enviar pedido de ${days(n)}` : 'Enviar pedido';
+  $('send').setAttribute('aria-disabled', s.sending);
+  if ($('send-error').textContent !== s.sendError) $('send-error').textContent = s.sendError;
+}
+const draw = () => { drawCalendar(); drawSummary(); };
+
+function openCorrect(open) {
+  $('correct-box').hidden = !open;
+  $('correct').setAttribute('aria-expanded', open);
+  $('correct').textContent = open ? 'Desfazer' : 'Alterar';
+}
+function resetTotal() {
+  s.typed = null; openCorrect(false); setError($('total-input'), $('total-error'), '');
+}
+function setError(input, box, text) {
+  input.setAttribute('aria-invalid', !!text);
+  if (box.textContent !== text) box.textContent = text;
+}
+function checkTotal() {
+  const text = s.typed === null || validTotal() ? ''
+    : total() > span(true) ? `As datas escolhidas somam ${days(span(true))}. Digite no máximo esse número.` : 'Digite um número maior que 0, como 4 ou 4,5.';
+  setError($('total-input'), $('total-error'), text);
+  return !text;
+}
+function checkWork(f) {
+  const bad = !$(f.id).value.trim();
+  setError($(f.id), $(f.id + '-error'), bad ? f.missing : '');
+  return !bad;
+}
+
+function choose(d) {
+  if (s.sending) return;
+  if (!s.start || s.end) { s.start = d; s.end = null; }
+  else if (same(d, s.start)) s.start = null;
+  else if (d < s.start) s.start = d;
+  else s.end = d;
+  s.focus = d; s.dateError = ''; resetTotal(); draw(); focusDay();
+}
+function move(n) {
+  const y = s.view.getFullYear(), m = s.view.getMonth() + n;
+  s.view = day(y, m, 1); s.focus = s.view; drawCalendar();
+}
+
+$('days').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (b) choose(day(...b.dataset.day.split('-').map((v, i) => i === 1 ? v - 1 : +v)));
+});
+$('days').addEventListener('keydown', e => {
+  const step = {ArrowLeft:-1, ArrowRight:1, ArrowUp:-7, ArrowDown:7}[e.key];
+  if (!step) return;
+  e.preventDefault();
+  s.focus = add(s.focus, step); s.view = s.focus; drawCalendar(); focusDay();
+});
+$('prev').onclick = () => move(-1);
+$('next').onclick = () => move(1);
+$('clear').onclick = () => { s.start = s.end = null; s.dateError = ''; resetTotal(); draw(); focusDay(); };
+$('type').onchange = drawSummary;
+$('correct').onclick = () => {
+  if (s.typed !== null) { resetTotal(); drawSummary(); return; }
+  s.typed = String(span()); $('total-input').value = s.typed; openCorrect(true); drawSummary(); $('total-input').focus();
+};
+$('total-input').oninput = e => { s.typed = e.target.value; if (validTotal()) checkTotal(); drawSummary(); };
+$('total-input').onblur = () => { if (s.typed !== null && s.typed.trim()) checkTotal(); };
+
+$('work-fields').innerHTML = WORK.map(f => `<div class="group"><label for="${f.id}">${f.label}</label>
+  <input class="field" id="${f.id}" autocomplete="off" aria-describedby="${f.id}-error"><p class="error" id="${f.id}-error" role="alert"></p></div>`).join('');
+WORK.forEach(f => { $(f.id).oninput = () => { if ($(f.id).value.trim()) checkWork(f); }; });
+
+$('form').onsubmit = e => {
+  e.preventDefault();
+  if (s.sending) return;
+  s.sendError = '';
+  s.dateError = !s.start ? 'Escolha pelo menos um dia.'
+    : s.typed === null && !span() ? 'Escolha também um dia útil.' : '';
+  const badWork = WORK.filter(f => !checkWork(f)), okTotal = checkTotal();
+  drawSummary();
+  if (s.dateError) return focusDay();
+  if (!okTotal) return $('total-input').focus();
+  if (badWork.length) { $('work').open = true; return $(badWork[0].id).focus(); }
+  s.sending = true; drawSummary();
+  const request = s;
+  setTimeout(() => { if (s === request) { s.sending = false; drawSummary(); finish('sent'); } }, 900);
+};
+
+function finish(kind) {
+  const sent = kind === 'sent', draft = kind === 'draft', n = total();
+  $('form').style.display = 'none'; $('result').hidden = false;
+  $('tick').hidden = !sent; $('slot').hidden = !sent;
+  $('continue').hidden = !draft; $('again').hidden = false;
+  $('again').textContent = draft ? 'Começar um novo pedido' : 'Pedir mais dias';
+  $('result-title').textContent = sent ? 'Pedido enviado' : draft ? 'Rascunho salvo' : 'Pedido descartado';
+  $('result-text').textContent = sent ? 'O portal recebeu o seu pedido.' : draft ? 'Você ainda não enviou o pedido.' : 'Nada foi enviado.';
+  const rows = [['Tipo', $('type').selectedOptions[0].textContent]];
+  if (s.start) rows.push(['Primeiro dia', capital(show(s.start, FULL))], ['Último dia', capital(show(last(), FULL))]);
+  if (validTotal()) rows.push(['Total', days(n)]);
+  if ($('comments').value.trim()) rows.push(['Observações', $('comments').value.trim()]);
+  $('receipt').hidden = !sent && !draft;
+  $('receipt').replaceChildren(...rows.map(([k, v]) => {
+    const row = document.createElement('div'), dt = document.createElement('dt'), dd = document.createElement('dd');
+    dt.textContent = k; dd.textContent = v; row.append(dt, dd); return row;
+  }));
+  toTop(); $('result-title').focus({preventScroll:true});
+}
+function toTop() { $('screen').scrollTop = 0; scrollTo(0, 0); }
+function showForm() { $('form').style.display = 'contents'; $('result').hidden = true; toTop(); }
+function reset() {
+  s = {start:null, end:null, typed:null, view:today, focus:today, dateError:'', sendError:'', sending:false};
+  $('type').value = 'V01'; $('comments').value = ''; $('work').open = false;
+  WORK.forEach(f => { $(f.id).value = f.value; checkWork(f); });
+  resetTotal(); showForm(); draw();
+}
+const changed = () => s.start || $('type').value !== 'V01' || $('comments').value.trim() || WORK.some(f => $(f.id).value !== f.value);
+
+$('cancel').onclick = () => { if (!s.sending) changed() ? $('leave').showModal() : finish('discarded'); };
+$('stay').onclick = () => $('leave').close();
+$('save').onclick = () => { $('leave').close(); finish('draft'); };
+$('discard').onclick = () => { $('leave').close(); finish('discarded'); };
+$('continue').onclick = () => { showForm(); $('form').querySelector('h1').focus(); };
+$('again').onclick = () => { reset(); $('form').querySelector('h1').focus(); };
+
+// Prototype controls
+const FAILED = 'Não conseguimos enviar o seu pedido. Suas respostas continuam aqui.';
+$('state').onchange = e => {
+  const state = e.target.value;
+  reset();
+  if (state !== 'start' && state !== 'missing') {
+    s.start = add(today, 14 + (8 - today.getDay()) % 7);
+    s.end = add(s.start, state === 'over' ? 25 : 4);
+    s.view = s.focus = s.start;
+  }
+  if (state === 'missing') s.dateError = 'Escolha pelo menos um dia.';
+  if (state === 'failed') s.sendError = FAILED;
+  draw();
+  if (state === 'sent' || state === 'draft') finish(state);
+  e.target.focus();
+};
+$('size').onclick = () => {
+  const phone = document.body.dataset.size !== 'phone';
+  document.body.dataset.size = phone ? 'phone' : 'wide';
+  $('size').textContent = phone ? 'Ver em tela larga' : 'Ver no celular';
+};
+
+$('weekdays').innerHTML = ['Domingo','Segunda-feira','Terça-feira','Quarta-feira','Quinta-feira','Sexta-feira','Sábado']
+  .map(d => `<th scope="col" abbr="${d}">${d.slice(0, 3)}</th>`).join('');
+$('intro').textContent = `Você tem ${days(BALANCE)} de saldo.`;
+$('state').value = 'start';
+reset();
+</script>
+</body>
+</html>

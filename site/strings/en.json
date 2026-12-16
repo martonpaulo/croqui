@@ -561,17 +561,702 @@
     "text": "The address may be wrong, or the page moved.",
     "link": "Go to Croqui"
   },
-  "sample": {
-    "title": "A prototype it made",
-    "text": "Croqui made this with Claude Opus 5.5, from the request below and a few rounds of feedback. Nobody changed the design by hand.",
-    "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm, cute and calm, never like office software. You choose the rest, do not ask me anything.",
-    "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders",
-    "open": "Open the prototype"
-  },
   "name": "English",
   "card": {
     "offer": "Free for Claude Code",
     "ask": "Show me three ways to do this screen.",
     "best": "Best"
+  },
+  "short": "EN",
+  "menu": "Pages",
+  "viewer": {
+    "name": "Viewer",
+    "close": "Close",
+    "previous": "Previous",
+    "next": "Next",
+    "tab": "Open in a new tab"
+  },
+  "closing": {
+    "title": "Try it on something real",
+    "text": "Install Croqui and ask for the screen you are working on now."
+  },
+  "pages": {
+    "home": {
+      "name": "Home",
+      "title": "Croqui | Design partner inside Claude Code",
+      "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste."
+    },
+    "examples": {
+      "name": "Examples",
+      "title": "Examples | Croqui",
+      "description": "Real work made by Croqui: the same app for two tastes, a form redesign, a dashboard that says what to do, and research turned into a page."
+    },
+    "signs": {
+      "name": "AI look",
+      "title": "Does it look made by AI? | Croqui",
+      "description": "Twelve signs that make a screen look generated, each with a before and an after, and what to use instead."
+    },
+    "inside": {
+      "name": "Inside",
+      "title": "What is inside Croqui",
+      "description": "See each part of Croqui work: interview, options, states, diagrams, design systems, and the skills it uses from other authors."
+    }
+  },
+  "signs": {
+    "title": "Does it look made by AI?",
+    "text": "Some choices appear in almost every generated screen. People notice them, and trust the work less. Croqui looks for these signs before it shows you anything.",
+    "list": "The signs",
+    "names": [
+      "Looks generated",
+      "Better"
+    ],
+    "instead": "Instead:",
+    "credit": "None of these is forbidden. The question is whether the choice says something about this product. Part of the list comes from a <a href=\"https://www.instagram.com/reel/DfprYblibPD/\">video by Juliano Faccioni</a>.",
+    "items": [
+      {
+        "id": "side",
+        "name": "A thick line on one side",
+        "why": "It is the shortcut for \"this is important\" in generated pages.",
+        "instead": "a soft tone on the whole box, and an icon that says what it is.",
+        "demo": {
+          "title": "Payment pending",
+          "text": "Check your card number."
+        }
+      },
+      {
+        "id": "gradient",
+        "name": "Purple turning into blue",
+        "why": "It fits any product, so it says nothing about this one.",
+        "instead": "a color that comes from the subject.",
+        "demo": {
+          "bad": "Your business in real time",
+          "good": "Roasted today at 6 a.m.",
+          "button": "Get started",
+          "order": "Order a bag"
+        }
+      },
+      {
+        "id": "shadow",
+        "name": "Every card floats",
+        "why": "When everything has a shadow, nothing is above the rest.",
+        "instead": "thin lines, and a shadow only on what really opens over the page.",
+        "demo": {
+          "items": [
+            [
+              "Orders",
+              "1,248"
+            ],
+            [
+              "Average",
+              "$67"
+            ],
+            [
+              "Returns",
+              "212"
+            ],
+            [
+              "Visits",
+              "9,310"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "eyebrow",
+        "name": "A label above every title",
+        "why": "People read two titles to get one idea.",
+        "instead": "one title that says enough.",
+        "demo": {
+          "items": [
+            [
+              "Overview",
+              "Sales this week"
+            ],
+            [
+              "Performance",
+              "Orders by region"
+            ],
+            [
+              "Insights",
+              "Active customers"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "emoji",
+        "name": "Emoji as icons",
+        "why": "They decorate the text and change on each device.",
+        "instead": "words, or one family of icons where an icon helps.",
+        "demo": {
+          "items": [
+            [
+              "🚀",
+              "Growth"
+            ],
+            [
+              "🎯",
+              "Goals"
+            ],
+            [
+              "💡",
+              "Ideas"
+            ],
+            [
+              "📊",
+              "Reports"
+            ]
+          ]
+        }
+      },
+      {
+        "id": "chips",
+        "name": "A color for each label",
+        "why": "Six colors with no rule hide the one that needs attention.",
+        "instead": "color only for the exception.",
+        "demo": {
+          "people": [
+            [
+              "Ana",
+              "Active"
+            ],
+            [
+              "Bruno",
+              "New"
+            ],
+            [
+              "Carla",
+              "Late"
+            ],
+            [
+              "Diego",
+              "Active"
+            ]
+          ],
+          "alert": 2
+        }
+      },
+      {
+        "id": "rainbow",
+        "name": "Rainbow charts",
+        "why": "Each bar shouts, and the title only says what the axis says.",
+        "instead": "one color, a strong one for the news, and a title with the conclusion.",
+        "demo": {
+          "bad": "Sales by month",
+          "good": "Sales fell after the price change"
+        }
+      },
+      {
+        "id": "donut",
+        "name": "A ring with the total inside",
+        "why": "People cannot compare slices, and the total is not the question.",
+        "instead": "bars with names and numbers.",
+        "demo": {
+          "total": "$84k",
+          "items": [
+            [
+              "Running",
+              38
+            ],
+            [
+              "Casual",
+              26
+            ],
+            [
+              "Kids",
+              18
+            ],
+            [
+              "Sandals",
+              18
+            ]
+          ]
+        }
+      },
+      {
+        "id": "pill",
+        "name": "A green arrow for everything",
+        "why": "Returns grew 41%, and the screen celebrates.",
+        "instead": "words that say if the change is good, and compared with what.",
+        "demo": {
+          "name": "Returns",
+          "good": "62 more than in November. Worse."
+        }
+      },
+      {
+        "id": "welcome",
+        "name": "\"Welcome back!\"",
+        "why": "The best place on the screen says nothing.",
+        "instead": "what changed, and what to do now.",
+        "demo": {
+          "bad": "Welcome back, Ana!",
+          "more": "Here is what is happening today.",
+          "good": "2 orders are late",
+          "button": "Start with them"
+        }
+      },
+      {
+        "id": "insight",
+        "name": "A comment nobody reads",
+        "why": "It repeats the chart in difficult words.",
+        "instead": "one sentence with the number, the cause and the next step.",
+        "demo": {
+          "label": "AI Insights",
+          "bad": "Your store shows robust growth across key metrics, highlighting new opportunities.",
+          "good": "Vento had 118 returns. 96 say it is too small. Review its size chart."
+        }
+      },
+      {
+        "id": "three",
+        "name": "Three equal cards",
+        "why": "Same size, same icon, same weight: nothing is the main thing.",
+        "instead": "one large item, and the others in support.",
+        "demo": {
+          "items": [
+            "Renew a book",
+            "Search",
+            "Opening hours"
+          ]
+        }
+      }
+    ]
+  },
+  "inside": {
+    "title": "What is inside Croqui",
+    "text": "Croqui is a set of short guides. Claude opens only the ones that your request needs. Here you see each part work.",
+    "groups": [
+      {
+        "name": "Understand",
+        "guides": [
+          "Interview",
+          "Research",
+          "Meaning"
+        ]
+      },
+      {
+        "name": "Create",
+        "guides": [
+          "Options",
+          "Prototype",
+          "States",
+          "Forms",
+          "Dashboard",
+          "Illustration",
+          "Style board",
+          "Sprites",
+          "Diagram",
+          "Visual page",
+          "Design system",
+          "Long document"
+        ]
+      },
+      {
+        "name": "Polish",
+        "guides": [
+          "Finish",
+          "Motion",
+          "Accessibility",
+          "AI signs"
+        ]
+      },
+      {
+        "name": "Write",
+        "guides": [
+          "Writing",
+          "Naming"
+        ]
+      },
+      {
+        "name": "Review",
+        "guides": [
+          "Critique",
+          "Audit",
+          "Heuristics",
+          "Trust",
+          "Second look"
+        ]
+      },
+      {
+        "name": "Extend",
+        "guides": [
+          "Publishing",
+          "New plugins"
+        ]
+      }
+    ],
+    "route": {
+      "title": "Each request opens only a few guides",
+      "text": "Choose a request and see what Croqui reads for it. The rest stays closed and costs nothing.",
+      "label": "Choose a request",
+      "opens": "It opens {n} of {all} guides.",
+      "items": [
+        {
+          "say": "Make a prototype of this screen.",
+          "open": [
+            "Prototype",
+            "States",
+            "Finish",
+            "AI signs",
+            "Heuristics",
+            "Accessibility"
+          ]
+        },
+        {
+          "say": "Make this title smaller.",
+          "open": []
+        },
+        {
+          "say": "Turn this research into a page.",
+          "open": [
+            "Visual page",
+            "Writing",
+            "Meaning",
+            "Finish",
+            "AI signs"
+          ]
+        },
+        {
+          "say": "Audit my site.",
+          "open": [
+            "Audit",
+            "Critique",
+            "States",
+            "Heuristics",
+            "Accessibility",
+            "Writing",
+            "Meaning",
+            "Finish",
+            "AI signs",
+            "Trust"
+          ]
+        }
+      ]
+    },
+    "skills": {
+      "title": "Skills from other authors",
+      "text": "Two collections are installed with Croqui, in a fixed version: motion, by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and interface, by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. The examples below are ours and show what each one teaches.",
+      "names": [
+        "Before",
+        "After"
+      ],
+      "items": [
+        {
+          "id": "animate",
+          "name": "Motion that answers fast",
+          "skill": "animate",
+          "by": "Emil Kowalski",
+          "text": "A menu starts quickly and slows at the end. It takes a quarter of a second or less.",
+          "demo": {
+            "menu": "Menu"
+          }
+        },
+        {
+          "id": "opportunities",
+          "name": "Where motion helps",
+          "skill": "find-animation-opportunities",
+          "by": "Emil Kowalski",
+          "text": "It looks for the one moment that deserves motion, and refuses the others.",
+          "demo": {
+            "items": [
+              "Open the menu",
+              "Change tabs",
+              "Order sent"
+            ]
+          }
+        },
+        {
+          "id": "vocabulary",
+          "name": "The name of each movement",
+          "skill": "animation-vocabulary",
+          "by": "Emil Kowalski",
+          "text": "You describe the effect, and it finds the name, so everybody asks for the same thing.",
+          "moves": [
+            "Pop in",
+            "Slide in",
+            "Stagger",
+            "Shake"
+          ]
+        },
+        {
+          "id": "colors",
+          "name": "Colors in even steps",
+          "skill": "better-colors",
+          "by": "Jakub Krehel",
+          "text": "A palette goes from light to dark in regular steps, and keeps the same hue."
+        },
+        {
+          "id": "typography",
+          "name": "Text that reads well",
+          "skill": "better-typography",
+          "by": "Jakub Krehel",
+          "text": "Clear sizes, room between the lines, balanced titles, and numbers that line up.",
+          "demo": {
+            "title": "Your order arrives on Friday",
+            "text": "We will send a message when the driver is near your street."
+          }
+        },
+        {
+          "id": "layout",
+          "name": "Space that groups",
+          "skill": "better-layout",
+          "by": "Jakub Krehel",
+          "text": "A label stays close to its field, and far from the one before it.",
+          "demo": {
+            "fields": [
+              "Name",
+              "Email"
+            ]
+          }
+        },
+        {
+          "id": "ui",
+          "name": "Corners that fit",
+          "skill": "better-ui",
+          "by": "Jakub Krehel",
+          "text": "The inner corner is smaller than the outer one, so the border has the same width all around."
+        },
+        {
+          "id": "accessibility",
+          "name": "Focus and contrast you can see",
+          "skill": "better-accessibility",
+          "by": "Jakub Krehel",
+          "text": "People who use the keyboard see where they are, and everybody can read the buttons.",
+          "demo": {
+            "no": "Cancel",
+            "yes": "Save"
+          }
+        }
+      ],
+      "by": "by"
+    },
+    "styles": {
+      "title": "Three illustration styles, ready to use",
+      "text": "Ask for a drawing and choose a style, or describe your own. This site uses the sketch.",
+      "items": [
+        {
+          "image": "picture-book",
+          "name": "Picture book: soft and calm",
+          "alt": "A designer and a robot talk, in flat soft shapes with no outline"
+        },
+        {
+          "image": "sketch",
+          "name": "Sketch: lively and human",
+          "alt": "A designer and a robot talk, in loose ink lines over color"
+        },
+        {
+          "image": "cut-paper",
+          "name": "Cut paper: handmade and playful",
+          "alt": "A designer and a robot talk, made of layers of cut paper"
+        }
+      ]
+    },
+    "borrow": {
+      "title": "Other skills it can consult",
+      "text": "For a special style, Croqui can read one of these for a single task, without installing it. The pictures are samples by their authors.",
+      "items": [
+        {
+          "image": "anidoodle",
+          "name": "anidoodle",
+          "url": "https://github.com/alexgreensh/anidoodle",
+          "text": "32 styles, by Alex Greenshpun",
+          "alt": "Sample from anidoodle: a friendly robot in pencil and watercolor"
+        },
+        {
+          "image": "claude-drawing",
+          "name": "claude-drawing-skill",
+          "url": "https://github.com/cloveric/claude-drawing-skill",
+          "text": "83 styles, by cloveric",
+          "alt": "Sample from claude-drawing-skill: food stickers on paper"
+        },
+        {
+          "image": "figure-drawing",
+          "name": "figure-drawing",
+          "url": "https://github.com/2MeterScale/figure-drawing",
+          "text": "People with correct proportions, by 2MeterScale",
+          "alt": "Sample from figure-drawing: a face with a ponytail and a red scarf"
+        }
+      ]
+    }
+  },
+  "teaser": {
+    "title": "It follows you, not a style of its own",
+    "text": "The first two pictures are the same request, made for two different taste notebooks.",
+    "more": "See the complete examples",
+    "items": [
+      {
+        "image": "library-warm",
+        "name": "A library app, for someone who likes warm and handmade",
+        "alt": "Library app with a large book cover on a wooden shelf and a paper slip with the date"
+      },
+      {
+        "image": "library-precise",
+        "name": "The same app, for someone who likes precise and quiet",
+        "alt": "Library app as a black and white timetable with one red button"
+      },
+      {
+        "image": "dashboard-after",
+        "name": "A dashboard that says what to do today",
+        "alt": "Sales page with the title: Vento is coming back because it is too small"
+      }
+    ]
+  },
+  "examples": {
+    "title": "Examples",
+    "text": "Croqui made everything on this page with Claude Opus 5.5, from the requests you read here. The people and numbers are invented. Nobody changed the design by hand.",
+    "items": [
+      {
+        "id": "two-tastes",
+        "title": "One request, two tastes",
+        "request": "Make a prototype of the first screen of a library app, for a phone: my borrowed books, when each one is due, and how to renew. I have four books and one is late. Follow my taste.",
+        "shots": [
+          {
+            "image": "library-warm",
+            "name": "Notebook 1: warm and handmade, one thing at a time",
+            "alt": "Library app with a large book cover on a shelf, and the other books below"
+          },
+          {
+            "image": "library-precise",
+            "name": "Notebook 2: precise and quiet, everything at a glance",
+            "alt": "Library app as a table of dates, before and after renewing"
+          }
+        ],
+        "notesTitle": "What the notebook changed",
+        "notes": [
+          "In the first one, the late book fills the screen. In the second, the four books fit with no scrolling.",
+          "The first one draws the covers. The second one has no drawing, because the notebook asks for none.",
+          "Both show the new date before you renew, and both let you undo."
+        ],
+        "open": [
+          {
+            "file": "library-warm",
+            "name": "Open the warm one"
+          },
+          {
+            "file": "library-precise",
+            "name": "Open the precise one"
+          }
+        ]
+      },
+      {
+        "id": "redesign",
+        "title": "A form that people hated",
+        "request": "People in my company hate this screen. They use it to ask for days off, two or three times a year, on their phone. Tell me what is wrong with it, then redesign it.",
+        "shots": [
+          {
+            "image": "leave-before",
+            "name": "Before",
+            "alt": "Old form with codes, small fields and the message ERR_VAL_0032"
+          },
+          {
+            "image": "leave-after",
+            "name": "After",
+            "alt": "New form with a calendar and a button that says: Send request for 5 days"
+          }
+        ],
+        "notesTitle": "What it found, worst first",
+        "notes": [
+          "The error did not say which field to fix.",
+          "The form asked for three codes that the company already has.",
+          "People counted the days by hand. Now they tap two dates.",
+          "Five small buttons competed. Now one says what it does."
+        ],
+        "open": [
+          {
+            "file": "leave-after",
+            "name": "Open the new form"
+          },
+          {
+            "file": "leave-before",
+            "name": "Open the old one"
+          }
+        ]
+      },
+      {
+        "id": "dashboard",
+        "title": "A dashboard that looked made by AI",
+        "request": "Does this look made by AI? Say which signs you see. Then make the version that really helps the owner of the store.",
+        "shots": [
+          {
+            "image": "dashboard-before",
+            "name": "Before",
+            "alt": "Purple dashboard with four equal cards, rainbow bars, a ring and a comment"
+          },
+          {
+            "image": "dashboard-after",
+            "name": "After",
+            "alt": "Page that explains that a shoe comes back because it is too small, with two actions"
+          }
+        ],
+        "notesTitle": "What changed",
+        "notes": [
+          "The old one showed 41% more returns in green, as good news.",
+          "The new one starts with the problem, the cause and two things to do.",
+          "It removed two charts, because there was no data behind them."
+        ],
+        "open": [
+          {
+            "file": "dashboard-after",
+            "name": "Open the new one"
+          },
+          {
+            "file": "dashboard-before",
+            "name": "Open the old one"
+          }
+        ]
+      },
+      {
+        "id": "research",
+        "title": "From notes to a presentation",
+        "request": "Turn these five interviews into an illustrated page that I can present to the team of the tool library tomorrow: what hurts people, and what we should try first.",
+        "shots": [
+          {
+            "image": "research-1",
+            "name": "The opening",
+            "alt": "Person in front of a tool wall where the drill is missing"
+          },
+          {
+            "image": "research-2",
+            "name": "What to try first",
+            "alt": "Phone with a list of tools, each one in or out"
+          }
+        ],
+        "notesTitle": "What it did with the notes",
+        "notes": [
+          "It chose one problem to open with: people go home without the tool.",
+          "It suggested a small test, and said how to know if it works.",
+          "It said what nobody knows yet, instead of filling the gap."
+        ],
+        "open": [
+          {
+            "file": "research",
+            "name": "Open the page"
+          }
+        ]
+      },
+      {
+        "id": "bakery",
+        "title": "Orders with flour on your hands",
+        "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm, cute and calm, never like office software. You choose the rest, do not ask me anything.",
+        "shots": [
+          {
+            "image": "bakery",
+            "name": "The shelf, an open bag and a day with no orders",
+            "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders"
+          }
+        ],
+        "notesTitle": "What came from the request",
+        "notes": [
+          "Large targets, because the person has flour on their hands.",
+          "The breads sleep in the bags and wake up when you open one.",
+          "It also shows a late order, an unpaid one, no connection and an error."
+        ],
+        "open": [
+          {
+            "file": "bakery",
+            "name": "Open the prototype"
+          }
+        ]
+      }
+    ]
   }
 }

@@ -21,6 +21,11 @@ Look for: a loose value almost equal to a token, two names for one decision, a n
 components that are almost the same, and a missing variant, state or theme. Before you suggest deleting something, look for where it is
 used. If you could not see everything, say that you do not know.
 
+## Choose a typeface
+
+Test it with the real letters of every language of the product, in every weight and in the smallest size: accents, special letters, numbers side
+by side, and the longest name. A missing letter appears in another typeface, and people notice.
+
 ## Compare with the published product
 
 Show the design and the real screen side by side, at the same size, with numbered differences. When they disagree, ask which one is

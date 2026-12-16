@@ -1,6 +1,6 @@
 ---
 name: design
-description: "Does any UX/UI design work asked in plain words, in any language: understand a user problem, interview, personas, options, screens and prototypes, critique, interface audit, accessibility, interface copy (headline, button, error), motion, dashboards, illustrations, diagrams and flows, visual pages to present, Figma, tokens and design systems, user research, a product name, publishing a page, a last check before something goes to a client or a team, or finding a design plugin. Use it even when the screen is only described, and for 'where did we stop?'. Not for programming with no interface."
+description: "Use before you answer any design request, question or single drawing, in any language: screens and prototypes, illustrations, characters and drawing styles, logos and icons, options, critique, interface audit, accessibility, interface copy (headline, button, error), dashboards, diagrams and flows, pages to present, motion, Figma, tokens and design systems, user problems, interviews, personas and research, a product name, publishing a page, a last check before something goes to a client or a team, or finding a design plugin. Use it even when the screen is only described, and for 'where did we stop?'. Not for programming with no interface."
 ---
 
 # Design
@@ -79,11 +79,14 @@ with the one here, and wins where they differ. It replaces the one here only whe
 | The right feeling, style, symbol, icon or color | [meaning](references/meaning.md) |
 | Something prettier or more polished | [finish](references/finish.md) |
 | To know if it looks made by AI | [generic](references/generic.md) |
+| Documentation, a report, a long text to consult | [document](references/document.md) |
 | A page to explain or present something | [visual-page](references/visual-page.md) |
 | To put a page on the web | [publish](references/publish.md) |
 | A last check before other people see it | [second-look](references/second-look.md) |
 | A screen with numbers or charts | [dashboard](references/dashboard.md) |
 | A drawing, a character, a scene | [illustration](references/illustration.md) |
+| A character in motion, sprites, an icon set in one file | [sprites](references/sprites.md) |
+| To compare illustration styles, or one character in many styles | [style-board](references/style-board.md) |
 | Privacy, payment, consent, or trust before a launch | [trust](references/trust.md) |
 | A flow, a journey, a map, a diagram | [diagram](references/diagram.md) |
 | Figma, tokens, components, handoff | [design-system](references/design-system.md) |

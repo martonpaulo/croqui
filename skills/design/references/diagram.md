@@ -24,8 +24,16 @@ A diagram exists when seeing is faster than reading. When one sentence is enough
 - Shape says what a thing is. Color highlights one path, and is never the only signal.
 - The start and the end are easy to find.
 
-Draw it as SVG by the [build rules](build.md), with a title and a description for screen readers. Text stays readable at the final
-size. For a group that will edit it, offer a Mermaid version for FigJam or Miro.
+Draw it as SVG by the [build rules](build.md), with a title and a description for screen readers.
+
+Check these four, because they fail often:
+
+- **Text size on a phone:** font size × width on the screen ÷ width of the drawing. Below 12 px, make a vertical version for the phone.
+- **Line ends:** each line touches both shapes. None stops in the empty space.
+- **Themes:** the drawing follows the theme of the page, and a light image does not glare on a dark one.
+- **Words:** the same path is written beside the drawing, for who cannot see it.
+
+For a group that will edit it, offer a Mermaid version for FigJam or Miro.
 
 ## 3. When it is about numbers
 

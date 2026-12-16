@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Biblioteca de ferramentas: o que atrapalha e o que testar primeiro</title>
+<style>
+:root {
+  --page: #e9efec; --sheet: #ffffff; --ink: #1b2c3a; --soft: #4a5b66; --line: #c5d1cc;
+  --board: #2b6f64; --on-board: #f8f5ea; --board-line: #ffffff59; --mark: #f3b52f;
+  --face: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --big: clamp(2.5rem, 1.6rem + 3.2vw, 4.5rem); --mid: clamp(1.75rem, 1.3rem + 1.6vw, 2.75rem);
+  --lead: clamp(1.2rem, 1.1rem + .5vw, 1.5rem); --text: clamp(1.0625rem, 1rem + .25vw, 1.25rem);
+  --s1: .5rem; --s2: 1rem; --s3: 2rem; --s4: 4rem; --s5: clamp(4rem, 8vw, 7.5rem);
+  --round: 14px; --phone-in: 27px; --phone-out: 38px; --wide: 78rem; --wider: 90rem;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--page); color: var(--ink); font: 500 var(--text)/1.5 var(--face); }
+svg { display: block; width: 100%; height: auto; font-family: var(--face); }
+h1, h2, h3 { line-height: 1.12; text-wrap: balance; letter-spacing: -.015em; font-weight: 700; }
+h1 { font-size: var(--big); line-height: 1.04; }
+h2 { font-size: var(--mid); }
+h3 { font-size: var(--lead); line-height: 1.25; }
+p { text-wrap: pretty; max-width: 36em; }
+section, footer { padding: var(--s5) clamp(1.25rem, 5vw, 5rem); }
+.in { max-width: var(--wide); margin: 0 auto; width: 100%; }
+.lead { font-size: var(--lead); line-height: 1.4; }
+.soft, .count, .who { color: var(--soft); }
+.count, .who { font-weight: 600; }
+.stack > * + * { margin-top: var(--s2); }
+.split { display: grid; grid-template-columns: 5fr 6fr; gap: var(--s4); align-items: center; }
+.split.top { align-items: start; }
+.thirds { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s3); align-items: start; }
+.sheet { background: var(--sheet); }
+
+.hero { min-height: 100svh; display: grid; align-items: center; padding-block: var(--s3); }
+.hero .split { max-width: var(--wider); grid-template-columns: 5fr 8fr; gap: var(--s3); }
+.hero .stack > * + * { margin-top: var(--s3); }
+
+.pains { display: grid; gap: var(--s5); margin-top: var(--s3); }
+.pains .thirds, .pair .stack { margin-top: var(--s3); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s4); }
+blockquote { font-size: var(--lead); line-height: 1.35; font-weight: 600; }
+
+.try { background: var(--board); color: var(--on-board); }
+.phone { background: var(--ink); border-radius: var(--phone-out); padding: 11px; max-width: 24rem; margin: 0 auto; }
+.screen { background: var(--page); color: var(--ink); border-radius: var(--phone-in); padding: 1.5rem 1rem 1rem; }
+.screen h3 { padding: 0 .25rem; }
+.tools { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: var(--s2); }
+.tools li { background: var(--sheet); border-radius: var(--round); overflow: hidden; line-height: 1.3; }
+.tools .peg { background: var(--board); padding: .75rem; }
+.tools .say { padding: .6rem .75rem .75rem; }
+.tools b { display: block; }
+.tools .out { background: var(--mark); }
+figcaption { text-align: center; margin-top: var(--s2); }
+.test { margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--board-line); }
+.test h3 { margin-bottom: var(--s1); }
+
+ol { list-style: none; padding: 0; margin-top: var(--s3); }
+ol li { padding: 1.5rem 0; border-top: 1px solid var(--line); }
+ol li p { margin-top: var(--s1); }
+.unknown ul { padding-left: 1.2em; }
+.unknown li + li { margin-top: var(--s1); }
+footer { padding-block: var(--s3); color: var(--soft); border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .split, .hero .split, .pair, .thirds { grid-template-columns: 1fr; }
+  .split { gap: var(--s3); }
+  .hero { min-height: 0; }
+}
+@media print { .hero { min-height: 0; } article, figure { break-inside: avoid; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<main>
+<section class="hero"><div class="in split">
+  <div class="stack">
+    <h1>Tem gente que volta para casa sem a ferramenta</h1>
+    <p class="lead">Aconteceu com duas das cinco pessoas entrevistadas. O que testar primeiro: mostrar quais ferramentas estão disponíveis, antes de alguém sair de casa.</p>
+    <p class="soft">Exemplo fictício: estas entrevistas são inventadas.</p>
+  </div>
+  <div data-scene="wall"></div>
+</div></section>
+
+<section class="sheet"><div class="in">
+  <h2>O que atrapalha</h2>
+  <div class="pains">
+    <article>
+      <div data-scene="line"></div>
+      <div class="thirds">
+        <div class="stack"><h3>A pessoa perde a viagem</h3><p class="count">2 de 5 pessoas. É o que mais pesa, porque elas saíram sem nada.</p></div>
+        <div class="stack"><blockquote>“Fui de carro até lá e a furadeira já estava emprestada. Segunda vez.”</blockquote><p><span class="who">P1, 34 anos.</span> Agora liga primeiro, mas ninguém atende antes das 10h.</p></div>
+        <p><span class="who">P5, 39 anos.</span> Foi num sábado, ficou 40 minutos na fila e desistiu. Pediu a ferramenta na vizinhança.</p>
+      </div>
+    </article>
+    <div class="pair">
+      <article><div data-scene="fridge"></div>
+        <div class="stack"><h3>O dia de devolver não fica claro</h3><p class="count">1 de 5 pessoas</p>
+        <p><span class="who">P2, 61 anos.</span> Nunca sabe o dia certo, e anotou na geladeira. Devolve antes do prazo, por medo da multa.</p></div></article>
+      <article><div data-scene="parking"></div>
+        <div class="stack"><h3>A ferramenta vem sem orientação</h3><p class="count">1 de 5 pessoas</p>
+        <p><span class="who">P3, 28 anos.</span> Pegou uma lixadeira e não sabia qual lixa comprar. Viu um vídeo no estacionamento da loja.</p></div></article>
+    </div>
+  </div>
+</div></section>
+
+<section class="try">
+  <div class="in split">
+    <div class="stack">
+      <h2>Testar primeiro: mostrar o que tem, antes de a pessoa sair de casa</h2>
+      <p class="lead">Colocar as ferramentas mais procuradas na página inicial do site. Cada uma aparece como “disponível” ou com o dia em que volta.</p>
+      <p>P1 já tenta confirmar por telefone. Com a lista, a resposta está lá antes das 10h, e dá para esperar a furadeira voltar antes de pegar o carro.</p>
+      <p>Começar pequeno: umas dez ferramentas, com a lista atualizada à mão na abertura e no fechamento, por duas semanas.</p>
+    </div>
+    <figure>
+      <div class="phone"><div class="screen"><h3>Na biblioteca hoje</h3>
+        <ul class="tools">
+          <li><div class="peg" data-tool="drill" data-out></div><div class="say out"><b>Furadeira</b>volta quinta</div></li>
+          <li><div class="peg" data-tool="ladder"></div><div class="say"><b>Escada</b>disponível</div></li>
+          <li><div class="peg" data-tool="sander"></div><div class="say"><b>Lixadeira</b>disponível</div></li>
+          <li><div class="peg" data-tool="saw"></div><div class="say"><b>Serrote</b>disponível</div></li>
+        </ul>
+      </div></div>
+      <figcaption>Um esboço da lista, com ferramentas e dias de exemplo</figcaption>
+    </figure>
+  </div>
+  <div class="in thirds test">
+    <div><h3>Como vamos saber se funcionou</h3><p>No balcão, contar quantas pessoas pedem uma ferramenta que está emprestada. Contar por duas semanas antes da lista e nas duas semanas com ela.</p></div>
+    <div><h3>O que pode dar errado</h3><p>Duas das cinco pessoas usaram o site, e nenhuma voltou a usar. Talvez ninguém olhe lá. Por isso, vale colar a lista na porta e passar o endereço do site para quem ligar.</p></div>
+    <div><h3>O que isso não resolve</h3><p>A fila de sábado. Para ela, passar um sábado anotando o que cada pessoa está esperando.</p></div>
+  </div>
+</section>
+
+<section><div class="in split">
+  <div data-scene="lend"></div>
+  <div><h2>O que pode vir depois</h2>
+    <ol>
+      <li><h3>Escrever o dia de devolver numa etiqueta</h3><p>Amarrar na ferramenta ainda no balcão, para a data ir junto para casa. Ajuda no caso de P2.</p></li>
+      <li><h3>Mandar um guia de lixas com a lixadeira</h3><p>Um cartão que diz qual lixa serve para cada trabalho. Ajuda no caso de P3.</p></li>
+      <li><h3>Deixar a vizinhança emprestar as próprias ferramentas</h3><p>“Eu também emprestaria as minhas ferramentas, se alguém cuidasse disso.” <span class="who">P4, 45 anos,</span> tem uma escada que usa duas vezes por ano. Melhor deixar por último: é a ideia de uma pessoa só, e alguém teria que cuidar das ferramentas.</p></li>
+    </ol></div>
+</div></section>
+
+<section class="sheet"><div class="in split top unknown">
+  <div class="stack"><h2>O que ainda não sabemos</h2><p class="soft">Cinco entrevistas mostram o que pode dar errado. Não mostram com que frequência.</p></div>
+  <div class="stack">
+    <ul>
+      <li>Por que ninguém usou o site uma segunda vez.</li>
+      <li>O que faz a fila de sábado demorar.</li>
+      <li>O que impede quem nunca pegou nada emprestado. As cinco pessoas já usam a biblioteca.</li>
+    </ul>
+    <p><strong>O que vale preservar:</strong> três das cinco pessoas disseram que o lugar é acolhedor.</p>
+  </div>
+</div></section>
+</main>
+<footer><div class="in"><p>P1 a P5 são as cinco pessoas entrevistadas. As entrevistas são inventadas, e as falas foram traduzidas do inglês.</p></div></footer>
+<script type="module">
+const L = {
+  counter: 'Retirada', counterSize: 37, note: 'Devolver',
+  wall: 'Uma pessoa com a chave do carro na mão olha para um painel de ferramentas. No lugar da furadeira só existe o contorno pintado.',
+  line: 'Três pessoas esperam na fila do balcão de ferramentas, ao lado de um relógio. Uma quarta dá meia-volta e vai embora.',
+  fridge: 'Uma pessoa mais velha segura um martelo e olha para um papel na geladeira, com um ponto de interrogação no dia de devolver.',
+  parking: 'Uma pessoa ao lado de um carro, no estacionamento, vê um vídeo no celular. A lixadeira está em cima do capô.',
+  lend: 'Uma pessoa estende a mão aberta ao lado de uma escada e oferece a ferramenta emprestada.',
+};
+// Cut-paper drawing kit and the scenes of page.html. Every shape is an outline cut into short snips.
+let seed = 7;
+const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+const j = (a) => (rnd() - 0.5) * 2 * a;
+const f = (n) => +n.toFixed(1);
+
+const C = {
+  ink: '#1b2c3a', paper: '#f8f5ea', board: '#2b6f64', boardDark: '#1e5249', yellow: '#f3b52f',
+  red: '#dd5638', blue: '#3f7fb5', kraft: '#cfa06c', steel: '#b9c6c9',
+};
+const SKIN = { a: '#c98a5e', b: '#8a5638', c: '#eebf98', d: '#b1734a', e: '#f0c9a6' };
+
+let T = [1, 1, 0, 0]; // scaleX, scaleY, dx, dy
+let flat = null; // a color: draw everything as a painted outline, with no paper depth
+const at = (x, y, s, dir, fn) => {
+  const o = T;
+  T = [o[0] * s * dir, o[1] * s, o[2] + o[0] * x, o[3] + o[1] * y];
+  const r = fn();
+  T = o;
+  return r;
+};
+const rotate = (pts, deg, cx = 0, cy = 0) => {
+  const a = (deg * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a);
+  return pts.map(([x, y, k]) => [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c, k]);
+};
+
+// pts: [x, y, 1] is a sharp corner, [x, y] is a smooth point
+function cut(raw, L = 13) {
+  const p = raw.map(([x, y, k]) => [x * T[0] + T[2], y * T[1] + T[3], k]);
+  const n = p.length, runs = [];
+  let start = p.findIndex((q) => q[2]);
+  if (start < 0) start = 0;
+  let run = [[p[start][0], p[start][1]]];
+  for (let i = 0; i < n; i++) {
+    const a = p[(start + i) % n], b = p[(start + i + 1) % n];
+    const z = p[(start + i - 1 + n) % n], c = p[(start + i + 2) % n];
+    const chord = [b[0] - a[0], b[1] - a[1]];
+    const ta = a[2] ? chord : [(b[0] - z[0]) / 2, (b[1] - z[1]) / 2];
+    const tb = b[2] ? chord : [(c[0] - a[0]) / 2, (c[1] - a[1]) / 2];
+    for (let k = 1; k <= 10; k++) {
+      const t = k / 10, t2 = t * t, t3 = t2 * t;
+      run.push([0, 1].map((d) => (2 * t3 - 3 * t2 + 1) * a[d] + (t3 - 2 * t2 + t) * ta[d] + (-2 * t3 + 3 * t2) * b[d] + (t3 - t2) * tb[d]));
+    }
+    if (b[2]) { runs.push(run); run = [[b[0], b[1]]]; }
+  }
+  if (run.length > 1) runs.push(run);
+  let d = `M${f(runs[0][0][0])} ${f(runs[0][0][1])}`;
+  for (const r of runs) {
+    const acc = [0];
+    for (let i = 1; i < r.length; i++) acc.push(acc[i - 1] + Math.hypot(r[i][0] - r[i - 1][0], r[i][1] - r[i - 1][1]));
+    const len = acc.at(-1), m = Math.max(1, Math.round(len / L));
+    const pos = (s) => {
+      let i = acc.findIndex((v) => v >= s);
+      if (i < 1) i = i < 0 ? r.length - 1 : 1;
+      const u = (s - acc[i - 1]) / (acc[i] - acc[i - 1] || 1);
+      return [r[i - 1][0] + (r[i][0] - r[i - 1][0]) * u, r[i - 1][1] + (r[i][1] - r[i - 1][1]) * u];
+    };
+    const ss = [...Array(m + 1)].map((_, i) => (i === 0 ? 0 : i === m ? len : ((i + j(0.22)) * len) / m));
+    let prev = pos(0);
+    for (let i = 1; i <= m; i++) {
+      const e = pos(ss[i]);
+      if (i < m) { e[0] += j(0.35); e[1] += j(0.35); }
+      const mid = pos((ss[i - 1] + ss[i]) / 2);
+      const cx = (prev[0] + e[0]) / 2, cy = (prev[1] + e[1]) / 2;
+      d += `Q${f(cx + 1.25 * (mid[0] - cx))} ${f(cy + 1.25 * (mid[1] - cy))} ${f(e[0])} ${f(e[1])}`;
+      prev = e;
+    }
+  }
+  return d + 'z';
+}
+let uid = 0;
+// h: how high the paper sits, which sets the length of its shadow. 0 is printed on the paper below.
+function P(pts, fill, h = 1, L) {
+  const d = cut(pts, L);
+  if (flat) return `<path d="${d}" fill="${flat}"/>`;
+  if (!h) return `<path d="${d}" fill="${fill}"/>`;
+  const id = `c${++uid}`;
+  return `<path id="${id}" d="${d}" fill="#0f2030" opacity=".24" transform="translate(${f(2.1 * h)} ${f(3.3 * h)})"/>` +
+    (h >= 1 ? `<path d="${d}" fill="#fff" opacity=".45" transform="translate(-.8 -.9)"/>` : '') + `<path d="${d}" fill="${fill}"/>`;
+}
+const ell = (cx, cy, rx, ry = rx, rot = 0) =>
+  rotate([0, 45, 90, 135, 180, 225, 270, 315].map((a) => [cx + rx * Math.cos((a * Math.PI) / 180), cy + ry * Math.sin((a * Math.PI) / 180)]), rot, cx, cy);
+const box = (x, y, w, h) => [[x, y, 1], [x + w, y, 1], [x + w, y + h, 1], [x, y + h, 1]];
+const rr = (x, y, w, h, r) => [
+  [x + r, y, 1], [x + w - r, y, 1], [x + w - r * 0.29, y + r * 0.29], [x + w, y + r, 1], [x + w, y + h - r, 1], [x + w - r * 0.29, y + h - r * 0.29],
+  [x + w - r, y + h, 1], [x + r, y + h, 1], [x + r * 0.29, y + h - r * 0.29], [x, y + h - r, 1], [x, y + r, 1], [x + r * 0.29, y + r * 0.29]];
+// tapered limb through [x, y, width]; blunt ends are sharp
+function limb(p, blunt = true) {
+  const l = [], r = [];
+  p.forEach(([x, y, w], i) => {
+    const a = p[Math.max(0, i - 1)], b = p[Math.min(p.length - 1, i + 1)];
+    const len = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+    const nx = (-(b[1] - a[1]) / len) * w / 2, ny = ((b[0] - a[0]) / len) * w / 2;
+    const end = blunt && (i === 0 || i === p.length - 1) ? 1 : 0;
+    l.push([x + nx, y + ny, end]); r.unshift([x - nx, y - ny, end]);
+  });
+  return [...l, ...r];
+}
+const svg = (w, h, title, body) => `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${title}">${body}</svg>`;
+const word = (x, y, s, size, fill = C.ink, anchor = 'middle') =>
+  `<text x="${x}" y="${y}" font-size="${size}" font-weight="700" fill="${fill}" text-anchor="${anchor}">${s}</text>`;
+
+// ---------- tools, drawn around 0,0 ----------
+const tool = {
+  drill: () => P(limb([[60, -22, 7], [96, -22, 5]]), C.steel, 0.6, 20) + P([[38, -33, 1], [64, -28, 1], [64, -16, 1], [38, -11, 1]], C.ink, 0.7) +
+    P([[-26, -6, 1], [2, -6, 1], [-6, 44, 1], [-36, 44, 1]], C.ink, 0.8) +
+    P([[-50, -34], [-38, -42], [0, -42], [42, -38, 1], [42, -6, 1], [0, -3], [-40, -3], [-51, -12]], C.yellow) +
+    P([[2, -2, 1], [12, -2, 1], [7, 14], [0, 13, 1]], C.red, 0.5, 6) + P(rr(-48, 40, 56, 20, 5), C.yellow) +
+    (flat ? '' : P(box(-34, -29, 28, 5), C.ink, 0, 9) + P(box(-34, -19, 28, 5), C.ink, 0, 9)),
+  hammer: () => P(limb([[0, -40, 13], [1, 10, 14], [0, 64, 18]]), C.kraft) +
+    P([[4, -56, 1], [-18, -55], [-36, -43], [-43, -20, 1], [-34, -19, 1], [-26, -32], [-12, -38], [4, -37, 1]], C.steel) +
+    P([[0, -57, 1], [18, -53, 1], [18, -60, 1], [34, -60, 1], [34, -32, 1], [18, -32, 1], [18, -39, 1], [0, -36, 1]], C.steel, 0.5),
+  saw: () => {
+    const teeth = [];
+    for (let x = 84; x > -28; x -= 11) teeth.push([x, 22, 1], [x - 5, 15, 1]);
+    return P([[-34, -22, 1], [88, 4, 1], ...teeth, [-34, 22, 1]], C.steel, 1, 30) +
+      P([[-34, -30, 1], [-26, 26, 1], [-44, 34], [-72, 30], [-82, 6], [-74, -20], [-56, -30]], C.red) +
+      (flat ? '' : P(ell(-56, 3, 11, 16, 8), C.board, 0, 7));
+  },
+  wrench: () => P([[-9, -34], [-24, -44], [-25, -66], [-12, -76, 1], [-11, -58, 1], [0, -51, 1], [11, -58, 1], [12, -76, 1], [25, -66], [24, -44], [9, -34], [8, 30], [16, 46], [8, 62], [-8, 62], [-16, 46], [-8, 30]], C.blue) +
+    (flat ? '' : P(ell(0, 47, 6), C.board, 0, 5)),
+  sander: () => P(box(-50, 26, 104, 10), C.kraft, 0.8, 24) + P([[-46, 8, 1], [50, 8, 1], [54, 27, 1], [-50, 27, 1]], C.ink, 0.8) +
+    P([[-40, 9, 1], [-42, -14], [-30, -36], [0, -42], [34, -36], [50, -24], [50, -10], [34, -8], [38, 9, 1]], C.red) +
+    (flat ? '' : P([[-22, -14], [-12, -24], [10, -25], [24, -19], [20, -10], [0, -8], [-16, -6]], C.ink, 0, 9)),
+  ladder: () => [-1, 0, 1, 2].map((i) => P(limb([[-19 - i * 3, -32 + i * 28, 7], [19 + i * 3, -32 + i * 28, 7]]), C.paper, 0.5, 20)).join('') +
+    P(limb([[-16, -66, 9], [-31, 66, 10]]), C.yellow, 0.9, 22) + P(limb([[16, -66, 9], [31, 66, 10]]), C.yellow, 0.9, 22) + P(box(-25, -74, 50, 13), C.red, 0.9),
+};
+const painted = (name, color) => { flat = color; const r = tool[name](); flat = null; return r; };
+const holes = (x0, y0, x1, y1, step, color) => {
+  let d = '';
+  for (let y = y0; y <= y1; y += step) for (let x = x0; x <= x1; x += step) d += `M${x - 2.6} ${y}l1.5-2.3 2.6 .1 1.4 2.3-1.6 2.2-2.5-.1z`;
+  return `<path d="${d}" fill="${color}"/>`;
+};
+
+// ---------- people: ground at y 0, facing +x, about 330 tall ----------
+function hand(x, y, deg, skin, fist) {
+  const open = [[-5, -6, 1], [8, -8], [12, -17], [17, -18], [19, -8], [31, -7], [34, -3], [29, 0, 1], [34, 4], [28, 8], [14, 9], [-5, 6, 1]];
+  const closed = [[-5, -6, 1], [6, -9], [17, -9], [22, -2], [19, 7], [8, 9], [-5, 6, 1]];
+  return P(rotate((fist ? closed : open).map(([a, b, k]) => [a + x, b + y, k]), deg, x, y), skin, 0.6, 6);
+}
+const arm = (p, cloth, skin, o = {}) => {
+  const [s, e, w] = p, deg = (Math.atan2(w[1] - e[1], w[0] - e[0]) * 180) / Math.PI;
+  const k = o.long ? 0.82 : 0.3;
+  const c = [e[0] + (w[0] - e[0]) * k, e[1] + (w[1] - e[1]) * k];
+  return P(limb([[...e, 15], [...w, 12]]), skin, 0.6) + hand(...w, o.turn ?? deg, skin, o.fist) +
+    P([...limb([[...s, 26], [(s[0] + e[0]) / 2, (s[1] + e[1]) / 2, 25], [...e, 22], [...c, 20]])], cloth);
+};
+const HAIR = {
+  short: [(h) => P([[-30, -268], [-36, -296], [-24, -322], [4, -328], [10, -300], [-10, -262]], h),
+    (h) => P([[-30, -276, 1], [-35, -300], [-20, -326], [8, -332], [31, -320], [36, -304, 1], [14, -308], [-8, -302], [-15, -290], [-18, -276, 1]], h, 0.7)],
+  bun: [(h) => P(ell(-30, -326, 17, 16), h) + P([[-32, -262], [-38, -296], [-22, -322], [6, -326], [6, -290], [-14, -256]], h),
+    (h) => P([[-28, -274, 1], [-35, -298], [-18, -325], [10, -328], [32, -314], [37, -294, 1], [20, -303], [4, -309], [-10, -296], [-17, -276, 1]], h, 0.7)],
+  curly: [(h) => P([[-22, -250], [-40, -258], [-46, -278], [-43, -300], [-34, -320], [-16, -332], [6, -334], [26, -326], [10, -290], [-8, -258]], h),
+    (h) => P([[-24, -262, 1], [-36, -276], [-37, -298], [-28, -316], [-10, -327], [8, -330], [26, -324], [36, -311], [33, -301], [22, -305], [12, -301], [2, -305], [-8, -297], [-12, -284], [-18, -276]], h, 0.7, 7)],
+  long: [(h) => P([[-24, -226, 1], [-44, -232, 1], [-42, -280], [-32, -318], [0, -330], [20, -316], [8, -270], [-4, -232, 1]], h),
+    (h) => P([[-30, -256, 1], [-36, -296], [-20, -325], [8, -330], [30, -317], [36, -296, 1], [16, -312], [-6, -300], [-15, -280], [-18, -258, 1]], h, 0.7)],
+  cap: [(h) => P([[-30, -262], [-36, -290], [-20, -316], [6, -316], [0, -290], [-12, -260]], h),
+    (h, t) => P([[-28, -276, 1], [-34, -298, 1], [-20, -298, 1], [-17, -276, 1]], h, 0.4, 6) + P([[-37, -296, 1], [-34, -318], [-12, -332], [14, -330], [32, -314], [34, -300, 1]], t, 0.9) + P([[16, -307, 1], [42, -306], [56, -299], [52, -295, 1], [14, -298, 1]], t, 0.7, 8)],
+};
+function person(o) {
+  const { skin, hair = C.ink, style = 'short', top, legs = C.ink, shoes = C.red, mood = 'flat', look = [2, 0], accent = C.yellow } = o;
+  const foot = (x) => P([[x - 12, -20, 1], [x + 9, -20, 1], [x + 14, -13], [x + 30, -8], [x + 33, 0, 1], [x - 13, 0, 1]], shoes, 0.8, 9);
+  const brow = { flat: [0, 0], sad: [-3, 3], smile: [1, 1] }[mood];
+  const mouth = {
+    flat: limb([[11, -262, 3], [23, -263, 3]]),
+    sad: limb([[10, -259, 3], [17, -263, 3.4], [24, -260, 3]]),
+    smile: [[8, -267, 1], [17, -264], [27, -268, 1], [23, -258], [15, -257]],
+  }[mood];
+  const [hb, hf] = HAIR[style];
+  const sway = (y) => -4 * (-y / 330) + 2;
+  return foot(-26) + foot(12) +
+    P(limb([[-13, -142, 38], [-19, -76, 29], [-25, -14, 25]]), legs) + P(limb([[12, -142, 40], [17, -76, 30], [13, -14, 26]]), legs) +
+    (o.far ? arm(o.far, top, skin, o.farO) : '') + (o.mid || '') +
+    P(limb([[-3, -262, 21], [-1, -226, 25]]), skin, 0.6) +
+    P([[-16, -240, 1], [-1, -229], [14, -240, 1], [32, -230], [38, -212], [34, -170], [38, -124, 1], [-38, -124, 1], [-34, -172], [-39, -212], [-33, -232]], top) +
+    (o.extra || '') + hb(hair) + P(ell(-19, -283, 8, 10), skin, 0.4, 6) +
+    P([[-22, -300], [-8, -318], [16, -320], [31, -304], [33, -284], [30, -264], [17, -249], [2, -250], [-14, -262], [-23, -280]], skin, 0.7) +
+    P(ell(1, -267, 6.5, 4.6), C.red, 0, 5).replace('<path', '<path opacity=".42"') +
+    P(ell(8 + look[0], -284 + look[1], 3.4, 4.9), C.ink, 0, 4) + P(ell(24 + look[0], -284 + look[1], 3.2, 4.7), C.ink, 0, 4) +
+    P(ell(7 + look[0], -286 + look[1], 1.1), C.paper, 0, 3) + P(ell(23 + look[0], -286 + look[1], 1.1), C.paper, 0, 3) +
+    P(limb([[2, -296 - brow[0], 2.6], [11, -298 + brow[0], 2.6]]), hair, 0, 5) + P(limb([[21, -298 + brow[0], 2.6], [30, -296 - brow[0], 2.6]]), hair, 0, 5) +
+    P([[18, -282, 1], [24, -273], [17, -271, 1]], '#0f203055', 0, 5) + P(mouth, C.ink, 0, 6) + hf(hair, accent) +
+    (o.held || '') + (o.near ? arm(o.near, top, skin, o.nearO) : '') + (o.over || '');
+}
+const ground = (x0, x1, y, fill) => P([[x0, y - 10, 1], [(x0 + x1) / 2, y - 14], [x1, y - 9, 1], [x1 - 9, y + 17, 1], [(x0 + x1) / 2, y + 19], [x0 + 12, y + 16, 1]], fill, 1.2, 46);
+const shirtStripes = (fill) => [-206, -188, -170, -152, -136].map((y) => P(limb([[-35, y, 6], [0, y + 2, 6], [35, y, 6]]), fill, 0, 14)).join('');
+
+// ---------- scenes ----------
+const SHADOW = '#174339';
+const scenes = {
+  wall: () => svg(760, 620, L.wall,
+    ground(20, 742, 592, C.kraft) + P(box(60, 24, 650, 440), C.board, 1.6, 60) + holes(88, 52, 690, 446, 38, C.boardDark) +
+    at(172, 128, 1.1, 1, tool.saw) + at(350, 134, 1.1, 1, tool.hammer) + at(142, 344, 1.15, 1, tool.wrench) + at(480, 120, 1, 1, tool.sander) + at(640, 130, 1, 1, tool.ladder) +
+    at(306, 312, 1.75, 1, () => painted('drill', SHADOW)) + at(306, 312, 1, 1, () => P(limb([[-28, -76, 6], [-28, -92, 7]]), C.steel, 0.8, 8) + P(limb([[38, -70, 6], [38, -86, 7]]), C.steel, 0.8, 8)) +
+    at(570, 590, 1.12, -1, () => person({
+      skin: SKIN.a, style: 'bun', hair: C.ink, top: C.paper, legs: C.blue, shoes: C.red, mood: 'sad', look: [3, 1],
+      far: [[26, -216], [58, -178], [92, -212]], farO: { turn: -40 }, extra: shirtStripes(C.red),
+      near: [[-28, -214], [-60, -172], [-34, -132]], nearO: { fist: 1 },
+      over: P(limb([[-24, -126, 3], [-22, -112, 3]]), C.steel, 0.4, 5) + P(ell(-22, -106, 8, 8), C.yellow, 0.6, 5) + P(limb([[-22, -100, 6], [-18, -80, 6]]), C.steel, 0.5, 7),
+    }))),
+  line: () => {
+    const back = (x, o) => at(x, 380, 0.9, 1, () => person({ near: [[-26, -214], [-38, -170], [-22, -134]], nearO: { fist: 1 }, ...o }));
+    return svg(1080, 420, L.line,
+      ground(20, 1060, 388, C.kraft) +
+      P(ell(362, 62, 46), C.ink, 1.2, 11) + P(ell(362, 62, 37), C.paper, 0.5, 11) +
+      P([[362, 62, 1], [362, 30, 1], [385, 39], [394, 62], [385, 85], [362, 94], [334, 78, 1]], C.yellow, 0, 9) + P(limb([[362, 65, 5], [362, 34, 4]]), C.ink, 0, 9) + P(limb([[365, 60, 5], [338, 76, 4]]), C.ink, 0, 9) +
+      at(936, 366, 0.88, -1, () => person({ skin: SKIN.c, style: 'short', hair: C.red, top: C.board, mood: 'smile', legs: C.ink })) +
+      P(box(846, 232, 196, 150), C.board, 1.4, 40) + P(box(834, 218, 220, 20), C.yellow, 1.2, 40) + word(944, 324, L.counter, L.counterSize, C.paper) +
+      back(764, { skin: SKIN.b, style: 'cap', accent: C.red, top: C.yellow, legs: C.blue, shoes: C.ink, far: [[26, -214], [52, -176], [84, -186]] }) +
+      back(622, { skin: SKIN.e, style: 'curly', hair: C.steel, top: C.blue, legs: C.ink, shoes: C.yellow }) +
+      back(484, { skin: SKIN.d, style: 'long', top: C.red, legs: C.ink, shoes: C.blue, mood: 'sad' }) +
+      at(236, 380, 0.96, -1, () => person({
+        skin: SKIN.b, style: 'short', top: C.paper, legs: C.board, shoes: C.red, mood: 'sad', look: [1, 2], extra: shirtStripes(C.ink),
+        far: [[26, -214], [54, -176], [78, -206]], farO: { turn: -60 }, near: [[-28, -214], [-58, -176], [-76, -140]], nearO: { fist: 1 },
+      })));
+  },
+  fridge: () => svg(520, 430, L.fridge,
+    ground(20, 500, 398, C.kraft) + P(rr(64, 24, 196, 366, 20), C.paper, 1.6, 44) + P(box(66, 146, 192, 5), C.ink, 0, 40) +
+    P(limb([[82, 74, 9], [82, 128, 9]]), C.steel, 0.8, 16) + P(limb([[82, 170, 9], [82, 250, 9]]), C.steel, 0.8, 16) +
+    P(rotate(box(122, 172, 104, 118), -4, 174, 230), C.yellow, 1, 26) + P(ell(172, 174, 8), C.red, 0.8, 5) +
+    word(174, 208, L.note, 15) + word(174, 272, '?', 62) +
+    at(384, 394, 1.02, -1, () => person({
+      skin: SKIN.e, style: 'curly', hair: C.steel, top: C.blue, legs: C.ink, shoes: C.red, mood: 'sad', look: [3, 1],
+      far: [[26, -214], [60, -180], [88, -214]], farO: { turn: -35 }, near: [[-28, -214], [-56, -170], [-34, -134]], nearO: { fist: 1 },
+      held: at(-30, -112, -0.8, -1, tool.hammer),
+    }))),
+  parking: () => svg(520, 430, L.parking,
+    ground(16, 504, 398, C.steel) +
+    P([[26, 366, 1], [22, 300], [40, 276], [86, 268, 1], [112, 206], [132, 194], [226, 194], [246, 206], [272, 268, 1], [338, 278], [350, 300], [350, 366, 1]], C.blue, 1.5, 22) +
+    P([[106, 266, 1], [128, 214, 1], [174, 212, 1], [174, 266, 1]], C.paper, 0, 20) + P([[186, 266, 1], [186, 212, 1], [226, 214, 1], [250, 266, 1]], C.paper, 0, 20) +
+    P(limb([[188, 290, 6], [212, 290, 6]]), C.ink, 0, 9) + P(ell(334, 306, 9, 11), C.yellow, 0.5, 6) + P(box(20, 340, 336, 12), C.ink, 0.7, 40) +
+    [92, 284].map((x) => P(ell(x, 362, 34), C.ink, 1, 10) + P(ell(x, 362, 14), C.steel, 0.4, 7)).join('') +
+    at(312, 255, 0.64, 1, tool.sander) +
+    at(428, 398, 1, -1, () => person({
+      skin: SKIN.d, style: 'cap', accent: C.red, top: C.yellow, legs: C.board, shoes: C.ink, mood: 'flat', look: [2, 4],
+      near: [[-28, -214], [-40, -166], [20, -178]], nearO: { fist: 1, turn: -20 },
+      over: P(rotate(rr(22, -238, 38, 68, 5), 8, 40, -190), C.ink, 0.9, 10) + P(rotate(box(26, -232, 30, 54), 8, 40, -190), C.paper, 0, 12) + P([[54, -224, 1], [36, -214, 1], [51, -201, 1]], C.red, 0, 9) + hand(20, -176, -20, SKIN.d, 1),
+    }))),
+  lend: () => svg(520, 430, L.lend,
+    ground(20, 500, 398, C.kraft) + at(150, 232, 2.35, 1, tool.ladder) +
+    at(330, 394, 1.04, 1, () => person({
+      skin: SKIN.c, style: 'short', hair: '#7a4a2c', top: C.red, legs: C.blue, shoes: C.ink, mood: 'smile', look: [3, 0],
+      far: [[26, -214], [60, -180], [98, -206]], farO: { turn: -10 }, near: [[-28, -214], [-70, -190], [-108, -208]], nearO: { turn: -20 },
+    }))),
+};
+const tile =(name, out) => `<svg viewBox="-100 -84 200 168" aria-hidden="true">${out ? painted(name, SHADOW) : tool[name]()}</svg>`;
+for (const el of document.querySelectorAll('[data-scene]')) el.innerHTML = scenes[el.dataset.scene]();
+for (const el of document.querySelectorAll('[data-tool]')) el.innerHTML = tile(el.dataset.tool, 'out' in el.dataset);
+</script>
+</body>
+</html>

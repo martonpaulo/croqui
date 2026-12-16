@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>O tênis Vento precisa de atenção: SalesFlow, dezembro</title>
+<style>
+:root{
+  --page:#eceff0; --surface:#fff; --ink:#182226; --soft:#536066; --line:#d3dadd;
+  --alert:#c0351b; --good:#1c6b4a; --box:#849299; --note:#f3f5f6;
+  --s1:4px; --s2:8px; --s3:16px; --s4:24px; --s5:32px; --s6:48px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,h3,p,ol,figure{margin:0;padding:0}
+.wrap{max-width:1168px;margin:0 auto;padding:var(--s3) var(--s4) var(--s4)}
+header{display:flex;justify-content:space-between;gap:var(--s3);font-size:14px;color:var(--soft);padding-bottom:var(--s3)}
+header strong{color:var(--ink);font-weight:600}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;font-weight:700;text-wrap:balance}
+h2{font-size:18px;line-height:1.3;font-weight:600}
+
+.problem{background:var(--surface);border-radius:12px;padding:var(--s5);display:grid;grid-template-columns:minmax(0,1fr) 300px;column-gap:var(--s5);grid-template-areas:"say do" "chart do";row-gap:var(--s4)}
+.say{grid-area:say}
+.say p{margin-top:var(--s2);max-width:62ch}
+.do{grid-area:do}
+.chart{grid-area:chart;align-self:end}
+
+.do ol{list-style:none;margin-top:var(--s3);display:grid;gap:var(--s4)}
+.do h3{font-size:16px;font-weight:600}
+.do li>p{font-size:15px;color:var(--soft)}
+.notice{background:var(--note);border-radius:8px;padding:var(--s3);margin:var(--s2) 0}
+button{font:inherit;font-weight:600;width:100%;min-height:44px;border:0;border-radius:8px;background:var(--ink);color:#fff;cursor:pointer}
+button:hover{background:#2d3b41}
+button:focus-visible{outline:3px solid var(--alert);outline-offset:3px}
+.do .status{font-size:14px;color:var(--ink)}
+.status:not(:empty){margin-top:var(--s2)}
+
+.shelf{display:flex;gap:var(--s4);align-items:flex-end}
+.group{flex:none}
+.group p{font-size:14px;line-height:1.35;min-height:66px;color:var(--soft);margin-bottom:var(--s2)}
+.group b{display:block;font-size:24px;line-height:1.15;font-weight:600;color:var(--ink)}
+.small b{color:var(--alert)}
+.other{width:108px}
+.boxes{display:grid;grid-template-rows:repeat(10,11px);grid-auto-flow:column;grid-auto-columns:15px;gap:4px}
+/* One box is one pair. The line near the top is the lid. */
+.boxes i{border-radius:1px;background:linear-gradient(transparent 3px,#fff 3px 4px,transparent 4px) var(--box)}
+.small i{background-color:var(--alert)}
+.other i{background:linear-gradient(transparent 2px,var(--alert) 2px 3px,transparent 3px);border:1.5px solid var(--alert)}
+figcaption{font-size:14px;color:var(--soft);margin-top:var(--s3)}
+
+.month{padding:var(--s4) var(--s5) 0}
+table{width:100%;border-collapse:collapse;margin-top:var(--s2)}
+th,td{text-align:right;font-weight:400;padding:7px 0;border-top:1px solid var(--line)}
+thead th{font-size:14px;color:var(--soft);border:0}
+th:first-child{text-align:left}
+td:nth-child(2){font-weight:600}
+td:nth-child(3){color:var(--soft)}
+td span{display:inline-block;width:68px;margin-left:var(--s2);color:var(--good);font-weight:600}
+.worse span{color:var(--alert)}
+footer{font-size:14px;color:var(--soft);padding:var(--s3) var(--s5) 0}
+
+@media (max-width:1170px){
+  .problem{grid-template-columns:minmax(0,1fr);grid-template-areas:"say" "do" "chart";row-gap:var(--s5)}
+}
+@media (max-width:840px){
+  .wrap{padding:var(--s3) 0 var(--s4)}
+  header{padding:0 20px var(--s3)}
+  h1{font-size:28px}
+  .problem{border-radius:0;padding:var(--s4) 20px}
+  .chart{align-self:auto}
+  .shelf{display:grid;gap:20px}
+  .other{width:auto}
+  .group p{min-height:0;display:flex;align-items:baseline;gap:var(--s2)}
+  .boxes{grid-template-rows:none;grid-auto-flow:row;grid-template-columns:repeat(20,minmax(0,1fr));grid-auto-rows:11px}
+  .month{padding:var(--s4) 20px 0}
+  td span{display:block;width:auto;margin:0;font-size:14px;line-height:1.2}
+  th,td{vertical-align:top}
+  footer{padding:var(--s3) 20px 0}
+}
+@media (min-width:841px){
+  table{table-layout:fixed}
+}
+@media (max-width:360px){
+  table{font-size:13px}
+  thead th{font-size:12px}
+  th+th,td{padding-left:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><strong>SalesFlow</strong><span>Dezembro, comparado com novembro</span></header>
+  <main>
+    <div class="problem">
+      <section class="say">
+        <h1>O tênis Vento está voltando: fica pequeno</h1>
+        <p>Foram devolvidos 118 pares do novo tênis de corrida, e em 96 o motivo foi “ficou pequeno”. Os outros calçados têm o número normal de devoluções.</p>
+      </section>
+
+      <section class="do" aria-labelledby="do-title">
+        <h2 id="do-title">O que fazer</h2>
+        <ol>
+          <li>
+            <h3>1. Hoje, avise quem vai comprar</h3>
+            <p>Na página do Vento, acima da numeração:</p>
+            <p class="notice" id="notice">Este tênis tem a fôrma pequena. Se você fica entre dois números, escolha o maior.</p>
+            <button type="button" id="copy">Copiar o aviso</button>
+            <p class="status" id="status" role="status"></p>
+          </li>
+          <li>
+            <h3>2. Confira a fôrma antes de pedir mais</h3>
+            <p>Meça um par e compare com a sua tabela de medidas. Se não bater, fale com o fornecedor.</p>
+          </li>
+        </ol>
+      </section>
+
+      <figure class="chart">
+        <div class="shelf" role="img" aria-label="Dos 310 pares do Vento vendidos em dezembro, 96 voltaram porque ficaram pequenos, 22 voltaram por outro motivo ou sem motivo informado, e 192 não voltaram.">
+          <div class="group small"><p><b>96</b> voltaram: “ficou pequeno”</p><div class="boxes" data-pairs="96"></div></div>
+          <div class="group other"><p><b>22</b> por outro motivo ou sem motivo</p><div class="boxes" data-pairs="22"></div></div>
+          <div class="group kept"><p><b>192</b> não voltaram</p><div class="boxes" data-pairs="192"></div></div>
+        </div>
+        <figcaption>Cada caixa é um dos 310 pares do Vento vendidos em dezembro.</figcaption>
+      </figure>
+    </div>
+
+    <section class="month" aria-labelledby="month-title">
+      <h2 id="month-title">As vendas subiram, e só as devoluções pioraram</h2>
+      <table aria-labelledby="month-title">
+        <thead><tr><th scope="col">Loja toda</th><th scope="col">Dezembro</th><th scope="col">Novembro</th><th scope="col">Variação</th></tr></thead>
+        <tbody>
+          <tr class="worse"><th scope="row">Devoluções</th><td>212</td><td>150</td><td>+41% <span>Pior</span></td></tr>
+          <tr><th scope="row">Faturamento</th><td>R$&nbsp;84.200</td><td>R$&nbsp;75.200</td><td>+12% <span>Melhor</span></td></tr>
+          <tr><th scope="row">Pedidos</th><td>1.248</td><td>1.155</td><td>+8% <span>Melhor</span></td></tr>
+          <tr><th scope="row">Ticket médio</th><td>R$&nbsp;67</td><td>R$&nbsp;65</td><td>+3% <span>Melhor</span></td></tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+  <footer>Exemplo com dados inventados.</footer>
+</div>
+<script>
+for (const group of document.querySelectorAll('[data-pairs]')) {
+  group.innerHTML = '<i></i>'.repeat(Number(group.dataset.pairs));
+}
+const notice = document.getElementById('notice');
+const status = document.getElementById('status');
+document.getElementById('copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(notice.textContent);
+    status.textContent = 'Aviso copiado. Agora cole na página do Vento.';
+  } catch {
+    getSelection().selectAllChildren(notice);
+    status.textContent = 'O navegador bloqueou a cópia. O texto já está selecionado: copie por ali.';
+  }
+});
+</script>
+</body>
+</html>

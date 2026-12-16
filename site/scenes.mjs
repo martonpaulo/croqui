@@ -37,7 +37,7 @@ function screen(x, y, data, done) {
 
 // The characters come from a drawing file. Two drawings stand side by side, and stack on a phone.
 export function hero(t, art) {
-  const talk = `<svg viewBox="0 0 460 380" aria-hidden="true">${art("pair")}${bubble(22, 34, 204, t.person, 152, 106)}${move("appear", bubble(262, 34, 138, t.robot, 322, 106, "ink", "white"), 1)}</svg>`;
+  const talk = `<svg viewBox="0 0 460 380" aria-hidden="true">${art("pair")}${bubble(22, 34, 204, t.person, 152, 106)}${move("appear", bubble(268, 88, 138, t.robot, 326, 156, "ink", "white"), 1)}</svg>`;
   const screens = `<svg viewBox="-10 0 478 380" aria-hidden="true">${screen(4, 56, t.before, false)}${move("nudge", path("M212 198h18M222 189l9 9l-9 9", null, "ink", 5))}${screen(244, 56, t.after, true)}</svg>`;
   return `<div class="scene" role="img" aria-label="${t.scene}">${talk}${screens}</div>`;
 }

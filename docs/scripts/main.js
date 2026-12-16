@@ -13,6 +13,7 @@
   }
 
   // Options: the score is the weighted share of the points that a structure can earn.
+  if (byId("rank")) {
   const pains = all("#weights .choices").map((group) => all("button", group)), board = byId("rank"), rows = all("li", board);
   const scores = rows.map((row) => row.dataset.scores.split(",").map(Number)), best = Math.max(...scores.flat());
   function rank() {
@@ -32,6 +33,7 @@
   }
   for (const buttons of pains) for (const button of buttons) button.addEventListener("click", () => { buttons.forEach((other) => other.setAttribute("aria-pressed", other === button)); rank(); });
   rank();
+  }
 
   for (const button of all("[data-copy]")) {
     const label = button.textContent;
@@ -40,6 +42,31 @@
       catch { getSelection().selectAllChildren(button.previousElementSibling); }
     });
   }
+
+  // The viewer opens pictures and live prototypes over the page. Closing it returns to the same place.
+  const viewer = byId("viewer"), slot = viewer.querySelector(".viewer-slot"), caption = viewer.querySelector("p"), tab = viewer.querySelector("a"), turns = all(".turn", viewer);
+  let shown = [], at = 0;
+  function show(link) {
+    const isLive = "live" in link.dataset, element = document.createElement(isLive ? "iframe" : "img");
+    element.src = tab.href = link.href;
+    element[isLive ? "title" : "alt"] = caption.textContent = isLive ? link.textContent : link.dataset.caption;
+    viewer.classList.toggle("live", isLive);
+    slot.replaceChildren(element);
+    for (const turn of turns) turn.hidden = shown.length < 2;
+  }
+  const turn = (step) => { if (shown.length > 1) { at = (at + step + shown.length) % shown.length; show(shown[at]); } };
+  for (const link of all("[data-view],[data-live]")) link.addEventListener("click", (event) => {
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    shown = link.dataset.view ? all(`[data-view="${link.dataset.view}"]`) : [link];
+    at = shown.indexOf(link);
+    show(link);
+    viewer.showModal();
+  });
+  for (const button of turns) button.addEventListener("click", () => turn(Number(button.dataset.turn)));
+  viewer.addEventListener("keydown", (event) => { if (event.key === "ArrowRight") turn(1); if (event.key === "ArrowLeft") turn(-1); });
+  viewer.addEventListener("click", (event) => { if (event.target === viewer || event.target === slot || event.target.closest("[data-close]")) viewer.close(); });
+  viewer.addEventListener("close", () => slot.replaceChildren());
 
   // Motion follows the system until the person uses the button.
   const motion = byId("motion"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
