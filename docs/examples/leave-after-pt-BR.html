@@ -21,8 +21,8 @@
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
-html{scroll-padding-bottom:120px}
-body{margin:0;background:var(--page);color:var(--ink);font:var(--size-body)/1.45 var(--font)}
+/* The prototype bar takes its own height and the screen takes the rest */
+body{display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr);height:100vh;height:100dvh;margin:0;background:var(--page);color:var(--ink);font:var(--size-body)/1.45 var(--font)}
 h1,h2,p,dl,dd,fieldset{margin:0;padding:0;border:0}
 h1{font-size:var(--size-title);line-height:1.2;font-weight:var(--weight-strong);text-wrap:balance}
 h1:focus{outline:0}
@@ -43,7 +43,11 @@ button{cursor:pointer}
 #size{display:none}
 
 /* Screen */
-.screen{display:flex;flex-direction:column;min-height:calc(100vh - 80px);min-height:calc(100dvh - 80px);background:var(--page)}
+/* Only .scroll moves. The action bar is the row below it, so it stays at the bottom edge and covers nothing */
+.device{min-height:0}
+.screen{display:flex;flex-direction:column;height:100%;background:var(--page)}
+.scroll{flex:1;min-height:0;overflow:auto;scroll-padding-block:var(--space-6)}
+.scroll,.action{scrollbar-width:none}
 .top{display:flex;justify-content:space-between;align-items:center;padding:0 var(--space-4);min-height:var(--touch)}
 .column{width:100%;max-width:var(--column);margin:0 auto;padding-inline:var(--space-4)}
 .stack{display:grid;gap:var(--space-6);padding-bottom:var(--space-8)}
@@ -98,7 +102,7 @@ summary span{display:block;font-weight:400}
 details .stack{gap:var(--space-4);padding-bottom:var(--space-4)}
 
 /* Action */
-.action{position:sticky;bottom:0;margin-top:auto;background:var(--card);border-top:1px solid var(--line);
+.action{flex:none;overflow:hidden;background:var(--card);border-top:1px solid var(--line);
   padding-block:var(--space-3) max(var(--space-3),env(safe-area-inset-bottom))}
 .action .error:not(:empty),.action .warning{margin-bottom:var(--space-2)}
 .main,.second{width:100%;min-height:var(--touch);padding:var(--space-2) var(--space-4);border-radius:var(--radius-small);font-weight:var(--weight-strong)}
@@ -106,9 +110,19 @@ details .stack{gap:var(--space-4);padding-bottom:var(--space-4)}
 .main:hover,.main:active{background:var(--action-press)}
 .second{border:1px solid var(--control-line);background:var(--card)}
 @media(max-width:359px){#picked{min-height:2.9em}}
-@media(max-height:480px){.action{position:static}}
 
-/* Result */
+/* Result. Sent is one ticket, centered in the space above the bar. The other results are a plain stack */
+#result,.ticket,.ticket-head{display:contents}
+[data-kind=sent] .scroll{display:flex;flex-direction:column}
+[data-kind=sent] .top{flex:none}
+[data-kind=sent] .stack{margin-block:auto}
+[data-kind=sent] .ticket{display:block;overflow:hidden;background:var(--card);border-radius:var(--radius)}
+[data-kind=sent] .ticket-head{display:flex;align-items:center;gap:var(--space-4);padding:var(--space-6) var(--space-4);background:var(--picked)}
+[data-kind=sent] .ticket-head .group{gap:var(--space-1)}
+[data-kind=sent] .tick{flex:none}
+[data-kind=sent] .receipt{padding:var(--space-2) var(--space-4)}
+[data-kind=sent] .receipt div{padding-block:var(--space-3)}
+[data-kind=sent] .slot{margin:0 var(--space-4) var(--space-4)}
 .tick{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--action);color:var(--on-action)}
 .receipt div{display:grid;grid-template-columns:7.5rem 1fr;gap:var(--space-3);padding-block:var(--space-2)}
 .receipt div+div{border-top:1px solid var(--line)}
@@ -123,11 +137,14 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
 
 @media(min-width:700px){
   #size{display:block}
-  body[data-size=phone]{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;background:var(--stage)}
+  body[data-size=phone]{background:var(--stage)}
   /* The device clips and the screen inside it scrolls, so nothing shows past the corners */
   body[data-size=phone] .device{place-self:center;width:var(--phone);height:min(var(--phone-height),calc(100% - 2*var(--space-6)));
     overflow:hidden;border-radius:var(--radius-frame);background:var(--page);box-shadow:var(--shadow)}
-  body[data-size=phone] .screen{height:100%;min-height:0;overflow:auto;scrollbar-width:none;scroll-padding-bottom:120px}
+  /* Both rows keep the same room for a scroll bar on both sides, so the column and the button stay centered together */
+  body[data-size=wide] :is(.scroll,.action){scrollbar-width:auto;scrollbar-gutter:stable both-edges}
+  body[data-size=wide] [data-kind=sent] .ticket-head{padding-block:calc(var(--space-8) + var(--space-2))}
+  body[data-size=wide] [data-kind=sent] .receipt div{padding-block:var(--space-4)}
 }
 </style>
 </head>
@@ -152,6 +169,7 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
 <div class="device">
 <div class="screen" id="screen">
   <form id="form" novalidate style="display:contents">
+    <div class="scroll">
     <div class="top column"><span class="soft">Portal do RH</span><button class="text-button" type="button" id="cancel">Cancelar</button></div>
     <main class="column stack">
       <div class="group"><h1 tabindex="-1">Pedir folga</h1><p id="intro"></p></div>
@@ -209,6 +227,7 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
       </details>
       <p class="soft">Formulário 12-B</p>
     </main>
+    </div>
     <div class="action"><div class="column">
       <p class="warning" id="over" role="status" hidden></p>
       <p class="error" id="send-error" role="alert"></p>
@@ -217,17 +236,24 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
   </form>
 
   <div id="result" hidden>
+    <div class="scroll">
     <div class="top column"><span class="soft">Portal do RH</span></div>
     <main class="column stack">
+      <div class="ticket">
+      <div class="ticket-head">
       <div class="tick" id="tick"><svg width="28" height="28" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 10.5 4 4 8-9"/></svg></div>
       <div class="group"><h1 tabindex="-1" id="result-title"></h1><p id="result-text"></p></div>
+      </div>
       <dl class="card receipt" id="receipt"></dl>
       <p class="slot" id="slot">A definir com o RH: quem responde a este pedido e até quando.</p>
-      <div class="group">
+      </div>
+      <div class="group" id="result-buttons">
         <button class="main" type="button" id="continue">Continuar o rascunho</button>
         <button class="second" type="button" id="again">Começar um novo pedido</button>
       </div>
     </main>
+    </div>
+    <div class="action" id="sent-bar"><div class="column"></div></div>
   </div>
 </div>
 </div>
@@ -398,7 +424,11 @@ $('form').onsubmit = e => {
 function finish(kind) {
   const sent = kind === 'sent', draft = kind === 'draft', n = total();
   $('form').style.display = 'none'; $('result').hidden = false;
+  $('result').dataset.kind = kind;
   $('tick').hidden = !sent; $('slot').hidden = !sent;
+  // After sending, the next action sits in the same bar as the send button
+  $('sent-bar').hidden = !sent; $('result-buttons').hidden = sent;
+  (sent ? $('sent-bar').firstElementChild : $('result-buttons')).append($('again'));
   $('continue').hidden = !draft; $('again').hidden = false;
   $('again').textContent = draft ? 'Começar um novo pedido' : 'Pedir mais dias';
   $('result-title').textContent = sent ? 'Pedido enviado' : draft ? 'Rascunho salvo' : 'Pedido descartado';
@@ -414,7 +444,7 @@ function finish(kind) {
   }));
   toTop(); $('result-title').focus({preventScroll:true});
 }
-function toTop() { $('screen').scrollTop = 0; scrollTo(0, 0); }
+function toTop() { document.querySelectorAll('.scroll').forEach(el => { el.scrollTop = 0; }); }
 function showForm() { $('form').style.display = 'contents'; $('result').hidden = true; toTop(); }
 function reset() {
   s = {start:null, end:null, typed:null, view:today, focus:today, dateError:'', sendError:'', sending:false};

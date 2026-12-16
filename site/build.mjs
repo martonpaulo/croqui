@@ -42,8 +42,8 @@ const ending = (label) => { const cut = label.lastIndexOf(" ") + 1; return `${cu
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q5 4 5 9t-5 9q-5-4-5-9t5-9z"/></svg>';
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg>';
 const external = (href, label, t, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}" target="_blank" rel="noopener">${cls.startsWith("button") ? `<span>${ending(label)}</span>` : ending(label)}<span class="hidden">, ${t.newTab}</span></a>`;
-// Links written inside the text files get the same symbol and the same attributes.
-const links = (html, t) => html.replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, href, label) => external(href, label, t));
+// Links written inside the text files get the same symbol and the same attributes. A page of this site and an email address are plain links.
+const links = (html, t) => html.replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, href, label) => /^https?:/.test(href) ? external(href, label, t) : `<a href="${href}"><span class="label">${label}</span></a>`);
 const pressed = (on) => `aria-pressed="${on}"`;
 
 let groups = 0;
@@ -90,7 +90,9 @@ const tryIt = (shot, t, up, title) => `<a class="try" data-live data-caption="${
 const versus = (names, [before, after]) => `<div class="versus"><div class="bad"><p class="tag">${names[0]}</p><div class="demo">${before}</div></div><div class="good"><p class="tag">${names[1]}</p><div class="demo">${after}</div></div></div>`;
 
 // The pages, in the order of the menu. The slug is the same in every language.
-const PAGES = { home: "", examples: "examples/", signs: "ai-signs/", inside: "inside/" };
+const PAGES = { home: "", examples: "examples/", signs: "ai-signs/", inside: "inside/", privacy: "privacy/", terms: "terms/" };
+// The last two are linked from the footer, the questions and the directory of Claude.
+const MENU = Object.keys(PAGES).slice(0, 4);
 const address = (t, id) => `${t.path}${PAGES[id]}`;
 
 const BODY = {
@@ -136,7 +138,10 @@ ${section("lilac", "code", n.code, `<div class="card">${switcher({ label: n.code
 <section class="band sun" id="styles" aria-labelledby="styles-title"><div class="in"><div class="intro"><div><h2 id="styles-title">${n.styles.title}</h2><p>${n.styles.text}</p></div>${spot("taste")}</div><div class="shots">${list(n.styles.items, (item) => `<figure>${view("styles", `${up}images/styles/${item.image}.svg`, item.alt, item.name)}<figcaption>${item.name}</figcaption></figure>`)}</div>
 <h3>${n.borrow.title}</h3><p>${n.borrow.text}</p><div class="shots">${list(n.borrow.items, (item) => `<figure>${view("borrow", `${up}images/extras/${item.image}.jpg`, item.alt, `${item.name}. ${item.text}`)}<figcaption>${external(item.url, item.name, t)}<br>${item.text}</figcaption></figure>`)}</div></div></section>` + closing(t, up)];
   },
+  privacy: (t) => legal(t, "privacy"),
+  terms: (t) => legal(t, "terms"),
 };
+const legal = (t, id) => [`<div class="intro"><div><h1>${t.legal[id].title}</h1><p>${t.legal[id].text}</p><p class="soft">${t.legal.updated}</p></div>${spot(id === "privacy" ? "interview" : "talk")}</div>`, `<section class="band paper"><div class="in legal">${list(t.legal[id].parts, (part) => `<article><h2>${part.title}</h2><p>${links(part.text, t)}</p></article>`)}</div></section>`];
 const opening = (part, drawing, t, up) => `<div class="intro"><div><h1>${part.title}</h1><p>${part.text}</p><p><a class="button strong" href="${up}${t.path}#install">${t.hero.install}</a></p></div>${spot(drawing)}</div>`;
 const closing = (t, up) => `<section class="band night"><div class="in closing"><div><h2>${t.closing.title}</h2><p>${t.closing.text}</p></div><a class="button strong big" href="${up}${t.path}#install">${t.hero.install}</a></div></section>`;
 
@@ -169,13 +174,13 @@ ${id === "home" ? `<script type="application/ld+json">${structured(t)}</script>\
 <header class="band sky" id="top"><div class="in">
 <div class="bar"><a class="brand" href="${up}${t.path}">Croqui</a>
 <details class="languages"><summary aria-label="${t.languages}: ${t.name}">${GLOBE}<span>${t.name}</span>${CHEVRON}</summary><ul>${list(LANGUAGES, (other) => `<li><a href="${up}${address(other, id)}" lang="${other.lang}" hreflang="${other.lang}"${other === t ? ' aria-current="true"' : ""}>${other.name}</a></li>`)}</ul></details>
-<nav class="menu" aria-label="${t.menu}">${list(Object.keys(PAGES), (other) => `<a href="${up}${address(t, other)}"${other === id ? ' aria-current="page"' : ""}>${t.pages[other].name}</a>`)}</nav></div>
+<nav class="menu" aria-label="${t.menu}">${list(MENU, (other) => `<a href="${up}${address(t, other)}"${other === id ? ' aria-current="page"' : ""}>${t.pages[other].name}</a>`)}</nav></div>
 ${top}</div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
 ${main}
 </main>
-<footer class="band mist"><div class="in"><p>${t.footer.license} ${t.footer.made} <a href="${AUTHOR.url}"><span class="label">${AUTHOR.name}</span></a>.</p><span class="pack">${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
+<footer class="band mist"><div class="in"><p>${t.footer.license} ${t.footer.made} <a href="${AUTHOR.url}"><span class="label">${AUTHOR.name}</span></a>.</p><span class="pack">${list(["privacy", "terms"], (other) => `<a href="${up}${address(t, other)}"><span class="label">${t.pages[other].name}</span></a>`)}${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
 <dialog id="viewer" aria-label="${t.viewer.name}"><div class="viewer-bar"><p aria-live="polite"></p><a class="plain" target="_blank" rel="noopener"><span>${ending(t.viewer.tab)}</span></a><button type="button" class="button" data-close autofocus>${t.viewer.close}</button></div><div class="viewer-body"><button type="button" class="button icon turn" data-turn="-1" aria-label="${t.viewer.previous}">‹</button><div class="viewer-slot"></div><button type="button" class="button icon turn" data-turn="1" aria-label="${t.viewer.next}">›</button></div></dialog>
 <script type="application/json" id="texts">${JSON.stringify({ none: t.options.none })}</script>
 <script src="${up}${versioned("scripts/main.js")}" defer></script>
@@ -193,7 +198,7 @@ const problems = others.flatMap((t) => {
 // A missing text stops here, before any page is written with a hole in it.
 if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/${versioned("styles/main.css")}"></head>
-<body>${list(LANGUAGES, (t, i) => `<main class="band ${i ? "paper" : "sky"}" lang="${t.lang}"><div class="in"><${i ? "h2" : "h1"}>${t.lost.title}</${i ? "h2" : "h1"}><p>${t.lost.text}</p><p><a class="button strong" href="/${t.path}">${t.lost.link}</a></p></div></main>`.replace(/main/g, i ? "section" : "main"))}</body></html>\n`;
+<body class="sky lost"><main class="band"><div class="in"><div class="spot" aria-hidden="true">${art("questions")}</div><div class="pairs">${list(LANGUAGES, (t, i) => `<section lang="${t.lang}"><${i ? "h2" : "h1"}>${t.lost.title}</${i ? "h2" : "h1"}><p>${t.lost.text}</p><p><a class="button strong" href="/${t.path}">${t.lost.link}</a></p></section>`)}</div></div></main></body></html>\n`;
 if (process.argv.includes("--cards")) {
   const folder = path.join(ROOT, ".scratch/cards"), styles = fs.readFileSync(path.join(ROOT, "site/card.css"), "utf8");
   // The robot of the opening scene, alone.

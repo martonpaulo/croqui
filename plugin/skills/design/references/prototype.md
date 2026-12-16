@@ -5,7 +5,7 @@ The result is something the person clicks and judges.
 ## 1. Know the job
 
 Find who uses the screen, what they came to do and the one next action. Start from the pattern of the platform, such as Apple's or
-Material's, and leave it only for something it cannot do. Use the pieces of the project's design system, and [its identity](../SKILL.md#work-that-already-exists). A new piece is
+Material's, and leave it only for something it cannot do. Use the pieces of the project's design system, and its identity. A new piece is
 named "proposed".
 
 ## 2. List the states

@@ -18,7 +18,7 @@ technical diagrams that need exact measures, serious or legal messages, and real
 - **Palette:** blue `#4b86f2` with `#2f63cf`, cream `#fff6e3`, coral `#ff7457`, yellow `#ffc93f` with `#f0a526`, green `#58b98b`, purple `#8f7be0`,
   paper `#fffdf8`. The designer: skin `#fad5bf` with `#eba78f`, hair `#f2cd6b` with `#d9a441`, jacket `#f0a3ad`, trousers `#8c2f45`. Use three or four in a scene, over a pale background.
 - **People:** about four heads tall, with a neck, sloping shoulders, a waist, elbows and wrists. Put the weight on one leg and tilt the hips against the shoulders.
-  Loose hair is four to six large curly masses with scalloped edges, in two tones, plus a few curl lines. Clothes are plain.
+  Loose hair is four to six large curly masses with scalloped edges, in two tones, plus a few lines for the curls. Clothes are plain.
 - **Robot:** about 2.3 heads tall without the antenna. A wide rounded box for the head, cream face plate turned to one side, coral ear and antenna tip, pencil behind the ear, short neck,
   pear body, arms with a clear shoulder and elbow (the near one `#5b92f6` over the body, the far one `#2f63cf` behind it), cream mittens, coral sneakers with a cream sole. From one drawing to the next, keep the size and the colors of a character. Change the lean, gaze, brows and hands.
 - **Face:** the robot has tall dark ovals with one white dot. People have small white eyes with the pupil against the side they look at. Both have short brows, a small mouth and

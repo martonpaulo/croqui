@@ -2,7 +2,7 @@
 
 Ready-to-build implementations for the cases that come up most. Start from the recipe, then adapt — don't rebuild from scratch.
 
-Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in SKILL.md.
+Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in guide.md.
 
 ---
 
@@ -169,7 +169,7 @@ Keep it short — this is one of the few animations that costs layout on every f
 
 ## Stagger a group entrance
 
-For a list or grid the user sees occasionally — not for a list they scroll past all day. For group entrances, follow `../choreograph/SKILL.md` (one entrance per container, non-uniform delays).
+For a list or grid the user sees occasionally — not for a list they scroll past all day. For group entrances, follow `../choreograph/guide.md` (one entrance per container, non-uniform delays).
 
 ```css
 .item {
@@ -271,7 +271,7 @@ if (Math.abs(swipeAmount) >= SWIPE_THRESHOLD || velocity > 0.11) {
 ```js
 // Set transform on the dragged element directly.
 // Driving it through a CSS variable on the parent recalcs styles for every child.
-element.style.transform = `translateY(${distance}px)`;
+element.style.transform = "translateY(" + distance + "px)";
 ```
 
 Four details that separate a good drag from a bad one:

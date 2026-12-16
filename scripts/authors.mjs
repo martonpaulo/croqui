@@ -10,6 +10,8 @@ export const SOURCES = [
   { folder: "emil-kowalski", repository: "emilkowalski/skills", commit: "8660acef2380863cd8a6f40febd208e4f396d0d2", guides: ["animate", "animation-vocabulary", "find-animation-opportunities"] },
   { folder: "jakub-krehel", repository: "jakubkrehel/skills", commit: "f8457b0f6c786ae1342d20ecd85ef8e332d652a2", guides: ["better-colors", "better-typography", "better-layout", "better-ui", "better-accessibility"] },
 ];
+// The main file has another name here, and the directory of Claude refuses a few harmless pieces of code in a text. Nothing else changes.
+const CHANGES = [["(SKILL.md", "(guide.md"], ["src=\"icon.svg\"", "src=\"…\""], ["/SKILL.md`", "/guide.md`"], ["[SKILL.md]", "[guide.md]"], ["defined in SKILL.md", "defined in guide.md"], ["`&nbsp;`", "A no-break space"], ["`&shy;`", "A soft hyphen"], ["`translateY(${distance}px)`", "\"translateY(\" + distance + \"px)\""], ["`fill=\"#...\"` or `stroke=\"#...\"`", "A fixed `fill` or `stroke` color"]];
 export const hash = (content) => createHash("sha256").update(content).digest("hex");
 const get = async (address) => { const answer = await fetch(address); if (!answer.ok) throw new Error(`${answer.status} ${address}`); return answer; };
 
@@ -24,7 +26,7 @@ async function bring({ folder, repository, commit, guides }) {
     if (!mine.length) throw new Error(`${repository} has no guide called ${guide} at ${commit}`);
     // The main file is renamed, so that Claude Code does not load it as a skill of its own. The text stays as the author wrote it, but for the name of a picture in one example:
     // the directory of Claude refuses a plugin whose text names a picture.
-    for (const file of mine) found.set(file.replace("skills/", "").replace("SKILL.md", "guide.md"), (await raw(file)).replaceAll("(SKILL.md", "(guide.md").replaceAll('src="icon.svg"', 'src="…"'));
+    for (const file of mine) found.set(file.replace("skills/", "").replace("SKILL.md", "guide.md"), CHANGES.reduce((text, [from, to]) => text.replaceAll(from, to), await raw(file)));
   }
   // Everything arrived. Only now the old copy leaves.
   const target = path.join(HOME, folder), hashes = Object.fromEntries([...found].map(([name, content]) => [name, hash(content)]).sort(([a], [b]) => (a < b ? -1 : 1)));

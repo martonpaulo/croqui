@@ -541,7 +541,7 @@
       },
       {
         "q": "O que ele faz com os meus dados?",
-        "a": "O Croqui não tem servidor, conta nem rastreamento. A sua conversa fica com o Claude. O Claude só usa outro serviço quando o trabalho pede, como uma busca na web, ou o Figma, se você conectar. Nada é publicado sem o seu sim. Na aba Code e no Terminal, o Croqui guarda o seu gosto e as decisões de cada projeto em arquivos no seu computador. Você pode ler, mudar ou apagar.",
+        "a": "O Croqui não tem servidor, conta nem rastreamento. A sua conversa fica com o Claude. O Claude só usa outro serviço quando o trabalho pede, como uma busca na web, ou o Figma, se você conectar. Nada é publicado sem o seu sim. Na aba Code e no Terminal, o Croqui guarda o seu gosto e as decisões de cada projeto em arquivos no seu computador. Você pode ler, mudar ou apagar. <a href=\"./privacy/\">Leia a política completa</a>.",
         "id": "privacy"
       },
       {
@@ -574,7 +574,7 @@
       },
       {
         "q": "Quais são os termos de uso?",
-        "a": "Você pode usar, copiar e mudar o Croqui de graça, também em trabalho pago, pela <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">licença MIT</a>. O que você faz com ele é seu. Ele vem sem garantia: confira o resultado antes de publicar. O uso do Claude segue os termos da Anthropic.",
+        "a": "Você pode usar, copiar e mudar o Croqui de graça, também em trabalho pago. O que você faz com ele é seu, e ele vem sem garantia. <a href=\"./terms/\">Leia os termos</a>.",
         "id": "terms"
       }
     ]
@@ -628,6 +628,16 @@
       "name": "Como funciona",
       "title": "Como funciona um plugin de design para o Claude | Croqui",
       "description": "Veja cada parte do Croqui funcionando: entrevista, opções, estados, diagramas, design system e as skills de outros autores que ele usa."
+    },
+    "privacy": {
+      "name": "Privacidade",
+      "title": "Privacidade | Croqui",
+      "description": "O que o Croqui, um plugin gratuito de design para o Claude, faz com os seus dados: sem servidor, sem conta, sem rastreamento e com arquivos que ficam no seu computador."
+    },
+    "terms": {
+      "name": "Termos",
+      "title": "Termos de uso | Croqui",
+      "description": "Os termos de uso do Croqui, um plugin gratuito de design para o Claude: o que você pode fazer com ele, de quem é o resultado e o que ele não promete."
     }
   },
   "signs": {
@@ -1364,5 +1374,72 @@
       }
     ]
   },
-  "copyFailed": "Copie o texto marcado"
+  "copyFailed": "Copie o texto marcado",
+  "legal": {
+    "updated": "Última mudança: 16 de dezembro de 2026.",
+    "privacy": {
+      "title": "Privacidade",
+      "text": "O Croqui não tem servidor, conta nem rastreamento. O autor não recebe nada sobre você ou sobre o seu trabalho.",
+      "parts": [
+        {
+          "title": "O que você escreve para o Claude",
+          "text": "As suas mensagens, arquivos e imagens vão para o Claude, como em qualquer conversa. A Anthropic cuida deles pela <a href=\"https://www.anthropic.com/legal/privacy\">política de privacidade dela</a>. O Croqui acrescenta instruções a essa conversa, e nada sai dela por causa do Croqui."
+        },
+        {
+          "title": "O que fica no seu computador",
+          "text": "Na aba Code do aplicativo e no Terminal, o Croqui pode escrever dois tipos de arquivo de texto: o seu caderno de gosto, na pasta <b>croqui</b>, e o resumo e as decisões de um projeto, numa pasta chamada <b>design</b>. O caderno guarda preferências de design que você pediu para guardar ou aprovou. Ele não guarda dados pessoais. Você pode ler, mudar ou apagar esses arquivos quando quiser."
+        },
+        {
+          "title": "Outros serviços",
+          "text": "Quando o trabalho pede, o Claude pode usar ferramentas que você já tem, como a busca na web ou o Figma, se você conectou. Cada uma tem as suas regras. Nada é publicado sem o seu sim."
+        },
+        {
+          "title": "Croqui para código",
+          "text": "O segundo plugin lê os arquivos do seu projeto e abre as páginas que você escolher, no seu próprio computador. Ele não envia nada."
+        },
+        {
+          "title": "Este site",
+          "text": "O site fica no <a href=\"https://docs.github.com/pt/site-policy/privacy-policies/github-general-privacy-statement\">GitHub Pages</a>, que pode registrar o endereço de cada visitante por segurança. O site não usa cookies, rastreamento nem arquivos de outras empresas."
+        },
+        {
+          "title": "Idade",
+          "text": "O Croqui não é feito para menores de 18 anos."
+        },
+        {
+          "title": "Dúvidas",
+          "text": "Escreva para <a href=\"mailto:info@martonpaulo.com\">info@martonpaulo.com</a>."
+        }
+      ]
+    },
+    "terms": {
+      "title": "Termos de uso",
+      "text": "O Croqui é gratuito e aberto. Ao usar, você concorda com estes poucos pontos.",
+      "parts": [
+        {
+          "title": "O que você pode fazer",
+          "text": "Usar, copiar, mudar e compartilhar o Croqui, também em trabalho pago, pela <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">licença MIT</a>. Mantenha a licença em cada cópia. Os guias de dois outros autores que vêm dentro dele têm licenças próprias, listadas nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">créditos</a>."
+        },
+        {
+          "title": "O que você faz é seu",
+          "text": "O Croqui não pede nenhum direito sobre o que você cria com ele, nem crédito."
+        },
+        {
+          "title": "Sem garantia",
+          "text": "O Croqui é oferecido como está. O Claude pode errar: confira textos, números, acessibilidade e direitos de imagem antes de publicar. O autor não responde por perdas causadas pelo uso, até onde a lei permite."
+        },
+        {
+          "title": "O Claude",
+          "text": "O Croqui funciona dentro do Claude, um produto da Anthropic, e você também segue <a href=\"https://www.anthropic.com/legal\">os termos da Anthropic</a>. O Croqui é um projeto independente: a Anthropic não o fez e não dá suporte a ele."
+        },
+        {
+          "title": "Mudanças",
+          "text": "Estes termos podem mudar junto com o Croqui. A data acima mostra a última mudança."
+        },
+        {
+          "title": "Dúvidas",
+          "text": "Escreva para <a href=\"mailto:info@martonpaulo.com\">info@martonpaulo.com</a>. Para um problema de segurança, use o <a href=\"https://github.com/martonpaulo/croqui/security/advisories/new\">aviso privado</a> no GitHub."
+        }
+      ]
+    }
+  }
 }

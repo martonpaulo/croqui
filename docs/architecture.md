@@ -13,7 +13,7 @@ For people who maintain or extend it.
 | `design/` in a project | its brief, decisions, taste and guides | the project |
 | `code/` | a second plugin, `croqui-code`, with checks for people who code. It shares no file with the first one | Croqui |
 | `site/` | texts, drawings and template of the web page | Croqui |
-| `docs/` | the published site. `site/build.mjs` writes the 8 `index.html` pages, `404.html` and `sitemap.xml` | the build |
+| `docs/` | the published site. `site/build.mjs` writes the 12 `index.html` pages, `404.html` and `sitemap.xml` | the build |
 | `docs/styles/`, `docs/scripts/`, `docs/examples/`, the fonts and the other pictures | the look, the behavior and the prototypes, edited there | Croqui |
 
 An update replaces only what belongs to Croqui. The notebook is outside `~/.claude` because Claude Code asks for a confirmation for every
@@ -85,6 +85,12 @@ language is a new file in `site/strings/`.
 
 When Croqui is accepted in the directory of Claude, write `IN_DIRECTORY = true` in `site/build.mjs`, and shorten "Start in two minutes" in `README.md`.
 
+## The directory of Claude
+
+Published from <https://claude.ai/directory/manage>, only by the owner's account. The command with `--profile directory` runs a part of its checks. The portal runs more, on words: it refuses pictures and
+fonts other than the icon, install steps, commands, and names of settings files in any text of the plugin. `scripts/check.mjs` repeats the ones that refused a version. Do not push while the portal
+reads a version, because it follows `main`.
+
 ## Release
 
 Raise `version` in `plugin/.claude-plugin/plugin.json`, or in `code/.claude-plugin/plugin.json`, by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
@@ -96,5 +102,6 @@ one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or 
 node scripts/check.mjs
 node --test scripts/code.test.mjs
 claude plugin validate . --strict
-claude plugin validate ./plugin --strict
+claude plugin validate ./plugin --strict --profile directory
+claude plugin validate ./code --strict --profile directory
 ```

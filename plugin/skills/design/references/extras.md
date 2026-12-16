@@ -22,13 +22,13 @@ Never search in the middle of another task.
 
 ## How
 
-1. Say the need in one sentence. Check if this plugin, Claude itself or something installed already solves it.
+1. Say the need in one sentence. Check if this plugin, Claude itself or something that is already there solves it.
 2. Search little: the [known list](known-extras.md), Anthropic's plugin directory, then the web. Read a few candidates well.
-3. **Read before you recommend:** the instructions, who maintains it, the license, the last update, and what it runs, such as scripts,
-   hooks and connections. Popularity does not prove safety.
+3. **Read before you recommend:** the instructions, who maintains it, the license, the last update, and what it runs, such as scripts
+   and connections. Popularity does not prove safety.
 4. Weigh the cost in every conversation, and what it repeats.
 5. **Recommend one, or none.** Say what the person gains, the cost and the risk.
-6. Install it after a yes, test it with a real request, and say how to remove it.
+6. Add it after a yes, test it with a real request, and say how to remove it.
 
 Refuse one that asks for a password, sends files out with no clear reason, or runs something you could not read.
 

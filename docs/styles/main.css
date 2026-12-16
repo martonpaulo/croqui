@@ -64,6 +64,11 @@ a{color:var(--action);text-decoration:none}a .label{text-decoration:underline;te
 .pile{display:grid;gap:var(--s4);align-content:start}
 footer.band{padding-block:var(--s4);font-size:var(--t1)}footer .plain{color:var(--action)}footer .in{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) var(--s5)}footer .in>*{margin:0}footer .pack a{display:inline-block;line-height:var(--target)}
 
+.legal{display:grid;gap:var(--s6)}.legal h2{font-size:var(--t3)}.legal p{margin-top:var(--s2)}
+body.lost{display:grid;align-items:center;min-height:100dvh;background:var(--bg)}.lost h1,.lost h2{font-size:var(--t4)}.lost .pairs{margin-top:var(--s6)}.lost p{margin-top:var(--s4)}.lost .spot{margin-inline:auto}.lost section{text-align:center}
+/* A short page still ends at the bottom of the window. */
+body:not(.lost){display:flex;flex-direction:column;min-height:100dvh}#main{flex:1 0 auto}
+
 /* 4. Controls */
 .actions,.choices{display:flex;flex-wrap:wrap;gap:var(--s2)}.in>.actions{margin-top:var(--s5)}
 /* Three buttons and nothing else: the main one (.strong), the common one (.button) and the one that looks like a link (.plain). They look the same on every ground.

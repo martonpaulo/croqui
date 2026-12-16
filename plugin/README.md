@@ -12,18 +12,11 @@ Start with one of these:
 - "Does this screen look made by AI?"
 - "Prepare Croqui", in the Code tab of the app, to create your taste notebook.
 
-## Install
-
-On the Plugins page of Claude, click Add, then Add marketplace. Choose Add from a repository, paste `martonpaulo/croqui` and confirm. In the Terminal:
-
-```sh
-claude plugin marketplace add martonpaulo/croqui
-claude plugin install croqui@croqui
-```
+The [website](https://croqui.martonpaulo.com/) shows examples, and how to start.
 
 ## What it writes
 
-Croqui has no program of its own and no server that receives data. It is instructions in plain text. When the work needs it, Claude uses the tools that you already have, such as web
+Croqui has no program of its own and no server. It is instructions in plain text. When the work needs it, Claude uses the tools that you already have, such as web
 search, a browser to look at a page, or Figma if you connected it. It publishes nothing without your yes.
 
 Claude can write two things for you:
@@ -31,7 +24,7 @@ Claude can write two things for you:
 - **Your notebook**, `~/croqui/notebook.md`, with the design preferences that you ask to keep or say yes to. Claude can ask you before it opens or changes that folder.
 - **A `design` folder in your project**, with the brief and the decisions. It tells you the first time, and you can say no.
 
-It never changes the settings of Claude.
+It changes nothing else.
 
 ## Privacy
 
@@ -39,7 +32,7 @@ Croqui has no server, no account and no data collection. Your notebook stays on 
 
 ## Remove it
 
-Open Croqui on the Plugins page of Claude and remove it there, or run `claude plugin uninstall croqui@croqui`. Your notebook and your `design` folders stay until you delete them.
+Open Croqui on the Plugins page of Claude and remove it there. Your notebook and your `design` folders stay until you delete them.
 
 ## When something goes wrong
 

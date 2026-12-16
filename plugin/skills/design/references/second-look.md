@@ -5,7 +5,7 @@ yes. A request such as "this goes to my client" is enough reason to offer it.
 
 ## 1. A reviewer who did not do the work
 
-Use a separate agent. Give it the work, the audience, the goal and the decisions made on purpose. Do not give it your opinion of the
+The reviewer starts from zero, and receives only the work, the audience, the goal and the decisions made on purpose. Leave out your opinion of the
 work. Ask for a complete [critique](critique.md), and for these answers:
 
 - In five seconds, what is this, who is it for and why should I care?
@@ -13,7 +13,7 @@ work. Ask for a complete [critique](critique.md), and for these answers:
 - Which claim does not match what really exists?
 - Which state or size breaks it?
 
-When agents are not available, review it yourself from zero, in the order a visitor sees it, and say that nobody else looked.
+When no other reviewer is available, review it yourself from zero, in the order a visitor sees it, and say that nobody else looked.
 
 ## 2. Check what reviewers usually find
 

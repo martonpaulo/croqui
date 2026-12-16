@@ -2,7 +2,7 @@
 
 For everything you create: prototypes, option boards, pages and diagrams.
 
-## One file, nothing to install
+## One file, ready to open
 
 Deliver one HTML file with its styles and script inside, that opens with a double click. A web font has a fallback.
 

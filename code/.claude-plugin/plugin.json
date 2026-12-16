@@ -21,7 +21,7 @@
   "homepage": "https://croqui.martonpaulo.com/",
   "repository": "https://github.com/martonpaulo/croqui",
   "supportUrl": "https://github.com/martonpaulo/croqui/issues",
-  "privacyPolicyUrl": "https://croqui.martonpaulo.com/#privacy",
-  "termsOfServiceUrl": "https://croqui.martonpaulo.com/#terms",
+  "privacyPolicyUrl": "https://croqui.martonpaulo.com/privacy/",
+  "termsOfServiceUrl": "https://croqui.martonpaulo.com/terms/",
   "documentationUrl": "https://github.com/martonpaulo/croqui/tree/main/code"
 }
