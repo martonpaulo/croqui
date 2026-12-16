@@ -1,7 +1,7 @@
 // Writes docs/index.html and docs/<language>/index.html from one template and one text file per language.
 //   node site/build.mjs           write the pages
 //   node site/build.mjs --check   fail when a page is stale or a language lacks a text
-//   node site/build.mjs --cards   write the share images as pages of 1200 by 630 px in .scratch/cards/, to capture as social.png
+//   node site/build.mjs --cards   write the share images as pages of 1200 by 630 px in .scratch/cards/, to capture as social-card.jpg
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -51,13 +51,13 @@ const signal = (item) => `<div class="notice ${item.style}"><b>${item.title}</b>
 const command = (value, t) => `<div class="command"><code>${value}</code><button type="button" data-copy="${value}" data-done="${t.copied}">${t.copy}</button></div>`;
 
 function structured(t) {
-  return JSON.stringify({ "@context": "https://schema.org", "@type": "SoftwareApplication", name: "Croqui", description: t.description, url: SITE + t.path, inLanguage: t.lang,
-    applicationCategory: "DesignApplication", operatingSystem: "macOS, Windows", license: "https://opensource.org/license/mit", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } });
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Croqui", url: SITE + t.path, inLanguage: t.lang }, { "@type": "SoftwareApplication", name: "Croqui", description: t.description, url: SITE + t.path, inLanguage: t.lang,
+    applicationCategory: "DesignApplication", operatingSystem: "macOS, Windows", license: "https://opensource.org/license/mit", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } }] });
 }
 
 function page(t) {
   groups = 0;
-  const up = "../".repeat(t.path.split("/").length - 1), image = `${SITE}${t.path}social.png`;
+  const up = "../".repeat(t.path.split("/").length - 1), image = `${SITE}${t.path}social-card.jpg`;
   const { hero: h, sample, ask, interview, options, prototype, review, meaning, flow: f, system, talk, taste, install, faq } = t;
   return `<!doctype html>
 <!-- Written by site/build.mjs. Edit site/, then build. -->
@@ -71,10 +71,10 @@ function page(t) {
 ${list(LANGUAGES, (other) => `<link rel="alternate" hreflang="${other.lang}" href="${SITE}${other.path}">\n`)}<link rel="alternate" hreflang="x-default" href="${SITE}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Croqui"><meta property="og:locale" content="${t.locale}">
 <meta property="og:title" content="${t.title}"><meta property="og:description" content="${t.description}"><meta property="og:url" content="${SITE}${t.path}">
-<meta property="og:image" content="${image}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t.imageAlt}">
+<meta property="og:image" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t.imageAlt}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
 <meta name="theme-color" content="#cfe6ff">
-<link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}icon.png">
+<link rel="icon" href="${up}favicon.ico" sizes="48x48"><link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="${FONTS}">
 <link rel="stylesheet" href="${up}styles/main.css">
@@ -91,7 +91,7 @@ ${list(LANGUAGES, (other) => `<link rel="alternate" hreflang="${other.lang}" hre
 <div class="stage">${hero(h)}</div></div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
-${section("water", "sample", sample, `<div class="card"><p class="say">${sample.request}</p><img src="${up}images/bakery-${t.lang}.png" width="1200" height="900" alt="${sample.alt}"><p>${external(`${up}examples/bakery-${t.lang}.html`, sample.open, t, "button strong")}</p></div>`)}
+${section("water", "sample", sample, `<div class="card"><p class="say">${sample.request}</p><a href="${up}images/bakery-${t.lang}.png"><img src="${up}images/bakery-${t.lang}.png" width="1200" height="900" alt="${sample.alt}"></a><p>${external(`${up}examples/bakery-${t.lang}.html`, sample.open, t, "button strong")}</p></div>`)}
 ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, look: "many", names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li>${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
 ${section("sun", "interview", interview, `<div class="card">${switcher({ label: interview.label, start: 1, names: interview.items.map((item) => item.name), panels: interview.items.map((item) => `${list(item.talk, ([question, answer]) => `<p class="say">${question}</p><p class="say me">${answer}</p>`)}<p class="strong">${item.learn}</p>`) })}<p class="soft">${interview.sample}</p></div><p>${interview.after}</p>`)}
 ${section("mint", "options", options, `<form class="card" id="weights"><h3>${options.weights}</h3>${list(options.pains, (pain, i) => `<label for="pain-${i}">${pain.name}<output for="pain-${i}">${options.levels[pain.start]}</output></label><input type="range" id="pain-${i}" min="0" max="${options.levels.length - 1}" value="${pain.start}" aria-valuetext="${options.levels[pain.start]}">`)}</form>
