@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pedidos de hoje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap">
+<style>
+:root {
+  /* cor: parede de azulejo, saco de papel branco, manteiga */
+  --wall: #dce9e1;
+  --grout: #cbdcd2;
+  --row: #f2f7f3;
+  --paper: #ffffff;
+  --ink: #1f3a33;
+  --ink-soft: #48635a;
+  --action: #1f5a48;
+  --action-pressed: #16443a;
+  --on-action: #ffffff;
+  --attention: #f6d479;
+  --danger: #8a2f1d;
+  --line: #cbdcd2;
+  --outside: #f7f7f5;
+  --crust: #d79b55;
+  --crumb: #f5dfb0;
+  --crust-line: #80502a;
+  /* texto */
+  --font: "Baloo 2", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --text-title: 1.875rem;
+  --text-name: 1.375rem;
+  --text-body: 1.125rem;
+  --text-small: 1rem;
+  --weight: 500;
+  --weight-strong: 700;
+  --leading-tight: 1.15;
+  --leading: 1.35;
+  /* espaço e tamanho */
+  --space-xs: .25rem;
+  --space-s: .5rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-section: 2rem;
+  --touch: 4.5rem;
+  --touch-quiet: 3.5rem;
+  --row-height: 5.5rem;
+  --time-col: 4.25rem;
+  --drawing: 3rem;
+  --notice-room: 7.5rem;
+  --tile: 3.5rem;
+  --bag-tooth: .5rem;
+  --phone-width: 375px;
+  --phone-height: 812px;
+  /* forma */
+  --radius: .625rem;
+  --radius-phone: 1.75rem;
+  --shadow: 0 .25rem 1rem rgb(31 58 51 / .14);
+  --focus: 3px solid var(--ink);
+  /* movimento */
+  --leave: 220ms;
+  --ease: cubic-bezier(.4, 0, .2, 1);
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; }
+body {
+  display: flex; flex-direction: column;
+  background: var(--outside); color: var(--ink);
+  font: var(--weight) var(--text-body)/var(--leading) var(--font);
+}
+button, select { font: inherit; color: inherit; }
+button { border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: var(--focus); outline-offset: 2px; }
+ul { list-style: none; padding: 0; }
+[hidden] { display: none !important; }
+
+/* Barra do protótipo: fora do desenho */
+.bench {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: var(--space-s) var(--space-m); padding: var(--space-s) var(--space-m);
+  font: 1rem/1.35 system-ui, sans-serif;
+}
+.bench label { display: flex; align-items: center; gap: var(--space-s); }
+.bench select { min-height: 2.75rem; padding: 0 var(--space-s); border: 1px solid var(--ink-soft); border-radius: var(--radius); background: var(--paper); }
+.stage { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; padding: 0 var(--space-m) var(--space-m); }
+
+.phone {
+  position: relative; display: flex; flex-direction: column; overflow: hidden;
+  width: var(--phone-width); max-width: 100%; height: 100%; max-height: var(--phone-height);
+  background: var(--wall); border-radius: var(--radius-phone); box-shadow: var(--shadow);
+}
+.scroll { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: var(--notice-room); scroll-padding: var(--space-m); }
+
+/* A parede de azulejo do balcão */
+.wall {
+  padding: var(--space-l) var(--space-m);
+  background-image:
+    linear-gradient(var(--grout) 2px, transparent 2px),
+    linear-gradient(90deg, var(--grout) 2px, transparent 2px);
+  background-size: var(--tile) var(--tile);
+  background-position: center bottom;
+}
+.wall h1 { font-size: var(--text-title); line-height: var(--leading-tight); font-weight: var(--weight-strong); text-wrap: balance; }
+.wall p { margin-top: var(--space-s); min-height: calc(2 * var(--leading) * 1em); }
+
+.orders { display: grid; gap: var(--space-s); padding: var(--space-m); }
+.order { background: var(--row); border-radius: var(--radius); min-width: 0; }
+.order h2 { font: inherit; }
+.head {
+  display: grid; grid-template-columns: var(--time-col) minmax(0, 1fr); align-items: center;
+  width: 100%; min-height: var(--row-height); padding: var(--space-m); text-align: left; border-radius: var(--radius);
+}
+.head:active { background: var(--grout); }
+.time { font-size: var(--text-name); font-weight: var(--weight-strong); line-height: var(--leading-tight); }
+.name { display: block; font-size: var(--text-name); font-weight: var(--weight-strong); line-height: var(--leading-tight); overflow-wrap: anywhere; }
+.sub { display: block; color: var(--ink-soft); }
+.tag { display: inline-block; margin-top: var(--space-xs); padding: 0 var(--space-s); background: var(--attention); border-radius: var(--radius); color: var(--ink); }
+
+/* Pedido aberto: o saco de pão, com a boca picotada */
+.order.open { position: relative; margin-top: var(--bag-tooth); background: var(--paper); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); }
+.order.open::before {
+  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--bag-tooth);
+  background: conic-gradient(from 135deg at top, var(--paper) 90deg, transparent 0) center / calc(2 * var(--bag-tooth)) 100% round;
+}
+.inside { padding: 0 var(--space-m) var(--space-m); }
+.items { border-top: 1px solid var(--line); padding: var(--space-s) 0; }
+.items li { display: grid; grid-template-columns: var(--drawing) minmax(2.25rem, auto) minmax(0, 1fr); gap: var(--space-s); align-items: center; padding: var(--space-xs) 0; }
+.items svg { width: var(--drawing); height: var(--drawing); display: block; }
+.qty { font-size: var(--text-title); font-weight: var(--weight-strong); line-height: 1; text-align: right; }
+.what { line-height: var(--leading-tight); }
+.note { padding: var(--space-s) var(--space-m); margin-bottom: var(--space-m); background: var(--wall); border-radius: var(--radius); }
+.note.pay { background: var(--attention); }
+.note strong { display: block; font-size: var(--text-small); }
+.main {
+  width: 100%; min-height: var(--touch); padding: var(--space-s) var(--space-m);
+  background: var(--action); color: var(--on-action); border-radius: var(--radius);
+  font-size: var(--text-name); font-weight: var(--weight-strong); line-height: var(--leading-tight);
+}
+.main:active { background: var(--action-pressed); }
+.quiet { width: 100%; min-height: var(--touch-quiet); margin-top: var(--space-s); color: var(--action); border-radius: var(--radius); font-weight: var(--weight-strong); }
+.quiet:active { background: var(--wall); }
+.leaving { opacity: 0; transform: translateY(var(--space-m)); transition: opacity var(--leave) var(--ease), transform var(--leave) var(--ease); }
+
+.rest { padding: var(--space-section) var(--space-l); text-align: center; }
+.rest svg { width: 7rem; height: 7rem; }
+.rest h2 { font-size: var(--text-name); line-height: var(--leading-tight); margin-bottom: var(--space-s); }
+.rest .main { margin-top: var(--space-l); }
+.ghost { height: var(--row-height); background: var(--row); border-radius: var(--radius); }
+
+/* Aviso: fica por cima, num espaço já reservado */
+.foot { position: relative; }
+.notice {
+  position: absolute; left: var(--space-s); right: var(--space-s); bottom: calc(100% + var(--space-s));
+  display: flex; align-items: center; gap: var(--space-s); padding: var(--space-s) var(--space-s) var(--space-s) var(--space-m);
+  background: var(--ink); color: var(--on-action); border-radius: var(--radius); box-shadow: var(--shadow);
+}
+.notice.bad { background: var(--danger); }
+.notice span { flex: 1; min-width: 0; line-height: var(--leading-tight); overflow-wrap: anywhere; }
+.notice button { flex: none; min-height: var(--touch-quiet); padding: 0 var(--space-m); background: var(--paper); color: var(--ink); border-radius: var(--radius); font-weight: var(--weight-strong); }
+.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); padding: var(--space-s); padding-bottom: max(var(--space-s), env(safe-area-inset-bottom)); background: var(--paper); }
+.tabs button { min-height: var(--touch); padding: var(--space-xs); border-radius: var(--radius); line-height: var(--leading-tight); font-size: var(--text-small); }
+.tabs b { display: block; font-size: var(--text-name); }
+.tabs [aria-current] { background: var(--action); color: var(--on-action); font-weight: var(--weight-strong); }
+.tabs button:focus-visible { outline-offset: -5px; }
+.tabs [aria-current]:focus-visible { outline-color: var(--on-action); }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+@media (max-width: 600px) {
+  .size { display: none !important; }
+  .stage { padding: 0; }
+  .phone { width: 100%; max-height: none; border-radius: 0; box-shadow: none; }
+}
+@media (prefers-reduced-motion: reduce) { .leaving { transition: none; transform: none; } }
+</style>
+</head>
+<body>
+
+<div class="bench" role="group" aria-label="Controles do protótipo">
+  <label>Situação <select id="scene"></select></label>
+  <label class="size">Tamanho
+    <select id="size">
+      <option value="375px">Celular comum</option>
+      <option value="320px">Celular pequeno</option>
+      <option value="430px">Celular grande</option>
+    </select>
+  </label>
+  <span>Pedidos de exemplo, às 7h10</span>
+</div>
+
+<div class="stage">
+  <div class="phone">
+    <main class="scroll" id="scroll">
+      <header class="wall"><h1 id="title" tabindex="-1"></h1><p id="status" role="status"></p></header>
+      <div id="list"></div>
+    </main>
+    <div class="foot">
+      <div class="notice" id="notice" hidden><span id="noticeText"></span><button id="noticeButton"></button></div>
+      <nav class="tabs" id="tabs" aria-label="Pedidos"></nav>
+    </div>
+    <div class="sr" id="live" role="status"></div>
+  </div>
+</div>
+
+<script>
+/* ---------- Conteúdo de exemplo ---------- */
+const NOW = 7 * 60 + 10;
+const ORDERS = [
+  { id: 1, name: 'Cida', at: 420, place: 'todo', due: 'R$ 18,50', items: [[10, 'pães franceses', 'frances'], [2, 'sonhos de creme', 'sonho']], note: 'Pão bem moreninho.' },
+  { id: 2, name: 'Maria Aparecida do Nascimento Albuquerque', at: 450, place: 'todo', items: [
+    [12, 'pães franceses', 'frances'], [15, 'pães de queijo', 'queijo'], [4, 'sonhos de doce de leite', 'sonho'],
+    [2, 'baguetes com gergelim', 'baguete'], [6, 'broas de milho', 'broa'], [1, 'bolo de fubá com goiabada', 'bolo'],
+    [1, 'rosca de coco', 'rosca'], [3, 'cafés com leite', 'cafe'] ] },
+  { id: 3, name: 'Seu Antônio', at: 465, place: 'todo', items: [[4, 'pães franceses', 'frances']] },
+  { id: 4, name: 'Escola Sementinha', at: 480, place: 'todo', due: 'R$ 210,00', items: [[120, 'pães de queijo', 'queijo'], [2, 'bolos de cenoura', 'bolo']], note: 'Dividir o pão de queijo em 4 saquinhos.' },
+  { id: 5, name: 'Tereza', at: 570, place: 'todo', due: 'R$ 45,00', items: [[1, 'bolo de coco', 'bolo']], note: 'Escrever no bolo: “Parabéns, Vó Lurdes”.' },
+  { id: 6, name: 'Jorge', at: 600, place: 'todo', items: [[2, 'baguetes', 'baguete'], [1, 'rosca de coco', 'rosca']] },
+  { id: 7, name: 'Lourdes', at: 415, place: 'ready', due: 'R$ 32,00', items: [[8, 'pães franceses', 'frances'], [1, 'bolo de laranja', 'bolo']] },
+  { id: 8, name: 'Rafael', at: 435, place: 'ready', items: [[6, 'pães de queijo', 'queijo'], [1, 'café com leite', 'cafe']] },
+  { id: 9, name: 'Neide', at: 440, place: 'ready', items: [[3, 'broas de milho', 'broa']] },
+  { id: 10, name: 'Paulo', at: 390, place: 'gone', items: [[5, 'pães franceses', 'frances']] },
+  { id: 11, name: 'Ivone', at: 400, place: 'gone', items: [[2, 'sonhos de creme', 'sonho']] }
+];
+const ARRIVED = { id: 12, name: 'Bia', at: 660, place: 'todo', fresh: true, items: [[10, 'pães de queijo', 'queijo']] };
+
+const PLACES = {
+  todo:  { tab: 'Separar',   main: 'Já separei',   next: 'ready', moved: 'está em Prontos' },
+  ready: { tab: 'Prontos',   main: 'Já entreguei', next: 'gone',  moved: 'está em Entregues', back: 'Ainda falta separar', prev: 'todo' },
+  gone:  { tab: 'Entregues', back: 'Voltar para Prontos', prev: 'ready' }
+};
+const EMPTY = {
+  todo:  ['Tudo separado', 'Pode respirar. Quando chegar outro pedido, ele aparece aqui.'],
+  ready: ['Nada esperando', 'O que você separar fica aqui até a pessoa buscar.'],
+  gone:  ['Ninguém buscou ainda', 'Os pedidos entregues hoje ficam guardados aqui.']
+};
+const SCENES = {
+  busy:    ['Manhã cheia'],
+  one:     ['Um pedido só', o => o.filter(x => x.id === 3)],
+  clear:   ['Tudo separado', o => o.filter(x => x.place !== 'todo')],
+  first:   ['Primeiro dia, sem pedidos', () => []],
+  arrived: ['Chegou um pedido', o => [...o, { ...ARRIVED }]],
+  cancel:  ['Cliente cancelou', o => o.map(x => x.id === 2 ? { ...x, cancelled: true } : x)],
+  offline: ['Sem internet'],
+  unsaved: ['Não guardou'],
+  loading: ['Abrindo'],
+  broken:  ['Não abriu']
+};
+
+/* ---------- Desenhos ---------- */
+const line = 'stroke="var(--crust-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+const crust = `fill="var(--crust)" ${line}`, crumb = `fill="var(--crumb)" ${line}`, bare = `fill="none" ${line}`;
+const DRAW = {
+  frances: `<ellipse cx="24" cy="26" rx="20" ry="12" ${crust}/><path d="M10 25q14-9 28 0q-14 5-28 0z" ${crumb}/>`,
+  queijo:  `<circle cx="17" cy="28" r="12" ${crumb}/><circle cx="33" cy="30" r="10" ${crumb}/><path d="M13 24h.1M20 29h.1M14 32h.1M32 27h.1M36 32h.1" ${bare}/>`,
+  sonho:   `<path d="M6 25a18 14 0 0 1 36 0z" ${crust}/><path d="M6 31a18 10 0 0 0 36 0z" ${crust}/><rect x="4" y="24" width="40" height="8" rx="4" ${crumb}/>`,
+  baguete: `<g transform="rotate(-35 24 24)"><rect x="2" y="17" width="44" height="14" rx="7" ${crust}/><path d="M12 28l5-8M21 28l5-8M30 28l5-8" ${bare}/></g>`,
+  broa:    `<path d="M6 34q0-22 18-22t18 22q0 3-3 3H9q-3 0-3-3z" ${crust}/><path d="M16 22l4 5M24 18v7M32 22l-4 5" ${bare}/>`,
+  bolo:    `<path d="M7 22h34v14q0 3-3 3H10q-3 0-3-3z" ${crust}/><path d="M7 25v-6q0-6 6-6h22q6 0 6 6v6q-4 5-8.500 0-4.500 5-8.500 0-4.500 5-8.500 0-4.500 5-8.500 0z" ${crumb}/>`,
+  rosca:   `<circle cx="24" cy="24" r="18" ${crust}/><circle cx="24" cy="24" r="6" fill="var(--paper)" ${line}/><path d="M24 11v3M35 18l-2 2M35 31l-3-2M24 37v-3M13 31l3-2M13 18l2 2" ${bare}/>`,
+  cafe:    `<path d="M34 22h3a5 5 0 0 1 0 11h-4" ${bare}/><path d="M9 18h26v13q0 8-8 8H17q-8 0-8-8z" fill="var(--paper)" ${line}/><path d="M10 23h24" ${bare}/><path d="M18 12q-2-3 0-6M26 12q-2-3 0-6" ${bare}/>`
+};
+const draw = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${DRAW[k]}</svg>`;
+
+/* ---------- Estado ---------- */
+const $ = id => document.getElementById(id);
+let scene = 'busy', tab = 'todo', open = null, orders = [], notice = null, locked = false;
+
+const clock = m => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
+const inPlace = p => orders.filter(o => o.place === p).sort((a, b) => a.at - b.at);
+const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const firstOpen = () => tab === 'todo' ? inPlace('todo')[0]?.id ?? null : null;
+
+function titles() {
+  if (scene === 'loading') return ['Bom dia!', 'Buscando os pedidos de hoje…'];
+  if (scene === 'broken') return ['Bom dia!', 'A lista de hoje não abriu.'];
+  const list = inPlace(tab), n = list.length;
+  let title, status;
+  if (tab === 'todo') {
+    title = n ? `Bom dia! ${count(n, 'pedido', 'pedidos')} para separar` : 'Bom dia!';
+    status = n ? `O próximo é para as ${clock(list[0].at)}: ${list[0].name}.` : 'Nenhum pedido para separar.';
+  } else if (tab === 'ready') {
+    title = count(n, 'pedido pronto', 'pedidos prontos');
+    status = n ? 'Quando a pessoa chegar, toque no nome.' : '';
+  } else {
+    title = count(n, 'pedido entregue', 'pedidos entregues');
+    status = n ? 'Tudo o que já saiu hoje.' : '';
+  }
+  if (scene === 'offline') status = 'Sem internet. Pode continuar: fica tudo guardado no celular.';
+  if (scene === 'arrived' && tab === 'todo' && orders.some(o => o.fresh && o.place === 'todo')) status = `Chegou um pedido: ${ARRIVED.name}, para as ${clock(ARRIVED.at)}.`;
+  return [title, status];
+}
+
+function orderView(o) {
+  const p = PLACES[o.place], isOpen = open === o.id;
+  const total = o.items.length;
+  const [q, what] = o.items[0];
+  const summary = `${q} ${what}${total > 1 ? ` e mais ${count(total - 1, 'item', 'itens')}` : ''}`;
+  const tag = o.cancelled ? 'Cancelado' : o.place === 'todo' && o.at < NOW ? 'Já passou da hora' : o.fresh && o.place === 'todo' ? 'Chegou agora' : '';
+  const main = o.cancelled ? 'Tirar da lista' : o.place === 'ready' && o.due ? 'Recebi e entreguei' : p.main;
+  const inside = `
+    ${o.cancelled ? '<p class="note pay"><strong>Pedido cancelado</strong>O que já separou pode voltar para a vitrine.</p>' : ''}
+    <ul class="items">${o.items.map(([n, w, k]) => `<li>${draw(k)}<span class="qty">${n}</span><span class="what">${w}</span></li>`).join('')}</ul>
+    ${o.note ? `<p class="note"><strong>Recado</strong>${o.note}</p>` : ''}
+    ${o.place === 'ready' ? (o.due ? `<p class="note pay"><strong>Falta receber</strong>${o.due}</p>` : '<p class="note">Já está pago.</p>') : ''}
+    ${main ? `<button class="main" data-main="${o.id}">${main}</button>` : ''}
+    ${p.back ? `<button class="quiet" data-back="${o.id}">${p.back}</button>` : ''}`;
+  return `<li class="order ${isOpen ? 'open' : ''}" data-order="${o.id}">
+    <h2><button class="head" data-open="${o.id}" aria-expanded="${isOpen}">
+      <span class="time">${clock(o.at)}</span>
+      <span><span class="name">${o.name}</span>${isOpen ? '' : `<span class="sub">${summary}</span>`}${tag ? `<span class="tag">${tag}</span>` : ''}</span>
+    </button></h2>
+    ${isOpen ? `<div class="inside">${inside}</div>` : ''}</li>`;
+}
+
+function listView() {
+  if (scene === 'loading') return `<div class="orders" aria-hidden="true">${'<div class="ghost"></div>'.repeat(4)}</div>`;
+  if (scene === 'broken') return rest('cafe', 'Não conseguimos abrir os pedidos', 'Confira a internet e tente outra vez. Nenhum pedido se perdeu.', '<button class="main" data-retry>Tentar de novo</button>');
+  const list = inPlace(tab);
+  if (list.length) return `<ul class="orders">${list.map(orderView).join('')}</ul>`;
+  if (scene === 'first' && tab === 'todo') return rest('frances', 'Ainda não tem pedido', 'Quando alguém encomendar, o pedido aparece aqui sozinho.');
+  const waiting = tab === 'todo' && inPlace('ready').length;
+  return rest('cafe', ...EMPTY[tab], waiting ? '<button class="main" data-tab="ready">Ver os prontos</button>' : '');
+}
+const rest = (k, title, text, extra = '') => `<div class="rest">${draw(k)}<h2>${title}</h2><p>${text}</p>${extra}</div>`;
+
+function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
+
+function render() {
+  const [title, status] = titles();
+  setText($('title'), title); setText($('status'), status);
+  $('list').innerHTML = listView();
+  const unknown = scene === 'loading' || scene === 'broken';
+  $('tabs').innerHTML = Object.entries(PLACES).map(([k, p]) =>
+    `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}><b>${unknown ? '–' : inPlace(k).length}</b>${p.tab}</button>`).join('');
+  $('notice').hidden = !notice;
+  if (notice) {
+    $('notice').classList.toggle('bad', !!notice.bad);
+    setText($('noticeText'), notice.text); setText($('noticeButton'), notice.button);
+  }
+  setText($('live'), notice ? notice.text : '');
+}
+
+const focusOn = sel => (document.querySelector(sel) || $('title')).focus({ preventScroll: true });
+function reveal(id) { document.querySelector(`[data-order="${id}"]`)?.scrollIntoView({ block: 'nearest' }); }
+
+/* Depois de um toque, a lista ignora outro por um instante:
+   o botão do próximo pedido aparece quase no mesmo lugar. */
+function move(id, to, text) {
+  if (locked) return;
+  locked = true;
+  const o = orders.find(x => x.id === id), from = o.place;
+  document.querySelector(`[data-order="${id}"]`)?.classList.add('leaving');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const started = scene;
+  setTimeout(() => {
+    if (scene !== started) { locked = false; return; }
+    o.place = to;
+    notice = { text, button: 'Desfazer', run() { o.place = from; tab = from; open = id; notice = null; render(); reveal(id); focusOn(`[data-open="${id}"]`); } };
+    open = firstOpen();
+    render();
+    $('scroll').scrollTop = 0;
+    focusOn('[data-open]');
+    setTimeout(() => { locked = false; }, 400);
+  }, still ? 0 : 220);
+}
+
+function doMain(id) {
+  const o = orders.find(x => x.id === id);
+  if (o.cancelled) return move(id, 'removed', `${o.name}: pedido fora da lista`);
+  const p = PLACES[o.place];
+  move(id, p.next, `${o.name} ${p.moved}`);
+}
+
+function go(next) {
+  tab = next; open = firstOpen();
+  if (notice && !notice.bad) notice = null;
+  render(); $('scroll').scrollTop = 0; focusOn(`.tabs [data-tab="${next}"]`);
+}
+
+function start(next) {
+  scene = next; tab = 'todo'; notice = null;
+  $('scene').value = next;
+  const all = ORDERS.map(o => ({ ...o }));
+  orders = SCENES[next][1] ? SCENES[next][1](all) : all;
+  open = next === 'cancel' ? 2 : firstOpen();
+  if (next === 'unsaved') notice = { bad: true, text: 'Não deu para guardar. Cida continua em Separar.', button: 'Tentar de novo', run() { doMain(1); } };
+  render(); $('scroll').scrollTop = 0;
+}
+
+/* ---------- Toques ---------- */
+document.querySelector('.phone').addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b || locked) return;
+  const d = b.dataset;
+  if (b.id === 'noticeButton') notice.run();
+  else if (d.tab) go(d.tab);
+  else if (d.open) { const id = +d.open; open = open === id ? null : id; render(); reveal(id); focusOn(`[data-open="${id}"]`); }
+  else if (d.main) doMain(+d.main);
+  else if (d.back) { const o = orders.find(x => x.id === +d.back), to = PLACES[o.place].prev; move(o.id, to, `${o.name} voltou para ${PLACES[to].tab}`); }
+  else if ('retry' in d) { start('busy'); focusOn('[data-open]'); }
+});
+$('scene').innerHTML = Object.entries(SCENES).map(([k, [label]]) => `<option value="${k}">${label}</option>`).join('');
+$('scene').addEventListener('change', e => start(e.target.value));
+$('size').addEventListener('change', e => document.documentElement.style.setProperty('--phone-width', e.target.value));
+start('busy');
+</script>
+</body>
+</html>

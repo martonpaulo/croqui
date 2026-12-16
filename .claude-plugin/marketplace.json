@@ -3,16 +3,16 @@
   "owner": {
     "name": "croqui contributors"
   },
-  "description": "Processo de design com o Claude, adaptável ao gosto de quem usa.",
+  "description": "Design with Claude, in plain words.",
   "plugins": [
     {
       "name": "croqui",
       "source": "./",
-      "description": "Entrevista, personas, alternativas, crítica, páginas visuais, design system e memória de gosto."
+      "description": "Interview, options, prototypes, reviews, audits, diagrams, visual pages, design systems, and a notebook that learns your taste."
     },
     {
       "name": "croqui-motion",
-      "description": "Animação de interface, por Emil Kowalski (MIT). Só as partes de design, em uma versão conferida.",
+      "description": "Interface motion by Emil Kowalski (MIT): the design parts, in a fixed version.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/emilkowalski/skills.git",
@@ -24,14 +24,13 @@
       "skills": [
         "./animate",
         "./animation-vocabulary",
-        "./find-animation-opportunities",
-        "./review-animations"
+        "./find-animation-opportunities"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     },
     {
       "name": "croqui-interface",
-      "description": "Cor, tipografia, layout, acabamento e acessibilidade, por Jakub Krehel (MIT). Só as partes de design, em uma versão conferida.",
+      "description": "Color, type, layout, finish and accessibility by Jakub Krehel (MIT): the design parts, in a fixed version.",
       "source": {
         "source": "git-subdir",
         "url": "https://github.com/jakubkrehel/skills.git",
@@ -47,7 +46,7 @@
         "./better-ui",
         "./better-accessibility"
       ],
-      "version": "1.0.0"
+      "version": "1.1.0"
     }
   ]
 }

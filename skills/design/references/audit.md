@@ -1,42 +1,39 @@
-# Auditar
+# Audit
 
-Uma crítica olha uma tela. Uma auditoria percorre o produto e entrega um plano de correção. Só olha e relata.
+A critique looks at a screen. An audit goes through the product and gives a plan. Only look and report.
 
-## 1. Combine o tamanho
+## 1. Agree on the scope
 
-Mostre a lista de telas e fluxos que encontrou e proponha um recorte: o caminho mais usado ou mais arriscado
-primeiro. Pergunte uma coisa só: esse recorte serve? Se for grande, faça por partes, com um resultado a cada parte.
+List the screens and flows you found. Propose the most used or the riskiest path first, and ask if that scope is right. Deliver a
+large audit in parts.
 
-Audite produto dela, ou página pública. Em produto com login, ela entra. Não envie formulário, não compre e não apague
-nada durante a auditoria.
+Audit the person's own product or a public page. They sign in themselves. Submit, buy and delete nothing.
 
-## 2. Percorra como usuário
+## 2. Use it
 
-Para cada fluxo: comece do zero, tente a tarefa, provoque um erro, volte, use só o teclado e reduza para 375 px.
-Capture cada tela uma vez em celular e uma em computador.
+For each flow: start from zero, do the task, cause an error, go back, use only the keyboard, and use a phone width. Capture each screen
+once per size.
 
-## 3. Passe as lentes
+## 3. Lenses
 
-1. **Tarefa e heurísticas**, com [heuristics.md](heuristics.md).
-2. **Acessibilidade medida, não estimada:** contraste calculado, ordem do foco, nome dos controles, alvo de toque,
-   zoom de 200%. Verificação automática acha só uma parte. Diga o que precisa de teste com pessoas.
-3. **Textos**, com [writing.md](writing.md): o mesmo termo no produto inteiro.
-4. **Consistência:** a mesma peça igual em todas as telas. Variação sem motivo é achado.
-5. **Estados**, com [states.md](states.md): quais faltam.
-6. **Animação**, com [motion.md](motion.md), se houver.
+Use every lens of the [critique](critique.md#3-lenses), and add:
 
-## 4. Junte pela causa
+- **Consistency:** the same piece looks and behaves the same everywhere, and one thing has one name.
+- **Measured accessibility:** computed contrast, focus order, names, targets, zoom. Automatic checks find only part of the problems.
+  Say what needs a test with people.
 
-Dez botões errados são um achado: o componente. Separe o que é do sistema, que se corrige uma vez, do que é de uma
-tela. Tente derrubar cada achado antes de aceitar.
+- **The first use:** try to install, sign up or start as someone who knows nothing about the product.
 
-## 5. Entregue
+## 4. Join by cause
 
-- **Primeiro, três linhas:** o estado geral, o maior risco e a correção que mais vale a pena.
-- **O plano:** corrigir agora, corrigir depois, discutir. Cada item tem gravidade de 0 a 4, tela, print, efeito na
-  pessoa, correção e esforço estimado como pequeno, médio ou grande.
-- **O que funciona** e deve ficar.
-- **O que não foi visto.**
+Ten wrong buttons are one finding: the component. Separate what the system fixes once from what belongs to one screen.
 
-Ofereça uma [página visual](visual-page.md) se ela for apresentar. Guarde em `design/auditoria-AAAA-MM-DD.md`, para
-comparar na próxima vez: resolvido, continua, novo.
+## 5. Deliver
+
+1. Three lines: the general state, the greatest risk and the most valuable fix.
+2. The plan: fix now, fix later, discuss. Each item has what a [critique](critique.md#5-report) finding has, plus an image and the
+   effort: small, medium or large.
+3. What works and must stay, and what nobody looked at.
+
+Offer a [visual page](visual-page.md) when the person will present it. Save the report with its date in `design/`, so that the next
+audit can say what was solved, what stays and what is new.

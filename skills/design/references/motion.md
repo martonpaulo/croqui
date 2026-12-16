@@ -1,35 +1,37 @@
-# Animação
+# Motion
 
-## Deve se mover?
+## Should it move?
 
-- Cada animação tem um motivo: mostrar de onde algo veio, mudança de estado, explicar, dar retorno ou
-  evitar um salto brusco. Sem motivo, sai.
-- Ação repetida muitas vezes por dia, ou feita pelo teclado, não anima.
-- Número só anima quando o valor mudou de verdade.
+- Each animation has one reason: show where something came from, show a change of state, explain, answer an action, or avoid a sudden
+  jump.
+- An action repeated many times a day, or started by the keyboard, does not animate.
+- A number animates only when its value really changed.
 
-## Durações em interface
+## Starting durations
 
-| Elemento | Duração |
+| Element | Duration |
 | --- | --- |
-| Pressionar um botão | 100 a 160 ms |
-| Dica de tela | 125 a 200 ms |
-| Menu | 150 a 250 ms |
-| Janela, painel, aviso | 200 a 500 ms |
+| Press | 100 to 160 ms |
+| Tooltip | 125 to 200 ms |
+| Menu | 150 to 250 ms |
+| Dialog, panel, notice | 200 to 500 ms |
 
-São faixas de partida para interface de trabalho, não limites. Uma cena ilustrada ou uma história segue o próprio ritmo.
+They fit a working interface. An illustrated scene follows its own rhythm.
 
-## Como
+## How
 
-- Entrada e saída de elementos com `ease-out`. Nada nasce de `scale(0)`: comece perto do tamanho final.
-- Anime `transform` e `opacity`. Largura, altura e posição travam a página.
-- O menu cresce a partir do botão que o abriu.
-- O que pode ser interrompido usa transição, não `@keyframes`.
-- Efeito de passar o mouse que move algo fica em `@media (hover: hover) and (pointer: fine)`.
-- Com `prefers-reduced-motion: reduce`, deslocamento, escala e repetição automática param. Uma troca curta
-  de cor ou opacidade pode ficar.
-- Movimento automático de mais de 5 segundos tem um botão de pausar (WCAG 2.2.2).
+- Enter and leave with an ease-out curve. Closing is faster than opening.
+- Start near the final size, never from zero. A menu grows from the button that opened it.
+- Animate `transform` and `opacity`. Width, height and position make the page slow.
+- Use a transition for what can be interrupted.
+- Movement on hover belongs inside `@media (hover: hover) and (pointer: fine)`.
 
-## Verifique vendo
+## Reduced motion
 
-Uma regra de CSS pode anular a animação sem dar erro. Compare dois momentos da tela, ou leia
-`getComputedStyle(el).transform` duas vezes. Depois teste com movimento reduzido.
+With `prefers-reduced-motion: reduce`, movement, scale and automatic repetition stop. A short change of color or opacity can stay.
+Automatic motion longer than five seconds has a visible pause button (WCAG 2.2.2).
+
+## See it move
+
+A CSS rule can cancel an animation with no error. A general selector such as `svg g[class]` beats `.float`. Write it as
+`svg g:where([class])`. Compare two moments, then test with reduced motion.

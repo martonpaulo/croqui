@@ -1,0 +1,14 @@
+name: Something went wrong
+description: Croqui did something you did not expect, or an install step failed.
+body:
+  - type: textarea
+    id: request
+    attributes: { label: What did you ask for?, description: Write it as you wrote it to Claude. Leave out private data. }
+    validations: { required: true }
+  - type: textarea
+    id: result
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: dropdown
+    id: where
+    attributes: { label: Where do you use Claude Code?, options: [macOS, Windows, Linux, I do not know] }

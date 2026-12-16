@@ -1,17 +1,47 @@
-# Créditos
+# Credits
 
-O texto deste kit é próprio, escrito em português. As ideias vêm destes projetos, todos com licença MIT:
+Croqui is written from scratch, with ideas from the projects below. All of them use the MIT license.
 
-| Projeto | O que inspirou |
-| --- | --- |
-| [mattpocock/skills](https://github.com/mattpocock/skills), Matt Pocock | entrevista, uma decisão por vez |
-| [jakubkrehel/skills](https://github.com/jakubkrehel/skills), Jakub Krehel | crítica com evidência, gravidade e certeza |
-| [emilkowalski/skills](https://github.com/emilkowalski/skills), Emil Kowalski | regras de animação; aprender o gosto com as correções |
-| [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill), Christopher Greer | textos por elemento |
-| [diego3g/craft](https://github.com/diego3g/craft), Diego Fernandes | catálogo de estados, quadro de opções, referências com pegar e evitar |
-| [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer), Nico Bailon | uma afirmação por figura, desenhar o mecanismo e a diferença |
-| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design), Cathryn Lavery | limite de elementos e teste de remoção |
-| [MengTo/Skills](https://github.com/MengTo/Skills), Meng To | teste contra cara de página gerada |
-| [blader/humanizer](https://github.com/blader/humanizer), Siqi Chen, e [nem-parece-ia](https://github.com/1marcelserrano/nem-parece-ia), MSCREATIVE.SYSTEMS | texto sem cara de IA |
+| Project | Copyright | What it inspired |
+| --- | --- | --- |
+| [mattpocock/skills](https://github.com/mattpocock/skills) | 2026 Matt Pocock | the interview, one decision at a time |
+| [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | 2026 Jakub Krehel | reviews with evidence, severity and certainty |
+| [emilkowalski/skills](https://github.com/emilkowalski/skills) | 2026 Emil Kowalski | motion rules, and learning from corrections |
+| [content-designer/ux-writing-skill](https://github.com/content-designer/ux-writing-skill) | 2026 Christopher Greer | interface copy by element |
+| [diego3g/craft](https://github.com/diego3g/craft) | 2026 Diego Fernandes | the list of states, the option board, what to take and avoid in a reference |
+| [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | 2025 Nico Bailon | one claim per figure, drawing the mechanism |
+| [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 2025 Cathryn Lavery | the limit of elements in a diagram |
+| [MengTo/Skills](https://github.com/MengTo/Skills) | Meng To | removing decoration that says nothing |
+| [blader/humanizer](https://github.com/blader/humanizer) | 2025 Siqi Chen | signs of generated text |
+| [1marcelserrano/nem-parece-ia](https://github.com/1marcelserrano/nem-parece-ia) | 2026 MSCREATIVE.SYSTEMS™ and contributors | the Portuguese word list, adapted in part |
 
-Também serviram de referência as dez heurísticas de Jakob Nielsen, as WCAG 2.2 e as leis de Fitts, Hick e Tesler.
+Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and the laws of Fitts, Hick and Tesler are also used as references.
+
+## License of the adapted text
+
+`skills/design/references/words/pt-BR.md` adapts parts of `nem-parece-ia`, under this license:
+
+> Copyright (c) 2026 MSCREATIVE.SYSTEMS™ and contributors
+>
+> Permission is hereby granted, free of charge, to any person obtaining a copy
+> of this software and associated documentation files (the "Software"), to deal
+> in the Software without restriction, including without limitation the rights
+> to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+> copies of the Software, and to permit persons to whom the Software is
+> furnished to do so, subject to the following conditions:
+>
+> The above copyright notice and this permission notice shall be included in all
+> copies or substantial portions of the Software.
+>
+> THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+> IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+> FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+> AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+> LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+> OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+> SOFTWARE.
+
+## Installed with Croqui
+
+`croqui-motion` and `croqui-interface` download parts of `emilkowalski/skills` and `jakubkrehel/skills` from their own repositories.
+Nothing from them is copied here.

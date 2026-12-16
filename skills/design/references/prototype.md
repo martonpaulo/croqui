@@ -1,35 +1,34 @@
-# Protótipo
+# Prototype
 
-O resultado é algo que ela clica e julga. O código é só o meio, e não aparece na conversa.
+The result is something the person clicks and judges.
 
-## 1. Saiba o trabalho da tela
+## 1. Know the job
 
-Quem usa, o que veio fazer e qual é a **uma** próxima ação. Se houver design system, leia e use só as peças
-dele. Uma peça nova é proposta à parte, com o nome "proposta".
+Find who uses the screen, what they came to do and the one next action. Use the pieces of the project's design system. A new piece is
+named "proposed".
 
-## 2. Liste os estados em palavras
+## 2. List the states
 
-Passe pelo [catálogo](states.md). Em tela nova, mostre a lista curta do que se aplica e o que ficou
-de fora, e espere o sim. Em mudança pequena, só confira e siga.
+Go through the [states](states.md). For a new screen, show the short list of what applies before you draw. For a small change, check
+it and continue.
 
-## 3. Monte
+## 3. Build
 
-- Comece pelo caso real mais difícil: nome comprido, muitos itens, situações misturadas. Dado arrumado esconde defeito.
-- Protótipo em um arquivo HTML só, que abre com dois cliques, sem internet quando der.
-- Uma barra discreta, fora do desenho, troca de estado e de tamanho (celular e computador).
-- O que parece clicável funciona, ou diz que é ilustração.
-- Dados inventados são marcados fora da tela como exemplo.
-- **No Figma**, só quando ela pedir e houver conexão com escrita. Trabalhe em uma página nova, chamada "Rascunho
-  Claude". Nunca altere um quadro existente sem o sim para aquele quadro.
+Follow the [build rules](build.md), and:
 
-## 4. Confira
+- Start from the hardest real case: a long name, many items, mixed situations. Tidy data hides defects.
+- Put a small bar outside the design to change the state and the size.
+- What looks clickable works, or says that it is an illustration.
+- **In Figma**, only when the person asks and the connection can write: work in a new page called "Croqui draft", and change an existing
+  frame only after a yes for that frame.
 
-Olhe cada estado renderizado, em 375 px e 1440 px. Trocar de estado não faz a tela pular. Todo estado tem uma
-saída. Passe pelas lentes da [crítica](heuristics.md) e corrija antes de mostrar.
+## 4. Check
 
-## 5. Entregue
+Look at every state. Changing the state does not move the rest of the screen, and every state has a way out. Then apply the
+[heuristics](heuristics.md) and [accessibility](accessibility.md) to your own work.
 
-Abra para ela, diga em uma linha o que olhar primeiro, e pergunte o que ela mudaria.
+## 5. Deliver
 
-Se o destino for desenvolvimento, gere também uma folha de entrega visual: estados, medidas, tokens, textos
-finais e comportamento, em linguagem que um desenvolvedor use sem perguntar.
+Open it, say in one line what to look at first, and ask what the person would change.
+
+For development, add a handoff sheet: states, measures, tokens, final copy and behavior, so a developer does not need to ask.

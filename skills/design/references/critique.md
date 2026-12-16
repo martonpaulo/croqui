@@ -1,52 +1,48 @@
-# Criticar
+# Critique
 
-Só olha e relata. Corrigir é outro pedido, feito depois.
+Only look and report. Fixing is another request.
 
-## 1. Entenda antes de julgar
+## 1. Understand first
 
-Descubra quem usa, qual é a tarefa principal, a plataforma e o estágio. Um rascunho é julgado pela
-estrutura, não pelo acabamento. Pergunte só o que mudaria o veredito.
+Find who uses it, the main task, the platform and the stage. Judge a draft by its structure, not its finish. What the notebook or the
+project decided on purpose is not a defect.
 
-## 2. Olhe a tela de verdade
+## 2. Look
 
-Abra ou capture a tela em largura de computador e de celular (375 px), e em claro e escuro se houver os
-dois. Código sozinho não prova o que aparece. Com apenas um print, diga o que não dá para verificar:
-teclado, leitor de tela, movimento, outros estados.
+See the real screen at the sizes of the [build rules](build.md#look-at-it), in every theme it has. Code does not prove what appears.
+With one image, say what it cannot show: keyboard, screen reader, motion, other states.
 
-Antes da lista de regras, anote: o que chama a atenção primeiro, que ação parece disponível, o que
-contradiz a tarefa.
+Before any checklist, write what draws the eye first, which action looks available, and what contradicts the task.
 
-## 3. Passe pelas lentes
+## 3. Lenses
 
-| Lente | Referência | `rápida` | `completa` |
-| --- | --- | --- | --- |
-| Tarefa, estrutura e heurísticas | [heuristics.md](heuristics.md) | sim | sim |
-| Acessibilidade | [heuristics.md](heuristics.md#acessibilidade) | o essencial | sim |
-| Textos | [writing.md](writing.md) | só o que confunde | sim |
-| Animação | [motion.md](motion.md) | se houver | se houver |
+| Lens | Quick | Complete |
+| --- | --- | --- |
+| [Heuristics](heuristics.md) and [states](states.md) | yes | yes |
+| [Accessibility](accessibility.md) | the main task | yes |
+| [Writing](writing.md) | what confuses | yes |
+| [Meaning](meaning.md) | what contradicts the intent | yes |
+| [Motion](motion.md) | when there is any | when there is any |
 
-Para um produto ou fluxo inteiro, use a [auditoria](audit.md).
+Use quick by default, with about five findings, and up to fifteen in a complete one. Say how many you left out. A whole product is an
+[audit](audit.md).
 
-Sem pedido, use `rápida`, com até 5 achados. A `completa` vai até 15. Diga quantos ficaram de fora.
+## 4. Try to drop each finding
 
-## 4. Tente derrubar cada achado
+Ask if a good designer would defend the choice because of context, brand or convention. Drop the finding when the defense wins. Join
+the symptoms of one cause.
 
-Pergunte se um bom designer defenderia essa escolha pelo contexto, pela marca ou pela convenção. Se a
-defesa vence, tire o achado. Se depende do contexto, chame de **escolha discutível**. Junte sintomas da
-mesma causa em um achado só.
+## 5. Report
 
-## 5. Relate
+Lead with the worst problem in one sentence. Then, worst first: where it is, what appears, the effect on the person, the principle,
+the smallest fix, the severity and how sure you are. For copy, give the full current text and the full new text.
 
-Uma tabela, do mais grave ao mais leve:
+Close with what works and must stay, and what you did not check. A heuristic review does not replace a test with users.
 
-| Gravidade | Onde | O que se vê | Efeito na pessoa | Princípio | Menor correção | Certeza |
-| --- | --- | --- | --- | --- | --- | --- |
+### Severity
 
-- **Gravidade** de Nielsen: 4 impede a tarefa, 3 grande, 2 pequena, 1 cosmética, 0 não é problema.
-- **Certeza:** `confirmado` foi visto ou medido. `provável` depende de algo que falta ver.
-  `discutível` depende de intenção.
-- Achado de texto traz a frase atual inteira e a nova inteira.
-- Feche com: o que funciona e deve ficar, o que não foi verificado, e a correção que mais vale a pena.
+Nielsen's scale: 4 prevents the task, 3 is a major problem, 2 is a minor problem, 1 is cosmetic, 0 is not a problem.
 
-Nunca invente medida, pesquisa, estatística ou reação de usuário. Uma avaliação heurística não substitui
-um teste com usuários.
+### Certainty
+
+`confirmed` was seen or measured. `likely` depends on something you could not see. `debatable` depends on the intent.

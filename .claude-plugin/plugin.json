@@ -1,7 +1,7 @@
 {
   "name": "croqui",
-  "description": "Processo de design com o Claude em linguagem comum: entrevista, opções, protótipo, crítica, auditoria, diagramas, páginas visuais, design system e uma memória do seu gosto.",
-  "version": "1.1.0",
+  "description": "A design partner in plain words: interview, options, prototypes, reviews, audits, diagrams, visual pages, design systems, and a notebook that learns your taste.",
+  "version": "2.0.0",
   "author": {
     "name": "croqui contributors"
   },

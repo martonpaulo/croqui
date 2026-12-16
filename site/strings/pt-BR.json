@@ -1,0 +1,558 @@
+{
+  "lang": "pt-BR",
+  "locale": "pt_BR",
+  "path": "pt-br/",
+  "other": {
+    "path": "",
+    "lang": "en",
+    "name": "English"
+  },
+  "here": "Português",
+  "title": "Croqui: ajuda de design dentro do Claude Code",
+  "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
+  "imageAlt": "Croqui. Um cadastro comprido vira uma tela com um botão claro.",
+  "newTab": "abre em nova aba",
+  "languages": "Idioma",
+  "skip": "Pular para o conteúdo",
+  "pause": "Pausar animações",
+  "play": "Ligar animações",
+  "copy": "Copiar",
+  "copied": "Copiado",
+  "noscript": "Os exemplos abaixo aparecem completos porque o JavaScript está desligado.",
+  "hero": {
+    "title": "Ajuda de design dentro do Claude Code",
+    "text": "O Croqui é um plugin gratuito para quem faz design. Conte o que precisa com as suas palavras. Ele faz uma entrevista, compara opções, monta um protótipo clicável e revisa o resultado. Você não escreve código.",
+    "install": "Instalar",
+    "github": "Ver no GitHub",
+    "need": "Você precisa de um computador e de um plano pago do Claude.",
+    "scene": "Uma designer conta que as pessoas saem no cadastro. Um robô pede para ouvir mais. O formulário comprido da esquerda vira, na direita, uma tela com um botão claro.",
+    "person": "As pessoas saem aqui.",
+    "robot": "Me conta mais.",
+    "before": {
+      "name": "Antes",
+      "title": "Crie uma conta",
+      "fields": [
+        "Nome completo",
+        "Telefone",
+        "Endereço",
+        "Senha"
+      ],
+      "button": "Continuar"
+    },
+    "after": {
+      "name": "Depois",
+      "title": "Sua samambaia",
+      "fields": [
+        "E-mail para o recibo"
+      ],
+      "button": "Pagar R$ 45",
+      "link": "Salvar meus dados"
+    }
+  },
+  "ask": {
+    "title": "O que acontece quando você pede",
+    "text": "Escolha uma frase para ver o que o Croqui faz com ela. Você não precisa decorar nenhum comando.",
+    "label": "Exemplos de pedidos",
+    "items": [
+      {
+        "say": "As pessoas saem no meio do cadastro.",
+        "steps": [
+          "Entrevista",
+          "Pessoas e dores",
+          "Opções",
+          "Protótipo"
+        ],
+        "why": "O problema está em aberto, então ele descobre onde as pessoas travam antes de desenhar."
+      },
+      {
+        "say": "Não gostei. Tem outro jeito?",
+        "steps": [
+          "Entende o motivo",
+          "Três direções",
+          "Você escolhe"
+        ],
+        "why": "Ele pergunta o que incomodou e volta com ideias diferentes."
+      },
+      {
+        "say": "Deixa esse título menor.",
+        "steps": [
+          "Faz",
+          "Mostra"
+        ],
+        "why": "O pedido é exato, então não há o que perguntar."
+      },
+      {
+        "say": "Tem algo estranho neste print.",
+        "steps": [
+          "Olha a tela",
+          "Revisão",
+          "Correções em ordem"
+        ],
+        "why": "Ele só avalia. Você decide o que mudar."
+      },
+      {
+        "say": "Preciso apresentar esta pesquisa.",
+        "steps": [
+          "Entende quem vai ver",
+          "Plano curto",
+          "Página ilustrada"
+        ],
+        "why": "Você aprova o plano antes de ele montar a página."
+      },
+      {
+        "say": "Onde a gente parou?",
+        "steps": [
+          "Lê as decisões",
+          "Conta o próximo passo"
+        ],
+        "why": "Cada projeto guarda as decisões e os motivos."
+      }
+    ]
+  },
+  "interview": {
+    "title": "Uma entrevista antes do desenho",
+    "text": "Em um projeto novo, o Croqui pergunta sobre um momento real. Compare as respostas que cada pergunta recebe.",
+    "label": "Tipo de pergunta",
+    "items": [
+      {
+        "name": "Opinião",
+        "talk": [
+          [
+            "O que você acha do cadastro?",
+            "É bom. Meio longo."
+          ]
+        ],
+        "learn": "Esta é uma opinião. Ela não diz o que mudar."
+      },
+      {
+        "name": "Momento real",
+        "talk": [
+          [
+            "Conte a última vez que alguém desistiu.",
+            "Ontem, uma cliente no ônibus. Pediu o endereço novo, e ela não sabia."
+          ],
+          [
+            "E o que ela fez?",
+            "Fechou o aplicativo e comprou na feira."
+          ]
+        ],
+        "learn": "Agora há um momento e um motivo: o cadastro pede o endereço cedo demais."
+      }
+    ],
+    "sample": "A conversa é um exemplo inventado.",
+    "after": "As respostas viram pessoas, uma jornada e uma lista de dores. Cada afirmação aparece como <strong>evidência</strong> ou <strong>hipótese</strong>, porque uma persona feita por IA não substitui a pesquisa com usuários."
+  },
+  "options": {
+    "title": "Opções comparadas pelo que resolvem",
+    "text": "O Croqui propõe três estruturas para a mesma tela e dá nota a cada uma pelas dores que ela resolve.",
+    "weights": "Quanto pesa cada dor?",
+    "result": "Como cada estrutura se sai?",
+    "levels": [
+      "nada",
+      "pouco",
+      "médio",
+      "muito"
+    ],
+    "pains": [
+      {
+        "name": "Pede dados cedo demais",
+        "start": 3
+      },
+      {
+        "name": "Não mostra quanto falta",
+        "start": 1
+      },
+      {
+        "name": "Perde tudo ao sair",
+        "start": 1
+      }
+    ],
+    "structures": [
+      {
+        "name": "Comprar sem conta",
+        "scores": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "Um passo por tela",
+        "scores": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "Continuar depois",
+        "scores": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "first": "Na frente: {names}.",
+    "tie": "Empate: {names}.",
+    "none": "Dê peso a pelo menos uma dor.",
+    "and": " e ",
+    "sample": "Exemplo inventado: o cadastro de uma loja de plantas.",
+    "after": "Ele recomenda uma, explica o motivo e avisa quando discorda de você. Você escolhe, e o motivo fica guardado com o projeto."
+  },
+  "prototype": {
+    "title": "Um protótipo com todos os estados",
+    "text": "O protótipo abre no navegador. Ele inclui os momentos que é fácil esquecer: vazio, carregando, erro e cheio.",
+    "label": "Estado da tela",
+    "heading": "Pedidos de hoje",
+    "states": [
+      {
+        "name": "Dia bom",
+        "orders": [
+          [
+            "Ana, 6 pães",
+            "Pronto"
+          ],
+          [
+            "Léo, 1 bolo de cenoura",
+            "No forno"
+          ],
+          [
+            "Rui, 12 sonhos",
+            "Novo"
+          ]
+        ]
+      },
+      {
+        "name": "Vazia",
+        "message": "Nenhum pedido ainda. Mande o link da loja para os clientes.",
+        "button": "Copiar o link"
+      },
+      {
+        "name": "Carregando",
+        "loading": 3,
+        "status": "Carregando os pedidos"
+      },
+      {
+        "name": "Erro",
+        "message": "Não foi possível carregar os pedidos. Eles continuam salvos.",
+        "button": "Tentar de novo"
+      },
+      {
+        "name": "Cheia",
+        "orders": [
+          [
+            "Maria Fernanda de Albuquerque Santos, 48 minissanduíches sem lactose",
+            "Novo"
+          ],
+          [
+            "Zé, 1 pão",
+            "Pronto"
+          ],
+          [
+            "Colégio Nossa Senhora das Dores, 300 pães",
+            "No forno"
+          ]
+        ]
+      }
+    ],
+    "real": "Um resultado de verdade",
+    "realText": "O Croqui fez este protótipo a partir do pedido abaixo, sem nenhum ajuste à mão.",
+    "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. Quem usa é a pessoa do balcão, no celular, em pé e com farinha na mão. Deve passar calma e acolhimento, nunca cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
+    "open": "Abrir o protótipo",
+    "realAlt": "Três telas do protótipo da padaria feito pelo Croqui"
+  },
+  "review": {
+    "title": "Revisões que já trazem a correção",
+    "text": "Mande um print ou um link. Cada problema vem com o lugar, o efeito nas pessoas e uma correção pequena.",
+    "label": "Versão da tela",
+    "versions": [
+      "Antes",
+      "Depois"
+    ],
+    "screen": {
+      "title": "Entrar",
+      "label": "E-mail",
+      "value": "ana@exemplo.com",
+      "errors": [
+        "Erro 401",
+        "E-mail ou senha incorretos. Tente de novo ou crie uma nova senha."
+      ],
+      "main": "Entrar",
+      "second": "Criar conta"
+    },
+    "items": [
+      {
+        "problem": "O campo não tem rótulo",
+        "effect": "Depois de digitar, ninguém vê o que ele pedia.",
+        "fixed": "O rótulo fica sempre visível."
+      },
+      {
+        "problem": "O erro não ajuda",
+        "effect": "A pessoa não sabe o que houve nem o que fazer.",
+        "fixed": "Ele diz o que houve e o que fazer."
+      },
+      {
+        "problem": "Os dois botões são iguais",
+        "effect": "É fácil apertar o errado.",
+        "fixed": "Só a ação principal tem destaque."
+      }
+    ],
+    "effect": "Efeito",
+    "fix": "Corrigido",
+    "after": "Para um produto inteiro, peça uma <strong>auditoria</strong>. O Croqui percorre os fluxos, junta os problemas com a mesma causa e separa o que corrigir agora do que pode esperar. Ele também diz o que não conseguiu verificar."
+  },
+  "meaning": {
+    "title": "A mesma mensagem pode passar sentimentos diferentes",
+    "text": "Cor, forma, letra e palavra são sinais. O Croqui pergunta o que as pessoas devem sentir e confere se todos os sinais dizem a mesma coisa.",
+    "label": "Sentimento",
+    "items": [
+      {
+        "name": "Calma",
+        "style": "calm",
+        "title": "O pagamento não foi aprovado",
+        "body": "Nada foi cobrado. Você pode tentar outro cartão.",
+        "button": "Tentar outro cartão",
+        "signs": [
+          [
+            "Azul profundo",
+            "confiança, sem pressa"
+          ],
+          [
+            "Cantos suaves",
+            "cuidado"
+          ],
+          [
+            "Frase inteira",
+            "alguém está no controle"
+          ]
+        ],
+        "use": "Combina com um banco ou uma clínica."
+      },
+      {
+        "name": "Brincadeira",
+        "style": "playful",
+        "title": "Opa, o cartão disse não!",
+        "body": "Acontece. Bora tentar outro?",
+        "button": "Bora",
+        "signs": [
+          [
+            "Amarelo vivo",
+            "diversão, energia"
+          ],
+          [
+            "Formas redondas",
+            "amizade"
+          ],
+          [
+            "“Opa”",
+            "um problema pequeno"
+          ]
+        ],
+        "use": "Funciona em um jogo. Depois de perder dinheiro, pode soar como deboche."
+      },
+      {
+        "name": "Urgência",
+        "style": "urgent",
+        "title": "PAGAMENTO RECUSADO",
+        "body": "Aja agora para não perder o pedido.",
+        "button": "Resolver agora",
+        "signs": [
+          [
+            "Vermelho cheio",
+            "perigo"
+          ],
+          [
+            "Cantos retos",
+            "tensão"
+          ],
+          [
+            "Letras maiúsculas",
+            "grito"
+          ]
+        ],
+        "use": "Serve para um risco real. Aqui, assusta sem motivo."
+      }
+    ]
+  },
+  "flow": {
+    "title": "Páginas e diagramas para apresentar",
+    "text": "O Croqui transforma uma pesquisa ou proposta em uma página ilustrada para explorar, como esta. Ele também desenha fluxos, jornadas, mapas do site e comparações.",
+    "caption": "Quando o cartão é recusado, a pessoa volta ao pagamento e não perde o pedido.",
+    "nodes": {
+      "search": "Busca",
+      "pay": "Paga",
+      "ok": "Aprovado",
+      "no": "Recusado",
+      "done": "Pedido feito"
+    },
+    "edges": {
+      "choose": "escolhe",
+      "pass": "passa",
+      "fail": "falha",
+      "send": "envia",
+      "retry": "tenta outro cartão"
+    }
+  },
+  "system": {
+    "title": "Um design system com uma resposta só",
+    "text": "Cole um link do Figma. O Croqui procura valores quase iguais, nomes repetidos e variantes que faltam. Ele também compara o design com o produto publicado.",
+    "label": "Azuis antes e depois",
+    "versions": [
+      "Antes",
+      "Depois"
+    ],
+    "colors": [
+      [
+        "Botão",
+        "#2f63e6"
+      ],
+      [
+        "Link",
+        "#2b5fe0"
+      ],
+      [
+        "Menu",
+        "#3366e8"
+      ],
+      [
+        "Aviso",
+        "#2a5bd7"
+      ]
+    ],
+    "token": "ação",
+    "notes": [
+      "Quatro azuis quase iguais, um em cada componente.",
+      "Um azul, com um nome que diz para que serve. Uma mudança chega aos quatro lugares."
+    ],
+    "after": "No Figma, o Croqui só lê. Ele muda algo apenas depois do seu sim, e trabalha em uma página separada. Você conecta o Figma uma vez, com o seu login."
+  },
+  "talk": {
+    "title": "Respostas curtas e perguntas claras",
+    "text": "O Croqui começa pelo resultado. Quando precisa de uma decisão, mostra as opções, o que você perde em cada uma e qual ele recomenda.",
+    "label": "Jeito de responder",
+    "items": [
+      {
+        "name": "Resposta comum de IA",
+        "html": "<p>Ótima pergunta! Analisei cuidadosamente a sua tela e identifiquei diversas oportunidades de melhoria que podemos explorar juntos. É importante considerar que a experiência móvel tem um papel fundamental. Existem várias abordagens possíveis, cada uma com vantagens e desvantagens. Como você gostaria de prosseguir?</p>"
+      },
+      {
+        "name": "Resposta do Croqui",
+        "html": "<p><strong>O botão principal some no celular.</strong> O teclado cobre o botão, então a pessoa digita e não consegue continuar.</p><p>Onde ele deve ficar?</p><p><strong>Junto do campo (recomendado):</strong> sempre visível, mas o formulário fica mais alto.</p><p><strong>Acima do teclado:</strong> o formulário não muda, mas a última linha fica coberta.</p>"
+      }
+    ],
+    "after": "Ele responde na língua em que você escrever."
+  },
+  "taste": {
+    "title": "Um caderno com o seu gosto",
+    "text": "O Croqui aprende com as suas reações. Quando uma delas vale para outros trabalhos, ele mostra a regra e guarda depois do seu sim. Reaja às amostras para ver o caderno encher.",
+    "like": "Gostei",
+    "dislike": "Não gostei",
+    "undo": "Desfazer",
+    "again": "Começar de novo",
+    "notebook": "Caderno",
+    "empty": "Ainda em branco.",
+    "end": "Essas foram as quatro amostras.",
+    "use": "Usar",
+    "avoid": "Evitar",
+    "samples": [
+      {
+        "style": "grey",
+        "html": "<strong>Fundo cinza</strong><span>com texto cinza-escuro</span>",
+        "like": "fundo cinza",
+        "dislike": "fundo cinza"
+      },
+      {
+        "style": "idea",
+        "html": "<span>Uma ideia<br>por tela</span>",
+        "like": "uma ideia por tela",
+        "dislike": "telas com uma ideia só"
+      },
+      {
+        "style": "joke",
+        "html": "<span>Opa! Deu ruim por aqui. 🙈</span>",
+        "like": "humor em mensagens de erro",
+        "dislike": "piada em mensagens de erro"
+      },
+      {
+        "style": "sharp",
+        "html": "<strong>Canto reto, borda grossa</strong>",
+        "like": "cantos retos e bordas grossas",
+        "dislike": "cantos retos e bordas grossas"
+      }
+    ],
+    "after": [
+      "Você também pode mudar o jeito de ele trabalhar. Diga “pergunta menos”, ou explique o seu processo e diga “guarda isso como um guia”.",
+      "O caderno é um arquivo de texto no seu computador. Peça para ver, mudar ou apagar qualquer linha. As atualizações do Croqui não mexem nele."
+    ]
+  },
+  "install": {
+    "title": "Instalar",
+    "needTitle": "Antes de começar",
+    "stepsTitle": "Passos",
+    "okTitle": "Deu certo se",
+    "need": [
+      "Um computador com macOS ou Windows.",
+      "Um plano pago do Claude. O plano gratuito não inclui o Claude Code.",
+      "O <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a>, a ferramenta da Anthropic.",
+      "O <a href=\"https://git-scm.com/downloads\">Git</a>, um programa gratuito que baixa o plugin. Muitos Macs já têm."
+    ],
+    "steps": [
+      {
+        "text": "Abra o Terminal. No Mac, aperte Command e a barra de espaço e digite Terminal. No Windows, procure por PowerShell."
+      },
+      {
+        "text": "Copie esta linha, cole lá e aperte Enter.",
+        "command": "claude plugin marketplace add martonpaulo/croqui"
+      },
+      {
+        "text": "Faça o mesmo com esta.",
+        "command": "claude plugin install croqui@croqui"
+      },
+      {
+        "text": "Abra o Claude Code e escreva “Prepara o Croqui”. Ele cria o seu caderno e pergunta antes de mudar qualquer coisa."
+      }
+    ],
+    "ok": "o Terminal mostra “Successfully installed plugin: croqui@croqui”.",
+    "app": "Usa o aplicativo do Claude? Instale uma vez pelo Terminal. A aba Code do aplicativo usa os mesmos plugins.",
+    "phone": "Está no celular? Mande esta página para o seu computador primeiro."
+  },
+  "faq": {
+    "title": "Perguntas",
+    "items": [
+      {
+        "q": "É gratuito?",
+        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 900 tokens a cada conversa, mais o seu caderno, e só lê os guias maiores quando o trabalho pede."
+      },
+      {
+        "q": "O que vem junto?",
+        "a": "Duas coleções de outros autores, também com licença MIT: animação, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e cor, tipografia, layout e acessibilidade, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. O Croqui usa só as partes de design, em uma versão fixa."
+      },
+      {
+        "q": "Preciso do Figma?",
+        "a": "Não. O Croqui trabalha com prints, links e descrições. Com o Figma conectado, ele também lê variáveis e componentes."
+      },
+      {
+        "q": "Ele substitui a pesquisa?",
+        "a": "Não. Ele ajuda a preparar entrevistas e testes, e marca o que ninguém confirmou. Você ainda precisa conversar com usuários."
+      },
+      {
+        "q": "Como eu removo?",
+        "a": "Peça ao Claude: “Desinstala o plugin Croqui.” O seu caderno continua na pasta croqui do seu computador até você apagar."
+      },
+      {
+        "q": "Quem inspirou?",
+        "a": "O Croqui usa ideias de vários projetos abertos. Eles estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/NOTICE.md\">créditos</a>."
+      }
+    ]
+  },
+  "footer": {
+    "license": "Croqui, 2026. Licença MIT.",
+    "issue": "Relatar um problema"
+  },
+  "lost": {
+    "title": "Esta página não existe",
+    "text": "O endereço pode estar errado, ou a página mudou de lugar.",
+    "link": "Ir para o Croqui"
+  }
+}

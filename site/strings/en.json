@@ -1,0 +1,558 @@
+{
+  "lang": "en",
+  "locale": "en_US",
+  "path": "",
+  "other": {
+    "path": "pt-br/",
+    "lang": "pt-BR",
+    "name": "Português"
+  },
+  "here": "English",
+  "title": "Croqui: a design partner inside Claude Code",
+  "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste.",
+  "imageAlt": "Croqui. A long sign-up form becomes a screen with one clear button.",
+  "newTab": "opens in a new tab",
+  "languages": "Language",
+  "skip": "Skip to the content",
+  "pause": "Pause animations",
+  "play": "Play animations",
+  "copy": "Copy",
+  "copied": "Copied",
+  "noscript": "The examples below are shown complete because JavaScript is off.",
+  "hero": {
+    "title": "A design partner inside Claude Code",
+    "text": "Croqui is a free plugin for people who design. Say what you need in plain words, and it interviews you, compares options, makes a prototype you can click and reviews it. You do not write code.",
+    "install": "Install",
+    "github": "See it on GitHub",
+    "need": "You need a computer and a paid Claude plan.",
+    "scene": "A designer says that people leave at the sign-up. A robot asks to hear more. The long form on the left becomes a screen with one clear button on the right.",
+    "person": "People leave here.",
+    "robot": "Tell me more.",
+    "before": {
+      "name": "Before",
+      "title": "Create an account",
+      "fields": [
+        "Full name",
+        "Phone",
+        "Address",
+        "Password"
+      ],
+      "button": "Continue"
+    },
+    "after": {
+      "name": "After",
+      "title": "Your fern is ready",
+      "fields": [
+        "Email for the receipt"
+      ],
+      "button": "Pay $18",
+      "link": "Save my data"
+    }
+  },
+  "ask": {
+    "title": "What happens when you ask",
+    "text": "Choose a sentence to see what Croqui does with it. There are no commands to learn.",
+    "label": "Example requests",
+    "items": [
+      {
+        "say": "People leave in the middle of the sign-up.",
+        "steps": [
+          "Interview",
+          "People and pains",
+          "Options",
+          "Prototype"
+        ],
+        "why": "The problem is open, so it learns where people get stuck before it draws."
+      },
+      {
+        "say": "I do not like it. Is there another way?",
+        "steps": [
+          "Finds out why",
+          "Three directions",
+          "You choose"
+        ],
+        "why": "It asks what bothered you and returns with different ideas."
+      },
+      {
+        "say": "Make this title smaller.",
+        "steps": [
+          "Does it",
+          "Shows you"
+        ],
+        "why": "The request is exact, so there is nothing to ask."
+      },
+      {
+        "say": "Something is strange in this screenshot.",
+        "steps": [
+          "Looks at the screen",
+          "Review",
+          "Fixes in order"
+        ],
+        "why": "It only reviews. You decide what to change."
+      },
+      {
+        "say": "I need to present this research.",
+        "steps": [
+          "Learns who will see it",
+          "Short plan",
+          "Illustrated page"
+        ],
+        "why": "You approve the plan before it makes the page."
+      },
+      {
+        "say": "Where did we stop?",
+        "steps": [
+          "Reads the decisions",
+          "Tells you the next step"
+        ],
+        "why": "Each project keeps its decisions and their reasons."
+      }
+    ]
+  },
+  "interview": {
+    "title": "An interview before the drawing",
+    "text": "In a new project, Croqui asks about a real moment. Compare the answers that each question gets.",
+    "label": "Kind of question",
+    "items": [
+      {
+        "name": "Opinion",
+        "talk": [
+          [
+            "What do you think of the sign-up?",
+            "It is fine. A bit long."
+          ]
+        ],
+        "learn": "This is an opinion. It does not say what to change."
+      },
+      {
+        "name": "Real moment",
+        "talk": [
+          [
+            "Tell me about the last time someone gave up.",
+            "Yesterday, a customer on the bus. It asked for the new address, and she did not know it."
+          ],
+          [
+            "What did she do?",
+            "She closed the app and bought at the market."
+          ]
+        ],
+        "learn": "Now there is a moment and a reason: the form asks for the address too early."
+      }
+    ],
+    "sample": "The conversation is an invented example.",
+    "after": "The answers become people, a journey and a list of pains. Each statement is marked as <strong>evidence</strong> or <strong>hypothesis</strong>, because a persona made by AI does not replace research with users."
+  },
+  "options": {
+    "title": "Options compared by what they solve",
+    "text": "Croqui proposes three structures for the same screen and scores how well each one removes the pains.",
+    "weights": "How much does each pain matter?",
+    "result": "How does each structure do?",
+    "levels": [
+      "not at all",
+      "a little",
+      "quite a lot",
+      "a lot"
+    ],
+    "pains": [
+      {
+        "name": "It asks for data too early",
+        "start": 3
+      },
+      {
+        "name": "It does not show how much is left",
+        "start": 1
+      },
+      {
+        "name": "Leaving loses everything",
+        "start": 1
+      }
+    ],
+    "structures": [
+      {
+        "name": "Buy without an account",
+        "scores": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "name": "One step per screen",
+        "scores": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "name": "Continue later",
+        "scores": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "first": "First: {names}.",
+    "tie": "Tie: {names}.",
+    "none": "Give some weight to at least one pain.",
+    "and": " and ",
+    "sample": "Invented example: the sign-up of a plant shop.",
+    "after": "It recommends one, explains why and tells you when it disagrees with you. You choose, and the reason is saved with the project."
+  },
+  "prototype": {
+    "title": "A prototype with every state",
+    "text": "The prototype opens in your browser. It includes the moments that are easy to forget: empty, loading, error and full.",
+    "label": "State of the screen",
+    "heading": "Today's orders",
+    "states": [
+      {
+        "name": "Good day",
+        "orders": [
+          [
+            "Ana, 6 rolls",
+            "Ready"
+          ],
+          [
+            "Leo, 1 carrot cake",
+            "In the oven"
+          ],
+          [
+            "Rui, 12 doughnuts",
+            "New"
+          ]
+        ]
+      },
+      {
+        "name": "Empty",
+        "message": "No orders yet. Send the shop link to your customers.",
+        "button": "Copy the link"
+      },
+      {
+        "name": "Loading",
+        "loading": 3,
+        "status": "Loading the orders"
+      },
+      {
+        "name": "Error",
+        "message": "We could not load the orders. They are still saved.",
+        "button": "Try again"
+      },
+      {
+        "name": "Full",
+        "orders": [
+          [
+            "Maria Fernanda de Albuquerque Santos, 48 small lactose-free sandwiches",
+            "New"
+          ],
+          [
+            "Zoe, 1 roll",
+            "Ready"
+          ],
+          [
+            "Our Lady of Sorrows School, 300 rolls",
+            "In the oven"
+          ]
+        ]
+      }
+    ],
+    "real": "A real result",
+    "realText": "Croqui made this prototype from the request below, with no changes by hand.",
+    "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm and calm, never like office software. You choose the rest, do not ask me anything.",
+    "open": "Open the prototype",
+    "realAlt": "Three screens of the bakery prototype made by Croqui"
+  },
+  "review": {
+    "title": "Reviews with the fix included",
+    "text": "Send a screenshot or a link. Each problem comes with its place, its effect on people and a small fix.",
+    "label": "Version of the screen",
+    "versions": [
+      "Before",
+      "After"
+    ],
+    "screen": {
+      "title": "Sign in",
+      "label": "Email",
+      "value": "ana@example.com",
+      "errors": [
+        "Error 401",
+        "Wrong email or password. Try again or create a new password."
+      ],
+      "main": "Sign in",
+      "second": "Create account"
+    },
+    "items": [
+      {
+        "problem": "The field has no label",
+        "effect": "After typing, people cannot see what it asked for.",
+        "fixed": "The label stays visible."
+      },
+      {
+        "problem": "The error does not help",
+        "effect": "People do not know what happened or what to do.",
+        "fixed": "It says what happened and what to do."
+      },
+      {
+        "problem": "Two buttons look the same",
+        "effect": "It is easy to press the wrong one.",
+        "fixed": "Only the main action stands out."
+      }
+    ],
+    "effect": "Effect",
+    "fix": "Fixed",
+    "after": "For a whole product, ask for an <strong>audit</strong>. Croqui goes through the flows, joins problems with the same cause and separates what to fix now from what can wait. It also says what it could not check."
+  },
+  "meaning": {
+    "title": "The same message can feel different",
+    "text": "Color, shape, type and words are signs. Croqui asks what people should feel, then checks if every sign says the same thing.",
+    "label": "Feeling",
+    "items": [
+      {
+        "name": "Calm",
+        "style": "calm",
+        "title": "The payment did not go through",
+        "body": "Nothing was charged. You can try another card.",
+        "button": "Try another card",
+        "signs": [
+          [
+            "Deep blue",
+            "trust, no hurry"
+          ],
+          [
+            "Soft corners",
+            "care"
+          ],
+          [
+            "Full sentence",
+            "someone is in control"
+          ]
+        ],
+        "use": "A good choice for a bank or a clinic."
+      },
+      {
+        "name": "Playful",
+        "style": "playful",
+        "title": "Oops, the card said no!",
+        "body": "It happens. Shall we try another one?",
+        "button": "Let's go",
+        "signs": [
+          [
+            "Bright yellow",
+            "fun, energy"
+          ],
+          [
+            "Round shapes",
+            "friendship"
+          ],
+          [
+            "“Oops”",
+            "a small problem"
+          ]
+        ],
+        "use": "It works for a game. After losing money, it may sound like a joke."
+      },
+      {
+        "name": "Urgent",
+        "style": "urgent",
+        "title": "PAYMENT REFUSED",
+        "body": "Act now to keep your order.",
+        "button": "Fix it now",
+        "signs": [
+          [
+            "Full red",
+            "danger"
+          ],
+          [
+            "Sharp corners",
+            "tension"
+          ],
+          [
+            "Capital letters",
+            "shouting"
+          ]
+        ],
+        "use": "Right for a real risk. Here it scares people for no reason."
+      }
+    ]
+  },
+  "flow": {
+    "title": "Pages and diagrams to present",
+    "text": "Croqui turns research or a proposal into an illustrated page that people can explore, like this one. It also draws flows, journeys, site maps and comparisons.",
+    "caption": "When the card is refused, the person goes back to the payment and keeps the order.",
+    "nodes": {
+      "search": "Search",
+      "pay": "Pay",
+      "ok": "Approved",
+      "no": "Refused",
+      "done": "Order done"
+    },
+    "edges": {
+      "choose": "chooses",
+      "pass": "passes",
+      "fail": "fails",
+      "send": "sends",
+      "retry": "tries another card"
+    }
+  },
+  "system": {
+    "title": "A design system with one answer",
+    "text": "Paste a Figma link. Croqui looks for values that are almost equal, repeated names and missing variants. It also compares the design with the published product.",
+    "label": "Blues before and after",
+    "versions": [
+      "Before",
+      "After"
+    ],
+    "colors": [
+      [
+        "Button",
+        "#2f63e6"
+      ],
+      [
+        "Link",
+        "#2b5fe0"
+      ],
+      [
+        "Menu",
+        "#3366e8"
+      ],
+      [
+        "Notice",
+        "#2a5bd7"
+      ]
+    ],
+    "token": "action",
+    "notes": [
+      "Four blues that are almost equal, one in each component.",
+      "One blue, with a name that says what it is for. One change reaches the four places."
+    ],
+    "after": "In Figma, Croqui only reads. It changes something only after you say yes, and it works in a separate page. You connect Figma once, with your own login."
+  },
+  "talk": {
+    "title": "Short answers, clear questions",
+    "text": "Croqui starts with the result. When it needs a decision, it shows the options, what each one costs and the one it recommends.",
+    "label": "Way of answering",
+    "items": [
+      {
+        "name": "A common AI answer",
+        "html": "<p>Great question! I carefully analyzed your screen and identified several opportunities for improvement that we can explore together. It is important to consider that the mobile experience plays a crucial role. There are many possible approaches, each with pros and cons. How would you like to proceed?</p>"
+      },
+      {
+        "name": "Croqui's answer",
+        "html": "<p><strong>The main button disappears on phones.</strong> The keyboard covers it, so people type and cannot continue.</p><p>Where should it go?</p><p><strong>Next to the field (recommended):</strong> always visible, but the form gets taller.</p><p><strong>Above the keyboard:</strong> the form stays the same, but the last line is covered.</p>"
+      }
+    ],
+    "after": "It answers in the language you write in."
+  },
+  "taste": {
+    "title": "A notebook with your taste",
+    "text": "Croqui learns from your reactions. When one counts for other work, it shows you the rule and saves it after your yes. React to these samples to see the notebook fill up.",
+    "like": "I like it",
+    "dislike": "I do not like it",
+    "undo": "Undo",
+    "again": "Start again",
+    "notebook": "Notebook",
+    "empty": "Still empty.",
+    "end": "Those were the four samples.",
+    "use": "Use",
+    "avoid": "Avoid",
+    "samples": [
+      {
+        "style": "grey",
+        "html": "<strong>Grey background</strong><span>with dark grey text</span>",
+        "like": "grey backgrounds",
+        "dislike": "grey backgrounds"
+      },
+      {
+        "style": "idea",
+        "html": "<span>One idea<br>per screen</span>",
+        "like": "one idea per screen",
+        "dislike": "screens with a single idea"
+      },
+      {
+        "style": "joke",
+        "html": "<span>Oops! That went wrong. 🙈</span>",
+        "like": "humor in error messages",
+        "dislike": "jokes in error messages"
+      },
+      {
+        "style": "sharp",
+        "html": "<strong>Sharp corners, thick border</strong>",
+        "like": "sharp corners and thick borders",
+        "dislike": "sharp corners and thick borders"
+      }
+    ],
+    "after": [
+      "You can also change how it works. Say “ask me less”, or explain your process and say “save this as a guide”.",
+      "The notebook is a text file on your computer. Ask to see it, change it or erase any line. Updates to Croqui never touch it."
+    ]
+  },
+  "install": {
+    "title": "Install",
+    "needTitle": "Before you start",
+    "stepsTitle": "Steps",
+    "okTitle": "It worked if",
+    "need": [
+      "A computer with macOS or Windows.",
+      "A paid Claude plan. The free plan does not include Claude Code.",
+      "<a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a>, Anthropic's tool.",
+      "<a href=\"https://git-scm.com/downloads\">Git</a>, a free program that downloads the plugin. Many Macs already have it."
+    ],
+    "steps": [
+      {
+        "text": "Open the Terminal. On a Mac, press Command and the space bar, then type Terminal. On Windows, look for PowerShell."
+      },
+      {
+        "text": "Copy this line, paste it there and press Enter.",
+        "command": "claude plugin marketplace add martonpaulo/croqui"
+      },
+      {
+        "text": "Do the same with this one.",
+        "command": "claude plugin install croqui@croqui"
+      },
+      {
+        "text": "Open Claude Code and write “Prepare Croqui”. It creates your notebook and asks before it changes anything."
+      }
+    ],
+    "ok": "the Terminal says “Successfully installed plugin: croqui@croqui”.",
+    "app": "Do you use the Claude desktop app? Install once in the Terminal. The Code tab of the app uses the same plugins.",
+    "phone": "Are you on a phone? Send this page to your computer first."
+  },
+  "faq": {
+    "title": "Questions",
+    "items": [
+      {
+        "q": "Is it free?",
+        "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 900 tokens to each conversation, plus your notebook, and reads longer guides only when the work needs them."
+      },
+      {
+        "q": "What comes with it?",
+        "a": "Two collections by other authors, also with the MIT license: motion by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and color, type, layout and accessibility by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Croqui uses only the design parts, in a fixed version."
+      },
+      {
+        "q": "Do I need Figma?",
+        "a": "No. Croqui works with screenshots, links and descriptions. With Figma connected, it can also read variables and components."
+      },
+      {
+        "q": "Does it replace research?",
+        "a": "No. It helps you prepare interviews and tests, and it marks what nobody has confirmed. You still need to talk to users."
+      },
+      {
+        "q": "How do I remove it?",
+        "a": "Ask Claude: “Uninstall the Croqui plugin.” Your notebook stays in the croqui folder of your computer until you delete it."
+      },
+      {
+        "q": "Who inspired it?",
+        "a": "Croqui builds on ideas from several open projects. They are listed in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/NOTICE.md\">credits</a>."
+      }
+    ]
+  },
+  "footer": {
+    "license": "Croqui, 2026. MIT license.",
+    "issue": "Report a problem"
+  },
+  "lost": {
+    "title": "This page does not exist",
+    "text": "The address may be wrong, or the page moved.",
+    "link": "Go to Croqui"
+  }
+}

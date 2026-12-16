@@ -1,19 +1,17 @@
-# Catálogo de estados
+# States
 
-Marque cada um: se aplica, não se aplica (com o motivo) ou dúvida para ela.
+Mark each one: it applies, it does not apply and why, or a question for the person.
 
-| Grupo | Estados |
+| Group | States |
 | --- | --- |
-| Dados | normal; vazio na primeira vez; vazio por filtro; um item; poucos; muitos; texto muito longo; campo opcional faltando |
-| Sistema | primeira carga; atualizando; não carregou; sem internet; parte falhou; lento; mudou enquanto ela olhava; outra pessoa já fez; expirou |
-| Andamento | em curso; esperando alguém; acabou agora; dá para desfazer; pausado por escolha; falhou |
-| Pessoas | papel sem permissão; primeira vez; quem volta; aguardando aprovação |
-| Interação | normal; mouse em cima; pressionado; foco do teclado; desabilitado; carregando; selecionado |
+| Data | normal, empty for the first time, empty because of a filter, one item, many items, very long text, optional field missing |
+| System | first load, updating, did not load, offline, part failed, slow, changed while open, someone else already did it, expired |
+| Activity | in progress, waiting for someone, just finished, can be undone, paused by choice, failed |
+| People | no permission, first visit, returning, waiting for approval |
+| Interaction | normal, hover, pressed, keyboard focus, disabled, loading, selected |
 
-## Regras
-
-- Cada estado diz o que fazer agora e quem faz.
-- Falha é escrita como falha. "Parado" parece escolha de alguém. "Não foi possível salvar" diz a verdade.
-- Vazio na primeira vez convida a começar. Vazio por filtro oferece limpar o filtro.
-- Carregar, selecionar ou trocar um rótulo não muda o tamanho da peça.
-- Um estado que muda a tela toda ganha uma tela. Um que muda uma parte ganha só a parte.
+- Every state says what to do now, and who does it.
+- A failure reads as a failure. "Stopped" sounds like a choice. "We could not save" tells the truth.
+- Empty for the first time invites the person to start. Empty because of a filter offers to clear it.
+- Loading, selecting or changing a label keeps the size of the piece.
+- A result, a notice or an error does not push the rest of the screen.

@@ -1,42 +1,41 @@
-# Textos de interface
+# Writing
 
-Leia primeiro os textos vizinhos e o guia de voz, se houver. Voz proposital não é defeito. Texto claro
-não é reescrito por gosto.
+The result is text that tells people what to do next, in the product's voice.
 
-## Por elemento
+Read the copy around it and the voice guide first. An intentional voice is not a defect, and clear text is not rewritten for taste.
 
-- **Título:** diz onde a pessoa está e o que faz ali.
-- **Botão:** verbo específico e objeto. "Salvar endereço", não "Enviar".
-- **Link:** diz o destino, mesmo lido sozinho. Nunca "clique aqui".
-- **Campo:** rótulo visível. A regra aparece antes do erro.
-- **Erro:** o que falhou e o próximo passo, sem culpar e sem adivinhar a causa. Fica na tela até ser resolvido.
-- **Vazio:** separe primeira vez, nada encontrado, sem permissão e falha. Cada um oferece uma saída.
-- **Sucesso:** confirma o que aconteceu, no tamanho do que aconteceu.
-- **Permissão:** primeiro o benefício, depois o pedido.
+## By element
 
-## Frases
+- **Title:** where the person is and what they do here.
+- **Button:** a verb, and its object when it is not obvious: "Save address". The confirmation repeats the action, never "OK".
+- **Link:** the destination, clear out of context. Never "click here".
+- **Field:** a visible label, with the rule before the error.
+- **Error:** what failed and the next step, with no blame and no guess. It stays until it is solved.
+- **Empty:** why it is empty and a way out.
+- **Success:** what happened, in proportion to what happened.
+- **Permission:** the benefit first, then the request.
 
-- Uma ideia por frase, com a informação na frente.
-- A mesma palavra para a mesma coisa, sempre.
-- Palavra comum antes de palavra rara. Sem gíria e sem piada que dependa de cultura.
-- Sem tom de propaganda, sem frase de efeito, sem conclusão que repete o parágrafo.
-- Em português: evite gênero quando ele não importa. "Boas-vindas" no lugar de "Bem-vindo".
-- Use as aspas e a pontuação comuns da língua do texto.
-- Confira plural, nome comprido, texto cortado e tradução mais longa que o original.
+## Sentences
 
-## Cara de texto de IA
+- The information comes first. One idea per sentence, one word per thing.
+- Common words. No idiom and no joke that depends on a culture.
+- Avoid gender when it does not matter.
+- Use the punctuation and quotation marks of the language.
+- Check plurals, long names, cut text and translations longer than the original.
 
-Antes de escrever ou revisar um texto com mais de uma frase, leia a lista da língua do texto:
-[português](words/pt-BR.md) ou [inglês](words/en.md). Em outra língua, aplique as mesmas ideias aos clichês dela.
+## Text that sounds generated
 
-Em qualquer língua, estes elementos ficam fora:
+Before you write or review more than one sentence, read the list of the language: [English](words/en.md) or
+[Brazilian Portuguese](words/pt-BR.md). In another language, apply the same ideas to its own clichés. Words the person asked to avoid
+are in the notebook, and win.
 
-- Abertura que anuncia o assunto, e conclusão que repete o que já foi dito.
-- Contraste pronto, título em duas frases de efeito e pergunta retórica.
-- Promessa vaga, adjetivo de propaganda e número sem fonte.
-- Travessão como pausa, emoji como marcador e ponto de exclamação fora de uma comemoração de verdade.
-- Depoimento, nome de cliente ou resultado inventado.
+In any language, leave out:
 
-Troque abstração por exemplo. A reescrita nunca acrescenta um fato. Termo técnico de design e nome de produto ficam como são.
+- the opening that announces the subject, and the ending that repeats it;
+- the negated pair: "not X, but Y";
+- the heading made of two punchy sentences, and the question the text answers itself;
+- the group of three by habit;
+- vague promises, advertising adjectives, and numbers with no source;
+- dashes as pauses, emoji as bullets, and exclamation marks outside a real celebration.
 
-As palavras que ela pedir para evitar vão para a seção "Textos" do gosto, e valem mais que as listas.
+Use an example instead of an abstraction. A rewrite never adds a fact. Design terms and product names stay as they are.

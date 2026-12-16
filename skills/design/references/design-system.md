@@ -1,39 +1,33 @@
 # Design system
 
-Feche o escopo em uma tela, um componente ou um grupo de tokens. Nunca o sistema inteiro de uma vez.
+Work on one screen, one component or one group of tokens at a time.
 
-## Ler o design
+## Read the design
 
-Com a conexão do Figma, leia variáveis, componentes e a imagem da seleção. Sem ela, ofereça conectar e faça a
-parte técnica por ela. O login no Figma é dela. Enquanto isso, trabalhe com uma exportação e prints, e diga que
-medida lida de uma imagem é estimativa.
+With the Figma connection, read the variables, the components and an image of the selection. Without it, offer to connect and do the
+technical part. The person signs in. Meanwhile, use an export and images, and call a measure read from an image an estimate.
 
-**Leitura é o padrão.** Criar ou mudar algo no Figma só com o sim dela para aquela mudança, e em uma página nova.
+Reading is the default. Writing in Figma follows the [prototype](prototype.md#3-build) rule.
 
-## Conferir a consistência
+## Check the consistency
 
-Cada decisão visual tem **um** dono:
+Each visual decision has one owner:
 
-- **Primitivo:** o valor puro, como `azul-600`.
-- **Semântico:** o papel, como `ação-principal`. É o que as telas usam.
-- **De componente:** uma decisão de um componente só.
+- **Primitive:** the raw value, such as `blue-600`.
+- **Semantic:** the role, such as `action`. Screens use this one.
+- **Component:** a decision of one component only.
 
-Procure: valor solto na tela, quase igual a um token; dois nomes para a mesma decisão; nome que descreve a
-aparência e não o papel; componentes quase iguais; variante, estado ou tema que falta. Antes de sugerir apagar
-algo, procure onde é usado. Se não deu para ver tudo, diga "não sei se alguém usa".
+Look for: a loose value almost equal to a token, two names for one decision, a name that describes the look and not the role,
+components that are almost the same, and a missing variant, state or theme. Before you suggest deleting something, look for where it is
+used. If you could not see everything, say that you do not know.
 
-## Comparar com o produto publicado
+## Compare with the published product
 
-Capture a tela real no mesmo tamanho do design e mostre os dois lado a lado, com as diferenças marcadas e
-numeradas. Se design e produto discordam, mostre o conflito e pergunte qual vale. O produto pode ter estados
-que o design esqueceu: erro, vazio, foco. Isso também é achado.
+Show the design and the real screen side by side, at the same size, with numbered differences. When they disagree, ask which one is
+right. The product can have states that the design forgot. That is a finding too.
 
-## Entregar
+## Deliver
 
-Uma tabela visual, da diferença que mais se espalha para a menor:
-
-| O que | Como está | Como deveria ser | Onde aparece | Quem resolve: design ou desenvolvimento |
-| --- | --- | --- | --- | --- |
-
-Feche com a primeira correção a fazer. Para o time de desenvolvimento, gere um texto pronto para enviar, com
-medidas, tokens e critério de pronto. Ela envia.
+List the differences, the one that spreads most first: what it is, how it should be, where it appears, and who solves it, design or
+development. End with the first fix. Prepare a text for the development team with measures, tokens and what "done" means. The person
+sends it.

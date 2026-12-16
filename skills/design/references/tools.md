@@ -1,24 +1,17 @@
-# Capacidades e ferramentas
+# Tools
 
-O kit precisa só do Claude Code. O resto é opcional. Pense na **capacidade**, e use a primeira forma disponível na sessão.
-Os nomes de ferramenta mudam: confira o que existe, nunca suponha.
+Think of the ability, and use the first way that exists in this session. Tool names change: look at what you have.
 
-| Capacidade | Formas, em ordem | Sem ela |
+| Ability | Ways, in order | Without it |
 | --- | --- | --- |
-| Ver uma tela renderizada | navegador da sessão; navegador já instalado, sem janela; print que ela manda | entregue, diga que não viu e peça um print |
-| Abrir algo para ela | abrir no navegador padrão; link de Artifact | diga o nome do arquivo e a pasta |
-| Publicar uma página | Artifact, privado; ela decide com quem compartilhar | arquivo HTML que abre com dois cliques |
-| Ler o Figma | conexão oficial do Figma; exportação das variáveis e prints | trabalhe com prints, e trate medidas como estimativa |
-| Medir contraste | cálculo a partir das cores renderizadas | marque como não verificado |
-| Pesquisar | busca na web da sessão | diga que é de memória |
-| Perguntar com opções | janela de perguntas | pergunta curta no texto, com as opções |
+| See a rendered screen | the session's browser, an installed browser with no window, an image from the person | deliver it, say you did not see it, and ask for an image |
+| Open something for the person | the default browser | say the name of the file and its folder |
+| Share a page | an Artifact, private until the person shares it | a file that opens with a double click |
+| Read Figma | the official connection, exported variables and images | work with images, and call measures estimates |
+| Measure contrast | a calculation from the rendered colors | mark it as not checked |
+| Search | the session's web search | say it comes from memory |
+| Ask with options | the question dialog | a short question with the options in the text |
 
-## Instalar algo
-
-- Ofereça só quando a falta atrapalha o trabalho **de agora**. Uma coisa por vez, dizendo para que serve.
-- Prefira o que já vem no Claude Code ou no computador. Não instale biblioteca para algo que dá para escrever em
-  poucas linhas.
-- Com o sim, cuide da parte técnica e teste. Login e senha são sempre dela, na janela do próprio serviço.
-- Se ela disser não, guarde em "Processo" e não ofereça de novo.
-
-Protótipos e páginas não dependem de nada instalado: um arquivo, com tudo dentro. Letras da internet têm uma reserva.
+Offer to install something only when its absence stops the current work. Prefer what is already there. Say what it is for, one thing at a
+time, and do the technical part after the yes. Passwords are always typed by the person, in the service's own window. After a no,
+save it under "Process" and do not offer it again.

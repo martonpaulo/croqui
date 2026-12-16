@@ -1,11 +1,12 @@
-# Lista de partida
+# Known extras
 
-Já vêm com o kit: partes de `emilkowalski/skills` e de `jakubkrehel/skills`. As coleções completas têm mais skills, e custam
-mais em toda conversa.
+Seen in December 2026. Check again before you recommend.
 
-Vistos em dezembro de 2026. Confira de novo antes de indicar.
+Parts of `emilkowalski/skills` and `jakubkrehel/skills` come with Croqui. The complete collections have more skills, and cost more in
+every conversation.
 
-| Necessidade | Projeto |
-| --- | --- |
-| Desenhar no Paper, pen.dev, Figma ou Penpot | `diego3g/craft`, que liga um gancho em toda sessão |
-| Diagramas técnicos grandes | `tt-a1i/archify`, que exige Node |
+| Need | Project | Note |
+| --- | --- | --- |
+| Draw in Paper, pen.dev, Figma or Penpot | `diego3g/craft` | adds its instructions to every conversation |
+| Large technical diagrams | `tt-a1i/archify` | needs Node.js |
+| Visual explanations of code and plans | `nicobailon/visual-explainer` | made for developers |

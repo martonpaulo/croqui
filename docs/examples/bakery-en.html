@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bakery orders, prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap">
+<style>
+:root {
+  /* color: butter, rye bread, a white paper bag, a blue-striped tea towel */
+  --ground: #f7e3a8;
+  --ground-pressed: #efd489;
+  --bag: #fffaee;
+  --bag-pressed: #f6ecd3;
+  --ink: #3a2414;
+  --ink-soft: #64442a;
+  --line: #dcbf78;
+  --control-line: #8a6a3e;
+  --action: #2b4c8c;
+  --action-pressed: #1f396b;
+  --on-action: #fffaee;
+  --veil: rgb(58 36 20 / .45);
+  --stage: #e9e4da;
+
+  --font: "Nunito", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --regular: 600;
+  --strong: 800;
+  --text-small: 1.0625rem;
+  --text: 1.1875rem;
+  --text-name: 1.625rem;
+  --text-title: 2rem;
+  --text-letter: 2.25rem;
+  --leading: 1.35;
+  --leading-tight: 1.12;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 20px;
+  --space-5: 32px;
+  --side: 20px;
+  --inset: 12px;
+
+  --touch: 64px;
+  --touch-main: 76px;
+  --row: 88px;
+  --tick: 36px;
+  --towel: 30px;
+  --tooth-w: 14px;
+  --tooth-h: 8px;
+  --phone-w: 375px;
+  --phone-h: 780px;
+
+  --radius: 18px;
+  --radius-phone: 36px;
+  --border: 2px;
+  --focus: 4px;
+  --lift: 0 10px 24px -12px rgb(58 36 20 / .45);
+
+  --quick: 140ms;
+  --calm: 280ms;
+  --ease: cubic-bezier(.22, 1, .36, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  background: var(--stage); color: var(--ink);
+  font: var(--regular) var(--text)/var(--leading) var(--font);
+}
+button, select { font: inherit; color: inherit; }
+button { cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+h1, h2, h3, p, ul { margin: 0; padding: 0; }
+h1, h2, h3 { font-weight: var(--strong); line-height: var(--leading-tight); }
+ul { list-style: none; }
+[hidden] { display: none !important; }
+:focus-visible { outline: var(--focus) solid var(--action); outline-offset: 2px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Prototype controls, outside the design */
+.controls {
+  flex: none; display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: var(--space-2) var(--space-4); padding: var(--space-2) var(--space-3);
+  font-family: system-ui, sans-serif; font-size: .875rem;
+}
+.controls label { display: flex; align-items: center; gap: var(--space-2); }
+.controls select {
+  min-height: 36px; padding: 0 var(--space-2); background: transparent;
+  border: 1px solid var(--control-line); border-radius: var(--space-2);
+}
+.stage { flex: 1; min-height: 0; display: grid; place-items: center; padding: var(--space-2) 0 var(--space-4); }
+
+/* The phone */
+.phone {
+  position: relative; overflow: hidden;
+  width: min(var(--phone-w), 100vw); height: min(var(--phone-h), 100%);
+  background: var(--ground); border-radius: var(--radius-phone);
+}
+.app { height: 100%; display: flex; flex-direction: column; }
+.scroll { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; overflow-anchor: none; }
+
+.towel {
+  height: var(--towel); flex: none;
+  background: linear-gradient(var(--bag) 0 20%, var(--action) 20% 48%, var(--bag) 48% 60%,
+    var(--action) 60% 67%, var(--bag) 67% 79%, var(--action) 79% 86%, var(--bag) 86%);
+}
+.head { padding: var(--space-4) var(--side) var(--space-2); }
+.head h1 { font-size: var(--text-title); outline: none; }
+.head p { margin-top: var(--space-1); min-height: calc(2em * var(--leading)); color: var(--ink-soft); }
+
+/* List */
+.when { padding: var(--space-4) var(--side) var(--space-2); font-size: var(--text); }
+.when span { font-weight: var(--regular); color: var(--ink-soft); }
+.order + .order { border-top: var(--border) solid var(--line); }
+.order.is-open, .order.is-open + .order { border-top-color: transparent; }
+.name {
+  display: block; width: 100%; min-height: var(--row); text-align: left;
+  padding: var(--space-3) var(--side); border: 0; background: transparent;
+  transition: background var(--quick);
+}
+.name:active { background: var(--ground-pressed); }
+.name:focus-visible { outline-offset: calc(-1 * var(--focus)); }
+.name b { display: block; font-size: var(--text-name); font-weight: var(--strong); line-height: var(--leading-tight); overflow-wrap: anywhere; }
+.name span { display: block; margin-top: var(--space-1); font-size: var(--text); font-weight: var(--regular); color: var(--ink-soft); }
+.name .fact { color: var(--ink); font-weight: var(--strong); }
+
+/* The open order is a white paper bag */
+.bag { margin: var(--space-3) var(--inset) var(--space-4); filter: drop-shadow(var(--bag-shadow, 0 6px 8px rgb(58 36 20 / .16))); }
+.bag::before {
+  content: ""; display: block; height: var(--tooth-h);
+  background:
+    linear-gradient(to top right, var(--bag) 50%, transparent 50%),
+    linear-gradient(to top left, var(--bag) 50%, transparent 50%);
+  background-size: var(--tooth-w) var(--tooth-h);
+}
+.bag-body { background: var(--bag); border-radius: 0 0 var(--radius) var(--radius); padding-bottom: var(--inset); overflow: hidden; }
+.bag .name { padding-inline: var(--space-3); min-height: var(--touch); }
+.bag .name:active { background: var(--bag-pressed); }
+.bag.opening .bag-inside { animation: appear var(--calm) var(--ease); }
+.bag.leaving { animation: leave var(--calm) var(--ease) forwards; pointer-events: none; }
+@keyframes appear { from { opacity: 0; transform: translateY(-8px); } }
+@keyframes leave { to { opacity: 0; transform: translateY(-40px); } }
+
+.care { margin: 0 var(--space-3) var(--space-2); padding: var(--space-3); border: var(--border) solid var(--ink); border-radius: var(--space-3); font-weight: var(--strong); }
+.item {
+  display: grid; grid-template-columns: 2ch 1fr var(--tick); align-items: center; gap: var(--space-3);
+  width: 100%; min-height: var(--touch); padding: var(--space-2) var(--space-3);
+  border: 0; border-top: 1px solid var(--line); background: transparent; text-align: left;
+}
+.item:active { background: var(--bag-pressed); }
+.item:focus-visible { outline-offset: calc(-1 * var(--focus)); }
+.item .qty { font-size: var(--text-name); font-weight: var(--strong); text-align: right; font-variant-numeric: tabular-nums; line-height: 1; }
+.item .what small { display: block; font-size: var(--text-small); color: var(--ink-soft); }
+.tick { width: var(--tick); height: var(--tick); border: var(--border) solid var(--control-line); border-radius: 50%; display: grid; place-items: center; }
+.tick svg { width: 60%; opacity: 0; transition: opacity var(--quick); }
+.item[aria-checked="true"] .tick { background: var(--ink); border-color: var(--ink); color: var(--bag); }
+.item[aria-checked="true"] .tick svg { opacity: 1; }
+.item[aria-checked="true"] .what { color: var(--ink-soft); }
+
+.packing { min-height: var(--touch); display: grid; margin: 0 var(--space-3) var(--space-2); border-top: 1px solid var(--line); }
+.packing p { align-self: center; text-align: center; font-weight: var(--strong); }
+.quiet { min-height: var(--touch); border: 0; background: transparent; color: var(--action); font-weight: var(--strong); border-radius: var(--radius); }
+.quiet:active { background: var(--bag-pressed); }
+.main {
+  display: block; width: 100%; min-height: var(--touch-main); padding: var(--space-2) var(--space-3);
+  border: 0; border-radius: var(--radius); background: var(--action); color: var(--on-action);
+  font-size: 1.375rem; font-weight: var(--strong); line-height: var(--leading-tight);
+  transition: background var(--quick);
+}
+.main:active { background: var(--action-pressed); }
+.bag .main { width: calc(100% - 2 * var(--inset)); margin-inline: var(--inset); }
+
+/* Already gone */
+.gone { margin-top: var(--space-5); border-top: var(--border) solid var(--line); }
+.gone-toggle { width: 100%; min-height: var(--touch); padding: 0 var(--side); border: 0; background: transparent; text-align: left; font-weight: var(--strong); }
+.gone-toggle:active { background: var(--ground-pressed); }
+.gone-toggle:focus-visible { outline-offset: calc(-1 * var(--focus)); }
+.gone-row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); padding: var(--space-2) var(--side); }
+.gone-row div { min-width: 0; overflow-wrap: anywhere; }
+.gone-row span { display: block; color: var(--ink-soft); font-size: var(--text-small); }
+.outline { flex: none; min-height: var(--touch); padding: 0 var(--space-4); border: var(--border) solid var(--action); border-radius: var(--radius); background: transparent; color: var(--action); font-weight: var(--strong); }
+.outline:active { background: var(--ground-pressed); }
+.end { height: calc(var(--touch-main) + var(--space-5)); }
+
+/* Empty, loading, failed */
+.message { padding: var(--space-5) var(--side); }
+.message h2 { font-size: var(--text-name); }
+.message p { margin: var(--space-2) 0 var(--space-4); color: var(--ink-soft); }
+.ghost { height: var(--row); padding: var(--space-4) var(--side); border-bottom: var(--border) solid var(--line); }
+.ghost i { display: block; height: var(--space-4); width: 45%; border-radius: var(--space-2); background: var(--line); }
+.ghost i + i { width: 72%; height: var(--space-3); margin-top: var(--space-3); opacity: .6; }
+
+/* Bottom: the thumb's place */
+.dock { position: relative; flex: none; padding: var(--space-3) var(--inset) max(var(--space-3), env(safe-area-inset-bottom)); border-top: var(--border) solid var(--line); background: var(--ground); }
+.dock .main { background: var(--ink); }
+.undo {
+  position: absolute; inset: auto var(--inset) calc(100% + var(--space-2));
+  display: flex; align-items: center; justify-content: space-between; gap: var(--space-3);
+  padding: var(--space-2) var(--space-2) var(--space-2) var(--space-4);
+  background: var(--bag); border-radius: var(--radius); box-shadow: var(--lift);
+  animation: rise var(--calm) var(--ease);
+}
+.undo p { min-width: 0; overflow-wrap: anywhere; }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+
+/* Find by first letter */
+.veil { position: absolute; inset: 0; background: var(--veil); display: flex; align-items: flex-end; }
+.sheet {
+  width: 100%; max-height: 92%; display: flex; flex-direction: column; background: var(--ground);
+  border-radius: var(--radius) var(--radius) 0 0; overflow: hidden; animation: rise var(--calm) var(--ease);
+}
+.sheet h2 { padding: var(--space-4) var(--side) var(--space-3); font-size: var(--text-name); outline: none; }
+.sheet-body { overflow-y: auto; min-height: 0; }
+.letters { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-2); padding: 0 var(--inset) var(--space-3); }
+.letters button { width: 100%; min-height: var(--touch-main); border: 0; border-radius: var(--radius); background: var(--bag); font-size: var(--text-letter); font-weight: var(--strong); line-height: 1; }
+.letters button:active { background: var(--bag-pressed); }
+.sheet-foot { flex: none; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: var(--space-2); padding: var(--space-2) var(--inset) max(var(--space-3), env(safe-area-inset-bottom)); }
+
+@media (max-width: 600px) {
+  .stage { padding: 0; }
+  .phone { width: 100%; height: 100%; border-radius: 0; }
+  .size { display: none !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="controls" role="group" aria-label="Prototype controls">
+  <label>Situation
+    <select id="situation">
+      <option value="busy">Busy morning</option>
+      <option value="new">New order arrived</option>
+      <option value="one">Only one order</option>
+      <option value="done">Everything picked up</option>
+      <option value="empty">No orders yet</option>
+      <option value="offline">No internet</option>
+      <option value="loading">Loading</option>
+      <option value="failed">Did not load</option>
+    </select>
+  </label>
+  <label class="size">Phone
+    <select id="size">
+      <option value="320px">Small</option>
+      <option value="375px" selected>Medium</option>
+      <option value="430px">Large</option>
+    </select>
+  </label>
+  <span>Example orders</span>
+</div>
+
+<main class="stage">
+  <div class="phone" id="phone">
+    <div class="app" id="app">
+      <div class="towel" aria-hidden="true"></div>
+      <div class="scroll" id="scroll">
+        <header class="head"><h1 id="title" tabindex="-1"></h1><p id="status"></p></header>
+        <div id="list"></div>
+      </div>
+      <div class="dock" id="dock">
+        <div id="undo"></div>
+        <button class="main" id="find" data-do="find">Find a name</button>
+      </div>
+    </div>
+    <div id="sheet"></div>
+    <div class="sr" id="say" aria-live="polite"></div>
+  </div>
+</main>
+
+<script>
+/* ---------- Example content ---------- */
+const NOW = 8 * 60 + 20;
+const at = (h, m = 0) => h * 60 + m;
+// item: [quantity, name, detail, already in the bag]
+const ORDERS = [
+  { id: 'teodora', name: 'Teodora Vasconcelos-Albuquerque', time: at(8), due: 0,
+    items: [[1, 'walnut loaf', '', true], [2, 'cinnamon buns', '', true]] },
+  { id: 'martar', name: 'Marta Reis', time: at(8, 30), due: 41.5,
+    items: [[2, 'sourdough loaves', 'One of them sliced', true], [6, 'seeded rolls', '', false], [1, 'lemon cake', 'Write “Happy 70, Nana”', false]] },
+  { id: 'ben', name: 'Ben', time: at(8, 30), due: 0, items: [[1, 'baguette', '', false]] },
+  { id: 'martao', name: 'Marta Oliveira', time: at(9), due: 96,
+    items: [[12, 'butter croissants', '', false], [12, 'pains au chocolat', '', false], [4, 'baguettes', '', false], [2, 'rye loaves', 'Sliced thin', false],
+            [6, 'cheese rolls', '', false], [6, 'apple turnovers', '', false], [1, 'plum tart', 'In a box', false], [1, 'jar of fig jam', '', false]] },
+  { id: 'ines', name: 'Ines', time: at(9), due: 12, care: 'Nut allergy. Clean tongs, separate bag.',
+    items: [[1, 'white loaf', '', false], [4, 'plain buns', '', false]] },
+  { id: 'joaquim', name: 'Joaquim', time: at(10, 30), due: 0, items: [[2, 'rye loaves', '', false], [1, 'plum tart', '', false]] },
+  { id: 'cafe', name: 'Corner Café', time: at(11), due: 0, items: [[10, 'baguettes', '', false], [20, 'seeded rolls', '', false]] },
+  { id: 'wen', name: 'Wen', time: at(12), due: 18.5, items: [[1, 'lemon cake', '', false]] }
+];
+const GONE = [
+  { id: 'beatriz', name: 'Beatriz', time: at(8), left: at(8, 5), due: 0, items: [[2, 'baguettes', '', true]] },
+  { id: 'dev', name: 'Dev', time: at(7, 45), left: at(7, 50), due: 0, items: [[6, 'butter croissants', '', true]] },
+  { id: 'rosa', name: 'Rosa', time: at(7, 30), left: at(7, 32), due: 0, items: [[1, 'sourdough loaf', '', true]] }
+];
+const NEW = { id: 'lena', name: 'Lena', time: at(8, 45), due: 9, isNew: true, items: [[3, 'cinnamon buns', '', false]] };
+
+/* ---------- State ---------- */
+let s;
+let loadTimer;
+const $ = id => document.getElementById(id);
+const copy = x => JSON.parse(JSON.stringify(x));
+
+function start(situation) {
+  clearTimeout(loadTimer);
+  const none = ['empty', 'loading', 'failed'].includes(situation);
+  let todo = none || situation === 'done' ? [] : copy(ORDERS);
+  let gone = none ? [] : copy(GONE);
+  if (situation === 'one') { todo = [copy(ORDERS[1])]; gone = []; }
+  if (situation === 'new') todo.push(copy(NEW));
+  if (situation === 'done') gone = [...copy(ORDERS).reverse().map(o => ({ ...o, left: o.time })), ...gone];
+  s = { situation, todo, gone, open: null, fresh: null, undo: null, showGone: false, sheet: null, busy: false };
+  sort();
+  // Marta Reis opens first: the next order that still needs packing.
+  const next = s.todo.find(o => !ready(o));
+  if (next) s.open = next.id;
+  draw();
+  $('scroll').scrollTop = 0;
+}
+
+/* ---------- Words ---------- */
+const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const clock = m => `${Math.floor(m / 60)}:${String(m % 60).padStart(2, '0')}`;
+const money = n => '$' + n.toFixed(2);
+const ready = o => o.items.every(i => i[3]);
+const sort = () => s.todo.sort((a, b) => a.time - b.time);
+const WORDS = ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'];
+const count = n => WORDS[n] || n;
+function summary(o) {
+  const first = `${o.items[0][0]} ${o.items[0][1]}`;
+  const rest = o.items.length - 1;
+  if (!rest) return first;
+  return rest === 1 ? `${first}, ${o.items[1][0]} ${o.items[1][1]}` : `${first} and ${rest} other things`;
+}
+function whenNote(t) {
+  if (t < NOW) return 'not here yet';
+  return t - NOW <= 30 ? `in ${t - NOW} minutes` : '';
+}
+function headline() {
+  const n = s.todo.length;
+  const title = {
+    loading: 'One moment', failed: 'No list yet', empty: 'Good morning'
+  }[s.situation] || (n ? `${count(n)} ${n === 1 ? 'order' : 'orders'} to go` : 'All picked up');
+  const upcoming = s.todo.find(o => o.time >= NOW);
+  let status = n && upcoming ? `Next pickup at ${clock(upcoming.time)}.` : '';
+  if (s.situation === 'new' && s.todo.some(o => o.isNew)) status = `New order: ${NEW.name}, at ${clock(NEW.time)}.`;
+  if (s.situation === 'offline') status = 'No internet. This list is from 8:12. You can keep going.';
+  if (s.situation === 'loading') status = 'Getting today’s orders.';
+  return [title, status];
+}
+
+/* ---------- Pieces ---------- */
+const CHECK = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.5 8 15l8.5-10"/></svg>';
+
+const fact = t => `<span class="fact">${esc(t)}</span>`;
+
+function rowPiece(o) {
+  const facts = [o.isNew && 'New', o.care && 'Nut allergy', ready(o) && 'Bag is ready', o.due && `${money(o.due)} to pay`].filter(Boolean);
+  return `<li class="order" data-id="${o.id}">
+    <h3><button class="name" data-do="open" data-id="${o.id}" data-key="name-${o.id}" aria-expanded="false">
+      <b>${esc(o.name)}</b><span>${esc(summary(o))}</span>${facts.length ? fact(facts.join(', ')) : ''}
+    </button></h3></li>`;
+}
+function bagPiece(o) {
+  return `<li class="order is-open" data-id="${o.id}"><div class="bag ${s.fresh === o.id ? 'opening' : ''}"><div class="bag-body">
+    <h3><button class="name" data-do="open" data-id="${o.id}" data-key="name-${o.id}" aria-expanded="true">
+      <b>${esc(o.name)}</b><span>${o.due ? `${money(o.due)} to pay` : 'Already paid'}</span>
+    </button></h3>
+    <div class="bag-inside">
+      ${o.care ? `<p class="care">${esc(o.care)}</p>` : ''}
+      <ul>${o.items.map(([q, what, detail, inBag], i) => `<li>
+        <button class="item" role="checkbox" aria-checked="${inBag}" data-do="tick" data-id="${o.id}" data-i="${i}" data-key="item-${o.id}-${i}">
+          <span class="qty">${q}</span><span class="what">${esc(what)}${detail ? `<small>${esc(detail)}</small>` : ''}</span>
+          <span class="tick">${CHECK}</span>
+        </button></li>`).join('')}</ul>
+      <div class="packing">${ready(o) ? '<p>The bag is ready</p>'
+        : `<button class="quiet" data-do="all" data-id="${o.id}">Everything is in the bag</button>`}</div>
+      <button class="main" data-do="give" data-id="${o.id}" data-key="give-${o.id}">${o.due ? `Paid ${money(o.due)}, hand over` : 'Hand over'}</button>
+    </div></div></div></li>`;
+}
+function gonePiece() {
+  if (!s.gone.length) return '';
+  return `<section class="gone">
+    <h2><button class="gone-toggle" data-do="gone" data-key="gone" aria-expanded="${s.showGone}">${s.showGone ? 'Hide' : 'Show'} ${s.gone.length} picked up</button></h2>
+    ${s.showGone ? `<ul>${s.gone.map(o => `<li class="gone-row"><div>${esc(o.name)}<span>Left at ${clock(o.left)}</span></div>
+      <button class="outline" data-do="back" data-id="${o.id}" aria-label="Put back ${esc(o.name)}">Put back</button></li>`).join('')}</ul>` : ''}
+  </section>`;
+}
+const message = (title, text, button = '') => `<div class="message"><h2>${title}</h2><p>${text}</p>${button}</div>`;
+
+function listPiece() {
+  if (s.situation === 'loading') return '<div class="ghost" aria-hidden="true"><i></i><i></i></div>'.repeat(5);
+  if (s.situation === 'failed') return message('We could not get today’s orders.', 'Check the internet, then try again.',
+    '<button class="main" data-do="retry">Try again</button>');
+  if (s.situation === 'empty') return message('No orders for today yet.', 'When one comes in, it shows up here by itself.');
+  if (!s.todo.length) return message('Every order has left the shelf.', 'If one left by mistake, you can put it back.') + gonePiece();
+  const times = [...new Set(s.todo.map(o => o.time))];
+  return times.map(t => `<section><h2 class="when">${clock(t)}${whenNote(t) ? `<span>, ${whenNote(t)}</span>` : ''}</h2>
+    <ul>${s.todo.filter(o => o.time === t).map(o => o.id === s.open ? bagPiece(o) : rowPiece(o)).join('')}</ul></section>`).join('') + gonePiece();
+}
+
+function sheetPiece() {
+  const everyone = [...s.todo, ...s.gone];
+  const letters = [...new Set(everyone.map(o => o.name[0].toUpperCase()))].sort();
+  const letter = s.sheet.letter;
+  const body = !letter
+    ? `<ul class="letters">${letters.map(l => `<li><button data-do="letter" data-letter="${l}">${l}</button></li>`).join('')}</ul>`
+    : `<ul>${everyone.filter(o => o.name[0].toUpperCase() === letter).map(o => `<li class="order">
+        <button class="name" data-do="${o.left ? 'see-gone' : 'pick'}" data-id="${o.id}"><b>${esc(o.name)}</b>
+        <span>${esc(summary(o))}</span>${fact(o.left ? `Picked up at ${clock(o.left)}` : `For ${clock(o.time)}`)}</button></li>`).join('')}</ul>`;
+  return `<div class="veil" data-do="veil"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <h2 id="sheet-title" tabindex="-1">${letter ? `Names with ${letter}` : 'First letter of the name'}</h2>
+    <div class="sheet-body">${body}</div>
+    <div class="sheet-foot">${letter ? '<button class="outline" data-do="letters">Letters</button>' : ''}<button class="outline" data-do="close">Close</button></div>
+  </div></div>`;
+}
+
+/* ---------- Drawing ---------- */
+function draw() {
+  const key = document.activeElement?.dataset?.key;
+  const [title, status] = headline();
+  $('title').textContent = title;
+  $('status').textContent = status;
+  $('list').innerHTML = listPiece() + '<div class="end"></div>';
+  $('undo').innerHTML = s.undo ? `<div class="undo"><p>${esc(s.undo.name)} is picked up</p><button class="outline" data-do="undo">Undo</button></div>` : '';
+  $('dock').hidden = !s.todo.length && !s.gone.length;
+  drawSheet();
+  s.fresh = null;
+  if (key) document.querySelector(`[data-key="${key}"]`)?.focus({ preventScroll: true });
+}
+function drawSheet() {
+  $('sheet').innerHTML = s.sheet ? sheetPiece() : '';
+  $('app').inert = !!s.sheet;
+  if (s.sheet) $('sheet-title').focus({ preventScroll: true });
+}
+const say = t => { $('say').textContent = ''; requestAnimationFrame(() => { $('say').textContent = t; }); };
+const nameButton = id => document.querySelector(`#list [data-key="name-${id}"]`);
+
+// Opens an order and keeps the tapped name under the finger.
+function open(id) {
+  const before = nameButton(id)?.getBoundingClientRect().top;
+  s.open = s.open === id ? null : id;
+  s.fresh = s.open;
+  s.undo = null;
+  draw();
+  const after = nameButton(id)?.getBoundingClientRect().top;
+  if (before !== undefined && after !== undefined) $('scroll').scrollTop += after - before;
+}
+// Opens an order from elsewhere and brings it to the top.
+function goTo(id) {
+  s.sheet = null; s.open = id; s.fresh = id; s.undo = null;
+  draw();
+  const b = nameButton(id);
+  $('scroll').scrollTop += b.getBoundingClientRect().top - $('scroll').getBoundingClientRect().top - 24;
+  b.focus({ preventScroll: true });
+}
+function closeSheet() { s.sheet = null; drawSheet(); $('find').focus(); }
+function putBack(id) {
+  const o = s.gone.find(x => x.id === id);
+  s.gone = s.gone.filter(x => x.id !== id);
+  delete o.left;
+  s.todo.push(o); sort();
+  if (s.situation === 'done') s.situation = 'busy';
+  goTo(id);
+  say(`${o.name} is back on the list`);
+}
+
+/* ---------- Taps ---------- */
+const actions = {
+  open: d => open(d.id),
+  tick: d => { const i = s.todo.find(o => o.id === d.id).items[d.i]; i[3] = !i[3]; draw(); },
+  all: d => {
+    s.todo.find(o => o.id === d.id).items.forEach(i => { i[3] = true; });
+    draw(); say('The bag is ready');
+    document.querySelector(`[data-key="give-${d.id}"]`).focus({ preventScroll: true });
+  },
+  give: (d, el) => {
+    // Nothing opens by itself afterwards, so a double tap cannot hand over two orders.
+    s.busy = true;
+    const now = s;
+    el.closest('.bag').classList.add('leaving');
+    const wait = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 280;
+    setTimeout(() => {
+      if (s !== now) return;
+      const o = s.todo.find(x => x.id === d.id);
+      s.todo = s.todo.filter(x => x.id !== d.id);
+      o.left = NOW;
+      s.gone.unshift(o);
+      s.open = null;
+      s.undo = { id: o.id, name: o.name };
+      draw();
+      $('title').focus({ preventScroll: true });
+      say(`${o.name} is picked up. You can undo.`);
+      setTimeout(() => { now.busy = false; }, 400);
+    }, wait);
+  },
+  undo: () => putBack(s.undo.id),
+  back: d => putBack(d.id),
+  gone: () => { s.showGone = !s.showGone; s.undo = null; draw(); },
+  find: () => { s.sheet = {}; drawSheet(); },
+  letters: () => { s.sheet = {}; drawSheet(); },
+  letter: d => {
+    const found = [...s.todo, ...s.gone].filter(o => o.name[0].toUpperCase() === d.letter);
+    if (found.length === 1 && !found[0].left) return goTo(found[0].id);
+    s.sheet = { letter: d.letter }; drawSheet();
+  },
+  pick: d => goTo(d.id),
+  'see-gone': () => {
+    s.sheet = null; s.showGone = true; s.undo = null; draw();
+    const b = document.querySelector('[data-key="gone"]');
+    b.scrollIntoView({ block: 'start' }); b.focus({ preventScroll: true });
+  },
+  close: closeSheet,
+  veil: (d, el, e) => { if (e.target === el) closeSheet(); },
+  retry: () => {
+    $('situation').value = 'loading'; start('loading');
+    loadTimer = setTimeout(() => { $('situation').value = 'busy'; start('busy'); $('title').focus({ preventScroll: true }); }, 1200);
+  }
+};
+$('phone').addEventListener('click', e => {
+  const el = e.target.closest('[data-do]');
+  if (el && !s.busy) actions[el.dataset.do](el.dataset, el, e);
+});
+document.addEventListener('keydown', e => {
+  if (!s.sheet) return;
+  if (e.key === 'Escape') return closeSheet();
+  if (e.key !== 'Tab') return;
+  const all = [...$('sheet').querySelectorAll('button')];
+  const i = all.indexOf(document.activeElement);
+  if (e.shiftKey && i <= 0) { e.preventDefault(); all.at(-1).focus(); }
+  else if (!e.shiftKey && i === all.length - 1) { e.preventDefault(); all[0].focus(); }
+});
+$('situation').addEventListener('change', e => start(e.target.value));
+$('size').addEventListener('change', e => document.documentElement.style.setProperty('--phone-w', e.target.value));
+start('busy');
+</script>
+</body>
+</html>

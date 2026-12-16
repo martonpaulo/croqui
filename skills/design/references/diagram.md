@@ -1,40 +1,33 @@
-# Diagrama
+# Diagram
 
-Um diagrama existe quando ver é mais rápido que ler. Se uma frase resolve, escreva a frase.
+A diagram exists when seeing is faster than reading. When one sentence is enough, write the sentence.
 
-## 1. Escolha pela pergunta
+## 1. Choose by the question
 
-| Pergunta | Desenho |
+| Question | Drawing |
 | --- | --- |
-| Que caminho a pessoa faz? | fluxo de usuário, com as decisões e as saídas de erro |
-| O que ela sente em cada passo? | jornada, com uma linha de emoção e as dores |
-| Onde fica cada coisa? | mapa do site ou árvore de conteúdo |
-| Quem fala com quem, e em que ordem? | sequência, uma coluna por participante |
-| Em que situação isto pode estar? | estados, com o que faz passar de um a outro |
-| O que muda? | antes e depois, no mesmo lugar e na mesma escala |
-| Em que os casos diferem? | o mesmo desenho pequeno, repetido uma vez por caso |
+| Which path do people take? | user flow, with decisions and error exits |
+| What happens and how does it feel at each step? | journey, with the pains |
+| Where does each thing live? | site map or content tree |
+| Who talks to whom, and when? | sequence, one column per participant |
+| In which situation can this be? | states, with what moves one to another |
+| What changes? | before and after, in the same place and scale |
+| How do the cases differ? | the same small drawing, once per case |
 
-## 2. Desenhe
+## 2. Draw
 
-- **Uma ideia por figura**, escrita em uma frase embaixo: a conclusão, não o assunto.
-- **Mostre o mecanismo.** O caminho que atravessa a caixa diz mais que o nome da caixa.
-- **Toda seta tem um verbo:** "envia", "recusa", "volta para".
-- Até uns 9 elementos. Passou disso, faça uma visão geral e um detalhe.
-- Alinhe em grade. Setas em ângulo reto, sem cruzar caixa nem texto.
-- A forma diz o que a coisa é. A cor destaca **um** caminho, e nunca é o único sinal.
-- Começo e fim aparecem sem procurar. Fluxo da esquerda para a direita, ou de cima para baixo no celular.
-- Emoção em jornada só com evidência. Sem pesquisa, escreva "hipótese".
+- One idea per figure. The caption states the conclusion, not the subject.
+- Show the mechanism: the path through the box says more than its name.
+- Every arrow has a verb: "sends", "refuses", "goes back to".
+- About nine elements at most. Above that, make an overview and a detail.
+- Align to a grid. Arrows turn at right angles and cross no box or text. A line style has one meaning.
+- Shape says what a thing is. Color highlights one path, and is never the only signal.
+- The start and the end are easy to find.
 
-Faça em SVG dentro de uma página que abre no navegador, com texto de no mínimo 13 px no tamanho final, título e
-descrição para leitor de tela. Para editar em grupo, ofereça também uma versão para FigJam ou Miro em texto Mermaid,
-salva em arquivo.
+Draw it as SVG by the [build rules](build.md), with a title and a description for screen readers. Text stays readable at the final
+size. For a group that will edit it, offer a Mermaid version for FigJam or Miro.
 
-## 3. Movimento
+## 3. Motion
 
-Anime só quando o assunto é um processo: um passo por vez, com botões de voltar e avançar, ou pontos que
-percorrem o caminho. Siga [animação](motion.md). Parado, o desenho ainda se entende.
-
-## 4. Confira
-
-Olhe renderizado, no celular e no computador: nada cortado ou sobreposto, seta que termina onde deve. Tire cada
-elemento mentalmente. Se a ideia continua clara sem ele, ele sai.
+Animate only a process: one step at a time with back and next, or a dot that follows the path and never covers a label. Follow
+[motion](motion.md). Stopped, the drawing still makes sense.

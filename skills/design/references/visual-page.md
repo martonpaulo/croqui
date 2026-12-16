@@ -1,42 +1,42 @@
-# Página visual
+# Visual page
 
-O resultado é uma página que a pessoa teria orgulho de apresentar a alguém.
+The result is a page the person is proud to present.
 
-## 1. Entenda o assunto
+## 1. Know the subject
 
-Descubra quem vai ver, o que a pessoa deve entender ou sentir, e se vai ler sozinha ou ver alguém
-apresentar. Pergunte só o que faltar. Uma página para **analisar** não dá ordens nem lista de tarefas.
+Find who will see it, what they should understand and feel, and if they read alone or watch a presentation. Gather all the content
+first. A page to think about gives no orders and no task list.
 
-Reúna o conteúdo completo primeiro. Nunca invente dado, fonte, depoimento ou resultado. Exemplo inventado
-é marcado como exemplo.
+## 2. Show a five-line plan
 
-## 2. Planeje em cinco linhas e mostre
+1. The sentence people should remember.
+2. The visual idea, taken from the subject.
+3. Colors and typefaces, and what they [mean](meaning.md).
+4. What people can change, and what they discover by changing it.
+5. The order of the screens.
 
-1. A frase que a pessoa deve lembrar.
-2. A ideia visual, tirada do próprio assunto.
-3. Cores, com valor, e letras.
-4. O que dá para mexer, e o que a pessoa descobre mexendo.
-5. A ordem das telas.
+When neither the request, the brand nor the notebook gives a style, offer two or three very different directions. With a clear one,
+start.
 
-Sem direção de estilo no pedido ou no gosto, ofereça duas ou três direções bem diferentes. Com direção
-clara, comece.
+## 3. Build
 
-## 3. Construa
+Follow the [build rules](build.md) and [writing](writing.md), and these:
 
-Siga a [receita](recipe.md). Veja um exemplo completo em
-[docs/index.html](../../../docs/index.html): use a técnica, nunca copie o tema nem as cenas.
+- **Rhythm:** one idea per screen, in one reading column, with space around it. Compare side by side only when comparing is the goal.
+- **Result first:** the first screen already shows the answer, as an image.
+- **Depth on demand:** details in tabs or sections that open. Important information is never hidden without a clue.
+- **Scenes:** an illustration shows what the idea does, not only its object. Build it from small reusable pieces, with two or three
+  slow movements. Pause what is off screen. The tail of a
+  speech bubble ends beside the mouth of who speaks, and never crosses the face.
+- **Interaction:** a control answers a question, such as "what if this weighs more?". Cause and result are in separate blocks, each
+  with its title. The result changes at once. The two states of a comparison stay visible as two choices.
+- **Lists:** one item is a sentence, not a list. Show related findings together, with the current one marked.
+- **Text:** each concept has a concrete example: what it is, who uses it, what they do and what they get. Explain what the reader may not
+  know. Show honest pros and cons, with the source beside the number.
 
-Um arquivo HTML só, com CSS e JavaScript dentro. Se a ferramenta Artifact existir na sessão, siga as regras
-dela e publique. Sem ela, salve o arquivo e abra no navegador.
+Color, shape and type come from the subject or the brand, never from this guide.
 
-## 4. Veja antes de entregar
+## 4. Deliver
 
-Com navegador disponível, capture em 375 px e 1440 px e olhe cada captura. Sem navegador, diga que não viu
-a página e peça um print. Confira:
-
-- [ ] Nada cortado, sobreposto ou espremido, e nenhuma rolagem para o lado.
-- [ ] As animações se movem de verdade, e o botão de pausar funciona.
-- [ ] Cada controle muda algo visível, também pelo teclado.
-- [ ] Contraste de texto de 4,5:1.
-- [ ] Todo o conteúdo pedido está lá. Conte os itens.
-- [ ] Os textos passaram por [textos](writing.md), com a lista da língua.
+Save it and open it. If the person wants a link, offer to publish it. The first version is rarely the last: ask what they would
+change first. When it will go to other people, offer a [second look](second-look.md).
