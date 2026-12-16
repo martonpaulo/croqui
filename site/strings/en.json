@@ -17,7 +17,6 @@
     "title": "A design partner inside Claude Code",
     "text": "Croqui is a free plugin for people who design. Say what you need in plain words, and it interviews you, compares options, makes a prototype you can click and reviews it. You don't write code.",
     "install": "Install",
-    "github": "See it on GitHub",
     "need": "Free. You need a computer and a paid Claude plan.",
     "scene": "A designer says that people leave at the sign-up. A robot asks to hear more. The long form on the left becomes a screen with one clear button on the right.",
     "person": "People leave here.",
@@ -124,7 +123,7 @@
         "talk": [
           [
             "Tell me about the last time someone gave up.",
-            "Yesterday, a customer on the bus. It asked for the new address, and she didn't know it."
+            "Yesterday, a customer on the bus. The sign-up asked for her new address, and she didn't know it by heart."
           ],
           [
             "What did she do?",
@@ -145,7 +144,7 @@
     "levels": [
       "not at all",
       "a little",
-      "quite a lot",
+      "somewhat",
       "a lot"
     ],
     "pains": [
@@ -244,14 +243,34 @@
             "new"
           ],
           [
+            "Our Lady of Sorrows School, 300 rolls",
+            "In the oven",
+            "oven"
+          ],
+          [
             "Zoe, 1 roll",
             "Ready",
             "ready"
           ],
           [
-            "Our Lady of Sorrows School, 300 rolls",
+            "Leo, 1 carrot cake",
             "In the oven",
             "oven"
+          ],
+          [
+            "Ana, 6 rolls",
+            "Ready",
+            "ready"
+          ],
+          [
+            "Rui, 12 doughnuts",
+            "New",
+            "new"
+          ],
+          [
+            "Corner Café, 40 croissants",
+            "New",
+            "new"
           ]
         ]
       }
@@ -428,11 +447,11 @@
     "label": "Choose an answer",
     "items": [
       {
-        "name": "A common AI answer",
+        "name": "Common AI",
         "html": "<p>Great question! I carefully analyzed your screen and identified several opportunities for improvement that we can explore together. It is important to consider that the mobile experience plays a crucial role. There are many possible approaches, each with pros and cons. How would you like to proceed?</p>"
       },
       {
-        "name": "Croqui's answer",
+        "name": "Croqui",
         "html": "<p><strong>The main button disappears on phones.</strong> The keyboard covers it, so people type and can't continue.</p><p>Where should it go?</p><p><strong>Next to the field (recommended):</strong> always visible, but the form gets taller.</p><p><strong>Above the keyboard:</strong> the form stays the same, but the last line is covered.</p>"
       }
     ],
@@ -446,8 +465,8 @@
     "next": "The next time",
     "items": [
       {
-        "say": "This grey is sad. Never use it again.",
-        "kept": "Avoid grey backgrounds. Why: they feel sad.",
+        "say": "This gray is sad. Never use it again.",
+        "kept": "Avoid gray backgrounds. Why: they feel sad.",
         "next": "The new page has a warm background, and you didn't have to ask."
       },
       {
@@ -507,6 +526,10 @@
         "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 800 tokens to each conversation, and reads your notebook and longer guides only when the work needs them."
       },
       {
+        "q": "I am a developer. Is it for me?",
+        "a": "Yes. In a project with code, Croqui changes the components you already have, uses your design tokens and tells you which files changed. It also follows the rules of your CLAUDE.md. Testing, security and deploys stay with your other tools."
+      },
+      {
         "q": "What comes with it?",
         "a": "Two collections by other authors, also with the MIT license: motion by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and color, type, layout and accessibility by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Croqui uses only the design parts, in a fixed version."
       },
@@ -530,7 +553,8 @@
   },
   "footer": {
     "license": "Croqui, 2026. MIT license.",
-    "issue": "Report a problem"
+    "issue": "Report a problem",
+    "code": "Code on GitHub"
   },
   "lost": {
     "title": "This page doesn't exist",
@@ -539,7 +563,7 @@
   },
   "sample": {
     "title": "A prototype it made",
-    "text": "Croqui made this from the request below, with Claude Opus 5.5. Nobody touched the design by hand.",
+    "text": "Croqui made this with Claude Opus 5.5, from the request below and a few rounds of feedback. Nobody changed the design by hand.",
     "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm, cute and calm, never like office software. You choose the rest, do not ask me anything.",
     "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders",
     "open": "Open the prototype"

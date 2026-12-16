@@ -31,6 +31,8 @@ kind of screen, and one thing this will have that the others do not. Take propor
 
 ## Drawing and character
 
+For more than a small detail, follow [illustration](illustration.md).
+
 - Draw a thing only if people recognize it at the size it is shown. Otherwise use a good icon, a photo the person gives, or nothing.
 - Friendly comes from round shapes, large heads, small bodies, eyes low and apart, soft cheeks and short distances. Sharp points,
   thin necks and straight edges take it away.
@@ -40,11 +42,12 @@ kind of screen, and one thing this will have that the others do not. Take propor
 
 - Inside a drawn phone there is no computer scroll bar, and the content continues behind the edge in a way that invites scrolling.
 - The phone is centered, has a natural size, and grows on a large monitor instead of floating in an empty page.
-- The controls of the mockup are discreet, aligned, and clearly not part of the design.
+- The controls of the mockup are discreet, and clearly not part of the design. They stay right beside it, as one group in the middle of
+  the window, at every window size.
 
 ## Two rounds
 
 1. Look at the render, at the real size. List the five weakest points as a demanding art director would, without excuses. Fix them all.
-2. Look again beside the products you admire. Fix what still looks cheaper.
+2. Look again beside the products you admire, and with the [signs of generated work](generic.md). Fix what still looks cheaper.
 
 When you cannot see the render, say so, and say that the finish was not judged.

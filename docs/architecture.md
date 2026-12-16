@@ -36,6 +36,9 @@ change in that folder.
 | Severity and certainty | `references/critique.md` |
 | States | `references/states.md` |
 | Visual finish | `references/finish.md` |
+| Signs of generated work | `references/generic.md` |
+| Illustration | `references/illustration.md` |
+| Privacy, price and consent | `references/trust.md` |
 | Motion and reduced motion | `references/motion.md` |
 | Words | `references/writing.md` and `references/words/` |
 | Notebook, personal guides and setup | `skills/taste/` |

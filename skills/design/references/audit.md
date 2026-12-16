@@ -23,6 +23,10 @@ Use every lens of the [critique](critique.md#3-lenses), and add:
   Say what needs a test with people.
 - **The first use:** try to install, sign up or start as someone who knows nothing about the product.
 
+- **Speed people feel:** what appears first and when, what jumps while it loads, heavy images, a search that runs on each letter, a list
+  that loads everything. Measure when you can, and try a slow connection.
+- **[Trust](trust.md):** price, consent, claims, contact and removal of data.
+
 ## 4. Join by cause
 
 Ten wrong buttons are one finding: the component. Separate what the system fixes once from what belongs to one screen.

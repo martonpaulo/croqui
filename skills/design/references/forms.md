@@ -28,4 +28,6 @@ The best field is the one nobody has to fill. For each one, ask what happens if 
 - Before leaving with unsaved changes, ask, with the names of the two actions.
 - The confirmation says what happened and what comes next.
 
+For a sign-in with another account, privacy, payment or consent, read [trust](trust.md).
+
 Check the [states](states.md), the [accessibility](accessibility.md) and the [writing](writing.md) of each message.

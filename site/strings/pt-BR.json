@@ -17,7 +17,6 @@
     "title": "Um parceiro de design dentro do Claude Code",
     "text": "O Croqui é um plugin gratuito para quem faz design. Conte o que precisa com as suas palavras. Ele faz uma entrevista, compara opções, monta um protótipo clicável e revisa o resultado. Você não escreve código.",
     "install": "Instalar",
-    "github": "Ver no GitHub",
     "need": "Gratuito. Você precisa de um computador e de um plano pago do Claude.",
     "scene": "Uma designer conta que as pessoas saem no cadastro. Um robô pede para ouvir mais. O formulário comprido da esquerda vira, na direita, uma tela com um botão claro.",
     "person": "As pessoas saem aqui.",
@@ -221,7 +220,7 @@
         ]
       },
       {
-        "name": "Vazia",
+        "name": "Vazio",
         "message": "Nenhum pedido ainda. Mande o link da loja para os clientes.",
         "button": "Copiar o link"
       },
@@ -236,7 +235,7 @@
         "button": "Tentar de novo"
       },
       {
-        "name": "Cheia",
+        "name": "Cheio",
         "orders": [
           [
             "Maria Fernanda de Albuquerque Santos, 48 minissanduíches sem lactose",
@@ -244,14 +243,34 @@
             "new"
           ],
           [
-            "Zé, 1 pão",
+            "Colégio Nossa Senhora das Dores, 300 pães",
+            "No forno",
+            "oven"
+          ],
+          [
+            "Zoé, 1 pão",
             "Pronto",
             "ready"
           ],
           [
-            "Colégio Nossa Senhora das Dores, 300 pães",
+            "Léo, 1 bolo de cenoura",
             "No forno",
             "oven"
+          ],
+          [
+            "Ana, 6 pães",
+            "Pronto",
+            "ready"
+          ],
+          [
+            "Rui, 12 sonhos",
+            "Novo",
+            "new"
+          ],
+          [
+            "Café da Esquina, 40 croissants",
+            "Novo",
+            "new"
           ]
         ]
       }
@@ -390,7 +409,7 @@
     }
   },
   "system": {
-    "title": "Um design system sem respostas repetidas",
+    "title": "Um design system sem valores quase iguais",
     "text": "Cole um link do Figma. O Croqui procura valores quase iguais, nomes repetidos e variantes que faltam. Ele também compara o design com o produto publicado.",
     "label": "Escolha uma versão",
     "versions": [
@@ -428,11 +447,11 @@
     "label": "Escolha uma resposta",
     "items": [
       {
-        "name": "Resposta comum de IA",
+        "name": "IA comum",
         "html": "<p>Ótima pergunta! Analisei cuidadosamente a sua tela e identifiquei diversas oportunidades de melhoria que podemos explorar juntos. É importante considerar que a experiência móvel tem um papel fundamental. Existem várias abordagens possíveis, cada uma com vantagens e desvantagens. Como você gostaria de prosseguir?</p>"
       },
       {
-        "name": "Resposta do Croqui",
+        "name": "Croqui",
         "html": "<p><strong>O botão principal some no celular.</strong> O teclado cobre o botão, então a pessoa digita e não consegue continuar.</p><p>Onde ele deve ficar?</p><p><strong>Junto do campo (recomendado):</strong> sempre visível, mas o formulário fica mais alto.</p><p><strong>Acima do teclado:</strong> o formulário não muda, mas a última linha fica coberta.</p>"
       }
     ],
@@ -507,6 +526,10 @@
         "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 800 tokens a cada conversa, e só lê o seu caderno e os guias maiores quando o trabalho pede."
       },
       {
+        "q": "Eu programo. Serve para mim?",
+        "a": "Sim. Num projeto com código, o Croqui muda os componentes que você já tem, usa os tokens do seu design system e diz quais arquivos mudaram. Ele também segue as regras do seu CLAUDE.md. Testes, segurança e publicação continuam com as suas outras ferramentas."
+      },
+      {
         "q": "O que vem junto?",
         "a": "Duas coleções de outros autores, também com licença MIT: animação, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e cor, tipografia, layout e acessibilidade, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. O Croqui usa só as partes de design, em uma versão fixa."
       },
@@ -530,7 +553,8 @@
   },
   "footer": {
     "license": "Croqui, 2026. Licença MIT.",
-    "issue": "Relatar um problema"
+    "issue": "Relatar um problema",
+    "code": "Código no GitHub"
   },
   "lost": {
     "title": "Esta página não existe",
@@ -539,7 +563,7 @@
   },
   "sample": {
     "title": "Um protótipo feito por ele",
-    "text": "O Croqui fez isto com o Claude Opus 5.5, a partir do pedido abaixo, e depois passou para o português. Ninguém mexeu no design à mão.",
+    "text": "O Croqui fez isto com o Claude Opus 5.5, a partir do pedido abaixo e de algumas rodadas de opinião. Ninguém mexeu no design à mão.",
     "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. A pessoa do balcão usa no celular, em pé e com farinha nas mãos. Deve ser acolhedor, fofo e calmo, nunca com cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
     "alt": "Três momentos do protótipo: sacolas de pão em uma prateleira, uma sacola aberta com a lista e uma prateleira sem pedidos",
     "open": "Abrir o protótipo"

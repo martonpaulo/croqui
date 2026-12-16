@@ -1,72 +1,88 @@
 # Croqui
 
-A design partner inside Claude Code. Say what you need in plain words, and Croqui interviews you, compares options, makes a prototype
-you can click, reviews screens and learns your taste.
+[![Checks](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml)
+[![Page](https://github.com/martonpaulo/croqui/actions/workflows/pages.yml/badge.svg)](https://github.com/martonpaulo/croqui/actions/workflows/pages.yml)
+[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2f63e6)](.claude-plugin/plugin.json)
+[![License: MIT](https://img.shields.io/badge/license-MIT-12704a)](LICENSE)
 
-**[See how it works](https://croqui.martonpaulo.com/)** · [Em português](https://croqui.martonpaulo.com/pt-br/) ·
-[Open a prototype it made](https://croqui.martonpaulo.com/examples/bakery-en.html)
+**A design partner for designers, and for developers without one.** Croqui is a free plugin for [Claude Code](https://code.claude.com/docs/en/overview), the
+Claude app that works with the files on your computer. You describe what you need. It asks good questions, compares options, builds a prototype
+you can click, and reviews screens.
 
-## Who it is for
+[![A designer tells a robot that people leave at the address step. The long form becomes a short one.](docs/social-card.jpg)](https://croqui.martonpaulo.com/)
 
-- **UX, UI and product designers** who want help from the first question to the final review.
-- **People who need a design and do not have a designer**, such as a founder or a developer.
+**[See it working](https://croqui.martonpaulo.com/)** · [Em português](https://croqui.martonpaulo.com/pt-br/) · [Click a prototype it made](https://croqui.martonpaulo.com/examples/bakery-en.html)
 
-You do not write code or learn commands. Croqui answers in the language you write in.
+## What you ask, what you get
 
-## Before you install
+| You say | You get |
+| --- | --- |
+| "People leave in the middle of the sign-up. Help me understand why." | a short interview, then the problem written in one page |
+| "Show me three ways to do this screen." | three different structures side by side, with a recommendation and its reason |
+| "Make a prototype of it." | a file that opens in the browser, with the empty, loading, error and full states |
+| "What is strange in this screenshot?" | the worst problems first, each with the effect on people and a small fix |
+| "Does this look made by AI?" | the signs that give it away, and what to use instead |
+| "Turn this research into a page I can present." | an illustrated page with a link |
+| "I like it, but it is too tight." | the change, and a line in your taste notebook for the next time |
 
-- A computer with macOS or Windows.
-- A paid Claude plan. The free plan does not include Claude Code.
-- [Claude Code](https://code.claude.com/docs/en/setup).
-- [Git](https://git-scm.com/downloads). Many Macs already have it.
+It answers in the language you write in. There are no commands to learn.
+
+**Do you design?** You get things that open and can be clicked, and you never need to read code.
+**Do you code?** In your project, it changes the real components with your own tokens, and says which files changed.
 
 ## Install
 
+You need a Mac or Windows computer, a paid Claude plan, [Claude Code](https://code.claude.com/docs/en/setup) and [Git](https://git-scm.com/downloads).
+
 1. Open the Terminal. On Windows, open PowerShell.
-2. Add Croqui to the list of plugins:
+2. Copy these two lines, one at a time:
 
    ```sh
    claude plugin marketplace add martonpaulo/croqui
-   ```
-
-3. Install it:
-
-   ```sh
    claude plugin install croqui@croqui
    ```
 
-4. Open Claude Code and write "Prepare Croqui". It creates your taste notebook and asks once for permission to keep it up to date.
+   It worked if you see "Successfully installed plugin: croqui@croqui".
+3. Open Claude Code and write "Prepare Croqui". It creates your notebook, and asks once for permission to keep it up to date.
 
-It worked if step 3 says "Successfully installed plugin: croqui@croqui". The Code tab of the Claude desktop app uses the same plugins.
+The Code tab of the Claude desktop app uses the same plugins.
 
-## Use it
+## How it works
 
-Talk as you would to a colleague:
+Croqui is a set of short guides written in plain text. There is no program, server or account, and it collects no data.
 
-- "People leave in the middle of the sign-up. Help me understand why."
-- "Show me three ways to do this screen."
-- "What is strange in this screenshot?"
-- "Turn this research into a page I can present."
-- "Draw the purchase flow."
-- "Audit my site."
-- "This goes to my client tomorrow. Take a second look."
+```text
+you ask  →  one entry point  →  the guide for this step  →  the result  →  your reaction
+                  ↑                                                              │
+                  └──────────────────  your taste notebook  ←────────────────────┘
+```
 
-### Teach it your taste
+Claude reads only the guide that the request needs. The rest stays on the disk and costs nothing.
 
-Say "I like it", "too tight" or "always do it like this". Croqui shows the rule and keeps it in `~/croqui/notebook.md`, a text file that
-belongs to you. Ask "What do you know about my taste?" to see it, or "Forget this" to erase a line.
+| Folder | What is inside |
+| --- | --- |
+| [`skills/design`](skills/design/SKILL.md) | the entry point, and one guide for each kind of work |
+| [`skills/taste`](skills/taste/SKILL.md) | how it learns what you like |
+| [`site`](site) | the texts, drawings and template of the page |
+| [`docs`](docs) | the finished page, and [how Croqui is built](docs/architecture.md) |
 
-You can change almost everything: the steps, the formats, the number of questions. Explain how you work and say "save this as a guide".
+Two small collections are installed with it, from their own authors:
+[motion, by Emil Kowalski](https://github.com/emilkowalski/skills), and [color, type and layout, by Jakub Krehel](https://github.com/jakubkrehel/skills).
+Together, the three add about 800 tokens to a conversation, which is close to one page of text.
 
-## What it installs
+## Make it yours
 
-| Plugin | What it does | Cost in every conversation |
-| --- | --- | --- |
-| `croqui` | the design process and the notebook | about 260 tokens |
-| `croqui-motion` | motion, by [Emil Kowalski](https://github.com/emilkowalski/skills) | about 340 tokens |
-| `croqui-interface` | color, type, layout and accessibility, by [Jakub Krehel](https://github.com/jakubkrehel/skills) | about 210 tokens |
+Say "always do it like this" or "never use this color". Croqui shows the rule and writes it in `~/croqui/notebook.md`, a text file that belongs to
+you. Ask "What do you know about my taste?" to see it, or "Forget this" to erase a line. To teach a way of working, explain it and say "save this as a guide".
 
-Your notebook and the longer guides are read only when the work needs them.
+When two rules disagree, the first one in this list wins:
+
+1. the limits: no invented data, and nothing published without your yes;
+2. what you asked now;
+3. the project: its `CLAUDE.md`, brand and design system;
+4. your house rules: your general instructions, or your company's, and the guides they name;
+5. your notebook;
+6. the guides of Croqui.
 
 ## Update or remove
 
@@ -75,15 +91,14 @@ claude plugin marketplace update croqui
 claude plugin update croqui@croqui
 ```
 
+Before you remove it, say "Undo the Croqui setup" to take back the permission. Your notebook stays until you delete it.
+
 ```sh
 claude plugin uninstall croqui@croqui --prune
 ```
 
-To also remove the permission it asked for, say first: "Undo the Croqui setup." Your notebook stays in the `croqui` folder of your
-computer until you delete it.
+## Help to improve it
 
-## Learn more
-
-- [How it is built](docs/architecture.md), for people who want to extend it.
-- [How to contribute](CONTRIBUTING.md).
-- [Credits](NOTICE.md). Croqui uses the [MIT license](LICENSE).
+- Something went wrong, or you have an idea: [tell us in an issue](https://github.com/martonpaulo/croqui/issues).
+- You want to add a guide or a language: read [how to contribute](CONTRIBUTING.md).
+- The projects that inspired it are in the [credits](NOTICE.md). Croqui uses the [MIT license](LICENSE).

@@ -27,7 +27,8 @@ They are plain text outside the plugin, so an update never touches them. Create 
 2. **Find the cause.** "It looks ugly" is not a rule. Name the likely element and ask one question: "Was it the color or the tight
    space?"
 3. **Write one line** that someone else could follow, with the reason. When they gave no reason, leave it out or ask.
-4. **Choose the smallest scope that fits:** this piece, this project, this kind of work, or everything.
+4. **Propose the scope in one line, and let the person confirm:** "Keep it for all your projects, or only for this brand?" A personal
+   taste is for everything. A decision about a brand is for that project. When they already said it ("always", "in this project"), do not ask.
 5. **Save it:**
    - A lasting request ("always", "never", "remember"): save it and show the line.
    - Your own conclusion: show the line and save it after a yes.
@@ -53,7 +54,7 @@ Sections are free: create, join or rename them. Save what the person **likes** t
 
 A way of working with several steps becomes **a guide of their own**: a short file in the guides folder, with when to use it, the
 result, the steps and how to check. Add one line under "My guides" with when to use it and where it is. Without that line, nobody
-finds it. A guide with the name of a built-in one replaces it.
+finds it. It adds to the built-in guide on the same subject and wins where they differ. To replace the built-in one, the line says "replaces".
 
 ## When it changes
 

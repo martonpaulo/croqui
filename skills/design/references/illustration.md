@@ -1,0 +1,50 @@
+# Illustration
+
+The result is a drawing that says something the text does not, in one style, at the size people see it.
+
+## 1. Is a drawing the right answer?
+
+A drawing shows an action, a feeling or a relation. When an icon, a photo or a real screen says it better, use that. Write the sentence
+the drawing must say. Somebody who sees only the drawing should guess the subject. An object with no job in that sentence leaves:
+hearts, stars, plants and floating shapes are the usual ones.
+
+## 2. Choose the style with the person
+
+Three styles are ready. Each has a recipe and a sample of the same scene. Show the samples to the person as images, and open only the
+recipe of the chosen one. The samples are long files: show them, do not read them.
+
+| Style | Feels | Recipe | Sample |
+| --- | --- | --- | --- |
+| Picture book | soft, warm, calm | [recipe](illustration-styles/picture-book.md) | [image](illustration-styles/picture-book.svg) |
+| Sketch | lively, human, in progress | [recipe](illustration-styles/sketch.md) | [image](illustration-styles/sketch.svg) |
+| Cut paper | handmade, playful, strong | [recipe](illustration-styles/cut-paper.md) | [image](illustration-styles/cut-paper.svg) |
+
+The brand and the notebook come before this table, and any other style is welcome. For a new one, draw the **same scene** in two or three very different styles and show them side by side, large and small. A name such as "flat" means something else to
+each person. Useful families: flat picture book, ink sketch with loose color, cut paper, soft volumes, line only, pixel, isometric, pencil and watercolor.
+
+Then write the rules of the chosen one, so that every next drawing follows them: the light direction, outline or not, how corners end, how many tones each shape has,
+the palette from the tokens, the proportions and the face.
+
+## 3. Build it
+
+- Block the big shapes first. The outline filled with one color must be readable. Add the face and the details only after it.
+- **People:** a neck, shoulders, arms with elbows, and hands with a thumb. The weight is on one leg, so shoulders and hips tilt in opposite
+  directions. One arm does something. Hair is a few large masses. Show different people, without stereotypes.
+- **Characters and objects with a face:** a large head, eyes low and apart, a small body. The same character has the same proportions in
+  every scene. Change the pose, not only what it holds.
+- **Eyes look at something.** In a conversation, two characters look at each other.
+- Everything touches something: one ground line, or a small shadow at the point of contact. A large pale oval under the scene looks like a mistake.
+- Neighbor shapes have different tones, for example an arm in front of the body.
+- Keep each part that can move in its own group, with the pivot at the joint. Names inside a file are unique in the page.
+
+## 4. Four looks
+
+Render it, at the real size and four times larger on faces, hands and overlaps. List the weakest points as the art director of a
+children's book would, and redraw them. Four rounds are normal for a character. For a set, look at all the drawings together.
+
+Say when you could not see the render. A character drawn without looking is a draft.
+
+## 5. When this is not enough
+
+For painted or very specific styles, or a large cast, look at the [known list](known-extras.md) and follow
+[extras](extras.md#borrow-without-installing). When the project can pay for it, an illustrator is a good answer. Offer to write the brief.

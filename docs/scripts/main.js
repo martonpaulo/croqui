@@ -27,6 +27,7 @@
       row.querySelector("em").textContent = won ? mark : "";
       row.querySelector("output").textContent = `${share}%`;
     });
+    byId("winner").classList.toggle("empty", !total);
     byId("winner").textContent = total ? `${mark}: ${winners.map((winner) => rows[winner.i].querySelector(".name").textContent).join(", ")}` : texts.none;
   }
   for (const buttons of pains) for (const button of buttons) button.addEventListener("click", () => { buttons.forEach((other) => other.setAttribute("aria-pressed", other === button)); rank(); });

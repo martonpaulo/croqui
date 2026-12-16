@@ -20,6 +20,9 @@ Make three, or the number the person asks for. Two options differ when they chan
 | Emphasis | what the eye meets first |
 | Removal | what disappears |
 
+An option is something the product can really be: on its platform, with its pieces and its content. Two weak options beside a good one
+are not a choice.
+
 Color, typeface and corner radius are styles of one option. Compare them only when the person asks for visual directions.
 
 Give each one a name, what it gains, what it costs and a real product that uses the pattern. Say when the reference comes from memory.
@@ -39,6 +42,7 @@ Check the size and distance of targets (Fitts), the number of choices (Hick) and
 ## 5. Show
 
 Build one board, by the [build rules](build.md) and with the same [finish](finish.md) in every option: the current screen when there is one, and the options, with the same size, data and finish.
+Each one has a short name and one line that says what changes for the people who use it.
 Start with the recommendation and its reason. When it differs from the person's own idea, say so and show the pain that decided.
 
 The person can choose, mix or refuse. A refusal is news about the problem. When it has no reason, ask one question first: is it the

@@ -18,7 +18,7 @@ it and continue.
 Follow the [build rules](build.md), and:
 
 - Start from the hardest real case: a long name, many items, mixed situations. Tidy data hides defects.
-- Put a small bar outside the design to change the state and the size. It is visible at the phone width too, above the design.
+- Put a small bar outside the design, close to it, to change the state and the size. It is visible at the phone width too.
 - What looks clickable works, or says that it is an illustration.
 - **In Figma**, only when the person asks and the connection can write: work in a new page called "Croqui draft", and change an existing
   frame only after a yes for that frame.

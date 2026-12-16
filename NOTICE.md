@@ -1,6 +1,6 @@
 # Credits
 
-Croqui is written from scratch, with ideas from the projects below. All of them use the MIT license.
+Croqui is written from scratch, with ideas from the projects below. All of them use the MIT license, except where the table says so.
 
 | Project | Copyright | What it inspired |
 | --- | --- | --- |
@@ -12,8 +12,12 @@ Croqui is written from scratch, with ideas from the projects below. All of them 
 | [nicobailon/visual-explainer](https://github.com/nicobailon/visual-explainer) | 2025 Nico Bailon | one claim per figure, drawing the mechanism |
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 2025 Cathryn Lavery | the limit of elements in a diagram |
 | [MengTo/Skills](https://github.com/MengTo/Skills) | Meng To | removing decoration that says nothing |
+| [2MeterScale/figure-drawing](https://github.com/2MeterScale/figure-drawing) | 2MeterScale | people with correct proportions, in rounds with zooms |
+| [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0) | Alex Greenshpun | choosing an illustration style from samples |
 | [blader/humanizer](https://github.com/blader/humanizer) | 2025 Siqi Chen | signs of generated text |
 | [1marcelserrano/nem-parece-ia](https://github.com/1marcelserrano/nem-parece-ia) | 2026 MSCREATIVE.SYSTEMS™ and contributors | the Portuguese word list, adapted in part |
+
+Part of the list of generated-looking dashboards comes from a [public video](https://www.instagram.com/reel/DfprYblibPD/) by Juliano Faccioni.
 
 Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and the laws of Fitts, Hick and Tesler are also used as references.
 

@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Prateleira da padaria: pedidos de hoje</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@900&display=swap">
 <style>
 :root{
   /* color: a pink bakery box, milk paper, cocoa, one leaf green */
@@ -11,12 +14,12 @@
   --paper:#fffaf4; --paper-inner:#f8e9df; --fold:#e9cdbc; --ink:#4b2b23; --ink-soft:#76503f;
   --action:#2f6a50; --action-down:#245440; --on-action:#fffaf4;
   --look:#ffe09a; --line:#b58673; --veil:rgb(75 43 35 / .55);
-  --stage:#ece8e6; --stage-ink:#4d4644;
+  --stage:#ece8e6; --stage-in:#f7f5f4; --stage-ink:#4d4644; --stage-soft:#6b615e; --t-mock:1rem; --quiet:500;
   /* type */
-  --hand:"Chalkboard SE","Comic Sans MS",ui-rounded,system-ui,sans-serif;
+  --title:"Nunito",ui-rounded,"SF Pro Rounded",system-ui,sans-serif;
   --plain:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
   --t-s:1rem; --t-tight:1.0625rem;--t-m:1.25rem; --t-l:1.875rem;
-  --regular:600; --strong:700;
+  --regular:600; --strong:700; --heavy:900; --loose:0em;
   /* space */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
   /* size */
@@ -38,15 +41,21 @@ ul{list-style:none;padding:0}
 :is(button,select):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
 /* the mockup bar, not part of the design */
-.mock{flex:none;display:flex;gap:var(--s3);justify-content:center;align-items:center;padding:var(--s2) var(--s4);color:var(--stage-ink);font-family:system-ui,sans-serif}
-.mock label{display:flex;gap:var(--s2);align-items:center}
-.mock select{height:44px;border:1px solid currentColor;border-radius:var(--s2);background:var(--stage);padding:0 var(--s2);max-width:200px}
+.mock{flex:none;display:flex;gap:var(--s2);justify-content:center;align-items:center;padding:var(--s2) var(--s4);color:var(--stage-soft);font-size:var(--t-mock);font-weight:var(--quiet);white-space:nowrap}
+.mock label{display:flex;align-items:center;height:44px;padding-left:var(--s4);border-radius:var(--pill);background:var(--stage-in)}
+.mock label:focus-within:has(:focus-visible){outline:2px solid var(--stage-ink);outline-offset:2px}
+.mock select{height:100%;appearance:none;-webkit-appearance:none;border:0;outline:0;border-radius:var(--pill);cursor:pointer;color:var(--stage-ink);font-weight:var(--regular);padding:0 36px 0 var(--s2);
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b615e' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 10 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center/18px}
 .stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
 .phone{position:relative;width:100%;height:100%;overflow:hidden;background:var(--wall);isolation:isolate;container-type:inline-size}
 @media (min-width:600px){
-  .stage{padding:var(--s2) 0 var(--s5)}
-  .phone{width:var(--phone-w,390px);height:min(844px,100%);border-radius:var(--r-phone)}
+  body{justify-content:center;gap:var(--s4);padding:var(--s5) 0}
+  .mock{padding:0;width:390px;align-self:center}
+  .mock label:first-child,.mock label:first-child select{flex:1}
+  .stage{flex:0 1 844px}
+  .phone{width:var(--phone-w,390px);border-radius:var(--r-phone)}
 }
+@media (min-width:600px){:root{--t-mock:.875rem}}
 @media (max-width:599px){.mock .size{display:none}}
 
 /* the shop */
@@ -56,7 +65,7 @@ ul{list-style:none;padding:0}
   -webkit-mask:linear-gradient(#000 0 0) top/100% 23px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,#0000 12px) 50% 22px/24px 12px repeat-x;
   mask:linear-gradient(#000 0 0) top/100% 23px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,#0000 12px) 50% 22px/24px 12px repeat-x}
 header{padding:var(--s4) var(--s4) 0}
-h1,h2,h3,.name{font-family:var(--hand);font-weight:var(--regular);text-wrap:balance}
+h1,h2,h3,.name{font-family:var(--title);font-weight:var(--heavy);letter-spacing:var(--loose);text-wrap:balance}
 h1{font-size:var(--t-l);line-height:1.2}
 h2{font-size:var(--t-m);line-height:1.3}
 header p{color:var(--ink-soft);margin-top:var(--s1)}
@@ -149,7 +158,7 @@ section{padding:var(--s5) var(--s4) 0}
 .acts .soft{width:100%;background:none}
 .acts .soft:active{background:var(--paper-inner)}
 .letters{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-top:var(--s4)}
-.letters button{min-height:76px;border-radius:var(--r);background:var(--paper-inner);font:var(--regular) var(--t-l)/1 var(--hand)}
+.letters button{min-height:76px;border-radius:var(--r);background:var(--paper-inner);font:var(--heavy) var(--t-l)/1 var(--title)}
 .letters button:active,button.item:active{background:var(--look)}
 .who{grid-template-columns:1fr auto;padding:var(--s2) var(--s4);min-height:var(--touch-main)}
 .who .when{font-size:var(--t-s);margin:0}
@@ -177,11 +186,11 @@ section{padding:var(--s5) var(--s4) 0}
 <script>
 /* ---------- words ---------- */
 const T={
-  hello:'Bom dia', soon:'Daqui a pouco', morning:'Ainda de manhã', afternoon:'Hoje à tarde',
-  left:(n,p)=>`${n} ${n==1?'sacola':'sacolas'} para entregar`+(p?`, ${p} para embalar`:''),
+  hello:'Bom dia', soon:'A seguir', morning:'Ainda de manhã', afternoon:'Hoje à tarde',
+  left:(n,p)=>`${n} ${n==1?'sacola':'sacolas'}`+(!p?` ${n==1?'pronta':'prontas'} para entregar`:p==n?' para embalar':`: ${n-p} ${n-p==1?'pronta':'prontas'}, ${p} para embalar`),
   was:t=>`era às ${t}`, pack:'Embalar', some:(a,b)=>`${a} de ${b}`, pay:m=>`Falta ${m}`, paid:'Pago',
   find:'Procurar um nome', who:'Qual é o nome?', letter:l=>`Nomes com ${l}`, letters:'Outras letras',
-  back:'Voltar à prateleira', ready:'Sacola pronta', give:'Entregar', takeGive:m=>`Receber ${m} e entregar`,
+  back:'Voltar à prateleira', ready:'Sacola pronta', packAll:'Marcar tudo como embalado', give:'Entregar', takeGive:m=>`Receber ${m} e entregar`,
   gone:n=>`Já foram para casa (${n})`, bring:'Trazer de volta', undo:'Desfazer', see:'Ver',
   tPacked:n=>`${n}: pedido embalado`, tGone:n=>`${n}: pedido entregue`, tNew:(n,t)=>`Pedido novo: ${n}, ${t}`,
   offline:'Sem internet. Pode continuar: este celular guarda tudo e envia depois.',
@@ -189,12 +198,12 @@ const T={
   emptyH:'Nenhum pedido hoje, por enquanto', emptyP:'Os pedidos novos aparecem sozinhos nesta prateleira.',
   loading:'Buscando os pedidos de hoje', failH:'Os pedidos não carregaram', failP:'Eles estão guardados, mas este celular não conseguiu buscar.', retry:'Tentar de novo',
 };
-const KIND={loaf:['pão italiano','pães italianos'],baguette:['baguete','baguetes'],croissant:['croissant','croissants'],
+const KIND={frances:['pão francês','pães franceses'],loaf:['pão italiano','pães italianos'],baguette:['baguete','baguetes'],croissant:['croissant','croissants'],
   bun:['pão de leite','pães de leite'],roll:['rolinho de canela','rolinhos de canela'],muffin:['muffin de mirtilo','muffins de mirtilo'],cookie:['cookie de aveia','cookies de aveia']};
 /* ---------- example orders, all made up ---------- */
 const O=(id,name,key,time,part,items,o={})=>({id,name,key,time,part,items:items.map(([k,n])=>({k,n,in:!o.todo})),...o});
 const ORDERS=()=>[
-  O(1,'Seu Osvaldo','O','7h45','soon',[['loaf',1]],{late:1,due:24}),
+  O(1,'Seu Osvaldo','O','7h45','soon',[['frances',10]],{late:1,due:12}),
   O(2,'Zoé','Z','8h15','soon',[['baguette',2],['croissant',4]]),
   O(3,'Ana, bike azul','A','8h30','soon',[['bun',6],['muffin',2]],{todo:1,note:'Sem castanhas. Usar o pegador limpo.'}),
   O(4,'Ana Lima','A','8h30','soon',[['croissant',2]]),
@@ -202,9 +211,9 @@ const ORDERS=()=>[
   O(6,'Escola Girassol','E','10h','morning',[['bun',40]],{todo:1}),
   O(7,'Dona Inês','I','10h30','morning',[['loaf',1],['cookie',3]],{due:42}),
   O(8,'Téo','T','11h','morning',[['roll',2]]),
-  O(9,'Café do Pino','P','11h30','morning',[['baguette',8],['croissant',10]],{todo:1}),
+  O(9,'Café do Pino','P','11h30','morning',[['frances',30],['croissant',10]],{todo:1}),
   O(10,'Patrícia','P','14h','afternoon',[['muffin',4],['cookie',6]],{todo:1,due:80}),
-  O(11,'Wagner e Jô','W','15h30','afternoon',[['loaf',1],['roll',4]],{todo:1}),
+  O(11,'Wagner e Jô','W','15h30','afternoon',[['frances',6],['roll',4]],{todo:1}),
   O(20,'Dra. Helena','H','7h15','soon',[['loaf',1]],{gone:1}),
   O(21,'Lúcia','L','7h30','soon',[['croissant',3]],{gone:1}),
 ];
@@ -218,6 +227,7 @@ const face=(x,y,g=8)=>`<g fill="${C.cheek}" opacity=".75"><circle cx="${x-g-3}" 
  <g class="awake" fill="${C.ink}"><circle cx="${x-g}" cy="${y}" r="2.3"/><circle cx="${x+g}" cy="${y}" r="2.3"/></g>`;
 const S=`stroke="${C.dark}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
 const DRAW={
+ frances:`<g transform="rotate(-7 32 38)"><path d="M-2 39C-2 26 12 15 32 15S66 26 66 39 52 58 32 58-2 52-2 39Z" fill="${C.crust}" ${S}/><path d="M9 29Q32 15 55 29Q32 34 9 29Z" fill="${C.light}"/><path d="M9 29Q32 15 55 29" fill="none" ${S}/>${face(32,39,9)}</g>`,
  loaf:`<path d="M3 44C3 22 15 9 32 9s29 13 29 35c0 11-7 15-29 15S3 55 3 44Z" fill="${C.crust}" ${S}/><path d="M20 24q2-7 6-10M30 24q1-8 5-12M40 25q1-6 5-8" fill="none" stroke="${C.light}" stroke-width="4" stroke-linecap="round"/>${face(32,36,10)}`,
  baguette:`<g transform="rotate(9 32 40)"><rect x="19" y="-4" width="27" height="68" rx="13.5" fill="${C.crust}" ${S}/><path d="M26 10l12-5M26 20l12-5M27 54l11-5" stroke="${C.light}" stroke-width="4" stroke-linecap="round"/>${face(32.5,32,6)}</g>`,
  croissant:`<path d="M4 50C2 24 16 9 32 9s30 15 28 41c-.5 7-10 8-13 1-3-8-8-11-15-11s-12 3-15 11c-3 7-12.500 6-13-1Z" fill="${C.gold}" ${S}/><path d="M20 13q-3 13 2 28M44 13q3 13-2 28M8 30q5 5 9 18M56 30q-5 5-9 18" fill="none" ${S}/>${face(32,26,6)}`,
@@ -246,7 +256,7 @@ function bag(o){
   return `<li data-li="${o.id}"><button class="bag" data-open="${o.id}"><span class="peek">${inn.slice(0,3).map((i,n)=>bread(i.k,hopId==o.id?'hop':'',n)).join('')}</span>
   <span class="paper"><span class="name">${o.name}</span><span class="when">${when(o)}</span>${tag}</span></button></li>`;
 }
-const moment=(h,p,btn='',k='loaf')=>`<div class="moment">${bread(k)}<div class="board"></div><h2>${h}</h2><p>${p}</p>${btn}</div>`;
+const moment=(h,p,btn='',k='frances')=>`<div class="moment">${bread(k)}<div class="board"></div><h2>${h}</h2><p>${p}</p>${btn}</div>`;
 function render(){
   const old={};shop.querySelectorAll('[data-li]').forEach(l=>old[l.dataset.li]=l.getBoundingClientRect());
   const list=here(), gone=orders.filter(o=>o.gone);
@@ -284,13 +294,14 @@ function shut(then,focusId){
   const end=()=>{over.innerHTML='';app.inert=false;then&&then();const f=focusId&&$(`[data-open="${focusId}"]`)||(opener=='find'?$('#find'):null);(f&&!f.hidden?f:$('h1')).focus({preventScroll:true})};
   matchMedia('(prefers-reduced-motion:reduce)').matches?end():setTimeout(end,300);
 }
+const goText=o=>o.todo?(o.items.every(i=>i.in)?T.ready:T.packAll):o.due?T.takeGive(money(o.due)):T.give;
 const get=id=>orders.find(o=>o.id==id);
 function openBag(id){
   const o=get(id);current=o;
   const row=(i,n)=>o.todo?`<li><button class="item" aria-pressed="${i.in}" data-tick="${n}">${bread(i.k)}<span>${what(i)}</span><span class="tick">${I.check}</span></button></li>`:`<li class="item">${bread(i.k)}<span>${what(i)}</span></li>`;
   sheet(o.items.map((i,n)=>i.in?bread(i.k,'hop',n):'').join(''),
    `<h2 id="st" tabindex="-1">${o.name}</h2><div class="facts"><span>${when(o)}</span><span class="${o.due?'tag':''}">${o.due?T.pay(money(o.due)):T.paid}</span></div>${o.note?`<p class="note">${o.note}</p>`:''}<ul class="items">${o.items.map(row).join('')}</ul>`,
-   `<button class="main" data-go>${o.todo?T.ready:o.due?T.takeGive(money(o.due)):T.give}</button><button class="soft" data-close>${T.back}</button>`);
+   `<button class="main" data-go>${goText(o)}</button><button class="soft" data-close>${T.back}</button>`);
 }
 function openFind(){
   const L=[...new Set(here().map(o=>o.key))].sort();current=null;
@@ -313,7 +324,7 @@ document.querySelector('.phone').addEventListener('click',e=>{
   else if('close' in d){const id=current?.id;shut(render,id)}
   else if('letter' in d)openLetter(d.letter)
   else if('letters' in d)openFind()
-  else if('tick' in d){const i=current.items[d.tick];i.in=!i.in;b.setAttribute('aria-pressed',i.in);
+  else if('tick' in d){const i=current.items[d.tick];i.in=!i.in;b.setAttribute('aria-pressed',i.in);$('[data-go]').textContent=goText(current);
     $('.sheet .peek').innerHTML=current.items.map((x,n)=>x.in?bread(x.k,n==d.tick?'hop now':'',n):'').join('')}
   else if('go' in d)go()
   else if('gone' in d){goneOpen=!goneOpen;render();$('[data-gone]').focus({preventScroll:true});$('.gone').scrollIntoView({block:'nearest'})}

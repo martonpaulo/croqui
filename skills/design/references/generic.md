@@ -1,0 +1,29 @@
+# Does it look generated?
+
+Some choices appear in almost every screen made by AI. People recognize them, and then trust the work less. Check your own work with this
+list, and use it in a critique.
+
+A sign is a question, not a ban: **does this choice say something about this product?** Keep it when the brand, the content or the person
+asks for it. Otherwise use the alternative.
+
+| Sign | Use instead |
+| --- | --- |
+| A gradient from purple to blue | one color that comes from the subject |
+| Neon text on black | a calm dark surface, with the bright color only on the main thing |
+| Cards that look like glass | a solid surface, one clear step from the background |
+| A large shadow under every card | a thin border, or a small difference of tone |
+| **A thick colored line on one side of a box** | the whole surface in a soft tone, an icon with a word, or just space |
+| A small label in capitals above every title | a title that says enough alone |
+| Emoji as icons or inside titles | one icon family, only where an icon helps |
+| A star or a magic wand that says "AI" | the name of what it does |
+| A color for each label, with no system | neutral labels, and color only for the states that need attention |
+| The same card repeated in a grid of three | a layout that shows which one matters |
+| Everything centered, with the same space everywhere | a clear starting edge, and groups with different distances |
+| "Welcome back!" at the top | what changed, or what to do now |
+| A menu, filter or button that does nothing | remove it, or make it work |
+| Beautiful invented numbers and names | real content, or examples marked as examples |
+| A playful font that looks like handwriting homework | a well-drawn friendly face, tested with the real words |
+
+Screens with numbers have more signs of their own, in [dashboard](dashboard.md). Words have theirs in [writing](writing.md).
+
+Removing signs is not a style. After it, the work still needs an idea: go back to the first step of [finish](finish.md).
