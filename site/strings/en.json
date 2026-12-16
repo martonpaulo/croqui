@@ -512,22 +512,15 @@
     "terminalNeed": "You need <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a> and <a href=\"https://git-scm.com/downloads\">Git</a>.",
     "terminal": [
       {
-        "text": "Open a new Terminal window, even if Claude is already open in another one. On a Mac, press Command and the space bar, type Terminal and press Enter. On Windows, look for PowerShell."
-      },
-      {
-        "text": "Copy this line, paste it there and press Enter.",
+        "text": "Add the Croqui repository.",
         "command": "claude plugin marketplace add martonpaulo/croqui"
       },
       {
-        "text": "Do the same with this one. It worked if you see “Successfully installed plugin”.",
+        "text": "Install the plugin.",
         "command": "claude plugin install croqui@croqui"
       },
       {
-        "text": "In the same window, type this and press Enter. Sign in if it asks. If it asks whether you trust the folder, confirm.",
-        "command": "claude"
-      },
-      {
-        "text": "Write “Prepare Croqui”. It explains what it will create and asks for your yes. Claude Code may ask you to confirm once or twice more."
+        "text": "Start Claude in your project and ask for something real. To create your taste notebook, write “Prepare Croqui”."
       }
     ],
     "store": [

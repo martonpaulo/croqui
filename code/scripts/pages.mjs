@@ -67,7 +67,15 @@ async function address(target) {
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "croqui-"));
 const browser = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--hide-scrollbars", "--mute-audio", ...(process.env.CI ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
-const close = async () => { for (const server of servers) server.close(); const gone = new Promise((done) => browser.once("exit", done)); browser.kill(); await Promise.race([gone, new Promise((done) => setTimeout(done, 3000))]); fs.rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); };
+const gone = new Promise((done) => browser.once("exit", done)), wait = (time) => new Promise((done) => setTimeout(done, time));
+let quit = () => browser.kill();
+// The browser ends its own child processes when it is asked to close. A temporary folder that stays never changes the result.
+const close = async () => {
+  for (const server of servers) server.close();
+  quit();
+  if (await Promise.race([gone, wait(5000).then(() => "late")]) === "late") { browser.kill("SIGKILL"); await Promise.race([gone, wait(2000)]); }
+  try { fs.rmSync(profile, { recursive: true, force: true, maxRetries: 10, retryDelay: 200 }); } catch { /* the system cleans its temporary folder */ }
+};
 let total = 0;
 try {
   const socketAddress = await new Promise((done, fail) => { let text = ""; const late = setTimeout(() => fail(new Error("The browser did not answer in 30 seconds.")), 30000); browser.stderr.on("data", (data) => { text += data; const match = /ws:\/\/\S+/.exec(text); if (match) { clearTimeout(late); done(match[0]); } }); browser.once("exit", () => fail(new Error("The browser closed before it opened a page."))); });
@@ -76,6 +84,7 @@ try {
   socket.onmessage = ({ data }) => { const message = JSON.parse(data); if (message.id) { const { done, fail } = waiting.get(message.id); waiting.delete(message.id); message.error ? fail(new Error(message.error.message)) : done(message.result); } else for (const listen of listeners) listen(message); };
   let id = 0;
   const send = (method, params = {}, sessionId) => new Promise((done, fail) => { waiting.set(++id, { done, fail }); socket.send(JSON.stringify({ id, method, params, sessionId })); });
+  quit = () => send("Browser.close").catch(() => browser.kill());
   if (values.shots) fs.mkdirSync(values.shots, { recursive: true });
   for (const target of targets) {
     const url = await address(target), results = new Map();
@@ -99,7 +108,6 @@ try {
     for (const [text, where] of results) console.log(`  ${text}  (at ${[...new Set(where)].join(", ")})`);
     total += results.size;
   }
-  socket.close();
 } catch (error) { console.error(error.message); await close(); process.exit(2); }
 await close();
 process.exit(total ? 1 : 0);
