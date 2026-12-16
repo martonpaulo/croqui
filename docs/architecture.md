@@ -86,8 +86,10 @@ language is a new file in `site/strings/`.
 ## The directory of Claude
 
 Published from <https://claude.ai/directory/manage>, only by the owner's account. The command with `--profile directory` runs a part of its checks. The portal runs more, on words: it refuses pictures and
-fonts other than the icon, install steps, commands, and names of settings files in any text of the plugin. `scripts/check.mjs` repeats the ones that refused a version. Do not push while the portal
-reads a version, because it follows `main`.
+fonts other than the icon, install steps, commands, and names of settings files in any text of the plugin. `scripts/check.mjs` repeats the ones that refused a version.
+
+The portal follows the branch `directory`, not `main`, so a change of the site never restarts a review. After a release of the plugin, move it: `git push origin croqui--v<version>^{commit}:directory`.
+A change of the icon needs an appeal, because the automatic check refuses any new picture.
 
 ## Release
 
