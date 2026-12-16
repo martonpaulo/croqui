@@ -546,7 +546,7 @@
   },
   "sample": {
     "title": "Um protótipo feito por ele",
-    "text": "O Croqui fez isto a partir do pedido abaixo, com o Claude Opus 5.5 e sem nenhum ajuste à mão.",
+    "text": "O Croqui fez isto a partir do pedido abaixo, com o Claude Opus 5.5. Ninguém mexeu no design à mão.",
     "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. Quem usa é a pessoa do balcão, no celular, em pé e com farinha na mão. Deve passar calma e acolhimento, nunca cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
     "alt": "Três telas do protótipo da padaria feito pelo Croqui",
     "open": "Abrir o protótipo"

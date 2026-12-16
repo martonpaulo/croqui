@@ -33,7 +33,7 @@ body{margin:0;background:var(--white);color:var(--ink);font:var(--t2)/1.6 var(--
 h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0}ul,ol{padding:0;list-style:none}i{font-style:normal}
 h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.12;text-wrap:balance}h1{font-size:var(--t5)}h2{font-size:var(--t4)}h3{font-size:var(--t3)}
 button{font:inherit;color:inherit;cursor:pointer}img,svg{display:block;max-width:100%}img{height:auto;border-radius:var(--r2)}
-:focus-visible{outline:var(--focus) solid var(--ink);outline-offset:var(--focus)}.night :focus-visible{outline-color:var(--amber)}.night .card :focus-visible{outline-color:var(--ink)}
+:focus-visible{outline:var(--focus) solid var(--ink);outline-offset:var(--focus)}.night :focus-visible{outline-color:var(--amber)}.night .card :focus-visible{outline-color:var(--ink)}.night .command :focus-visible{outline-color:var(--amber)}
 a{color:var(--action);text-decoration:none}a .label,.languages a[lang],details a .label{text-decoration:underline;text-underline-offset:.2em}a.button,a.button .label{text-decoration:none}
 /* The external-link symbol is never underlined: only the label is. */
 .out{display:inline-block;width:.85em;height:.85em;margin-left:.3em;vertical-align:-.06em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}

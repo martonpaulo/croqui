@@ -546,7 +546,7 @@
   },
   "sample": {
     "title": "A prototype it made",
-    "text": "Croqui made this from the request below, with Claude Opus 5.5 and no changes by hand.",
+    "text": "Croqui made this from the request below, with Claude Opus 5.5. Nobody touched the design by hand.",
     "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm and calm, never like office software. You choose the rest, do not ask me anything.",
     "alt": "Three screens of the bakery prototype made by Croqui",
     "open": "Open the prototype"
