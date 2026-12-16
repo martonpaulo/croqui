@@ -7,46 +7,9 @@
   "plugins": [
     {
       "name": "croqui",
-      "source": "./",
-      "description": "Interview, options, prototypes, reviews, audits, diagrams, visual pages, design systems, and a notebook that learns your taste."
-    },
-    {
-      "name": "croqui-motion",
-      "description": "Interface motion by Emil Kowalski (MIT): the design parts, in a fixed version.",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/emilkowalski/skills.git",
-        "path": "skills",
-        "sha": "8660acef2380863cd8a6f40febd208e4f396d0d2"
-      },
-      "homepage": "https://github.com/emilkowalski/skills",
-      "strict": false,
-      "skills": [
-        "./animate",
-        "./animation-vocabulary",
-        "./find-animation-opportunities"
-      ],
-      "version": "1.1.0"
-    },
-    {
-      "name": "croqui-interface",
-      "description": "Color, type, layout, finish and accessibility by Jakub Krehel (MIT): the design parts, in a fixed version.",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/jakubkrehel/skills.git",
-        "path": "skills",
-        "sha": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2"
-      },
-      "homepage": "https://github.com/jakubkrehel/skills",
-      "strict": false,
-      "skills": [
-        "./better-colors",
-        "./better-typography",
-        "./better-layout",
-        "./better-ui",
-        "./better-accessibility"
-      ],
-      "version": "1.1.0"
+      "source": "./plugin",
+      "description": "Interview, options, prototypes, reviews, audits, diagrams, visual pages, design systems, and a notebook that learns your taste.",
+      "homepage": "https://croqui.martonpaulo.com/"
     }
   ]
 }

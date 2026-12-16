@@ -45,7 +45,10 @@ Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and the laws of Fitts, Hi
 > OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 > SOFTWARE.
 
-## Installed with Croqui
+## Guides included from other authors
 
-`croqui-motion` and `croqui-interface` download parts of `emilkowalski/skills` and `jakubkrehel/skills` from their own repositories.
-Nothing from them is copied here.
+`skills/design/references/authors/` holds guides by [Emil Kowalski](https://github.com/emilkowalski/skills) and [Jakub Krehel](https://github.com/jakubkrehel/skills), each with its
+MIT license and the exact commit. Their text is unchanged, except for the name of the main file.
+
+The pictures of the collections on the site are samples by their authors: [anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0),
+[claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) and [figure-drawing](https://github.com/2MeterScale/figure-drawing) (MIT).

@@ -95,9 +95,14 @@ with the one here, and wins where they differ. It replaces the one here only whe
 
 For words that people will read in public, open writing first, even for one line.
 
-For fine detail, the plugins installed with this one help: `animate` and `find-animation-opportunities` for motion, and
-`better-colors`, `better-typography`, `better-layout`, `better-ui` and `better-accessibility` for the rest. Use one when the
-guide is not enough. This file still decides how to talk and what wins.
+For fine detail, open one guide by another author, only when the guide above is not enough:
+
+| Detail | Guide |
+| --- | --- |
+| Build a motion, find where motion helps, or name an effect | [animate](references/authors/emil-kowalski/animate/guide.md), [find-animation-opportunities](references/authors/emil-kowalski/find-animation-opportunities/guide.md), [animation-vocabulary](references/authors/emil-kowalski/animation-vocabulary/guide.md) |
+| Color, type, layout, surfaces and icons, accessibility | [better-colors](references/authors/jakub-krehel/better-colors/guide.md), [better-typography](references/authors/jakub-krehel/better-typography/guide.md), [better-layout](references/authors/jakub-krehel/better-layout/guide.md), [better-ui](references/authors/jakub-krehel/better-ui/guide.md), [better-accessibility](references/authors/jakub-krehel/better-accessibility/guide.md) |
+
+Take from them the knowledge, not the way to answer: this file still decides how to talk and what wins.
 
 A large request goes through several paths. Move on without ceremony, and stop only for the person's decisions: confirm the
 brief, choose the direction, approve the result.

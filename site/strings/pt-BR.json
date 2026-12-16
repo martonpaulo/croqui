@@ -488,14 +488,33 @@
   "install": {
     "title": "Instalar",
     "needTitle": "Antes de começar",
-    "stepsTitle": "Passos",
     "need": [
-      "Um computador com macOS ou Windows.",
       "Um plano pago do Claude. O plano gratuito não inclui o Claude Code.",
-      "O Claude Code no Terminal. É a sua primeira vez? Siga o <a href=\"https://code.claude.com/docs/pt/terminal-guide\">guia da Anthropic para iniciantes</a>.",
-      "O <a href=\"https://git-scm.com/downloads\">Git</a>, um programa gratuito que baixa o plugin. Muitos Macs já têm."
+      "Um computador com macOS ou Windows e <a href=\"https://claude.com/download\">o aplicativo do Claude</a>."
     ],
-    "steps": [
+    "phone": "Sem Terminal e sem código. Leva uns dois minutos.",
+    "label": "Escolha como prefere instalar",
+    "ways": [
+      "No site ou aplicativo do Claude",
+      "No Terminal"
+    ],
+    "app": [
+      {
+        "text": "Abra <a href=\"https://claude.ai/customize/plugins\">a página Plugins do Claude</a>. No aplicativo, ela fica no menu lateral."
+      },
+      {
+        "text": "Clique em Add e depois em Add marketplace. Cole isto e confirme.",
+        "command": "martonpaulo/croqui"
+      },
+      {
+        "text": "Abra o Croqui na lista e clique em Add."
+      },
+      {
+        "text": "No aplicativo, abra a aba Code, comece uma conversa nova e escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim."
+      }
+    ],
+    "terminalNeed": "Você precisa do <a href=\"https://code.claude.com/docs/pt/setup\">Claude Code</a> e do <a href=\"https://git-scm.com/downloads\">Git</a>.",
+    "terminal": [
       {
         "text": "Abra uma janela nova do Terminal, mesmo que o Claude já esteja aberto em outra. No Mac, aperte Command e a barra de espaço, digite Terminal e aperte Enter. No Windows, procure por PowerShell."
       },
@@ -514,20 +533,22 @@
       {
         "text": "Escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim. O Claude Code pode pedir mais uma ou duas confirmações."
       }
-    ],
-    "app": "Prefere o aplicativo do Claude? Você ainda precisa do Claude Code no Terminal para os passos 2 e 3. Depois disso, o Croqui também funciona na aba Code.",
-    "phone": "Está no celular? Mande esta página para o seu computador primeiro."
+    ]
   },
   "faq": {
     "title": "Perguntas",
     "items": [
       {
         "q": "É gratuito?",
-        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 800 tokens a cada conversa, e só lê o seu caderno e os guias maiores quando o trabalho pede."
+        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 260 tokens a cada conversa, e só lê o seu caderno e os guias maiores quando o trabalho pede."
       },
       {
         "q": "Eu programo. Serve para mim?",
         "a": "Sim. Num projeto com código, o Croqui muda os componentes que você já tem, usa os tokens do seu design system e diz quais arquivos mudaram. Ele também segue as regras do seu CLAUDE.md. Testes, segurança e publicação continuam com as suas outras ferramentas."
+      },
+      {
+        "q": "Funciona no chat do claude.ai?",
+        "a": "Sim. Depois de adicionar, o Croqui também responde no chat, na web e no celular. Ali ele desenha, revisa e escreve, mas não abre os seus arquivos nem guarda o caderno. Para isso, use a aba Code do aplicativo."
       },
       {
         "q": "O que vem junto?",
@@ -543,7 +564,7 @@
       },
       {
         "q": "Como eu removo?",
-        "a": "Peça ao Claude: “Desinstala o Croqui, com os dois plugins que vieram junto.” O seu caderno continua na pasta croqui do seu computador até você apagar."
+        "a": "Peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui do seu computador até você apagar."
       },
       {
         "q": "Quem inspirou?",
@@ -934,7 +955,7 @@
     },
     "skills": {
       "title": "Skills de outros autores",
-      "text": "Duas coleções vêm junto com o Croqui, em uma versão fixa: movimento, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e interface, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Os exemplos abaixo são nossos e mostram o que cada uma ensina.",
+      "text": "O Croqui traz duas coleções, em uma versão fixa: movimento, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e interface, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Os exemplos abaixo são nossos e mostram o que cada uma ensina.",
       "names": [
         "Antes",
         "Depois"
@@ -1094,9 +1115,9 @@
         "alt": "Aplicativo de biblioteca como uma tabela em preto e branco, com um botão vermelho"
       },
       {
-        "image": "dashboard-after",
-        "name": "Um dashboard que diz o que fazer hoje",
-        "alt": "Página de vendas com o título: O tênis Vento está voltando: fica pequeno"
+        "image": "styles",
+        "name": "Uma personagem em seis estilos de ilustração",
+        "alt": "A mesma mulher rega uma planta em seis estilos de ilustração"
       }
     ]
   },
@@ -1134,6 +1155,31 @@
           {
             "file": "library-precise",
             "name": "Abrir o preciso"
+          }
+        ]
+      },
+      {
+        "id": "six-styles",
+        "title": "Uma personagem, seis estilos",
+        "request": "Quero avaliar estilos de ilustração para um aplicativo de plantas. Me mostra a mesma personagem em seis estilos bem diferentes, para eu comparar. Ela cuida das plantas dos vizinhos quando eles viajam.",
+        "shots": [
+          {
+            "image": "styles",
+            "name": "Livro ilustrado, rascunho, papel recortado, geométrico, xilogravura e pixel",
+            "alt": "A mesma mulher rega uma planta em seis estilos de ilustração"
+          }
+        ],
+        "notesTitle": "Como ele deixou a comparação justa",
+        "notes": [
+          "O lenço, a blusa listrada, as chaves e a pose são iguais. Só o estilo muda.",
+          "Cada estilo aparece grande e no tamanho pequeno do aplicativo.",
+          "Ele diz o que cada estilo passa e quanto trabalho dá fazer muitos desenhos.",
+          "Você marca sim, talvez ou não, e ele desenha os dois favoritos em outra cena."
+        ],
+        "open": [
+          {
+            "file": "styles",
+            "name": "Abrir o quadro"
           }
         ]
       },

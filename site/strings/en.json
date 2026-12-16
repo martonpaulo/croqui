@@ -488,14 +488,33 @@
   "install": {
     "title": "Install",
     "needTitle": "Before you start",
-    "stepsTitle": "Steps",
     "need": [
-      "A computer with macOS or Windows.",
       "A paid Claude plan. The free plan doesn't include Claude Code.",
-      "Claude Code in the Terminal. Is it your first time? Follow <a href=\"https://code.claude.com/docs/en/terminal-guide\">Anthropic's guide for beginners</a>.",
-      "<a href=\"https://git-scm.com/downloads\">Git</a>, a free program that downloads the plugin. Many Macs already have it."
+      "A computer with macOS or Windows, and <a href=\"https://claude.com/download\">the Claude app</a>."
     ],
-    "steps": [
+    "phone": "No Terminal and no code. It takes about two minutes.",
+    "label": "Choose how you prefer to install",
+    "ways": [
+      "On the Claude site or app",
+      "In the Terminal"
+    ],
+    "app": [
+      {
+        "text": "Open <a href=\"https://claude.ai/customize/plugins\">the Plugins page of Claude</a>. In the desktop app, it is in the side menu."
+      },
+      {
+        "text": "Click Add, then Add marketplace. Paste this and confirm.",
+        "command": "martonpaulo/croqui"
+      },
+      {
+        "text": "Open Croqui in the list and click Add."
+      },
+      {
+        "text": "In the desktop app, open the Code tab, start a new conversation and write “Prepare Croqui”. It explains what it will create and asks for your yes."
+      }
+    ],
+    "terminalNeed": "You need <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a> and <a href=\"https://git-scm.com/downloads\">Git</a>.",
+    "terminal": [
       {
         "text": "Open a new Terminal window, even if Claude is already open in another one. On a Mac, press Command and the space bar, type Terminal and press Enter. On Windows, look for PowerShell."
       },
@@ -514,20 +533,22 @@
       {
         "text": "Write “Prepare Croqui”. It explains what it will create and asks for your yes. Claude Code may ask you to confirm once or twice more."
       }
-    ],
-    "app": "Prefer the Claude desktop app? You still need Claude Code in the Terminal for steps 2 and 3. After that, Croqui also works in the app's Code tab.",
-    "phone": "Are you on a phone? Send this page to your computer first."
+    ]
   },
   "faq": {
     "title": "Questions",
     "items": [
       {
         "q": "Is it free?",
-        "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 800 tokens to each conversation, and reads your notebook and longer guides only when the work needs them."
+        "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 260 tokens to each conversation, and reads your notebook and longer guides only when the work needs them."
       },
       {
         "q": "I am a developer. Is it for me?",
         "a": "Yes. In a project with code, Croqui changes the components you already have, uses your design tokens and tells you which files changed. It also follows the rules of your CLAUDE.md. Testing, security and deploys stay with your other tools."
+      },
+      {
+        "q": "Does it work in the chat at claude.ai?",
+        "a": "Yes. After you add it, Croqui also answers in the chat, on the web and on the phone. There it can draw, review and write, but it cannot open your files or keep the notebook. For that, use the Code tab of the desktop app."
       },
       {
         "q": "What comes with it?",
@@ -543,7 +564,7 @@
       },
       {
         "q": "How do I remove it?",
-        "a": "Ask Claude: “Uninstall Croqui, with the two plugins that came with it.” Your notebook stays in the croqui folder of your computer until you delete it."
+        "a": "Ask Claude: “Uninstall Croqui.” Your notebook stays in the croqui folder of your computer until you delete it."
       },
       {
         "q": "Who inspired it?",
@@ -934,7 +955,7 @@
     },
     "skills": {
       "title": "Skills from other authors",
-      "text": "Two collections are installed with Croqui, in a fixed version: motion, by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and interface, by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. The examples below are ours and show what each one teaches.",
+      "text": "Croqui includes two collections, in a fixed version: motion, by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and interface, by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. The examples below are ours and show what each one teaches.",
       "names": [
         "Before",
         "After"
@@ -1094,9 +1115,9 @@
         "alt": "Library app as a black and white timetable with one red button"
       },
       {
-        "image": "dashboard-after",
-        "name": "A dashboard that says what to do today",
-        "alt": "Sales page with the title: Vento is coming back because it is too small"
+        "image": "styles",
+        "name": "One character in six illustration styles",
+        "alt": "The same woman waters a plant in six illustration styles"
       }
     ]
   },
@@ -1134,6 +1155,31 @@
           {
             "file": "library-precise",
             "name": "Open the precise one"
+          }
+        ]
+      },
+      {
+        "id": "six-styles",
+        "title": "One character, six styles",
+        "request": "I want to compare illustration styles for a plant app. Show me the same character in six very different styles. She waters the neighbors' plants when they travel.",
+        "shots": [
+          {
+            "image": "styles",
+            "name": "Picture book, sketch, cut paper, geometric, woodcut and pixel",
+            "alt": "The same woman waters a plant in six illustration styles"
+          }
+        ],
+        "notesTitle": "How it made the comparison fair",
+        "notes": [
+          "The scarf, the striped shirt, the keys and the pose stay the same. Only the style changes.",
+          "Each style appears large and at the small size of the app.",
+          "It says what each style communicates, and how much work many drawings would take.",
+          "You mark yes, maybe or no, and it draws your two favorites in another scene."
+        ],
+        "open": [
+          {
+            "file": "styles",
+            "name": "Open the board"
           }
         ]
       },

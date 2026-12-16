@@ -21,6 +21,9 @@ They are plain text outside the plugin, so an update never touches them. Create 
 [template](references/notebook-template.md). Never fill it with opinions the person did not give. For "prepare Croqui", follow
 [setup](references/setup.md).
 
+**In a chat with no access to the computer**, there is no file to write. Follow the rule in this conversation and show the line at the end, so that the person can paste it in the
+instructions of their Claude project. Say once that the notebook works in the Code tab of the app.
+
 ## When the person reacts
 
 1. **Fix the work first.** The rule comes after.

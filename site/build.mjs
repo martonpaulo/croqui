@@ -30,11 +30,11 @@ const pressed = (on) => `aria-pressed="${on}"`;
 let groups = 0;
 /**
  * Choices, with a visible instruction, and what they change, in two separate regions.
- * Every panel is in the page, in one cell, so a change never moves what follows.
+ * Every panel is in the page, in one cell, so a change never moves what follows. With `fits`, each panel keeps its own height: for steps of very different length.
  */
-function switcher({ label, names, panels, start = 0, look = "pair" }) {
+function switcher({ label, names, panels, start = 0, look = "pair", fits = false }) {
   const id = `choice-${++groups}`;
-  return `<div class="switcher"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices ${look}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
+  return `<div class="switcher${fits ? " fits" : ""}"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices ${look}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
 <div class="stack">${list(panels, (panel, i) => `<div class="panel${i === start ? " on" : ""}" id="${id}-${i}"><p class="panel-name">${names[i]}</p>${panel}</div>`)}</div></div>`;
 }
 const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><div class="intro"><div><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p></div>${spot(id)}</div>${inner}</div></section>`;
@@ -55,6 +55,8 @@ const signal = (item) => `<div class="notice ${item.style}"><b>${item.title}</b>
 <dl class="signs">${list(item.signs, ([sign, meaning]) => `<div><dt>${sign}</dt><dd>${meaning}</dd></div>`)}</dl><p class="strong">${item.use}</p>`;
 
 const command = (value, t) => `<div class="command"><code>${value}</code><button type="button" data-copy="${value}" data-done="${t.copied}">${t.copy}</button></div>`;
+
+const steps = (items, t) => `<ol class="numbers">${list(items, (step) => `<li><p>${links(step.text, t)}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol>`;
 
 function structured(t) {
   return JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Croqui", url: SITE + t.path, inLanguage: t.lang }, { "@type": "SoftwareApplication", name: "Croqui", description: t.description, url: SITE + t.path, inLanguage: t.lang,
@@ -82,11 +84,11 @@ ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.l
 ${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, look: "many", names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
-<div class="card"><h3>${install.stepsTitle}</h3><ol class="numbers">${list(install.steps, (step) => `<li><p>${step.text}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol></div><p>${install.app}</p></div></section>
+<div class="card">${switcher({ label: install.label, fits: true, names: install.ways, panels: [steps(install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
 <section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><div class="intro"><div><h2 id="questions-title">${faq.title}</h2></div>${spot("questions")}</div><div class="questions">${list(faq.items, (item) => `<details><summary>${item.q}</summary><p>${links(item.a, t)}</p></details>`)}</div></div></section>`];
   },
   examples(t, up) {
-    const tones = ["water", "paper", "peach", "mint", "lilac"], { examples: e } = t;
+    const tones = ["water", "paper", "peach", "mint", "lilac", "sun"], { examples: e } = t;
     return [opening(e, "sample"), list(e.items, (item, i) => `<section class="band ${tones[i]}" id="${item.id}" aria-labelledby="${item.id}-title"><div class="in"><h2 id="${item.id}-title">${item.title}</h2>
 <p class="say">${item.request}</p><div class="shots${["", " one", " two"][item.shots.length] ?? ""}">${list(item.shots, (shot) => `<figure>${view(item.id, `${up}images/cases/${shot.image}-${shot.same ? "en" : t.lang}.jpg`, shot.alt, shot.name)}<figcaption>${shot.name}</figcaption></figure>`)}</div>
 <div class="card${tones[i] === "paper" ? " mist" : ""}"><h3>${item.notesTitle}</h3><ul class="ticks">${list(item.notes, (note) => `<li>${note}</li>`)}</ul></div><div class="actions">${list(item.open, (link, n) => live(`${up}examples/${link.file}-${t.lang}.html`, link.name, n ? "button" : "button strong"))}</div></div></section>`) + closing(t, up)];

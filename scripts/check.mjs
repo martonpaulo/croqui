@@ -18,11 +18,11 @@ for (const file of files.filter((name) => name.endsWith(".md"))) {
   }
 }
 
-const guides = fs.readdirSync("skills/design/references").filter((name) => name.endsWith(".md")), linked = files.filter((name) => name.startsWith("skills")).map(read).join("\n");
-for (const guide of guides) if (!linked.includes(`${guide}`)) problems.push(`skills/design/references/${guide}: no guide links to it`);
+const guides = fs.readdirSync("plugin/skills/design/references").filter((name) => name.endsWith(".md")), linked = files.filter((name) => name.startsWith("plugin/skills")).map(read).join("\n");
+for (const guide of guides) if (!linked.includes(`${guide}`)) problems.push(`plugin/skills/design/references/${guide}: no guide links to it`);
 
 // The notebook starts with headings only: it never carries an opinion that the person did not give.
-if (/^- /m.test(read("skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");
+if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");
 
 const css = read("docs/styles/main.css"), outside = css.slice(css.indexOf("/* 2. Base */"));
 for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b/gi)) problems.push(`main.css: ${value} is outside the tokens`);
@@ -32,9 +32,10 @@ for (const source of ["docs/styles/main.css", "site/build.mjs"]) for (const [, n
 // A card on a band of the inset color would make its inner surfaces look like holes.
 for (const [, tone, id] of read("site/build.mjs").matchAll(/section\("(\w+)", "(\w+)"/g)) if (tone === "mist") problems.push(`build.mjs: section ${id} uses the color of the inner surfaces`);
 
-const plugin = JSON.parse(read(".claude-plugin/plugin.json")), market = JSON.parse(read(".claude-plugin/marketplace.json"));
-for (const name of plugin.dependencies) if (!market.plugins.some((entry) => entry.name === name)) problems.push(`plugin.json: ${name} is not in the marketplace`);
-for (const entry of market.plugins.slice(1)) if (!/^[0-9a-f]{40}$/.test(entry.source.sha)) problems.push(`marketplace.json: ${entry.name} needs a full commit`);
+// The plugin folder travels alone, so it carries its own license, and the guides of other authors keep theirs.
+if (read("LICENSE") !== read("plugin/LICENSE")) problems.push("plugin/LICENSE: it must equal LICENSE");
+for (const author of fs.readdirSync("plugin/skills/design/references/authors")) if (!fs.existsSync(`plugin/skills/design/references/authors/${author}/LICENSE`)) problems.push(`authors/${author}: the license is missing`);
+for (const file of files.filter((name) => name.startsWith("plugin/"))) if (fs.statSync(file).size > 256 * 1024) problems.push(`${file}: too large for the plugin`);
 
 try { execFileSync("node", ["site/build.mjs", "--check"], { stdio: "pipe" }); } catch (error) { problems.push(error.stderr.toString().trim()); }
 

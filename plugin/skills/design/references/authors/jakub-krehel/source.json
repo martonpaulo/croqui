@@ -1,0 +1,11 @@
+{
+  "repository": "jakubkrehel/skills",
+  "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+  "guides": [
+    "better-colors",
+    "better-typography",
+    "better-layout",
+    "better-ui",
+    "better-accessibility"
+  ]
+}

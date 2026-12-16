@@ -1,7 +1,7 @@
 {
   "name": "croqui",
-  "description": "A design partner in plain words: interview, options, prototypes, reviews, audits, diagrams, visual pages, design systems, and a notebook that learns your taste.",
-  "version": "2.2.1",
+  "description": "A design partner in plain words: interviews, options, prototypes, reviews, illustration styles, dashboards, diagrams, pages to present, design systems, and a notebook that learns your taste.",
+  "version": "3.0.0",
   "author": {
     "name": "croqui contributors"
   },
@@ -17,8 +17,5 @@
   ],
   "homepage": "https://croqui.martonpaulo.com/",
   "repository": "https://github.com/martonpaulo/croqui",
-  "dependencies": [
-    "croqui-motion",
-    "croqui-interface"
-  ]
+  "displayName": "Croqui"
 }
