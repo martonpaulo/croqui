@@ -6,7 +6,7 @@ import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
-import { inspect } from "../code/scripts/styles.mjs";
+import { inspect, scrollbarGutter } from "../code/scripts/styles.mjs";
 
 const rules = (css, file = "a.css", settings) => inspect(file, css, settings).map((item) => `${item.rule}:${item.line}`);
 
@@ -46,6 +46,21 @@ test("a text is known by the last word of its name, by a measure and by nesting"
   assert.deepEqual(rules(".card-title{max-width:9rem}\n.heroTitle{max-width:9rem}\n.page-summary{max-width:9rem}\n.legal{max-width:var(--measure)}\np{width:60ch}"), [1, 2, 3, 4, 5].map((line) => `text-width:${line}`));
   assert.deepEqual(rules(".hero{\n&__title{max-width:9rem}\n}\n:is(h1, .x){max-width:9rem}\n.body :deep(p){max-width:9rem}", "a.scss"), ["text-width:2", "text-width:4", "text-width:5"]);
   assert.deepEqual(rules("h1, h2 { .icon { max-width: 9rem } }\n.card:not(.a, p){max-width:9rem}", "a.scss"), []);
+});
+test("a measure is found where its token is made, and in a width", () => {
+  assert.deepEqual(rules(":root{--measure-prose:80ch}\n:root{--reading:65ch}\n:root{--text-measure:40rem}\n.wide{width:min(60ch,100%)}\n.notice{max-width:46rem}"), [1, 2, 3, 4, 5].map((line) => `text-width:${line}`));
+  assert.deepEqual(rules(":root{--sidebar:30ch;--prose-size:1rem;--measure-color:var(--a)}.terminal{width:80ch}pre{max-width:80ch}.sidebar{width:30ch}.notice{position:fixed;max-width:20rem}"), []);
+});
+test("a line between cells and a triangle of one border are not side borders", () => {
+  assert.deepEqual(rules("td,th{border-left:3px solid var(--a)}.arrow{width:0;height:0;border-left:8px solid var(--a)}"), []);
+  assert.deepEqual(rules("td .note{border-left:3px solid var(--a)}"), ["side-border:1"]);
+});
+test("the place of the scrollbar", () => {
+  const gap = (...texts) => scrollbarGutter(texts.map((text, index) => [text.startsWith("<") ? `${index}.html` : `${index}.css`, text]));
+  assert.equal(gap("body{margin:0}", "a{color:red}").file, "0.css");
+  for (const css of ["body{scrollbar-gutter:stable}", ".panel{overflow:hidden}", "body{overflow:auto}", "/* html{scrollbar-gutter:stable} */ a{color:red}", "<style>a{color:red}</style>"]) assert.ok(gap(css), css);
+  for (const css of ["html{scrollbar-gutter:stable}", ":root{scrollbar-gutter:stable both-edges}", "@supports (scrollbar-gutter:stable){html{scrollbar-gutter:stable}}", "html{overflow-y:scroll}", "html{overflow:hidden}", "body{overflow-y:clip}", ":root{overflow:auto hidden}", "<style>html{scrollbar-gutter:stable}</style>", "<p>no style</p>"]) assert.equal(gap(css), null, css);
+  assert.equal(gap("body{margin:0}", "html{scrollbar-gutter:stable}"), null);
 });
 test("a drawing made with borders is not a side border, and other ways to write one are", () => {
   assert.deepEqual(rules(".a{border:5px solid transparent;border-left:5px solid red}.b{border-right:3px solid;border-bottom:3px solid}.c{border-left:4px solid;border-right:4px solid}", "theme.css"), []);
@@ -97,6 +112,17 @@ test("the styles of a folder: what is read, and what is said", () => {
   assert.match(run("styles.mjs", "--wrong").stderr, /^Use:/);
   write("long/a.css", ":root{--a:#123456}\n" + ".a-long-name-for-a-long-list{color:#fff}\n".repeat(5000)); assert.match(spawnSync("sh", ["-c", `node "${path.resolve("code/scripts/styles.mjs")}" --all long | (sleep 1; cat)`], { cwd: folder, encoding: "utf8" }).stdout, /Problems: 5000/);
 });
+test("the place of the scrollbar is asked for in croqui.json, and the typography plugin is found", () => {
+  const home = path.join(folder, "settings"), check = (...args) => spawnSync("node", [path.resolve("code/scripts/styles.mjs"), ...args], { cwd: home, encoding: "utf8" });
+  fs.mkdirSync(path.join(home, "web"), { recursive: true }); fs.writeFileSync(path.join(home, "web/a.css"), "a{margin:0}"); fs.writeFileSync(path.join(home, "web/b.html"), '<div class="prose">x</div>');
+  assert.equal(check("web").status, 0);
+  fs.writeFileSync(path.join(home, "croqui.json"), '{"rules":{"scrollbar-gutter":"on"}}');
+  const asked = check("web"); assert.equal(asked.status, 1); assert.match(asked.stdout, /scrollbar-gutter \(1\)[\s\S]*web\/a\.css:1/);
+  fs.writeFileSync(path.join(home, "web/root.css"), "html{scrollbar-gutter:stable}");
+  assert.equal(check("web").status, 0); assert.equal(check("web/a.css").status, 0, "the rule is in a file that was not given");
+  fs.writeFileSync(path.join(home, "web/package.json"), '{"devDependencies":{"@tailwindcss/typography":"0.5.0"}}');
+  assert.match(check("web").stdout, /text-width \(1\)[\s\S]*prose/);
+});
 const noBrowser = ({ status, stderr }) => status === 2 && /No Chrome/.test(stderr);
 test("pages in a real browser", (t) => {
   const head = '<!doctype html><meta name="viewport" content="width=device-width"><title>x</title>';
@@ -123,6 +149,12 @@ test("pages: what is right is not a problem", (t) => {
     <main><section><h2>One</h2></section><section style="display:flex"><img alt="" width="50" height="50" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>"><h2>Two</h2></section>
     <section><figure style="margin:0 60px"><h2>Drawing</h2></figure></section><section><section style="padding:20px"><h2>Inner</h2></section></section></main>`);
   if (!noBrowser(result)) assert.equal(result.status, 0, result.stdout + result.stderr);
+});
+test("pages: a thick border on one side", (t) => {
+  const result = look(t, "borders.html", `<style>.bar{border-left:4px solid #06c}.full{border:3px solid #06c}.thin{border-left:1px solid #999}.clear{border-left:4px solid transparent}.arrow{width:0;height:0;border-left:8px solid #06c}td{border-left:3px solid #999}</style>
+    <p class="bar">Note</p><p class="full">Note</p><p class="thin">Note</p><p class="clear">Note</p><div class="arrow"></div><table><tr><td>Cell</td></tr></table>`);
+  if (noBrowser(result)) return;
+  assert.equal(result.status, 1); assert.match(result.stdout, /p\.bar "Note" has it on the left/); assert.match(result.stdout, /: 1 problem at/);
 });
 test("pages: what was missed", (t) => {
   const result = look(t, "site/about/index.html", `<link rel="stylesheet" href="/app.css"><p class="own">x</p><img src="/no.png"><script>alert("hello")</script><button style="width:9px;height:9px;padding:0" aria-label="Close"></button><button style="width:9px;height:9px;padding:0" aria-label="Open"></button>

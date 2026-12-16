@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Reads the styles and the markup of a project, and prints one line for each design rule that they break. It changes nothing and sends nothing.
 //   node styles.mjs [--all] [folder or file ...]      exit 0: nothing found, 1: something found, 2: the check did not run
-// Settings are optional, in croqui.json: { "rules": { "text-width": "off" }, "tokens": ["src/tokens.css"], "ignore": ["legacy/"] }
+// Settings are optional, in croqui.json: { "rules": { "text-width": "off", "scrollbar-gutter": "on" }, "tokens": ["src/tokens.css"], "ignore": ["legacy/"] }
 // One place can be left out with a comment in its line or in the line above: /* croqui: ignore text-width */
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
@@ -12,15 +12,17 @@ export const RULES = {
   "text-width": "text has a width limit of its own. Let it fill its column, and give the limit to the column",
   "side-border": "a thick border on one side only. Use a soft surface, an icon with a word, or space",
   "loose-color": "a color outside the tokens. Use one of the tokens that the project already has",
+  // Only for a project that asks for it, with "on".
+  "scrollbar-gutter": "a short page and a long page start at different places, because only one has a scrollbar. Give html { scrollbar-gutter: stable }",
 };
 const set = (words) => new Set(words.split(" "));
 const STYLES = /\.(css|scss|less)$/i, PAGES = /\.(html?|astro|vue|svelte|jsx|tsx)$/i;
 const SKIP = /(^|\/)(node_modules|vendor|dist|build|coverage|testdata|fixtures|__fixtures__|\.git|\.next|\.nuxt|\.output|\.astro|\.svelte-kit)(\/|$)|\.min\.\w+$/;
 const TOKEN_FILE = /(^|[/_.-])(tokens?|variables|vars|theme|palette|colou?rs)\.[^/]+$|(^|\/)tokens\//i;
 const TEXT_TAGS = set("p h1 h2 h3 h4 h5 h6 li dt dd blockquote figcaption caption summary small");
-const TEXT_WORDS = set("lead lede subtitle tagline intro prose text copy description desc blurb note caption paragraph para excerpt title heading headline subhead kicker eyebrow summary measure");
+const TEXT_WORDS = set("lead lede subtitle tagline intro prose text copy description desc blurb note caption paragraph para excerpt title heading headline subhead kicker eyebrow summary measure notice");
 const CONTROL_WORDS = set("button btn icon img image logo avatar badge chip toggle input field thumb swatch bar spinner media card panel modal dialog tooltip popover menu container wrapper");
-const COLUMN_TAGS = set("main body form input select textarea button table td th img svg video dialog"), COLUMN_WORDS = set("container wrapper column col page layout shell");
+const COLUMN_TAGS = set("main body form input select textarea button table td th img svg video dialog aside nav pre code"), COLUMN_WORDS = set("container wrapper column col page layout shell sidebar drawer code terminal console editor");
 const COLOR = /#(?:[0-9a-f]{8}|[0-9a-f]{6}|[0-9a-f]{3,4})\b|\b(?:rgb|hsl|oklch|oklab|lab|lch)a?\([^()$@]*\)/i;
 const NAMED = /(?<![\w$@.#-])(?:white|black|red|green|blue|gr[ae]y|orange|yellow|purple|pink)(?![\w(-])/i, PAINTS = /color|background|border|shadow|fill|stroke|outline/;
 const COMMA = /,(?![^(]*\))/;
@@ -93,8 +95,10 @@ const FREE = /^(none|auto|(fit|min|max)-content|stretch|-webkit-fill-available|i
 const SIDE = /^border-(left|right|inline-start|inline-end)(-width)?$/, ANY_BORDER = /^border(-(left|right|top|bottom|inline|block)(-start|-end)?)?(-width)?$/;
 const sizes = (value) => (value.match(/(?<![\w.#(-])\d*\.?\d+(px|r?em)?(?![\w%.])|\bthick\b/g) ?? []).map((one) => one === "thick" ? 5 : parseFloat(one) * (one.endsWith("em") ? 16 : 1));
 
-/** A thick line on one side. A triangle, a check mark, a spinner or a pair of equal sides is a drawing, not this. */
-function sideBorder(property, value, block) {
+/** A thick line on one side. A triangle, a check mark, a spinner or a pair of equal sides is a drawing, and a line between the cells of a table separates them. */
+function sideBorder(selector, property, value, block) {
+  if (each(selector).every((one) => /^(table|tr|td|th)$/.test(lastPart(one).tag))) return false;
+  if (["width", "height"].every((size) => block.some((one) => one.property === size && /^0(px)?$/.test(one.value)))) return false;
   if (property === "box-shadow") return value.split(COMMA).some((one) => /\binset\b/.test(one) && (([x, ...rest]) => x >= 3 && rest.length && rest.every((size) => !size))(sizes(one.replace(/(^|\s)-(?=[\d.])/g, "$1"))));
   if (/\btransparent\b/.test(value)) return false;
   if (property === "border-width") { const [top, right = top, bottom = top, left = right] = sizes(value); return (left >= 3) !== (right >= 3) && top < 3 && bottom < 3; }
@@ -108,9 +112,13 @@ export function check({ line, selector, property, value, block = [] }, { tokens 
   // One line that ends in "..." needs a limit to work, and a centered text leaves no hole on one side.
   const centered = block.some((one) => { const [top, right = top, , left = right] = one.value.replace(/\([^()]*\)/g, "").split(" "); return /^margin(-inline)?$/.test(one.property) && right === "auto" && left === "auto"; });
   const oneLine = block.some((one) => (one.property === "text-overflow" && /ellipsis/.test(one.value)) || (one.property === "white-space" && /nowrap/.test(one.value)));
-  if (CAPS.has(property) && !FREE.test(clean) && !oneLine && !centered && (isText(selector) || ((ch || /var\(--[\w-]*(measure|prose)/.test(clean)) && !isColumn(selector)))) out.push("text-width");
-  if (WIDTHS.has(property) && ch >= 20 && isText(selector)) out.push("text-width");
-  if (sideBorder(property, clean, block)) out.push("side-border");
+  // What floats over the page has no column to fill.
+  const floats = block.some((one) => one.property === "position" && /^(fixed|absolute)$/.test(one.value));
+  if (CAPS.has(property) && !FREE.test(clean) && !oneLine && !centered && !floats && (isText(selector) || ((ch || /var\(--[\w-]*(measure|prose)/.test(clean)) && !isColumn(selector)))) out.push("text-width");
+  if (WIDTHS.has(property) && ch >= 20 && !floats && (isText(selector) || !isColumn(selector))) out.push("text-width");
+  // A token with the name of a reading measure is there to limit a text.
+  if (/^--([\w-]+-)?(measure|line-length|prose|reading)(-|$)/.test(property) && (ch >= 20 || (/measure|line-length/.test(property) && /^\d*\.?\d+(px|r?em)$/.test(clean)))) out.push("text-width");
+  if (sideBorder(selector, property, clean, block)) out.push("side-border");
   // A color after the comma of var() is only a reserve, a token mixed with white or black is a shade of the token, and a mask uses a color as its transparency.
   const paint = clean.replace(/var\(\s*--[\w-]+\s*,(?:[^()]|\([^()]*\))*\)/g, "var()").replace(/color-mix\((?:[^()]|\([^()]*\))*\)/g, (mix) => mix.includes("var(") ? mix.replace(/\b(white|black)\b|#(fff|000)([0f]{3})?\b/gi, "") : mix).replace(/\b(rgb|hsl)a?\([^()]*[,/]\s*0\)/gi, "transparent");
   if (!tokens && !/^(--|[$@])|mask/.test(property) && (COLOR.test(paint) || (PAINTS.test(property) && NAMED.test(paint)))) out.push("loose-color");
@@ -184,6 +192,25 @@ export function inspect(file, source, settings = {}) {
   return found.filter(({ rule, line, from = line }) => settings.rules?.[rule] !== "off" && !off(rule, line) && !off(rule, from)).map(({ from, ...item }) => item);
 }
 
+const ROOT = /^(html|:root)$/, PAGE = /^(html|:root|body)$/;
+/** Does a page keep the place of its scrollbar? Gives null when it does, when it never scrolls, or when there is no style. If not, the first place to look. */
+export function scrollbarGutter(sources) {
+  let first = null;
+  for (const [file, text] of sources) {
+    const styles = STYLES.test(file) ? [text] : [...text.matchAll(/<style\b[^>]*>([\s\S]*?)<\/style>/gi)].map((one) => one[1]);
+    if (/<html\b[^>]*scrollbar-gutter:\s*stable/.test(text)) return null;
+    for (const css of styles) {
+      first ??= { file, line: 1, rule: "scrollbar-gutter", shown: "no html { scrollbar-gutter: stable }" };
+      for (const { selector, property, value } of declarations(css, { slashes: !/\.(css|html?)$/i.test(file) })) {
+        const names = each(selector);
+        if (names.some((one) => ROOT.test(one)) && ((property === "scrollbar-gutter" && /\bstable\b/.test(value)) || (/^overflow(-y)?$/.test(property) && /\bscroll$/.test(value)))) return null;
+        if (names.some((one) => PAGE.test(one)) && /^overflow(-y)?$/.test(property) && /\b(hidden|clip)$/.test(value)) return null;
+      }
+    }
+  }
+  return first;
+}
+
 const slash = (name) => name.split(path.sep).join("/");
 /** The files of a folder. What Git ignores is left out, and so are the folders that a tool writes, unless the person names one. */
 function list(target) {
@@ -207,8 +234,13 @@ function main(words) {
   const everything = read(targets.flatMap(list)), sources = everything.filter(([file, text]) => given.includes(file) || text.length < 5000 || text.length / text.split("\n").length < 500), built = everything.length - sources.length;
   const skipped = built ? ` ${built} built files were left out.` : "";
   if (!sources.length && targets.some((name) => fs.statSync(name).isDirectory())) return stop(`No style or page to read in ${targets.join(", ")}.${skipped}`);
-  settings.typography = [...sources.map(([, text]) => text), fs.existsSync("package.json") ? fs.readFileSync("package.json", "utf8") : ""].some((text) => text.includes("@tailwindcss/typography"));
+  settings.typography = [...sources.map(([, text]) => text), ...["package.json", ...targets.map((name) => path.join(name, "package.json"))].filter((name) => fs.existsSync(name)).map((name) => fs.readFileSync(name, "utf8"))].some((text) => /@tailwindcss\/typography|[?&]plugins=[\w,-]*typography/.test(text));
   let found = sources.flatMap(([file, text]) => inspect(file, text, settings).map((item) => ({ file, ...item })));
+  if (settings.rules?.["scrollbar-gutter"] === "on") {
+    // One file alone does not show the whole page, so the rest of the project is read too.
+    const gap = scrollbarGutter(sources);
+    if (gap && (targets.some((name) => fs.statSync(name).isDirectory()) || scrollbarGutter(read(list("."))))) found.push(gap);
+  }
   // A project with no color token has nothing to compare with, so that rule waits. The tokens can be in a file that was not given.
   const loose = found.filter((item) => item.rule === "loose-color").length, hasTokens = () => settings.tokens?.length || sources.some(([, text]) => TOKENS.test(text)) || read(list(".")).some(([, text]) => TOKENS.test(text));
   const waits = loose > 0 && !hasTokens();

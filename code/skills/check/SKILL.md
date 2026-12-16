@@ -22,6 +22,7 @@ It reads CSS, SCSS, Less, HTML, Astro, Vue, Svelte, JSX and TSX, Tailwind classe
 | `text-width` | a text has a width limit of its own, and leaves a hole beside it. A centered text and a line cut with "..." are fine |
 | `side-border` | a thick border on one side only, the most common sign of a generated page |
 | `loose-color` | a color written by hand, in a project that has color tokens |
+| `scrollbar-gutter` | only when the project turns it on: a page does not keep the place of its scrollbar, so short and long pages start at different places |
 
 ## 2. Pages
 
@@ -32,7 +33,7 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/pages.mjs" --shots .croqui http://localhost:
 ```
 
 It opens each page in the Chrome, Edge, Brave or Chromium of this computer, with no window, at 320, 375, 768, 1440 and 2500 px, and finds pages that ignore the width of a phone, sideways scroll, cut text, text glued to the edge, text that
-does not fill its column, small targets, sections with different left edges, missing pictures, script errors and addresses that answer with an error. It needs Node 22. `--shots` saves one picture for each width: **look at them**, because a
+does not fill its column, thick borders on one side, small targets, sections with different left edges, missing pictures, script errors and addresses that answer with an error. It needs Node 22. `--shots` saves one picture for each width: **look at them**, because a
 program does not see an ugly page. Do not commit that folder.
 
 ## 3. Decide
@@ -49,6 +50,8 @@ Create `croqui.json` in the root only when the project needs it:
 ```json
 { "rules": { "text-width": "off" }, "tokens": ["src/styles/palette.css"], "ignore": ["legacy/"] }
 ```
+
+`scrollbar-gutter` waits for `"on"`. Every other rule is on until the project says `"off"`.
 
 One place can be left out with a comment in the line or in the line above: `/* croqui: ignore side-border */`.
 

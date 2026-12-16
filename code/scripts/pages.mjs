@@ -16,6 +16,7 @@ const RULES = {
   "cut-text": "a part of the text is hidden",
   "glued-to-the-edge": "the text starts less than 8 px from the edge of the window",
   "text-width": "the text has a limit of its own, and leaves a hole beside it",
+  "side-border": "a thick border on one side only. Use a soft surface, an icon with a word, or space",
   "small-target": "less than 24 px wide or high, and hard to touch",
   "left-edges": "the sections do not start at the same place",
   "missing-picture": "the picture did not open",
@@ -78,7 +79,13 @@ function measure(asked) {
     if (lost || (edge.width > 1 && edge.height > 1 && ((hides(cut.overflowX) && cut.textOverflow !== "ellipsis" && (ink.right > edge.right + 1 || ink.left < edge.left - 1)) || (hides(cut.overflowY) && cut.webkitLineClamp === "none" && ink.bottom > edge.bottom + line / 2)))) out.push(["cut-text", name(node), words(node), ""]);
     if (box.left >= 0 && ink.left >= 0 && ink.left < 8 && !node.closest("pre,code,table") && !inside(node, scrolls)) out.push(["glued-to-the-edge", name(node), words(node), `starts at ${Math.round(ink.left)} px`]);
     const start = parent.getBoundingClientRect().left + parent.clientLeft + parseFloat(around.paddingLeft), room = parent.clientWidth - parseFloat(around.paddingLeft) - parseFloat(around.paddingRight), before = box.left - start, after = room - before - box.width;
-    if (/^(P|H[1-6]|LI|BLOCKQUOTE)$/.test(node.tagName) && !/^(none|100%|calc\(100% - .*)$/.test(style.maxWidth) && around.display === "block" && ["static", "relative"].includes(style.position) && style.float === "none" && style.textOverflow !== "ellipsis" && box.width < room - 16 && Math.abs(before - after) > 2) out.push(["text-width", name(node), words(node), `uses ${Math.round(box.width)} of ${Math.round(room)} px`]);
+    if (/^(P|H[1-6]|LI|BLOCKQUOTE|DT|DD|FIGCAPTION)$/.test(node.tagName) && !/^(none|100%|calc\(100% - .*)$/.test(style.maxWidth) && around.display === "block" && ["static", "relative"].includes(style.position) && style.float === "none" && style.textOverflow !== "ellipsis" && box.width < room - 16 && Math.abs(before - after) > 2) out.push(["text-width", name(node), words(node), `uses ${Math.round(box.width)} of ${Math.round(room)} px`]);
+  }
+  for (const node of all) {
+    // A box with no width is a triangle, and a line between the cells of a table separates them.
+    if (!node.clientWidth || node.matches("table,tr,td,th") || !seen(node)) continue;
+    const style = getComputedStyle(node), thick = ["Top", "Right", "Bottom", "Left"].filter((side) => parseFloat(style[`border${side}Width`]) >= 3 && !/^(transparent|rgba\(.*, 0\))$/.test(style[`border${side}Color`]));
+    if (thick.length === 1 && /Left|Right/.test(thick[0])) out.push(["side-border", name(node), words(node), `has it on the ${thick[0].toLowerCase()}`]);
   }
   for (const node of document.querySelectorAll("button,[role=button],input:not([type=hidden],[type=range]),select,summary")) {
     const box = node.getBoundingClientRect();
