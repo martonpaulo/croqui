@@ -18,8 +18,8 @@ Answer in the person's language, in plain words, with no code, file paths or ski
 | `design/taste.md`, `design/guides/` in a project | that project only, and it wins |
 
 They are plain text outside the plugin, so an update never touches them. Create a file with its first rule, from the
-[template](references/notebook-template.md). Never fill it with opinions the person did not give. For "prepare Croqui", or a yes to
-remembering in every conversation, follow [setup](references/setup.md).
+[template](references/notebook-template.md). Never fill it with opinions the person did not give. For "prepare Croqui", follow
+[setup](references/setup.md).
 
 ## When the person reacts
 
@@ -33,7 +33,8 @@ remembering in every conversation, follow [setup](references/setup.md).
    - Your own conclusion: show the line and save it after a yes.
    - A reaction to this piece only: do not save it.
 
-After the first rule is saved in the notebook, ask once if the person wants it remembered in every conversation.
+The design skill reads the notebook before each work, so a saved rule is already active. When Claude Code had to ask for permission to
+save it, offer the setup once.
 
 ## Format
 
@@ -71,5 +72,5 @@ finds it. A guide with the name of a built-in one replaces it.
 - "What do you know about my taste?": the rules by subject, in plain words. When there are none, or the
   notebook does not open, say that you have nothing saved that you can see, and ask for one thing they love and one they avoid.
 - "Clean it up": join repeated rules, point out contradictions, ask about old `trying` ones, and suggest plugins to turn off.
-  Keep the notebook short, because every conversation reads it. Change it after a yes.
+  Keep the notebook short, because every design work reads it. Change it after a yes.
 - "Forget this": show the lines that leave, and delete them after a yes.

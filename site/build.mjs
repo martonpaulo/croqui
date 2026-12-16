@@ -5,7 +5,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { flow, hero } from "./scenes.mjs";
+import { flow, hero, spot } from "./scenes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://croqui.martonpaulo.com/";
@@ -31,7 +31,7 @@ function switcher({ label, names, panels, start = 0, look = "pair" }) {
   return `<div class="switcher"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices ${look}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
 <div class="stack">${list(panels, (panel, i) => `<div class="panel${i === start ? " on" : ""}" id="${id}-${i}"><p class="panel-name">${names[i]}</p>${panel}</div>`)}</div></div>`;
 }
-const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p>${inner}</div></section>`;
+const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><div class="intro"><div><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p></div>${spot(id)}</div>${inner}</div></section>`;
 
 const order = ([name, status, tone]) => `<li class="order"><span>${name}</span><b class="${tone}">${status}</b></li>`;
 const phone = (t, state) => `<div class="phone"><div class="screen"><h3>${t.heading}</h3>${
@@ -84,32 +84,32 @@ ${list(LANGUAGES, (other) => `<link rel="alternate" hreflang="${other.lang}" hre
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="band sky" id="top"><div class="in">
-<nav class="bar" aria-label="${t.languages}"><b class="brand">Croqui</b><span class="languages">${external(REPOSITORY, "GitHub", t)}<b aria-current="page">${t.here}</b><a href="${up}${t.other.path || (up ? "" : "./")}" lang="${t.other.lang}" hreflang="${t.other.lang}">${t.other.name}</a></span></nav>
+<nav class="bar" aria-label="${t.languages}"><b class="brand">Croqui</b><span class="languages">${external(REPOSITORY, "GitHub", t)}${list(LANGUAGES, (other) => other === t ? `<b aria-current="page">${t.name}</b>` : `<a href="${up}${other.path || (up ? "" : "./")}" lang="${other.lang}" hreflang="${other.lang}">${other.name}</a>`)}</span></nav>
 <h1>${h.title}</h1><p>${h.text}</p>
 <div class="actions"><a class="button strong" href="#install">${h.install}</a>${external(`${up}examples/bakery-${t.lang}.html`, h.proof, t, "button")}<button type="button" class="button quiet" id="motion" data-off="${t.play}" data-on="${t.pause}">${t.pause}</button></div>
 <p class="soft">${h.need}</p>
 <div class="stage">${hero(h)}</div></div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
-${section("water", "sample", sample, `<div class="card"><p class="say">${sample.request}</p><a href="${up}images/bakery-${t.lang}.png"><img src="${up}images/bakery-${t.lang}.png" width="1200" height="900" alt="${sample.alt}"></a><p>${external(`${up}examples/bakery-${t.lang}.html`, sample.open, t, "button strong")}</p></div>`)}
-${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, look: "many", names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li>${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
+${section("water", "sample", sample, `<div class="card"><p class="say">${sample.request}</p><a href="${up}images/bakery-${t.lang}.jpg"><img src="${up}images/bakery-${t.lang}.jpg" width="2400" height="1560" alt="${sample.alt}"></a><p>${external(`${up}examples/bakery-${t.lang}.html`, sample.open, t, "button strong")}</p></div>`)}
+${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, look: "many", names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li class="enter">${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
 ${section("sun", "interview", interview, `<div class="card">${switcher({ label: interview.label, start: 1, names: interview.items.map((item) => item.name), panels: interview.items.map((item) => `${list(item.talk, ([question, answer]) => `<p class="say">${question}</p><p class="say me">${answer}</p>`)}<p class="strong">${item.learn}</p>`) })}<p class="soft">${interview.sample}</p></div><p>${interview.after}</p>`)}
-${section("mint", "options", options, `<form class="card" id="weights"><h3>${options.weights}</h3>${list(options.pains, (pain, i) => `<label for="pain-${i}">${pain.name}<output for="pain-${i}">${options.levels[pain.start]}</output></label><input type="range" id="pain-${i}" min="0" max="${options.levels.length - 1}" value="${pain.start}" aria-valuetext="${options.levels[pain.start]}">`)}</form>
-<div class="card ranking"><h3>${options.result}</h3><ol class="rank" id="rank" style="--count:${options.structures.length}">${list(options.structures, (item, i) => `<li data-scores="${item.scores}" style="--place:${i}"><b><span>${item.name}</span><output></output></b><i class="meter"></i></li>`)}</ol><p class="strong" id="winner" role="status"></p></div><p class="soft">${options.sample}</p><p>${options.after}</p>`)}
+${section("mint", "options", options, `<div class="card" id="weights"><h3>${options.weights}</h3>${list(options.pains, (pain, i) => `<div class="weight"><p id="pain-${i}">${pain.name}</p><div class="choices pair" role="group" aria-labelledby="pain-${i}">${list(options.levels, (level, value) => `<button type="button" data-level="${value}" ${pressed(value === pain.start)}>${level}</button>`)}</div></div>`)}</div>
+<div class="card ranking"><h3>${options.result}</h3><ol class="rank" id="rank" style="--count:${options.structures.length}" data-best="${options.best}" data-tied="${options.tied}">${list(options.structures, (item, i) => `<li data-scores="${item.scores}" style="--place:${i}"><b class="name">${item.name}</b><em></em><output></output><i class="meter"></i></li>`)}</ol><p class="hidden" id="winner" role="status"></p></div><p class="soft">${options.sample}</p><p>${options.after}</p>`)}
 ${section("paper", "prototype", prototype, `<div class="card tone">${switcher({ label: prototype.label, look: "many", names: prototype.states.map((state) => state.name), panels: prototype.states.map((state) => phone(prototype, state)) })}</div>`)}
 ${section("peach", "review", review, `<div class="card">${switcher({ label: review.label, names: review.versions, panels: [reviewed(review, false), reviewed(review, true)] })}</div><p>${review.after}</p>`)}
 ${section("lilac", "meaning", meaning, `<div class="card">${switcher({ label: meaning.label, names: meaning.items.map((item) => item.name), panels: meaning.items.map(signal) })}</div>`)}
 ${section("mint", "flow", f, `<figure><div class="stage">${flow(f)}</div><figcaption class="soft">${f.caption}</figcaption></figure>`)}
 ${section("sky", "system", system, `<div class="card">${switcher({ label: system.label, names: system.versions, panels: system.notes.map((note, after) => `<ul class="blues">${list(system.colors, ([name, color]) => `<li style="--c:${after ? "var(--action)" : color}"><b>${name}</b>${after ? system.token : color}</li>`)}</ul><p>${note}</p>`) })}</div><p>${system.after}</p>`)}
 ${section("peach", "talk", talk, `<div class="card">${switcher({ label: talk.label, start: 1, names: talk.items.map((item) => item.name), panels: talk.items.map((item) => `<div class="say pile">${item.html}</div>`) })}</div><p>${talk.after}</p>`)}
-${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, look: "many", names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><p class="paper-lines">${item.kept}</p></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
-<section class="band night" id="install" aria-labelledby="install-title"><div class="in"><h2 id="install-title">${install.title}</h2><p>${install.phone}</p>
+${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, look: "many", names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
+<section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
 <div class="card"><h3>${install.stepsTitle}</h3><ol class="numbers">${list(install.steps, (step) => `<li><p>${step.text}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol></div><p>${install.app}</p></div></section>
-<section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><h2 id="questions-title">${faq.title}</h2><div class="questions">${list(faq.items, (item) => `<details><summary>${item.q}</summary><p>${links(item.a, t)}</p></details>`)}</div></div></section>
+<section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><div class="intro"><div><h2 id="questions-title">${faq.title}</h2></div>${spot("questions")}</div><div class="questions">${list(faq.items, (item) => `<details><summary>${item.q}</summary><p>${links(item.a, t)}</p></details>`)}</div></div></section>
 </main>
 <footer class="band mist"><div class="in"><span>${t.footer.license}</span>${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</div></footer>
-<script type="application/json" id="texts">${JSON.stringify({ levels: options.levels, first: options.first, tie: options.tie, none: options.none, and: options.and })}</script>
+<script type="application/json" id="texts">${JSON.stringify({ none: options.none })}</script>
 <script src="${up}scripts/main.js" defer></script>
 </body>
 </html>

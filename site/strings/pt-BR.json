@@ -2,12 +2,6 @@
   "lang": "pt-BR",
   "locale": "pt_BR",
   "path": "pt-br/",
-  "other": {
-    "path": "",
-    "lang": "en",
-    "name": "English"
-  },
-  "here": "Português",
   "title": "Croqui | Parceiro de design dentro do Claude Code",
   "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
   "imageAlt": "Croqui. Um cadastro comprido vira uma tela com um botão claro.",
@@ -146,8 +140,8 @@
   "options": {
     "title": "Opções comparadas pelo que resolvem",
     "text": "O Croqui propõe três estruturas para a mesma tela e dá nota a cada uma pelas dores que ela resolve.",
-    "weights": "Quanto pesa cada dor?",
-    "result": "Como cada estrutura se sai?",
+    "weights": "Quanto cada dor importa para você?",
+    "result": "Quanto cada estrutura resolve",
     "levels": [
       "nada",
       "pouco",
@@ -194,12 +188,11 @@
         ]
       }
     ],
-    "first": "Na frente: {names}.",
-    "tie": "Empate: {names}.",
     "none": "Dê peso a pelo menos uma dor.",
-    "and": " e ",
     "sample": "Exemplo inventado: o cadastro de uma loja de plantas.",
-    "after": "Ele recomenda uma, explica o motivo e avisa quando discorda de você. Você escolhe, e o motivo fica guardado com o projeto."
+    "after": "Ele recomenda uma, explica o motivo e avisa quando discorda de você. Você escolhe, e o motivo fica guardado com o projeto.",
+    "best": "Melhor opção",
+    "tied": "Empate"
   },
   "prototype": {
     "title": "Um protótipo com todos os estados",
@@ -500,7 +493,7 @@
         "command": "claude"
       },
       {
-        "text": "Escreva “Prepara o Croqui”. Ele cria o seu caderno e, depois do seu sim, ajusta o Claude para ler o caderno em toda conversa."
+        "text": "Escreva “Prepara o Croqui”. Ele cria o seu caderno e pede permissão uma vez para manter o caderno em dia."
       }
     ],
     "app": "Prefere o aplicativo do Claude? Você ainda precisa do Claude Code no Terminal para os passos 2 e 3. Depois disso, o Croqui também funciona na aba Code.",
@@ -511,7 +504,7 @@
     "items": [
       {
         "q": "É gratuito?",
-        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 800 tokens a cada conversa, mais o seu caderno, e só lê os guias maiores quando o trabalho pede."
+        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 800 tokens a cada conversa, e só lê o seu caderno e os guias maiores quando o trabalho pede."
       },
       {
         "q": "O que vem junto?",
@@ -527,7 +520,7 @@
       },
       {
         "q": "Como eu removo?",
-        "a": "Peça ao Claude: “Desfaz a preparação do Croqui e desinstala, com os dois plugins que vieram junto.” O seu caderno continua na pasta croqui do seu computador até você apagar."
+        "a": "Peça ao Claude: “Desinstala o Croqui, com os dois plugins que vieram junto.” O seu caderno continua na pasta croqui do seu computador até você apagar."
       },
       {
         "q": "Quem inspirou?",
@@ -546,9 +539,10 @@
   },
   "sample": {
     "title": "Um protótipo feito por ele",
-    "text": "O Croqui fez isto a partir do pedido abaixo, com o Claude Opus 5.5. Ninguém mexeu no design à mão.",
-    "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. Quem usa é a pessoa do balcão, no celular, em pé e com farinha na mão. Deve passar calma e acolhimento, nunca cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
-    "alt": "Três telas do protótipo da padaria feito pelo Croqui",
+    "text": "O Croqui fez isto com o Claude Opus 5.5, a partir do pedido abaixo, e depois passou para o português. Ninguém mexeu no design à mão.",
+    "request": "Faz um protótipo da lista de pedidos de uma padaria de bairro. A pessoa do balcão usa no celular, em pé e com farinha nas mãos. Deve ser acolhedor, fofo e calmo, nunca com cara de sistema de escritório. Escolhe o resto, não me pergunta nada.",
+    "alt": "Três momentos do protótipo: sacolas de pão em uma prateleira, uma sacola aberta com a lista e uma prateleira sem pedidos",
     "open": "Abrir o protótipo"
-  }
+  },
+  "name": "Português"
 }

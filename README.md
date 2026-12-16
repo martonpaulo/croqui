@@ -35,7 +35,7 @@ You do not write code or learn commands. Croqui answers in the language you writ
    claude plugin install croqui@croqui
    ```
 
-4. Open Claude Code and write "Prepare Croqui". It creates your taste notebook and asks before it changes anything.
+4. Open Claude Code and write "Prepare Croqui". It creates your taste notebook and asks once for permission to keep it up to date.
 
 It worked if step 3 says "Successfully installed plugin: croqui@croqui". The Code tab of the Claude desktop app uses the same plugins.
 
@@ -66,7 +66,7 @@ You can change almost everything: the steps, the formats, the number of question
 | `croqui-motion` | motion, by [Emil Kowalski](https://github.com/emilkowalski/skills) | about 340 tokens |
 | `croqui-interface` | color, type, layout and accessibility, by [Jakub Krehel](https://github.com/jakubkrehel/skills) | about 210 tokens |
 
-Your notebook is added to that. The longer guides are read only when the work needs them.
+Your notebook and the longer guides are read only when the work needs them.
 
 ## Update or remove
 
@@ -79,7 +79,7 @@ claude plugin update croqui@croqui
 claude plugin uninstall croqui@croqui --prune
 ```
 
-To also remove what Croqui changed in Claude, ask it first: "Undo the Croqui setup." Your notebook stays in the `croqui` folder of your
+To also remove the permission it asked for, say first: "Undo the Croqui setup." Your notebook stays in the `croqui` folder of your
 computer until you delete it.
 
 ## Learn more

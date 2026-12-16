@@ -13,22 +13,23 @@
   }
 
   // Options: the score is the weighted share of the points that a structure can earn.
-  const form = byId("weights"), inputs = all("input", form), outputs = all("output", form), rows = all("#rank li");
+  const pains = all("#weights .choices").map((group) => all("button", group)), board = byId("rank"), rows = all("li", board);
   const scores = rows.map((row) => row.dataset.scores.split(",").map(Number)), best = Math.max(...scores.flat());
   function rank() {
-    const weights = inputs.map((input) => Number(input.value)), total = best * weights.reduce((sum, weight) => sum + weight, 0);
-    inputs.forEach((input, i) => { outputs[i].textContent = texts.levels[weights[i]]; input.setAttribute("aria-valuetext", texts.levels[weights[i]]); });
-    const results = scores.map((points, i) => ({ i, share: total ? Math.round(100 * points.reduce((sum, point, j) => sum + point * weights[j], 0) / total) : 0 }));
-    results.sort((a, b) => b.share - a.share || a.i - b.i).forEach(({ i, share }, place) => {
-      rows[i].style.setProperty("--place", place);
-      rows[i].style.setProperty("--share", `${share}%`);
-      rows[i].querySelector("output").textContent = `${share}%`;
+    const weights = pains.map((buttons) => Number(buttons.find((button) => button.getAttribute("aria-pressed") === "true").dataset.level)), total = best * weights.reduce((sum, weight) => sum + weight, 0);
+    const results = scores.map((points, i) => ({ i, share: total ? Math.round(100 * points.reduce((sum, point, j) => sum + point * weights[j], 0) / total) : 0 })).sort((a, b) => b.share - a.share || a.i - b.i);
+    const winners = results.filter((result) => total && result.share === results[0].share), mark = winners.length > 1 ? board.dataset.tied : board.dataset.best;
+    results.forEach(({ i, share }, place) => {
+      const row = rows[i], won = winners.some((winner) => winner.i === i);
+      row.style.setProperty("--place", place);
+      row.style.setProperty("--share", `${share}%`);
+      row.classList.toggle("won", won);
+      row.querySelector("em").textContent = won ? mark : "";
+      row.querySelector("output").textContent = `${share}%`;
     });
-    const names = results.filter((result) => result.share === results[0].share).map((result) => rows[result.i].querySelector("span").textContent);
-    byId("winner").textContent = total ? (names.length > 1 ? texts.tie : texts.first).replace("{names}", names.join(texts.and)) : texts.none;
+    byId("winner").textContent = total ? `${mark}: ${winners.map((winner) => rows[winner.i].querySelector(".name").textContent).join(", ")}` : texts.none;
   }
-  form.addEventListener("input", rank);
-  form.addEventListener("submit", (event) => event.preventDefault());
+  for (const buttons of pains) for (const button of buttons) button.addEventListener("click", () => { buttons.forEach((other) => other.setAttribute("aria-pressed", other === button)); rank(); });
   rank();
 
   for (const button of all("[data-copy]")) {

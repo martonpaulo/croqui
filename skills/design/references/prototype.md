@@ -23,8 +23,9 @@ Follow the [build rules](build.md), and:
 - **In Figma**, only when the person asks and the connection can write: work in a new page called "Croqui draft", and change an existing
   frame only after a yes for that frame.
 
-## 4. Check
+## 4. Finish and check
 
+Follow [finish](finish.md), with its two rounds. 
 Look at every state. Every state has a way out, and nothing moves the control in use. When there is a reference, an approved screen or a
 mockup, put both side by side at the same size and fix each difference in position, size, space, type and color. Then apply the
 [heuristics](heuristics.md) and [accessibility](accessibility.md) to your own work.

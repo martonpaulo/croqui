@@ -2,12 +2,6 @@
   "lang": "en",
   "locale": "en_US",
   "path": "",
-  "other": {
-    "path": "pt-br/",
-    "lang": "pt-BR",
-    "name": "Português"
-  },
-  "here": "English",
   "title": "Croqui | Design partner inside Claude Code",
   "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste.",
   "imageAlt": "Croqui. A long sign-up form becomes a screen with one clear button.",
@@ -146,8 +140,8 @@
   "options": {
     "title": "Options compared by what they solve",
     "text": "Croqui proposes three structures for the same screen and scores how well each one removes the pains.",
-    "weights": "How much does each pain matter?",
-    "result": "How does each structure do?",
+    "weights": "How much does each pain matter to you?",
+    "result": "How much each structure solves",
     "levels": [
       "not at all",
       "a little",
@@ -194,12 +188,11 @@
         ]
       }
     ],
-    "first": "First: {names}.",
-    "tie": "Tie: {names}.",
     "none": "Give some weight to at least one pain.",
-    "and": " and ",
     "sample": "Invented example: the sign-up of a plant shop.",
-    "after": "It recommends one, explains why and tells you when it disagrees with you. You choose, and the reason is saved with the project."
+    "after": "It recommends one, explains why and tells you when it disagrees with you. You choose, and the reason is saved with the project.",
+    "best": "Best fit",
+    "tied": "Tied"
   },
   "prototype": {
     "title": "A prototype with every state",
@@ -500,7 +493,7 @@
         "command": "claude"
       },
       {
-        "text": "Write “Prepare Croqui”. It creates your notebook and, after your yes, changes Claude's settings so that every conversation reads it."
+        "text": "Write “Prepare Croqui”. It creates your notebook and asks once for permission to keep it up to date."
       }
     ],
     "app": "Prefer the Claude desktop app? You still need Claude Code in the Terminal for steps 2 and 3. After that, Croqui also works in the app's Code tab.",
@@ -511,7 +504,7 @@
     "items": [
       {
         "q": "Is it free?",
-        "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 800 tokens to each conversation, plus your notebook, and reads longer guides only when the work needs them."
+        "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 800 tokens to each conversation, and reads your notebook and longer guides only when the work needs them."
       },
       {
         "q": "What comes with it?",
@@ -527,7 +520,7 @@
       },
       {
         "q": "How do I remove it?",
-        "a": "Ask Claude: “Undo the Croqui setup and uninstall it, with the two plugins that came with it.” Your notebook stays in the croqui folder of your computer until you delete it."
+        "a": "Ask Claude: “Uninstall Croqui, with the two plugins that came with it.” Your notebook stays in the croqui folder of your computer until you delete it."
       },
       {
         "q": "Who inspired it?",
@@ -547,8 +540,9 @@
   "sample": {
     "title": "A prototype it made",
     "text": "Croqui made this from the request below, with Claude Opus 5.5. Nobody touched the design by hand.",
-    "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm and calm, never like office software. You choose the rest, do not ask me anything.",
-    "alt": "Three screens of the bakery prototype made by Croqui",
+    "request": "Make a prototype of the order list for a neighborhood bakery. The person at the counter uses it on a phone, standing up, with flour on their hands. It should feel warm, cute and calm, never like office software. You choose the rest, do not ask me anything.",
+    "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders",
     "open": "Open the prototype"
-  }
+  },
+  "name": "English"
 }

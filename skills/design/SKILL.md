@@ -71,6 +71,7 @@ name replaces the one here. When none fits, work without a guide.
 | Interface copy, or the text of a page | [writing](references/writing.md) |
 | A name for a product or a feature | [naming](references/naming.md) |
 | The right feeling, style, symbol, icon or color | [meaning](references/meaning.md) |
+| Something prettier, more polished, less generic | [finish](references/finish.md) |
 | A page to explain or present something | [visual-page](references/visual-page.md) |
 | To put a page on the web | [publish](references/publish.md) |
 | A last check before other people see it | [second-look](references/second-look.md) |

@@ -1,27 +1,26 @@
 # Prepare Croqui
 
-Once, and with one yes. Say first, in the person's words: "I will create your taste notebook, make Claude read it in
-every conversation, and let Claude read and change that folder without asking each time. Claude Code may ask you to confirm. Can I do
-it?"
+Optional, once, and with one yes. Without it Croqui works the same, and Claude Code asks for permission more often.
 
-After the yes, keep a copy of each file before you change it, and skip what is already there:
+Say first, in the person's words: "I will create your taste notebook, in a folder called croqui, and let Claude read and change that
+folder without asking each time. Can I do it?"
 
-1. Create `~/croqui/notebook.md` from the [template](notebook-template.md), with its titles in the person's language. If it exists,
-   leave it as it is.
-2. Add the line `@~/croqui/notebook.md` to `~/.claude/CLAUDE.md`. Create the file when it is missing, and change nothing else in it.
-3. In `~/.claude/settings.json`, add to `permissions.allow`, keeping everything that is there:
-   `Read(~/croqui/**)`, `Edit(~/croqui/**)` and `Read(~/.claude/plugins/cache/croqui/**)`. Nothing else.
-4. Read the settings file back. If it is not valid, restore the copy. Then delete the copies.
-5. Say what changed in one sentence, and offer three quick questions to start the notebook: something they love, something they
-   avoid, and how they like to be asked.
+After the yes, skip what is already there:
+
+1. Create `~/croqui/notebook.md` from the [template](notebook-template.md), with its titles in the person's language.
+2. In `~/.claude/settings.json`, add to `permissions.allow`, keeping everything that is there: `Read(~/croqui/**)`, `Edit(~/croqui/**)`
+   and `Read(~/.claude/plugins/cache/croqui/**)`. Nothing else. Keep a copy of the file before the change, read it back after, restore the
+   copy if it is not valid, and delete the copy.
+3. Say what changed in one sentence, and offer three quick questions to start the notebook: something they love, something they avoid, and
+   how they like to be asked.
+
+When the settings file is a link, or says that another tool manages it, leave it alone and say that only the notebook was created.
 
 ## Undo it
 
-When the person asks to remove Croqui: take out the line of step 2 and the three permissions of step 3, then uninstall the plugin
-with the two that came with it (`claude plugin uninstall croqui@croqui --prune`). Ask before you delete the `croqui` folder, because the
-notebook is theirs.
+When the person asks to remove Croqui: take out the three permissions of step 2, then uninstall the plugin with the two that came with it
+(`claude plugin uninstall croqui@croqui --prune`). Ask before you delete the `croqui` folder, because the notebook is theirs.
 
 ## After a no
 
-Work normally and do not offer it again in this conversation. Croqui works without this step. It only asks for
-confirmation more often.
+Work normally, and do not offer it again in this conversation.

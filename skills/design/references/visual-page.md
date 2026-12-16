@@ -36,7 +36,11 @@ Follow the [build rules](build.md) and [writing](writing.md), and these:
 
 Color, shape and type come from the subject or the brand, never from this guide.
 
-## 4. Deliver
+## 4. Finish
+
+Follow [finish](finish.md), with its two rounds.
+
+## 5. Deliver
 
 Save it and open it. If the person wants a link, follow [publish](publish.md). The first version is rarely the last: ask what they would
 change first. When it will go to other people, offer a [second look](second-look.md).

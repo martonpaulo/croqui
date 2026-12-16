@@ -3,405 +3,344 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Pedidos de hoje</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&display=swap">
+<title>Prateleira da padaria: pedidos de hoje</title>
 <style>
-:root {
-  /* cor: parede de azulejo, saco de papel branco, manteiga */
-  --wall: #dce9e1;
-  --grout: #cbdcd2;
-  --row: #f2f7f3;
-  --paper: #ffffff;
-  --ink: #1f3a33;
-  --ink-soft: #48635a;
-  --action: #1f5a48;
-  --action-pressed: #16443a;
-  --on-action: #ffffff;
-  --attention: #f6d479;
-  --danger: #8a2f1d;
-  --line: #cbdcd2;
-  --outside: #f7f7f5;
-  --crust: #d79b55;
-  --crumb: #f5dfb0;
-  --crust-line: #80502a;
-  /* texto */
-  --font: "Baloo 2", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
-  --text-title: 1.875rem;
-  --text-name: 1.375rem;
-  --text-body: 1.125rem;
-  --text-small: 1rem;
-  --weight: 500;
-  --weight-strong: 700;
-  --leading-tight: 1.15;
-  --leading: 1.35;
-  /* espaço e tamanho */
-  --space-xs: .25rem;
-  --space-s: .5rem;
-  --space-m: 1rem;
-  --space-l: 1.5rem;
-  --space-section: 2rem;
-  --touch: 4.5rem;
-  --touch-quiet: 3.5rem;
-  --row-height: 5.5rem;
-  --time-col: 4.25rem;
-  --drawing: 3rem;
-  --notice-room: 7.5rem;
-  --tile: 3.5rem;
-  --bag-tooth: .5rem;
-  --phone-width: 375px;
-  --phone-height: 812px;
-  /* forma */
-  --radius: .625rem;
-  --radius-phone: 1.75rem;
-  --shadow: 0 .25rem 1rem rgb(31 58 51 / .14);
-  --focus: 3px solid var(--ink);
-  /* movimento */
-  --leave: 220ms;
-  --ease: cubic-bezier(.4, 0, .2, 1);
+:root{
+  /* color: a pink bakery box, milk paper, cocoa, one leaf green */
+  --wall:#f9dfd8; --shelf:#e6b0a4; --shelf-under:#f2cbc1; --awning:#e89e94;
+  --paper:#fffaf4; --paper-inner:#f8e9df; --fold:#e9cdbc; --ink:#4b2b23; --ink-soft:#76503f;
+  --action:#2f6a50; --action-down:#245440; --on-action:#fffaf4;
+  --look:#ffe09a; --line:#b58673; --veil:rgb(75 43 35 / .55);
+  --stage:#ece8e6; --stage-ink:#4d4644;
+  /* type */
+  --hand:"Chalkboard SE","Comic Sans MS",ui-rounded,system-ui,sans-serif;
+  --plain:ui-rounded,"SF Pro Rounded","Avenir Next",system-ui,sans-serif;
+  --t-s:1rem; --t-tight:1.0625rem;--t-m:1.25rem; --t-l:1.875rem;
+  --regular:600; --strong:700;
+  /* space */
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:40px;
+  /* size */
+  --touch:64px; --touch-main:72px; --scallop:8px; --peek:54px; --bread:60px; --plank:12px;
+  --sheet-bread:92px; --bag-min:128px;
+  /* shape */
+  --r-in:14px; --r:22px; --r-phone:44px; --pill:999px;
+  /* time */
+  --quick:140ms; --move:340ms; --ease:cubic-bezier(.2,.8,.2,1); --hop:cubic-bezier(.3,1.5,.5,1);
 }
-* { box-sizing: border-box; margin: 0; }
-html, body { height: 100%; }
-body {
-  display: flex; flex-direction: column;
-  background: var(--outside); color: var(--ink);
-  font: var(--weight) var(--text-body)/var(--leading) var(--font);
-}
-button, select { font: inherit; color: inherit; }
-button { border: 0; background: none; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
-:focus-visible { outline: var(--focus); outline-offset: 2px; }
-ul { list-style: none; padding: 0; }
-[hidden] { display: none !important; }
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font:var(--regular) var(--t-s)/1.4 var(--plain);display:flex;flex-direction:column;-webkit-text-size-adjust:100%}
+button,select{font:inherit;color:inherit}
+button{border:0;background:none;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+ul{list-style:none;padding:0}
+[tabindex="-1"]{outline:none}
+:is(button,select):focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 
-/* Barra do protótipo: fora do desenho */
-.bench {
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
-  gap: var(--space-s) var(--space-m); padding: var(--space-s) var(--space-m);
-  font: 1rem/1.35 system-ui, sans-serif;
+/* the mockup bar, not part of the design */
+.mock{flex:none;display:flex;gap:var(--s3);justify-content:center;align-items:center;padding:var(--s2) var(--s4);color:var(--stage-ink);font-family:system-ui,sans-serif}
+.mock label{display:flex;gap:var(--s2);align-items:center}
+.mock select{height:44px;border:1px solid currentColor;border-radius:var(--s2);background:var(--stage);padding:0 var(--s2);max-width:200px}
+.stage{flex:1;min-height:0;display:flex;justify-content:center;align-items:center}
+.phone{position:relative;width:100%;height:100%;overflow:hidden;background:var(--wall);isolation:isolate;container-type:inline-size}
+@media (min-width:600px){
+  .stage{padding:var(--s2) 0 var(--s5)}
+  .phone{width:var(--phone-w,390px);height:min(844px,100%);border-radius:var(--r-phone)}
 }
-.bench label { display: flex; align-items: center; gap: var(--space-s); }
-.bench select { min-height: 2.75rem; padding: 0 var(--space-s); border: 1px solid var(--ink-soft); border-radius: var(--radius); background: var(--paper); }
-.stage { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: center; padding: 0 var(--space-m) var(--space-m); }
+@media (max-width:599px){.mock .size{display:none}}
 
-.phone {
-  position: relative; display: flex; flex-direction: column; overflow: hidden;
-  width: var(--phone-width); max-width: 100%; height: 100%; max-height: var(--phone-height);
-  background: var(--wall); border-radius: var(--radius-phone); box-shadow: var(--shadow);
-}
-.scroll { flex: 1; min-height: 0; overflow-y: auto; padding-bottom: var(--notice-room); scroll-padding: var(--space-m); }
+/* the shop */
+.shop{height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;padding-bottom:var(--dock-h,120px);scroll-padding:80px 0 var(--dock-h,120px)}
+.shop::-webkit-scrollbar{display:none}
+.awning{height:34px;background:linear-gradient(90deg,var(--awning) 50%,var(--paper) 0) calc(50% + 12px) 0/48px 100%;
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 23px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,#0000 12px) 50% 22px/24px 12px repeat-x;
+  mask:linear-gradient(#000 0 0) top/100% 23px no-repeat,radial-gradient(circle at 50% 0,#000 11.5px,#0000 12px) 50% 22px/24px 12px repeat-x}
+header{padding:var(--s4) var(--s4) 0}
+h1,h2,h3,.name{font-family:var(--hand);font-weight:var(--regular);text-wrap:balance}
+h1{font-size:var(--t-l);line-height:1.2}
+h2{font-size:var(--t-m);line-height:1.3}
+header p{color:var(--ink-soft);margin-top:var(--s1)}
+.offline{margin:var(--s4) var(--s4) 0;padding:var(--s3) var(--s4);background:var(--look);border-radius:var(--r-in)}
+section{padding:var(--s5) var(--s4) 0}
+.shelf{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5) var(--s3);padding-top:var(--s2)}
+.shelf li{position:relative;padding-bottom:var(--plank);min-width:0}
+.shelf li:nth-child(odd)::after{content:"";position:absolute;z-index:-1;bottom:0;left:calc(var(--s4)*-1);height:var(--plank);
+  width:calc(200% + var(--s3) + var(--s4)*2);background:var(--shelf);box-shadow:0 var(--s2) 0 var(--shelf-under)}
 
-/* A parede de azulejo do balcão */
-.wall {
-  padding: var(--space-l) var(--space-m);
-  background-image:
-    linear-gradient(var(--grout) 2px, transparent 2px),
-    linear-gradient(90deg, var(--grout) 2px, transparent 2px);
-  background-size: var(--tile) var(--tile);
-  background-position: center bottom;
-}
-.wall h1 { font-size: var(--text-title); line-height: var(--leading-tight); font-weight: var(--weight-strong); text-wrap: balance; }
-.wall p { margin-top: var(--space-s); min-height: calc(2 * var(--leading) * 1em); }
+/* a bag */
+.bag{position:relative;display:flex;flex-direction:column;width:100%;height:100%;padding:0;text-align:left;transition:transform var(--quick) var(--ease)}
+.bag:active{transform:scale(.97)}
+.bag:focus-visible{border-radius:var(--r)}
+.peek{height:var(--peek);display:flex;justify-content:center;align-items:flex-end;margin-bottom:calc(var(--scallop)*-1)}
+.peek svg{flex:0 1 var(--bread);width:var(--bread);height:auto;aspect-ratio:1;min-width:0;margin:0 -5px;translate:0 12%;overflow:visible}
+.paper{position:relative;flex:1;min-height:var(--bag-min);display:flex;flex-direction:column;align-items:flex-start;
+  padding:calc(var(--scallop) + var(--s3)) var(--s3) var(--s3);background:linear-gradient(90deg,var(--paper) calc(100% - 8px),var(--fold) 0);border-radius:0 0 var(--s2) var(--s2)}
+.paper,.sheet-paper{--sc:var(--scallop);
+  -webkit-mask:radial-gradient(circle at 50% 100%,#000 calc(var(--sc) - .5px),#0000 var(--sc)) 50% 0/calc(var(--sc)*2) var(--sc) repeat-x,linear-gradient(#000 0 0) 0 100%/100% calc(100% - var(--sc) + 1px) no-repeat;
+  mask:radial-gradient(circle at 50% 100%,#000 calc(var(--sc) - .5px),#0000 var(--sc)) 50% 0/calc(var(--sc)*2) var(--sc) repeat-x,linear-gradient(#000 0 0) 0 100%/100% calc(100% - var(--sc) + 1px) no-repeat}
+.name{font-size:var(--t-m);line-height:1.25;overflow-wrap:break-word;max-width:100%}
+@container (max-width:359px){.bag .name{font-size:var(--t-tight)}}
+.when{color:var(--ink-soft);margin-top:var(--s1)}
+.tag{margin-top:auto;padding:2px var(--s3);border-radius:var(--pill);border:2px solid var(--look);background:var(--look)}
+.tag.todo{background:none;border:2px dashed var(--line)}
+.when + .tag{margin-top:auto}
+.paper .when{padding-bottom:var(--s2)}
 
-.orders { display: grid; gap: var(--space-s); padding: var(--space-m); }
-.order { background: var(--row); border-radius: var(--radius); min-width: 0; }
-.order h2 { font: inherit; }
-.head {
-  display: grid; grid-template-columns: var(--time-col) minmax(0, 1fr); align-items: center;
-  width: 100%; min-height: var(--row-height); padding: var(--space-m); text-align: left; border-radius: var(--radius);
-}
-.head:active { background: var(--grout); }
-.time { font-size: var(--text-name); font-weight: var(--weight-strong); line-height: var(--leading-tight); }
-.name { display: block; font-size: var(--text-name); font-weight: var(--weight-strong); line-height: var(--leading-tight); overflow-wrap: anywhere; }
-.sub { display: block; color: var(--ink-soft); }
-.tag { display: inline-block; margin-top: var(--space-xs); padding: 0 var(--space-s); background: var(--attention); border-radius: var(--radius); color: var(--ink); }
+/* bread */
+.bread .awake{display:none}
+.sheet .bread .awake{display:inline}.sheet .bread .asleep{display:none}
 
-/* Pedido aberto: o saco de pão, com a boca picotada */
-.order.open { position: relative; margin-top: var(--bag-tooth); background: var(--paper); border-radius: 0 0 var(--radius) var(--radius); box-shadow: var(--shadow); }
-.order.open::before {
-  content: ""; position: absolute; left: 0; right: 0; bottom: calc(100% - 1px); height: var(--bag-tooth);
-  background: conic-gradient(from 135deg at top, var(--paper) 90deg, transparent 0) center / calc(2 * var(--bag-tooth)) 100% round;
-}
-.inside { padding: 0 var(--space-m) var(--space-m); }
-.items { border-top: 1px solid var(--line); padding: var(--space-s) 0; }
-.items li { display: grid; grid-template-columns: var(--drawing) minmax(2.25rem, auto) minmax(0, 1fr); gap: var(--space-s); align-items: center; padding: var(--space-xs) 0; }
-.items svg { width: var(--drawing); height: var(--drawing); display: block; }
-.qty { font-size: var(--text-title); font-weight: var(--weight-strong); line-height: 1; text-align: right; }
-.what { line-height: var(--leading-tight); }
-.note { padding: var(--space-s) var(--space-m); margin-bottom: var(--space-m); background: var(--wall); border-radius: var(--radius); }
-.note.pay { background: var(--attention); }
-.note strong { display: block; font-size: var(--text-small); }
-.main {
-  width: 100%; min-height: var(--touch); padding: var(--space-s) var(--space-m);
-  background: var(--action); color: var(--on-action); border-radius: var(--radius);
-  font-size: var(--text-name); font-weight: var(--weight-strong); line-height: var(--leading-tight);
-}
-.main:active { background: var(--action-pressed); }
-.quiet { width: 100%; min-height: var(--touch-quiet); margin-top: var(--space-s); color: var(--action); border-radius: var(--radius); font-weight: var(--weight-strong); }
-.quiet:active { background: var(--wall); }
-.leaving { opacity: 0; transform: translateY(var(--space-m)); transition: opacity var(--leave) var(--ease), transform var(--leave) var(--ease); }
+/* gone home */
+.gone-btn{width:100%;min-height:var(--touch);display:flex;justify-content:space-between;align-items:center;padding:0 var(--s4);border:2px solid var(--shelf);border-radius:var(--r);font-size:var(--t-m)}
+.gone-btn svg{width:24px;transition:transform var(--quick)}
+.gone-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.gone li{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);padding:var(--s2) 0 0 var(--s4)}
+.gone li span{overflow-wrap:anywhere}
+.soft{flex:none;min-height:var(--touch);padding:0 var(--s4);border-radius:var(--r);background:var(--paper);font-size:var(--t-m)}
+.soft:active{background:var(--paper-inner)}
 
-.rest { padding: var(--space-section) var(--space-l); text-align: center; }
-.rest svg { width: 7rem; height: 7rem; }
-.rest h2 { font-size: var(--text-name); line-height: var(--leading-tight); margin-bottom: var(--space-s); }
-.rest .main { margin-top: var(--space-l); }
-.ghost { height: var(--row-height); background: var(--row); border-radius: var(--radius); }
+/* quiet moments */
+.moment{display:flex;flex-direction:column;align-items:center;text-align:center;padding:var(--s6) var(--s5) var(--s5)}
+.moment .board{align-self:stretch;margin:0 calc(var(--s5)*-1) var(--s5);height:var(--plank);background:var(--shelf);box-shadow:0 var(--s2) 0 var(--shelf-under)}
+.moment svg{width:132px;height:112px;margin-bottom:-2px}
+.moment p{margin:var(--s2) 0 var(--s5);max-width:28ch;text-wrap:balance;color:var(--ink-soft)}
+.ghost .paper{opacity:.55;animation:breathe 1.8s ease-in-out infinite alternate}
+@keyframes breathe{to{opacity:.85}}
 
-/* Aviso: fica por cima, num espaço já reservado */
-.foot { position: relative; }
-.notice {
-  position: absolute; left: var(--space-s); right: var(--space-s); bottom: calc(100% + var(--space-s));
-  display: flex; align-items: center; gap: var(--space-s); padding: var(--space-s) var(--space-s) var(--space-s) var(--space-m);
-  background: var(--ink); color: var(--on-action); border-radius: var(--radius); box-shadow: var(--shadow);
-}
-.notice.bad { background: var(--danger); }
-.notice span { flex: 1; min-width: 0; line-height: var(--leading-tight); overflow-wrap: anywhere; }
-.notice button { flex: none; min-height: var(--touch-quiet); padding: 0 var(--space-m); background: var(--paper); color: var(--ink); border-radius: var(--radius); font-weight: var(--weight-strong); }
-.tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-xs); padding: var(--space-s); padding-bottom: max(var(--space-s), env(safe-area-inset-bottom)); background: var(--paper); }
-.tabs button { min-height: var(--touch); padding: var(--space-xs); border-radius: var(--radius); line-height: var(--leading-tight); font-size: var(--text-small); }
-.tabs b { display: block; font-size: var(--text-name); }
-.tabs [aria-current] { background: var(--action); color: var(--on-action); font-weight: var(--weight-strong); }
-.tabs button:focus-visible { outline-offset: -5px; }
-.tabs [aria-current]:focus-visible { outline-color: var(--on-action); }
-.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+/* the bottom, where the thumb is */
+.dock{position:absolute;inset:auto 0 0;padding:var(--s5) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));display:grid;gap:var(--s3);
+  background:linear-gradient(#f9dfd800,var(--wall) 28px);pointer-events:none}
+.dock>*{pointer-events:auto}
+.main{width:100%;min-height:var(--touch-main);padding:var(--s2) var(--s4);border-radius:var(--r);background:var(--action);color:var(--on-action);font-size:var(--t-m);font-weight:var(--strong);line-height:1.2;
+  display:flex;align-items:center;justify-content:center;gap:var(--s3);text-wrap:balance}
+.main:active{background:var(--action-down)}
+.main svg{width:26px;flex:none}
+.toast{display:flex;align-items:center;justify-content:space-between;gap:var(--s3);background:var(--ink);color:var(--paper);border-radius:var(--r);padding:var(--s1) var(--s1) var(--s1) var(--s4);animation:rise var(--move) var(--ease)}
+.toast span{overflow-wrap:anywhere;padding:var(--s2) 0}
+.toast button{flex:none;min-height:56px;padding:0 var(--s5);border-radius:calc(var(--r) - var(--s1));background:var(--paper);color:var(--ink);font-size:var(--t-m)}
+.toast :focus-visible{outline-color:var(--look);outline-offset:-5px}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
 
-@media (max-width: 600px) {
-  .size { display: none !important; }
-  .stage { padding: 0; }
-  .phone { width: 100%; max-height: none; border-radius: 0; box-shadow: none; }
-}
-@media (prefers-reduced-motion: reduce) { .leaving { transition: none; transform: none; } }
+/* the open bag */
+.veil{position:absolute;inset:0;background:var(--veil);animation:fade var(--move)}
+@keyframes fade{from{opacity:0}}
+.sheet{position:absolute;inset:auto 0 0;max-height:calc(100% - var(--s4));display:flex;flex-direction:column;animation:up var(--move) var(--ease)}
+.sheet.bye{transform:translateY(100%);transition:transform var(--move) ease-in}
+@keyframes up{from{transform:translateY(100%)}}
+.sheet .peek{--bread:var(--sheet-bread);height:calc(var(--sheet-bread)*.86);flex:none;margin-bottom:-12px}
+.sheet .peek svg{margin:0 -4px}
+.hop{animation:hop 420ms var(--hop) backwards;animation-delay:calc(var(--i)*70ms + 120ms)}
+.sheet .hop.now{animation-delay:0ms}
+@keyframes hop{from{transform:translateY(70%)}}
+.sheet-paper{--sc:13px;background:var(--paper);min-height:0;display:flex;flex-direction:column;padding-top:28px}
+.sheet-in{overflow-y:auto;min-height:0;padding:var(--s1) var(--s5) var(--s4)}
+.sheet h2{font-size:var(--t-l);line-height:1.2;overflow-wrap:anywhere}
+.facts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;margin-top:var(--s2);color:var(--ink-soft)}
+.facts .tag{margin:0;color:var(--ink)}
+.note{margin-top:var(--s4);padding:var(--s3) var(--s4);background:var(--look);border-radius:var(--r-in);font-size:var(--t-m);line-height:1.3}
+.items{margin-top:var(--s4);display:grid;gap:var(--s2)}
+.item{width:100%;min-height:var(--touch);display:grid;grid-template-columns:48px 1fr 32px;gap:var(--s3);align-items:center;text-align:left;padding:var(--s1) var(--s4) var(--s1) var(--s3);border-radius:var(--r-in);background:var(--paper-inner);font-size:var(--t-m);line-height:1.25}
+.item svg.bread{width:44px;height:44px;overflow:visible}
+.tick{width:32px;height:32px;border-radius:var(--pill);border:2.5px solid var(--line);display:grid;place-items:center;color:var(--on-action)}
+.tick svg{width:20px;opacity:0}
+[aria-pressed=true] .tick{background:var(--action);border-color:var(--action)}
+[aria-pressed=true] .tick svg{opacity:1}
+.acts{flex:none;display:grid;gap:var(--s2);padding:var(--s3) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom));border-top:2px solid var(--paper-inner)}
+.acts .soft{width:100%;background:none}
+.acts .soft:active{background:var(--paper-inner)}
+.letters{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--s2);margin-top:var(--s4)}
+.letters button{min-height:76px;border-radius:var(--r);background:var(--paper-inner);font:var(--regular) var(--t-l)/1 var(--hand)}
+.letters button:active,button.item:active{background:var(--look)}
+.who{grid-template-columns:1fr auto;padding:var(--s2) var(--s4);min-height:var(--touch-main)}
+.who .when{font-size:var(--t-s);margin:0}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-
-<div class="bench" role="group" aria-label="Controles do protótipo">
-  <label>Situação <select id="scene"></select></label>
-  <label class="size">Tamanho
-    <select id="size">
-      <option value="375px">Celular comum</option>
-      <option value="320px">Celular pequeno</option>
-      <option value="430px">Celular grande</option>
-    </select>
-  </label>
-  <span>Pedidos de exemplo, às 7h10</span>
+<div class="mock" role="group" aria-label="Controles do protótipo">
+  <label>Exemplo <select id="state">
+    <option value="busy">Manhã cheia</option><option value="incoming">Chega um pedido</option>
+    <option value="one">Falta uma sacola</option><option value="done">Tudo entregue</option>
+    <option value="empty">Nenhum pedido</option><option value="offline">Sem internet</option>
+    <option value="loading">Carregando</option><option value="failed">Não carregou</option>
+  </select></label>
+  <label class="size">Celular <select id="size"><option value="320">Pequeno</option><option value="390" selected>Médio</option><option value="430">Grande</option></select></label>
 </div>
-
-<div class="stage">
-  <div class="phone">
-    <main class="scroll" id="scroll">
-      <header class="wall"><h1 id="title" tabindex="-1"></h1><p id="status" role="status"></p></header>
-      <div id="list"></div>
-    </main>
-    <div class="foot">
-      <div class="notice" id="notice" hidden><span id="noticeText"></span><button id="noticeButton"></button></div>
-      <nav class="tabs" id="tabs" aria-label="Pedidos"></nav>
-    </div>
-    <div class="sr" id="live" role="status"></div>
+<div class="stage"><div class="phone">
+  <div id="app" style="height:100%">
+    <main class="shop" id="shop"></main>
+    <div class="dock" id="dock"><div id="toast" role="status"></div><button class="main" id="find"></button></div>
   </div>
-</div>
+  <div id="over"></div>
+</div></div>
 
 <script>
-/* ---------- Conteúdo de exemplo ---------- */
-const NOW = 7 * 60 + 10;
-const ORDERS = [
-  { id: 1, name: 'Cida', at: 420, place: 'todo', due: 'R$ 18,50', items: [[10, 'pães franceses', 'frances'], [2, 'sonhos de creme', 'sonho']], note: 'Pão bem moreninho.' },
-  { id: 2, name: 'Maria Aparecida do Nascimento Albuquerque', at: 450, place: 'todo', items: [
-    [12, 'pães franceses', 'frances'], [15, 'pães de queijo', 'queijo'], [4, 'sonhos de doce de leite', 'sonho'],
-    [2, 'baguetes com gergelim', 'baguete'], [6, 'broas de milho', 'broa'], [1, 'bolo de fubá com goiabada', 'bolo'],
-    [1, 'rosca de coco', 'rosca'], [3, 'cafés com leite', 'cafe'] ] },
-  { id: 3, name: 'Seu Antônio', at: 465, place: 'todo', items: [[4, 'pães franceses', 'frances']] },
-  { id: 4, name: 'Escola Sementinha', at: 480, place: 'todo', due: 'R$ 210,00', items: [[120, 'pães de queijo', 'queijo'], [2, 'bolos de cenoura', 'bolo']], note: 'Dividir o pão de queijo em 4 saquinhos.' },
-  { id: 5, name: 'Tereza', at: 570, place: 'todo', due: 'R$ 45,00', items: [[1, 'bolo de coco', 'bolo']], note: 'Escrever no bolo: “Parabéns, Vó Lurdes”.' },
-  { id: 6, name: 'Jorge', at: 600, place: 'todo', items: [[2, 'baguetes', 'baguete'], [1, 'rosca de coco', 'rosca']] },
-  { id: 7, name: 'Lourdes', at: 415, place: 'ready', due: 'R$ 32,00', items: [[8, 'pães franceses', 'frances'], [1, 'bolo de laranja', 'bolo']] },
-  { id: 8, name: 'Rafael', at: 435, place: 'ready', items: [[6, 'pães de queijo', 'queijo'], [1, 'café com leite', 'cafe']] },
-  { id: 9, name: 'Neide', at: 440, place: 'ready', items: [[3, 'broas de milho', 'broa']] },
-  { id: 10, name: 'Pedro', at: 390, place: 'gone', items: [[5, 'pães franceses', 'frances']] },
-  { id: 11, name: 'Ivone', at: 400, place: 'gone', items: [[2, 'sonhos de creme', 'sonho']] }
+/* ---------- words ---------- */
+const T={
+  hello:'Bom dia', soon:'Daqui a pouco', morning:'Ainda de manhã', afternoon:'Hoje à tarde',
+  left:(n,p)=>`${n} ${n==1?'sacola':'sacolas'} para entregar`+(p?`, ${p} para embalar`:''),
+  was:t=>`era às ${t}`, pack:'Embalar', some:(a,b)=>`${a} de ${b}`, pay:m=>`Falta ${m}`, paid:'Pago',
+  find:'Procurar um nome', who:'Qual é o nome?', letter:l=>`Nomes com ${l}`, letters:'Outras letras',
+  back:'Voltar à prateleira', ready:'Sacola pronta', give:'Entregar', takeGive:m=>`Receber ${m} e entregar`,
+  gone:n=>`Já foram para casa (${n})`, bring:'Trazer de volta', undo:'Desfazer', see:'Ver',
+  tPacked:n=>`${n}: pedido embalado`, tGone:n=>`${n}: pedido entregue`, tNew:(n,t)=>`Pedido novo: ${n}, ${t}`,
+  offline:'Sem internet. Pode continuar: este celular guarda tudo e envia depois.',
+  doneH:'Todas as sacolas foram para casa', doneP:'A prateleira está vazia. Hora de um cafezinho.',
+  emptyH:'Nenhum pedido hoje, por enquanto', emptyP:'Os pedidos novos aparecem sozinhos nesta prateleira.',
+  loading:'Buscando os pedidos de hoje', failH:'Os pedidos não carregaram', failP:'Eles estão guardados, mas este celular não conseguiu buscar.', retry:'Tentar de novo',
+};
+const KIND={loaf:['pão italiano','pães italianos'],baguette:['baguete','baguetes'],croissant:['croissant','croissants'],
+  bun:['pão de leite','pães de leite'],roll:['rolinho de canela','rolinhos de canela'],muffin:['muffin de mirtilo','muffins de mirtilo'],cookie:['cookie de aveia','cookies de aveia']};
+/* ---------- example orders, all made up ---------- */
+const O=(id,name,key,time,part,items,o={})=>({id,name,key,time,part,items:items.map(([k,n])=>({k,n,in:!o.todo})),...o});
+const ORDERS=()=>[
+  O(1,'Seu Osvaldo','O','7h45','soon',[['loaf',1]],{late:1,due:24}),
+  O(2,'Zoé','Z','8h15','soon',[['baguette',2],['croissant',4]]),
+  O(3,'Ana, bike azul','A','8h30','soon',[['bun',6],['muffin',2]],{todo:1,note:'Sem castanhas. Usar o pegador limpo.'}),
+  O(4,'Ana Lima','A','8h30','soon',[['croissant',2]]),
+  O(5,'Maximiliano Vasconcelos','M','9h15','morning',[['loaf',2],['baguette',3],['croissant',12],['roll',6],['muffin',6],['cookie',24]],{todo:1,due:486.5,note:'Separar em duas sacolas. O carro está na esquina.'}),
+  O(6,'Escola Girassol','E','10h','morning',[['bun',40]],{todo:1}),
+  O(7,'Dona Inês','I','10h30','morning',[['loaf',1],['cookie',3]],{due:42}),
+  O(8,'Téo','T','11h','morning',[['roll',2]]),
+  O(9,'Café do Pino','P','11h30','morning',[['baguette',8],['croissant',10]],{todo:1}),
+  O(10,'Patrícia','P','14h','afternoon',[['muffin',4],['cookie',6]],{todo:1,due:80}),
+  O(11,'Wagner e Jô','W','15h30','afternoon',[['loaf',1],['roll',4]],{todo:1}),
+  O(20,'Dra. Helena','H','7h15','soon',[['loaf',1]],{gone:1}),
+  O(21,'Lúcia','L','7h30','soon',[['croissant',3]],{gone:1}),
 ];
-const ARRIVED = { id: 12, name: 'Bia', at: 660, place: 'todo', fresh: true, items: [[10, 'pães de queijo', 'queijo']] };
+const NEW=()=>O(30,'Léo, do 2º andar','L','11h15','morning',[['croissant',2],['cookie',2]],{todo:1});
 
-const PLACES = {
-  todo:  { tab: 'Separar',   main: 'Já separei',   next: 'ready', moved: 'está em Prontos' },
-  ready: { tab: 'Prontos',   main: 'Já entreguei', next: 'gone',  moved: 'está em Entregues', back: 'Ainda falta separar', prev: 'todo' },
-  gone:  { tab: 'Entregues', back: 'Voltar para Prontos', prev: 'ready' }
+/* ---------- drawings ---------- */
+const C={crust:'#dc9a55',dark:'#a8632f',light:'#f7dba8',gold:'#eab568',ink:'#4b2b23',cheek:'#ee8f7c',icing:'#fff4e6',berry:'#6b6aa8',cup:'#f3b5ab',cookie:'#d2a06a'};
+const face=(x,y,g=8)=>`<g fill="${C.cheek}" opacity=".75"><circle cx="${x-g-3}" cy="${y+4}" r="2.6"/><circle cx="${x+g+3}" cy="${y+4}" r="2.6"/></g>
+ <g fill="none" stroke="${C.ink}" stroke-width="2" stroke-linecap="round"><path d="M${x-2} ${y+3}q2 2.4 4 0"/>
+ <g class="asleep"><path d="M${x-g-2} ${y}q2 2.4 4 0M${x+g-2} ${y}q2 2.4 4 0"/></g></g>
+ <g class="awake" fill="${C.ink}"><circle cx="${x-g}" cy="${y}" r="2.3"/><circle cx="${x+g}" cy="${y}" r="2.3"/></g>`;
+const S=`stroke="${C.dark}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"`;
+const DRAW={
+ loaf:`<path d="M3 44C3 22 15 9 32 9s29 13 29 35c0 11-7 15-29 15S3 55 3 44Z" fill="${C.crust}" ${S}/><path d="M20 24q2-7 6-10M30 24q1-8 5-12M40 25q1-6 5-8" fill="none" stroke="${C.light}" stroke-width="4" stroke-linecap="round"/>${face(32,36,10)}`,
+ baguette:`<g transform="rotate(9 32 40)"><rect x="19" y="-4" width="27" height="68" rx="13.5" fill="${C.crust}" ${S}/><path d="M26 10l12-5M26 20l12-5M27 54l11-5" stroke="${C.light}" stroke-width="4" stroke-linecap="round"/>${face(32.5,32,6)}</g>`,
+ croissant:`<path d="M4 50C2 24 16 9 32 9s30 15 28 41c-.5 7-10 8-13 1-3-8-8-11-15-11s-12 3-15 11c-3 7-12.500 6-13-1Z" fill="${C.gold}" ${S}/><path d="M20 13q-3 13 2 28M44 13q3 13-2 28M8 30q5 5 9 18M56 30q-5 5-9 18" fill="none" ${S}/>${face(32,26,6)}`,
+ bun:`<path d="M5 42C5 24 16 13 32 13s27 11 27 29c0 12-9 16-27 16S5 54 5 42Z" fill="${C.gold}" ${S}/><path d="M15 29q5-9 14-10" fill="none" stroke="${C.light}" stroke-width="4.500" stroke-linecap="round"/>${face(32,37,9)}`,
+ roll:`<circle cx="32" cy="35" r="25" fill="${C.gold}" ${S}/><path d="M32 35c0-4 6-4 6 1 0 7-13 7-13-2 0-11 20-11 20 2 0 15-27 15-27-2C18 18 37 15 46 22" fill="none" stroke="${C.dark}" stroke-width="4" stroke-linecap="round"/><path d="M14 24q6-9 15-10" fill="none" stroke="${C.icing}" stroke-width="5" stroke-linecap="round"/>`,
+ muffin:`<path d="M13 36h38l-5 23H18Z" fill="${C.cup}" ${S}/><path d="M7 33C5 18 18 9 32 9s27 9 25 24c-1 7-9 8-25 8S8 40 7 33Z" fill="${C.crust}" ${S}/><g fill="${C.berry}"><circle cx="21" cy="19" r="3.500"/><circle cx="34" cy="15" r="3.500"/><circle cx="46" cy="21" r="3.500"/></g>${face(32,30,9)}`,
+ cookie:`<circle cx="32" cy="35" r="25" fill="${C.cookie}" ${S}/><g fill="${C.ink}" opacity=".8"><circle cx="21" cy="21" r="3.500"/><circle cx="36" cy="17" r="3"/><circle cx="47" cy="27" r="3.500"/><circle cx="18" cy="50" r="3"/><circle cx="42" cy="52" r="3"/></g>${face(32,36,9)}`,
 };
-const EMPTY = {
-  todo:  ['Tudo separado', 'Pode respirar. Quando chegar outro pedido, ele aparece aqui.'],
-  ready: ['Nada esperando', 'O que você separar fica aqui até a pessoa buscar.'],
-  gone:  ['Ninguém buscou ainda', 'Os pedidos entregues hoje ficam guardados aqui.']
-};
-const SCENES = {
-  busy:    ['Manhã cheia'],
-  one:     ['Um pedido só', o => o.filter(x => x.id === 3)],
-  clear:   ['Tudo separado', o => o.filter(x => x.place !== 'todo')],
-  first:   ['Primeiro dia, sem pedidos', () => []],
-  arrived: ['Chegou um pedido', o => [...o, { ...ARRIVED }]],
-  cancel:  ['Cliente cancelou', o => o.map(x => x.id === 2 ? { ...x, cancelled: true } : x)],
-  offline: ['Sem internet'],
-  unsaved: ['Não guardou'],
-  loading: ['Abrindo'],
-  broken:  ['Não abriu']
-};
+const bread=(k,cls='',i=0)=>`<svg class="bread ${cls}" style="--i:${i}" viewBox="0 0 64 64" aria-hidden="true">${DRAW[k]}</svg>`;
+const ico=d=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
+const I={find:ico('M10.500 17a6.500 6.500 0 1 0 0-13 6.500 6.500 0 0 0 0 13ZM15.500 15.500 20 20'),check:ico('M5 12.500 10 17.500 19 7'),down:ico('M6 9l6 6 6-6')};
 
-/* ---------- Desenhos ---------- */
-const line = 'stroke="var(--crust-line)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
-const crust = `fill="var(--crust)" ${line}`, crumb = `fill="var(--crumb)" ${line}`, bare = `fill="none" ${line}`;
-const DRAW = {
-  frances: `<ellipse cx="24" cy="26" rx="20" ry="12" ${crust}/><path d="M10 25q14-9 28 0q-14 5-28 0z" ${crumb}/>`,
-  queijo:  `<circle cx="17" cy="28" r="12" ${crumb}/><circle cx="33" cy="30" r="10" ${crumb}/><path d="M13 24h.1M20 29h.1M14 32h.1M32 27h.1M36 32h.1" ${bare}/>`,
-  sonho:   `<path d="M6 25a18 14 0 0 1 36 0z" ${crust}/><path d="M6 31a18 10 0 0 0 36 0z" ${crust}/><rect x="4" y="24" width="40" height="8" rx="4" ${crumb}/>`,
-  baguete: `<g transform="rotate(-35 24 24)"><rect x="2" y="17" width="44" height="14" rx="7" ${crust}/><path d="M12 28l5-8M21 28l5-8M30 28l5-8" ${bare}/></g>`,
-  broa:    `<path d="M6 34q0-22 18-22t18 22q0 3-3 3H9q-3 0-3-3z" ${crust}/><path d="M16 22l4 5M24 18v7M32 22l-4 5" ${bare}/>`,
-  bolo:    `<path d="M7 22h34v14q0 3-3 3H10q-3 0-3-3z" ${crust}/><path d="M7 25v-6q0-6 6-6h22q6 0 6 6v6q-4 5-8.500 0-4.500 5-8.500 0-4.500 5-8.500 0-4.500 5-8.500 0z" ${crumb}/>`,
-  rosca:   `<circle cx="24" cy="24" r="18" ${crust}/><circle cx="24" cy="24" r="6" fill="var(--paper)" ${line}/><path d="M24 11v3M35 18l-2 2M35 31l-3-2M24 37v-3M13 31l3-2M13 18l2 2" ${bare}/>`,
-  cafe:    `<path d="M34 22h3a5 5 0 0 1 0 11h-4" ${bare}/><path d="M9 18h26v13q0 8-8 8H17q-8 0-8-8z" fill="var(--paper)" ${line}/><path d="M10 23h24" ${bare}/><path d="M18 12q-2-3 0-6M26 12q-2-3 0-6" ${bare}/>`
-};
-const draw = k => `<svg viewBox="0 0 48 48" aria-hidden="true">${DRAW[k]}</svg>`;
+/* ---------- shelf ---------- */
+const $=s=>document.querySelector(s), shop=$('#shop'), over=$('#over'), app=$('#app');
+let orders=[], mode='busy', goneOpen=false, hopId=null, timers=[], lockUntil=0, toastTimer;
+const money=n=>'R$ '+(Number.isInteger(n)?n:n.toFixed(2).replace('.',','));
+const what=i=>`${i.n} ${KIND[i.k][i.n==1?0:1]}`;
+const when=o=>o.late?T.was(o.time):o.time;
+const here=()=>orders.filter(o=>!o.gone);
+/* floury fingers tap twice: ignore taps right after a screen changes */
+const lock=()=>lockUntil=performance.now()+450;
+document.addEventListener('click',e=>{if(e.detail&&performance.now()<lockUntil&&e.target.closest('.phone')){e.stopPropagation();e.preventDefault()}},true);
 
-/* ---------- Estado ---------- */
-const $ = id => document.getElementById(id);
-let scene = 'busy', tab = 'todo', open = null, orders = [], notice = null, locked = false;
-
-const clock = m => `${Math.floor(m / 60)}h${m % 60 ? String(m % 60).padStart(2, '0') : ''}`;
-const inPlace = p => orders.filter(o => o.place === p).sort((a, b) => a.at - b.at);
-const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
-const firstOpen = () => tab === 'todo' ? inPlace('todo')[0]?.id ?? null : null;
-
-function titles() {
-  if (scene === 'loading') return ['Bom dia!', 'Buscando os pedidos de hoje…'];
-  if (scene === 'broken') return ['Bom dia!', 'A lista de hoje não abriu.'];
-  const list = inPlace(tab), n = list.length;
-  let title, status;
-  if (tab === 'todo') {
-    title = n ? `Bom dia! ${count(n, 'pedido', 'pedidos')} para separar` : 'Bom dia!';
-    status = n ? `O próximo é para as ${clock(list[0].at)}: ${list[0].name}.` : 'Nenhum pedido para separar.';
-  } else if (tab === 'ready') {
-    title = count(n, 'pedido pronto', 'pedidos prontos');
-    status = n ? 'Quando a pessoa chegar, toque no nome.' : '';
-  } else {
-    title = count(n, 'pedido entregue', 'pedidos entregues');
-    status = n ? 'Tudo o que já saiu hoje.' : '';
-  }
-  if (scene === 'offline') status = 'Sem internet. Pode continuar: fica tudo guardado no celular.';
-  if (scene === 'arrived' && tab === 'todo' && orders.some(o => o.fresh && o.place === 'todo')) status = `Chegou um pedido: ${ARRIVED.name}, para as ${clock(ARRIVED.at)}.`;
-  return [title, status];
+function bag(o){
+  const inn=o.items.filter(i=>i.in), tag=o.todo?`<span class="tag todo">${inn.length?T.some(inn.length,o.items.length):T.pack}</span>`:o.due?`<span class="tag">${T.pay(money(o.due))}</span>`:'';
+  return `<li data-li="${o.id}"><button class="bag" data-open="${o.id}"><span class="peek">${inn.slice(0,3).map((i,n)=>bread(i.k,hopId==o.id?'hop':'',n)).join('')}</span>
+  <span class="paper"><span class="name">${o.name}</span><span class="when">${when(o)}</span>${tag}</span></button></li>`;
+}
+const moment=(h,p,btn='',k='loaf')=>`<div class="moment">${bread(k)}<div class="board"></div><h2>${h}</h2><p>${p}</p>${btn}</div>`;
+function render(){
+  const old={};shop.querySelectorAll('[data-li]').forEach(l=>old[l.dataset.li]=l.getBoundingClientRect());
+  const list=here(), gone=orders.filter(o=>o.gone);
+  const sub=mode=='loading'?T.loading:list.length?T.left(list.length,list.filter(o=>o.todo).length):'';
+  let h=`<div class="awning"></div><header><h1 tabindex="-1">${T.hello}</h1>${sub?`<p>${sub}</p>`:''}</header>`;
+  if(mode=='offline')h+=`<p class="offline">${T.offline}</p>`;
+  if(mode=='loading')h+=`<section aria-hidden="true"><ul class="shelf" style="margin-top:34px">${'<li class="ghost"><span class="bag"><span class="peek"></span><span class="paper"></span></span></li>'.repeat(6)}</ul></section>`;
+  else if(mode=='failed')h+=moment(T.failH,T.failP,`<button class="main" data-retry>${T.retry}</button>`,'roll');
+  else if(mode=='empty')h+=moment(T.emptyH,T.emptyP,'','bun');
+  else if(!list.length)h+=moment(T.doneH,T.doneP);
+  else for(const p of ['soon','morning','afternoon']){const l=list.filter(o=>o.part==p);if(l.length)h+=`<section><h2>${T[p]}</h2><ul class="shelf">${l.map(bag).join('')}</ul></section>`}
+  if(gone.length)h+=`<section class="gone"><button class="gone-btn" aria-expanded="${goneOpen}" data-gone>${T.gone(gone.length)}${I.down}</button>${goneOpen?`<ul>${gone.map(o=>`<li><span>${o.name}</span><button class="soft" data-bring="${o.id}" aria-label="${T.bring}: ${o.name}">${T.bring}</button></li>`).join('')}</ul>`:''}</section>`;
+  shop.innerHTML=h; hopId=null;
+  $('#find').hidden=!list.length; fit();
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches)shop.querySelectorAll('[data-li]').forEach(l=>{const a=old[l.dataset.li];if(!a)return;const b=l.getBoundingClientRect(),x=a.left-b.left,y=a.top-b.top;
+    if(x||y)l.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)'})});
+}
+const fit=()=>shop.style.setProperty('--dock-h',$('#dock').offsetHeight+16+'px');
+function toast(text,label,fn){
+  clearTimeout(toastTimer);const t=$('#toast');
+  t.innerHTML=text?`<div class="toast"><span>${text}</span><button>${label}</button></div>`:'';
+  if(text){t.querySelector('button').onclick=()=>{toast();fn()};toastTimer=setTimeout(()=>{if(t.contains(document.activeElement))$('h1').focus();toast()},15000)}
+  fit();
 }
 
-function orderView(o) {
-  const p = PLACES[o.place], isOpen = open === o.id;
-  const total = o.items.length;
-  const [q, what] = o.items[0];
-  const summary = `${q} ${what}${total > 1 ? ` e mais ${count(total - 1, 'item', 'itens')}` : ''}`;
-  const tag = o.cancelled ? 'Cancelado' : o.place === 'todo' && o.at < NOW ? 'Já passou da hora' : o.fresh && o.place === 'todo' ? 'Chegou agora' : '';
-  const main = o.cancelled ? 'Tirar da lista' : o.place === 'ready' && o.due ? 'Recebi e entreguei' : p.main;
-  const inside = `
-    ${o.cancelled ? '<p class="note pay"><strong>Pedido cancelado</strong>O que já separou pode voltar para a vitrine.</p>' : ''}
-    <ul class="items">${o.items.map(([n, w, k]) => `<li>${draw(k)}<span class="qty">${n}</span><span class="what">${w}</span></li>`).join('')}</ul>
-    ${o.note ? `<p class="note"><strong>Recado</strong>${o.note}</p>` : ''}
-    ${o.place === 'ready' ? (o.due ? `<p class="note pay"><strong>Falta receber</strong>${o.due}</p>` : '<p class="note">Já está pago.</p>') : ''}
-    ${main ? `<button class="main" data-main="${o.id}">${main}</button>` : ''}
-    ${p.back ? `<button class="quiet" data-back="${o.id}">${p.back}</button>` : ''}`;
-  return `<li class="order ${isOpen ? 'open' : ''}" data-order="${o.id}">
-    <h2><button class="head" data-open="${o.id}" aria-expanded="${isOpen}">
-      <span class="time">${clock(o.at)}</span>
-      <span><span class="name">${o.name}</span>${isOpen ? '' : `<span class="sub">${summary}</span>`}${tag ? `<span class="tag">${tag}</span>` : ''}</span>
-    </button></h2>
-    ${isOpen ? `<div class="inside">${inside}</div>` : ''}</li>`;
+/* ---------- sheets ---------- */
+let opener=null, current=null;
+function sheet(peek,body,acts,label){
+  app.inert=true;
+  over.innerHTML=`<div class="veil" data-close></div><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="st"><div class="peek">${peek}</div><div class="sheet-paper"><div class="sheet-in">${body}</div><div class="acts">${acts}</div></div></div>`;
+  $('#st').focus({preventScroll:true}); lock();
 }
-
-function listView() {
-  if (scene === 'loading') return `<div class="orders" aria-hidden="true">${'<div class="ghost"></div>'.repeat(4)}</div>`;
-  if (scene === 'broken') return rest('cafe', 'Não conseguimos abrir os pedidos', 'Confira a internet e tente outra vez. Nenhum pedido se perdeu.', '<button class="main" data-retry>Tentar de novo</button>');
-  const list = inPlace(tab);
-  if (list.length) return `<ul class="orders">${list.map(orderView).join('')}</ul>`;
-  if (scene === 'first' && tab === 'todo') return rest('frances', 'Ainda não tem pedido', 'Quando alguém encomendar, o pedido aparece aqui sozinho.');
-  const waiting = tab === 'todo' && inPlace('ready').length;
-  return rest('cafe', ...EMPTY[tab], waiting ? '<button class="main" data-tab="ready">Ver os prontos</button>' : '');
+function shut(then,focusId){
+  const s=$('.sheet'); if(!s)return; lock(); current=null; s.classList.add('bye'); $('.veil').style.cssText='opacity:0;transition:opacity 300ms';
+  const end=()=>{over.innerHTML='';app.inert=false;then&&then();const f=focusId&&$(`[data-open="${focusId}"]`)||(opener=='find'?$('#find'):null);(f&&!f.hidden?f:$('h1')).focus({preventScroll:true})};
+  matchMedia('(prefers-reduced-motion:reduce)').matches?end():setTimeout(end,300);
 }
-const rest = (k, title, text, extra = '') => `<div class="rest">${draw(k)}<h2>${title}</h2><p>${text}</p>${extra}</div>`;
-
-function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
-
-function render() {
-  const [title, status] = titles();
-  setText($('title'), title); setText($('status'), status);
-  $('list').innerHTML = listView();
-  const unknown = scene === 'loading' || scene === 'broken';
-  $('tabs').innerHTML = Object.entries(PLACES).map(([k, p]) =>
-    `<button data-tab="${k}" ${k === tab ? 'aria-current="page"' : ''}><b>${unknown ? '–' : inPlace(k).length}</b>${p.tab}</button>`).join('');
-  $('notice').hidden = !notice;
-  if (notice) {
-    $('notice').classList.toggle('bad', !!notice.bad);
-    setText($('noticeText'), notice.text); setText($('noticeButton'), notice.button);
-  }
-  setText($('live'), notice ? notice.text : '');
+const get=id=>orders.find(o=>o.id==id);
+function openBag(id){
+  const o=get(id);current=o;
+  const row=(i,n)=>o.todo?`<li><button class="item" aria-pressed="${i.in}" data-tick="${n}">${bread(i.k)}<span>${what(i)}</span><span class="tick">${I.check}</span></button></li>`:`<li class="item">${bread(i.k)}<span>${what(i)}</span></li>`;
+  sheet(o.items.map((i,n)=>i.in?bread(i.k,'hop',n):'').join(''),
+   `<h2 id="st" tabindex="-1">${o.name}</h2><div class="facts"><span>${when(o)}</span><span class="${o.due?'tag':''}">${o.due?T.pay(money(o.due)):T.paid}</span></div>${o.note?`<p class="note">${o.note}</p>`:''}<ul class="items">${o.items.map(row).join('')}</ul>`,
+   `<button class="main" data-go>${o.todo?T.ready:o.due?T.takeGive(money(o.due)):T.give}</button><button class="soft" data-close>${T.back}</button>`);
 }
-
-const focusOn = sel => (document.querySelector(sel) || $('title')).focus({ preventScroll: true });
-function reveal(id) { document.querySelector(`[data-order="${id}"]`)?.scrollIntoView({ block: 'nearest' }); }
-
-/* Depois de um toque, a lista ignora outro por um instante:
-   o botão do próximo pedido aparece quase no mesmo lugar. */
-function move(id, to, text) {
-  if (locked) return;
-  locked = true;
-  const o = orders.find(x => x.id === id), from = o.place;
-  document.querySelector(`[data-order="${id}"]`)?.classList.add('leaving');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const started = scene;
-  setTimeout(() => {
-    if (scene !== started) { locked = false; return; }
-    o.place = to;
-    notice = { text, button: 'Desfazer', run() { o.place = from; tab = from; open = id; notice = null; render(); reveal(id); focusOn(`[data-open="${id}"]`); } };
-    open = firstOpen();
-    render();
-    $('scroll').scrollTop = 0;
-    focusOn('[data-open]');
-    setTimeout(() => { locked = false; }, 400);
-  }, still ? 0 : 220);
+function openFind(){
+  const L=[...new Set(here().map(o=>o.key))].sort();current=null;
+  sheet('',`<h2 id="st" tabindex="-1">${T.who}</h2><div class="letters">${L.map(l=>`<button data-letter="${l}">${l}</button>`).join('')}</div>`,`<button class="soft" data-close>${T.back}</button>`);
 }
-
-function doMain(id) {
-  const o = orders.find(x => x.id === id);
-  if (o.cancelled) return move(id, 'removed', `${o.name}: pedido fora da lista`);
-  const p = PLACES[o.place];
-  move(id, p.next, `${o.name} ${p.moved}`);
+function openLetter(l){
+  const m=here().filter(o=>o.key==l); if(m.length==1)return openBag(m[0].id);
+  sheet('',`<h2 id="st" tabindex="-1">${T.letter(l)}</h2><ul class="items">${m.map(o=>`<li><button class="item who" data-open="${o.id}"><span class="name">${o.name}</span><span class="when">${when(o)}</span></button></li>`).join('')}</ul>`,`<button class="soft" data-letters>${T.letters}</button>`);
 }
-
-function go(next) {
-  tab = next; open = firstOpen();
-  if (notice && !notice.bad) notice = null;
-  render(); $('scroll').scrollTop = 0; focusOn(`.tabs [data-tab="${next}"]`);
+function go(){
+  const o=current, before=JSON.stringify(o);
+  const undo=()=>{Object.assign(o,{gone:0,todo:0},JSON.parse(before));render();$(`[data-open="${o.id}"]`)?.focus()};
+  if(o.todo){o.todo=0;o.items.forEach(i=>i.in=true);shut(()=>{hopId=o.id;render();toast(T.tPacked(o.name),T.undo,undo)},o.id)}
+  else{o.gone=1;shut(()=>{render();toast(T.tGone(o.name),T.undo,undo)})}
 }
-
-function start(next) {
-  scene = next; tab = 'todo'; notice = null;
-  $('scene').value = next;
-  const all = ORDERS.map(o => ({ ...o }));
-  orders = SCENES[next][1] ? SCENES[next][1](all) : all;
-  open = next === 'cancel' ? 2 : firstOpen();
-  if (next === 'unsaved') notice = { bad: true, text: 'Não deu para guardar. Cida continua em Separar.', button: 'Tentar de novo', run() { doMain(1); } };
-  render(); $('scroll').scrollTop = 0;
-}
-
-/* ---------- Toques ---------- */
-document.querySelector('.phone').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b || locked) return;
-  const d = b.dataset;
-  if (b.id === 'noticeButton') notice.run();
-  else if (d.tab) go(d.tab);
-  else if (d.open) { const id = +d.open; open = open === id ? null : id; render(); reveal(id); focusOn(`[data-open="${id}"]`); }
-  else if (d.main) doMain(+d.main);
-  else if (d.back) { const o = orders.find(x => x.id === +d.back), to = PLACES[o.place].prev; move(o.id, to, `${o.name} voltou para ${PLACES[to].tab}`); }
-  else if ('retry' in d) { start('busy'); focusOn('[data-open]'); }
+document.querySelector('.phone').addEventListener('click',e=>{
+  const b=e.target.closest('button,[data-close]'); if(!b)return; const d=b.dataset;
+  if(b.id=='find'){opener='find';openFind()}
+  else if('open' in d){if(!over.contains(b))opener=d.open;openBag(d.open)}
+  else if('close' in d){const id=current?.id;shut(render,id)}
+  else if('letter' in d)openLetter(d.letter)
+  else if('letters' in d)openFind()
+  else if('tick' in d){const i=current.items[d.tick];i.in=!i.in;b.setAttribute('aria-pressed',i.in);
+    $('.sheet .peek').innerHTML=current.items.map((x,n)=>x.in?bread(x.k,n==d.tick?'hop now':'',n):'').join('')}
+  else if('go' in d)go()
+  else if('gone' in d){goneOpen=!goneOpen;render();$('[data-gone]').focus({preventScroll:true});$('.gone').scrollIntoView({block:'nearest'})}
+  else if('bring' in d){const o=get(d.bring);o.gone=0;render();$(`[data-open="${o.id}"]`).focus()}
+  else if('retry' in d)set('loading');
 });
-$('scene').innerHTML = Object.entries(SCENES).map(([k, [label]]) => `<option value="${k}">${label}</option>`).join('');
-$('scene').addEventListener('change', e => start(e.target.value));
-$('size').addEventListener('change', e => document.documentElement.style.setProperty('--phone-width', e.target.value));
-start('busy');
+document.addEventListener('keydown',e=>{
+  const s=$('.sheet');if(!s)return;
+  if(e.key=='Escape'){const id=current?.id;shut(render,id)}
+  if(e.key=='Tab'){const f=[...s.querySelectorAll('button')],a=document.activeElement;
+    if(e.shiftKey&&(a==f[0]||a.id=='st')){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&a==f.at(-1)){e.preventDefault();f[0].focus()}}
+});
+/* ---------- examples ---------- */
+function set(m){
+  timers.forEach(clearTimeout);timers=[];mode=m;goneOpen=false;over.innerHTML='';app.inert=false;current=null;toast();$('#state').value=m;
+  orders=['loading','failed','empty'].includes(m)?[]:ORDERS();
+  if(m=='one')orders.forEach(o=>{if(o.id!=11){o.gone=1;o.todo=0;o.items.forEach(i=>i.in=true)}});
+  if(m=='done')orders.forEach(o=>{o.gone=1;o.todo=0;o.items.forEach(i=>i.in=true)});
+  shop.scrollTop=0;render();
+  if(m=='loading')timers.push(setTimeout(()=>set('busy'),3500));
+  if(m=='incoming')timers.push(setTimeout(()=>{const n=NEW();orders.splice(orders.findIndex(o=>o.id==9),0,n);render();lock();toast(T.tNew(n.name,n.time),T.see,()=>openBag(n.id))},1200));
+}
+$('#find').innerHTML=I.find+T.find;
+$('#state').onchange=e=>set(e.target.value);
+$('#size').onchange=e=>{document.querySelector('.phone').style.setProperty('--phone-w',e.target.value+'px');fit()};
+addEventListener('resize',fit);
+set('busy');
 </script>
 </body>
 </html>

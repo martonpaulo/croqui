@@ -22,7 +22,7 @@ change in that folder.
 1. **Layers.** Limits, request, project, notebook, guides. Only the limits are fixed, and they are in one list, in the door.
 2. **Pluggable.** A new guide is one file and one line that says when to use it.
 3. **One owner per rule.** Other files link to it.
-4. **Cost on demand.** Every conversation carries two descriptions and the notebook. Everything else waits.
+4. **Cost on demand.** Every conversation carries only the descriptions of the skills. The notebook and the guides wait for design work.
 5. **Data apart from rules.** Lists that get old have their own file: word lists, one per language, and known plugins, with a date.
 6. **No loose values.** The page and everything Croqui creates use tokens.
 
@@ -35,6 +35,7 @@ change in that folder.
 | Accessibility numbers | `references/accessibility.md` |
 | Severity and certainty | `references/critique.md` |
 | States | `references/states.md` |
+| Visual finish | `references/finish.md` |
 | Motion and reduced motion | `references/motion.md` |
 | Words | `references/writing.md` and `references/words/` |
 | Notebook, personal guides and setup | `skills/taste/` |
@@ -67,6 +68,12 @@ install with an empty `CLAUDE_CONFIG_DIR`.
 Edit the texts in `site/strings/`, the template in `site/build.mjs` or the drawings in `site/scenes.mjs`. Then run `node site/build.mjs`. When the first
 screen changes, run it with `--cards` too and capture the share images. A new
 language is a new file in `site/strings/`.
+
+## Release
+
+Raise `version` in `.claude-plugin/plugin.json` by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
+one. After the checks pass on `main`, tag the commit as `croqui--v<version>`. Other collections depend on those tags to stay at a version
+they tested.
 
 ## Checks
 
