@@ -23,7 +23,10 @@ claude plugin install croqui@croqui
 
 ## What it writes
 
-Croqui runs no program, and sends nothing anywhere. It is instructions in plain text, and Claude can write two things for you:
+Croqui has no program of its own and no server that receives data. It is instructions in plain text. When the work needs it, Claude uses the tools that you already have, such as web
+search, a browser to look at a page, or Figma if you connected it. It publishes nothing without your yes.
+
+Claude can write two things for you:
 
 - **Your notebook**, `~/croqui/notebook.md`, with the design preferences that you ask to keep or say yes to. Claude can ask you before it opens or changes that folder.
 - **A `design` folder in your project**, with the brief and the decisions. It tells you the first time, and you can say no.
