@@ -8,7 +8,7 @@
 
 [Website](https://croqui.martonpaulo.com/) · [In practice](https://croqui.martonpaulo.com/examples/) · [Looks like AI?](https://croqui.martonpaulo.com/ai-signs/)
 
-[![Plugin for Claude](https://img.shields.io/badge/plugin_for-Claude-d97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins)
+[![Claude directory: available](https://img.shields.io/badge/Claude_directory-available-d97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory)
 [![Checks](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2f63e6)](plugin/.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-12704a)](LICENSE)
@@ -38,20 +38,17 @@ reviews screens, draws, and remembers what you like.
 
 Click a picture to open the real thing. The people and numbers are invented.
 
-## Start in two minutes
+## Start in one minute
 
-1. Open [the Plugins page of Claude](https://claude.ai/customize/plugins).
-2. Click **Add**, then **Add marketplace**. Choose **Add from a repository** and paste `martonpaulo/croqui`.
-3. Open Croqui in the list and click **Add**.
-4. Start a new conversation and ask for something real.
+1. Open [Croqui in the directory of Claude](https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory) and click **Add**. You can also search for Croqui on the Plugins page.
+2. Start a new conversation and ask for something real.
 
 It works in the chat at claude.ai. To work with your files, use the **Code** tab of the [Claude app](https://claude.com/download).
 
-In the Terminal, it is two lines:
+In the Terminal, it is one line:
 
 ```sh
-claude plugin marketplace add martonpaulo/croqui
-claude plugin install croqui@croqui
+claude plugin install croqui@anthropic-plugin-directory
 ```
 
 ## Things you can say
@@ -77,9 +74,8 @@ There are no commands to learn, and you never need to say "Croqui".
 On the Claude site or app, open [the Plugins page](https://claude.ai/customize/plugins), then Croqui. In the Terminal:
 
 ```sh
-claude plugin marketplace update croqui
-claude plugin update croqui@croqui
-claude plugin uninstall croqui@croqui
+claude plugin update croqui@anthropic-plugin-directory
+claude plugin uninstall croqui@anthropic-plugin-directory
 ```
 
 Your notebook, and the `design` folder that Croqui can create in a project, stay until you delete them.
@@ -90,6 +86,7 @@ Your notebook, and the `design` folder that Croqui can create in a project, stay
 text that does not fill its column, thick borders on one side, colors outside the tokens, sideways scroll, cut text, small targets and sections out of line. The same two programs run in CI.
 
 ```sh
+claude plugin marketplace add martonpaulo/croqui
 claude plugin install croqui-code@croqui
 ```
 

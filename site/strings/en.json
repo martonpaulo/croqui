@@ -13,7 +13,7 @@
     "title": "A design partner inside Claude",
     "text": "Croqui is a free plugin for people who design. Say what you need in plain words, and it interviews you, compares options, makes a prototype you can click and reviews it. You don't write code.",
     "install": "Install",
-    "need": "Free. It works in the Claude chat, in the app and in the Terminal.",
+    "need": "Free, and in the official directory of Claude. It works in the chat, in the app and in the Terminal.",
     "scene": "A designer says that people leave at the sign-up. A robot asks to hear more. The long form on the left becomes a screen with one clear button on the right.",
     "person": "People leave here.",
     "robot": "Tell me more.",
@@ -488,7 +488,7 @@
       "In the chat: “Create and edit files” on, in Settings, Capabilities.",
       "To work with your files: <a href=\"https://claude.com/download\">the Claude app</a> on your computer."
     ],
-    "phone": "On the Claude site or app, it takes about two minutes and no code.",
+    "phone": "Croqui is in the official directory of Claude. Adding it takes one click, with no code.",
     "label": "Choose how you prefer to install",
     "ways": [
       "On the Claude site or app",
@@ -496,39 +496,20 @@
     ],
     "app": [
       {
-        "text": "Open <a href=\"https://claude.ai/customize/plugins\">the Plugins page of Claude</a>. In the desktop app, it is in the side menu."
+        "text": "Open <a href=\"https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory\">Croqui in the directory of Claude</a> and click Add. You can also search for Croqui on the Plugins page."
       },
       {
-        "text": "Click Add, then Add marketplace. Choose Add from a repository, paste this and confirm.",
-        "command": "martonpaulo/croqui"
-      },
-      {
-        "text": "Open Croqui in the list and click Add. It worked if Croqui appears among your plugins."
-      },
-      {
-        "text": "Start a new conversation and ask for something real. In the Code tab of the app, write “Prepare Croqui” first, to create your taste notebook. If Claude does not know Croqui yet, wait a minute, close the app and open it again."
+        "text": "Start a new conversation and ask for something real. In the Code tab of the app, write “Prepare Croqui” first, to create your taste notebook."
       }
     ],
     "terminalNeed": "You need <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a> and <a href=\"https://git-scm.com/downloads\">Git</a>.",
     "terminal": [
       {
-        "text": "Add the Croqui repository.",
-        "command": "claude plugin marketplace add martonpaulo/croqui"
-      },
-      {
         "text": "Install the plugin.",
-        "command": "claude plugin install croqui@croqui"
+        "command": "claude plugin install croqui@anthropic-plugin-directory"
       },
       {
         "text": "Start Claude in your project and ask for something real. To create your taste notebook, write “Prepare Croqui”."
-      }
-    ],
-    "store": [
-      {
-        "text": "Open <a href=\"https://claude.ai/customize/plugins\">the Plugins page of Claude</a> and search for Croqui."
-      },
-      {
-        "text": "Open it and click Add."
       }
     ]
   },

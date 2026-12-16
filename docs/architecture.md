@@ -83,8 +83,6 @@ or the small comparisons in `site/demos.mjs`. The pictures of the cases are capt
 images come from `site/card.css` and the texts: run it with `--cards`, and capture each page of `.scratch/cards/` as a JPEG of 1200 by 630 px. A new
 language is a new file in `site/strings/`.
 
-When Croqui is accepted in the directory of Claude, write `IN_DIRECTORY = true` in `site/build.mjs`, and shorten "Start in two minutes" in `README.md`.
-
 ## The directory of Claude
 
 Published from <https://claude.ai/directory/manage>, only by the owner's account. The command with `--profile directory` runs a part of its checks. The portal runs more, on words: it refuses pictures and
