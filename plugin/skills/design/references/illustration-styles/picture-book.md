@@ -2,6 +2,8 @@
 
 A flat illustration with rounded shapes, no outlines and a soft shadow on each shape. It feels warm and calm, like a modern book for children.
 
+**Any character named below is only an example.** The characters, the palette and the objects come from the person's subject.
+
 **It fits** onboarding, empty states, education, health, food, family and community products, and pages that explain an idea.
 **It does not fit** legal, financial or safety warnings, dense tools where art competes with data, or a brand with a serious tone.
 

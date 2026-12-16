@@ -23,8 +23,9 @@ that changes no action leaves the screen, or goes to a detail page.
 
 - The title says what the chart shows: "Sales fell after the price change", not "Sales by month". Write the second one only when nothing
   stands out.
-- Choose by the question: lines for time, bars for comparing, a table for exact values. A ring with the total in the middle hides
-  differences. Use it for two or three parts of a whole, or do not use it.
+- Use Claude's own chart skill when the session has one.
+- Choose by the question: a line for time, sorted bars from zero for comparing, one divided bar for the parts of a whole, points for a relation, a table for exact values, and the number alone, large,
+  when there is only one. A ring hides differences: use it only for two or three parts.
 - One color for the data, and a strong one for what matters. A rainbow says nothing.
 - Name the lines and bars directly, not in a distant legend.
 - A tiny chart beside a number needs a scale or a marked point. Without it, it is decoration.

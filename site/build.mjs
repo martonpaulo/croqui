@@ -2,6 +2,7 @@
 //   node site/build.mjs           write the pages
 //   node site/build.mjs --check   fail when a page is stale or a language lacks a text
 //   node site/build.mjs --cards   write the share images as pages of 1200 by 630 px in .scratch/cards/, to capture as social-card.jpg
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,11 +11,23 @@ import { flow, hero } from "./scenes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://croqui.martonpaulo.com/";
-const FONTS = "https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700&display=block";
+const AUTHOR = { name: "Marton Paulo", url: "https://martonpaulo.com/" };
 const REPOSITORY = "https://github.com/martonpaulo/croqui";
 const LANGUAGES = fs.readdirSync(path.join(ROOT, "site/strings")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, "site/strings", file), "utf8")));
 
-const art = (name) => fs.readFileSync(path.join(ROOT, "site/drawings", `${name}.svg`), "utf8").trim();
+// The samples of the three styles belong to the plugin. The site shows the same files.
+const SAMPLES = "plugin/skills/design/references/illustration-styles";
+const art = (name) => fs.readFileSync(path.join(ROOT, name === "pair" ? `${SAMPLES}/sketch.svg` : `site/drawings/${name}.svg`), "utf8").trim();
+const CSS = fs.readFileSync(path.join(ROOT, "docs/styles/main.css"), "utf8");
+const token = (name) => new RegExp(`--${name}:([^;]+);`).exec(CSS)[1];
+// The version in the address changes with the file, so a new page never runs with an old style or script.
+const versioned = (file) => `${file}?v=${createHash("sha256").update(fs.readFileSync(path.join(ROOT, "docs", file))).digest("hex").slice(0, 8)}`;
+// The size of a JPEG, written on the page, so that nothing moves when the picture arrives.
+const size = (file) => {
+  const data = fs.readFileSync(path.join(ROOT, "docs", file));
+  for (let at = 2; at < data.length; at += 2 + data.readUInt16BE(at + 2)) if (data[at + 1] >= 0xc0 && data[at + 1] <= 0xc2) return `width="${data.readUInt16BE(at + 7)}" height="${data.readUInt16BE(at + 5)}"`;
+  throw new Error(`${file} has no size`);
+};
 const spot = (name) => `<div class="spot" aria-hidden="true">${art(name)}</div>`;
 
 const list = (items, draw) => items.map(draw).join("");
@@ -22,8 +35,8 @@ const escape = (value) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const ICON = '<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg>';
 // The last word and the symbol are one piece, so the symbol never starts a line alone.
 const ending = (label) => { const cut = label.lastIndexOf(" ") + 1; return `${cut ? `<span class="label">${label.slice(0, cut)}</span>` : ""}<span class="keep"><span class="label">${label.slice(cut)}</span>${ICON}</span>`; };
-// The link names the language it leads to, in that language.
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q5 4 5 9t-5 9q-5-4-5-9t5-9z"/></svg>';
+const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg>';
 const external = (href, label, t, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}" target="_blank" rel="noopener">${cls.startsWith("button") ? `<span>${ending(label)}</span>` : ending(label)}<span class="hidden">, ${t.newTab}</span></a>`;
 // Links written inside the text files get the same symbol and the same attributes.
 const links = (html, t) => html.replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, href, label) => external(href, label, t));
@@ -36,7 +49,7 @@ let groups = 0;
  */
 function switcher({ label, names, panels, start = 0, fits = false }) {
   const id = `choice-${++groups}`;
-  return `<div class="switcher${fits ? " fits" : ""}"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
+  return `<div class="switcher${fits ? " fits" : ""}"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices${names.every((name) => name.length < 20) ? " short" : ""}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
 <div class="stack">${list(panels, (panel, i) => `<div class="panel${i === start ? " on" : ""}" id="${id}-${i}"><p class="panel-name">${names[i]}</p>${panel}</div>`)}</div></div>`;
 }
 const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><div class="intro"><div><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p></div>${spot(id)}</div>${inner}</div></section>`;
@@ -56,12 +69,12 @@ const reviewed = (t, fixed) => `<div class="mock"><h3>${t.screen.title}</h3>
 const signal = (item) => `<div class="notice ${item.style}"><b>${item.title}</b><p>${item.body}</p><span class="act">${item.button}</span></div>
 <dl class="signs">${list(item.signs, ([sign, meaning]) => `<div><dt>${sign}</dt><dd>${meaning}</dd></div>`)}</dl><p class="strong">${item.use}</p>`;
 
-const command = (value, t) => `<div class="command"><code>${value}</code><button type="button" class="button" data-copy="${value}" data-done="${t.copied}">${t.copy}</button></div>`;
+const command = (value, t) => `<div class="command"><code>${value}</code><button type="button" class="button" data-copy="${value}" data-done="${t.copied}" data-failed="${t.copyFailed}">${t.copy}</button></div>`;
 
 const steps = (items, t) => `<ol class="numbers">${list(items, (step) => `<li><p>${links(step.text, t)}</p>${step.command ? command(step.command, t) : ""}</li>`)}</ol>`;
 
 function structured(t) {
-  return JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Croqui", url: SITE + t.path, inLanguage: t.lang }, { "@type": "SoftwareApplication", name: "Croqui", description: t.description, url: SITE + t.path, inLanguage: t.lang,
+  return JSON.stringify({ "@context": "https://schema.org", "@graph": [{ "@type": "WebSite", name: "Croqui", url: SITE + t.path, inLanguage: t.lang }, { "@type": "SoftwareApplication", name: "Croqui", description: t.pages.home.description, author: { "@type": "Person", name: AUTHOR.name, url: AUTHOR.url }, url: SITE + t.path, inLanguage: t.lang,
     applicationCategory: "DesignApplication", operatingSystem: "macOS, Windows", license: "https://opensource.org/license/mit", isAccessibleForFree: true, offers: { "@type": "Offer", price: 0, priceCurrency: "USD" } }] });
 }
 
@@ -69,7 +82,7 @@ function structured(t) {
 const view = (group, src, alt, caption = alt) => `<a class="shot" data-view="${group}" data-caption="${escape(caption)}" href="${src}"><img src="${src}" alt="${escape(alt)}" loading="lazy"></a>`;
 const live = (href, label, cls = "button strong", title = label) => `<a class="${cls}" data-live data-caption="${escape(title)}" href="${href}">${label}</a>`;
 // One picture, one name and one button that do the same thing: the whole piece opens the live prototype.
-const tryIt = (shot, t, up, title) => `<a class="try" data-live data-caption="${escape(title)}" href="${up}examples/${shot.file}-${t.lang}.html"><img src="${up}images/cases/${shot.image}-${t.lang}.jpg" alt="${escape(shot.alt)}" loading="lazy"><span class="try-name">${shot.name}</span><span class="button${shot.old ? "" : " strong"}">${shot.action}</span></a>`;
+const tryIt = (shot, t, up, title) => `<a class="try" data-live data-caption="${escape(title)}" href="${up}examples/${shot.file}-${t.lang}.html${shot.part ? `#${shot.part}` : ""}"><img src="${up}images/cases/${shot.image}-${t.lang}.jpg" ${size(`images/cases/${shot.image}-${t.lang}.jpg`)} alt="${escape(shot.alt)}" loading="lazy"><span class="try-name">${shot.name}</span><span class="button${shot.old ? "" : " strong"}">${shot.action}</span></a>`;
 const versus = (names, [before, after]) => `<div class="versus"><div class="bad"><p class="tag">${names[0]}</p><div class="demo">${before}</div></div><div class="good"><p class="tag">${names[1]}</p><div class="demo">${after}</div></div></div>`;
 
 // The pages, in the order of the menu. The slug is the same in every language.
@@ -140,11 +153,10 @@ ${list(LANGUAGES, (other) => `<link rel="alternate" hreflang="${other.lang}" hre
 <meta property="og:title" content="${meta.title}"><meta property="og:description" content="${meta.description}"><meta property="og:url" content="${url}">
 <meta property="og:image" content="${image}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${t.imageAlt}">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="${image}">
-<meta name="theme-color" content="#cfe6ff">
+<meta name="theme-color" content="${token("sky")}">
 <link rel="icon" href="${up}favicon.ico" sizes="48x48"><link rel="icon" href="${up}icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="${up}icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="${FONTS}">
-<link rel="stylesheet" href="${up}styles/main.css">
+${list(["figtree", "outfit"], (font) => `<link rel="preload" href="${up}fonts/${font}.woff2" as="font" type="font/woff2" crossorigin>`)}
+<link rel="stylesheet" href="${up}${versioned("styles/main.css")}">
 <script>document.documentElement.className = "js"</script>
 ${id === "home" ? `<script type="application/ld+json">${structured(t)}</script>\n` : ""}</head>
 <body>
@@ -152,16 +164,16 @@ ${id === "home" ? `<script type="application/ld+json">${structured(t)}</script>\
 <header class="band sky" id="top"><div class="in">
 <div class="bar"><a class="brand" href="${up}${t.path}">Croqui</a>
 <nav class="menu" aria-label="${t.menu}">${list(Object.keys(PAGES), (other) => `<a href="${up}${address(t, other)}"${other === id ? ' aria-current="page"' : ""}>${t.pages[other].name}</a>`)}</nav>
-<nav class="languages" aria-label="${t.languages}">${list(LANGUAGES.filter((other) => other !== t), (other) => `<a href="${up}${address(other, id)}" lang="${other.lang}" hreflang="${other.lang}">${GLOBE}<span class="label">${other.name}</span></a>`)}</nav></div>
-${top}<button type="button" class="button icon" id="motion" aria-label="${t.pause}" title="${t.pause}" data-off="${t.play}" data-on="${t.pause}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="is-on" d="M8 5v14M16 5v14"/><path class="is-off" d="M8 5l11 7l-11 7z"/></svg></button></div></header>
+<details class="languages"><summary aria-label="${t.languages}: ${t.name}">${GLOBE}<span>${t.name}</span>${CHEVRON}</summary><ul>${list(LANGUAGES, (other) => `<li><a href="${up}${address(other, id)}" lang="${other.lang}" hreflang="${other.lang}"${other === t ? ' aria-current="true"' : ""}>${other.name}</a></li>`)}</ul></details></div>
+${top}</div></header>
 <main id="main">
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
 ${main}
 </main>
-<footer class="band mist"><div class="in"><span>${t.footer.license}</span><span class="pack">${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
-<dialog id="viewer" aria-label="${t.viewer.name}"><div class="viewer-bar"><p></p><a class="plain" target="_blank" rel="noopener"><span>${ending(t.viewer.tab)}</span></a><button type="button" class="button" data-close autofocus>${t.viewer.close}</button></div><div class="viewer-body"><button type="button" class="button icon turn" data-turn="-1" aria-label="${t.viewer.previous}">‹</button><div class="viewer-slot"></div><button type="button" class="button icon turn" data-turn="1" aria-label="${t.viewer.next}">›</button></div></dialog>
+<footer class="band mist"><div class="in"><p>${t.footer.license} ${t.footer.made} <a href="${AUTHOR.url}"><span class="label">${AUTHOR.name}</span></a>.</p><span class="pack">${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
+<dialog id="viewer" aria-label="${t.viewer.name}"><div class="viewer-bar"><p aria-live="polite"></p><a class="plain" target="_blank" rel="noopener"><span>${ending(t.viewer.tab)}</span></a><button type="button" class="button" data-close autofocus>${t.viewer.close}</button></div><div class="viewer-body"><button type="button" class="button icon turn" data-turn="-1" aria-label="${t.viewer.previous}">‹</button><div class="viewer-slot"></div><button type="button" class="button icon turn" data-turn="1" aria-label="${t.viewer.next}">›</button></div></dialog>
 <script type="application/json" id="texts">${JSON.stringify({ none: t.options.none })}</script>
-<script src="${up}scripts/main.js" defer></script>
+<script src="${up}${versioned("scripts/main.js")}" defer></script>
 </body>
 </html>
 `;
@@ -173,7 +185,9 @@ const problems = others.flatMap((t) => {
   const mine = new Set(keys(t)), theirs = new Set(keys(base));
   return [...theirs].filter((key) => !mine.has(key)).map((key) => `${t.lang} lacks ${key}`).concat([...mine].filter((key) => !theirs.has(key)).map((key) => `${base.lang} lacks ${key}`));
 });
-const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="/styles/main.css"></head>
+// A missing text stops here, before any page is written with a hole in it.
+if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
+const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/${versioned("styles/main.css")}"></head>
 <body>${list(LANGUAGES, (t, i) => `<main class="band ${i ? "paper" : "sky"}" lang="${t.lang}"><div class="in"><${i ? "h2" : "h1"}>${t.lost.title}</${i ? "h2" : "h1"}><p>${t.lost.text}</p><p><a class="button strong" href="/${t.path}">${t.lost.link}</a></p></div></main>`.replace(/main/g, i ? "section" : "main"))}</body></html>\n`;
 if (process.argv.includes("--cards")) {
   const folder = path.join(ROOT, ".scratch/cards"), styles = fs.readFileSync(path.join(ROOT, "site/card.css"), "utf8");
@@ -181,12 +195,13 @@ if (process.argv.includes("--cards")) {
   const robot = art("pair").replace(/viewBox="[^"]+"/, 'viewBox="246 150 200 212" class="robot"');
   const option = (kind, mark) => `<div class="option ${kind}">${mark ? `<em>${mark}</em>` : ""}<i></i><i></i><i></i><i></i><b></b></div>`;
   fs.mkdirSync(folder, { recursive: true });
-  for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}"><style>${styles}</style>
+  for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><style>${CSS.slice(CSS.indexOf("/* 1. Tokens */"), CSS.indexOf("/* 2. Base */")).replaceAll("../fonts/", "../../docs/fonts/")}${styles}</style>
 <div class="copy"><p class="pill">${t.card.offer}</p><h1>Croqui</h1><p class="promise">${t.hero.title}</p><p class="domain">croqui.martonpaulo.com</p></div>
 <div class="window"><p class="ask">${t.card.ask}</p><div class="options">${option("long")}${option("short", t.card.best)}${option("steps")}</div></div>${robot}</html>`);
 }
 const outputs = LANGUAGES.flatMap((t) => Object.keys(PAGES).map((id) => [`docs/${address(t, id)}index.html`, page(t, id)]));
 outputs.push(["docs/404.html", lost]);
+for (const name of ["picture-book", "sketch", "cut-paper"]) outputs.push([`docs/images/styles/${name}.svg`, fs.readFileSync(path.join(ROOT, SAMPLES, `${name}.svg`), "utf8")]);
 outputs.push(["docs/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${list(LANGUAGES, (t) => list(Object.keys(PAGES), (id) => `<url><loc>${SITE}${address(t, id)}</loc></url>`))}</urlset>\n`]);
 for (const [file, content] of outputs) {
   const target = path.join(ROOT, file);

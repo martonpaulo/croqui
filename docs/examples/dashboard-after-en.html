@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Vento needs attention: SalesFlow, December</title>
 <style>
@@ -80,6 +81,14 @@ footer{grid-area:foot;padding:0 var(--side) 1.5rem;font-size:.875rem;color:var(-
   table{font-size:.875rem}
   td:nth-child(2){font-size:1.25rem}
   thead th{font-size:.75rem}
+}
+
+/* Phones: “too small” stays whole on the last line, clear of the shoe box. */
+@media (min-width:343px) and (max-width:412px){
+  h1{padding-right:1.5rem}
+}
+@media (min-width:360px) and (max-width:412px){
+  h1{font-size:min(2.875rem,calc((100vw - 13.5rem)/3.87))}
 }
 
 @media (min-width:700px){

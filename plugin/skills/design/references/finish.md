@@ -6,8 +6,8 @@ What makes people say "this is beautiful" instead of "this works". Use it for an
 
 A page with no mistake and no life has failed too. Taking things away is half of the work. The other half is giving it something to remember.
 
-- **Color with a reason, and enough of it.** Take two or three from the real subject: the corn of a cake, the paint of a tool, the sea of a town. Let one of them cover a large area: an
-  opening, a side, a whole section. One gray or black page with a small colored link is not a palette.
+- **Color with a reason, and enough of it.** Take two or three from the real subject: the corn of a cake, the paint of a tool, the sea of a town. Let a soft version of one of them cover a large area: an
+  opening, a side, a whole section. Keep the strong one for small things and for one clear moment. One gray or black page with a small colored link is not a palette.
 - **Something to look at.** A drawing, a photo the person has, a large number, a real object. Food, places, people and things are always shown, not only named.
 - **One strong contrast:** very large beside small, full beside empty, dark beside light. When everything has the same volume, nobody looks.
 - **One detail that only this subject could have:** the stamp of the library, the shelf of the bakery, the barcode on the shoe box.
@@ -68,11 +68,9 @@ For more than a small detail, follow [illustration](illustration.md).
 - Text that replaces a button, such as "Undo", starts at the edge of its column, like the text above and below it.
 - Cards in a row have their buttons on the same line, even when one text is shorter.
 - An action, such as pausing, does not look like a link, and does not sit in a row of links.
-- A device or a panel keeps one size in every state. Only its content changes.
 - Two versions have one pair of names, such as before and after, in the titles, the buttons and the text, always in that order.
 - In a calendar, the days of another month have the size of the others and only a quieter color.
 - The main button of a page is clearly the strongest thing after the title: color, size and space around it. If someone needs to look for it, it is weak.
-- One page has one content width. A second width needs a reason that people can see.
 - A picture of a screen begins and ends at a natural edge: a whole section, a whole title. No cut title, and no strip of the next section.
 
 ## Two rounds

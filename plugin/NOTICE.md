@@ -51,4 +51,6 @@ Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and the laws of Fitts, Hi
 MIT license and the exact commit. Their text is unchanged, except for the name of the main file.
 
 The pictures of the collections on the site are samples by their authors: [anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0),
-[claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) and [figure-drawing](https://github.com/2MeterScale/figure-drawing) (MIT).
+[claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) and [figure-drawing](https://github.com/2MeterScale/figure-drawing) (MIT). Their
+[licenses](https://github.com/martonpaulo/croqui/blob/main/docs/images/extras/LICENSES.txt) are beside the pictures. The site uses the typefaces Figtree and Outfit, under the
+SIL Open Font License, with their [licenses](https://github.com/martonpaulo/croqui/tree/main/docs/fonts) beside them.

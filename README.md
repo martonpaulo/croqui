@@ -1,5 +1,7 @@
 <div align="center">
 
+[![A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.](docs/social-card.jpg)](https://croqui.martonpaulo.com/)
+
 # Croqui
 
 **Your design partner inside Claude. You talk, it designs with you.**
@@ -10,8 +12,6 @@
 [![Checks](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2f63e6)](plugin/.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-12704a)](LICENSE)
-
-[![A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.](docs/social-card.jpg)](https://croqui.martonpaulo.com/)
 
 </div>
 
@@ -41,7 +41,7 @@ Click a picture to open the real thing. The people and numbers are invented.
 ## Start in two minutes
 
 1. Open [the Plugins page of Claude](https://claude.ai/customize/plugins).
-2. Click **Add**, then **Add marketplace**, and paste `martonpaulo/croqui`.
+2. Click **Add**, then **Add marketplace**. Choose **Add from a repository** and paste `martonpaulo/croqui`.
 3. Open Croqui in the list and click **Add**.
 4. Start a new conversation and ask for something real.
 
@@ -74,16 +74,15 @@ There are no commands to learn, and you never need to say "Croqui".
 
 ## Update or remove it
 
-To remove it, first say "Undo the Croqui setup", to take back the permission it asked for. Your notebook stays until you delete it.
+On the Claude site or app, open [the Plugins page](https://claude.ai/customize/plugins), then Croqui. In the Terminal:
 
-- Installed on the Claude site or app: open [the Plugins page](https://claude.ai/customize/plugins), then Croqui.
-- Installed in the Terminal:
+```sh
+claude plugin marketplace update croqui
+claude plugin update croqui@croqui
+claude plugin uninstall croqui@croqui
+```
 
-  ```sh
-  claude plugin marketplace update croqui
-  claude plugin update croqui@croqui
-  claude plugin uninstall croqui@croqui
-  ```
+Your notebook, and the `design` folder that Croqui can create in a project, stay until you delete them.
 
 ## For developers
 

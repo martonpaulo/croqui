@@ -11,4 +11,4 @@ body:
     validations: { required: true }
   - type: dropdown
     id: where
-    attributes: { label: Where do you use Claude Code?, options: [macOS, Windows, Linux, I do not know] }
+    attributes: { label: Where do you use Croqui?, options: [Chat at claude.ai, Code tab of the Claude app, Terminal, I do not know] }

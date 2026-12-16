@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>O tênis Vento precisa de atenção: SalesFlow, dezembro</title>
 <style>
@@ -80,6 +81,11 @@ footer{grid-area:foot;padding:0 var(--side) 1.5rem;font-size:.875rem;color:var(-
   table{font-size:.875rem}
   td:nth-child(2){font-size:1.25rem}
   thead th{font-size:.75rem}
+}
+
+/* Phones: “Vento está” stays on one line, and “pequeno” stays clear of the shoe box. */
+@media (min-width:360px) and (max-width:389px){
+  h1{font-size:calc((100vw - 11.75rem)/4.45)}
 }
 
 @media (min-width:700px){

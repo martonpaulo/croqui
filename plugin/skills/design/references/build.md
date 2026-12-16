@@ -18,6 +18,7 @@ Deliver one HTML file with its styles and script inside, that opens with a doubl
 
 This is true for a prototype too, not only for a product. A second version of the same piece is where a design starts to fall apart.
 
+- Start from the person's own words, names and pictures. Ask for them when they change the design.
 - Repeated pieces are one component, written once and filled with data. Content lives apart from the structure.
 - **One family of buttons:** one main, one common and one that looks like a link. Each has one look on every ground, light or dark, and one height. Before you draw another,
   use one of these. At the end, list every button, field and card that exists, and join the ones that are almost equal.
@@ -39,6 +40,8 @@ Do not only let the desktop version shrink. At 375 and at 412 wide, look at each
 - The menu shows every option without cutting a word, in even rows.
 - Short things stay side by side. Only what does not fit goes below.
 - Spaces get smaller together, by the same scale. Nothing touches the edge of the screen.
+- Nothing important depends on hover. The keyboard and the rounded edges of the phone never cover the field or the main button.
+- Look also at the width where the layout changes, and at a tablet: 768.
 
 ## Show it, do not fold it
 
@@ -48,7 +51,7 @@ Text in its own font appears once. Never show a first font that changes a moment
 
 ## Stay still
 
-- On option boards and pages, changing a version does not move what follows. Keep all versions in one cell with the height of the tallest.
+- A change of [state](states.md) or version does not move what follows. On option boards and pages, keep all versions in one cell with the height of the tallest.
 - Short information beside long text, such as a status or a price, never shrinks or leaves its box.
 - A hidden control is really hidden, and the keyboard focus moves to what replaced it.
 - When items wrap, the arrow between them points to the next one.
@@ -84,7 +87,7 @@ example, outside the design when it is a prototype.
 
 ## Look at it
 
-Capture it at a phone width (375 px) and a desktop width (1440 px), and look at each image:
+Capture it at 375 and 1440 px, and look at each image. Check also 320 for sideways scroll, 412 and 768 for the layout, and 2500 for equal edges:
 
 - nothing cut, overlapping, squeezed or scrolling sideways;
 - every control changes something visible, with the mouse and the keyboard, and can go back;

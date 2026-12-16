@@ -30,7 +30,7 @@ export const SKILLS = {
   animate: (d) => [`<span class="d-drop d-slow">${d.menu}</span><small>${d.slow}</small>`, `<span class="d-drop d-fast">${d.menu}</span><small>${d.fast}</small>`],
   opportunities: (d) => [`<ul class="d-list d-all">${d.items.map((item) => `<li>${item}<small>${d.marks[0]}</small></li>`).join("")}</ul>`, `<ul class="d-list d-one">${d.items.map((item, i) => `<li>${item}<small>${d.marks[i === d.items.length - 1 ? 0 : 1]}</small></li>`).join("")}</ul>`],
   colors: () => [`<div class="d-ramp d-uneven">${"<i></i>".repeat(6)}</div>`, `<div class="d-ramp d-even">${"<i></i>".repeat(6)}</div>`],
-  typography: (d) => [`<div class="d-type-bad"><b>${d.title}</b><p>${d.text}</p><span>1.111,10</span><span>8.888,80</span></div>`, `<div class="d-type-good"><b>${d.title}</b><p>${d.text}</p><span>1.111,10</span><span>8.888,80</span></div>`],
+  typography: (d) => [`<div class="d-type-bad"><b>${d.title}</b><p>${d.text}</p>${d.numbers.map((n) => `<span>${n}</span>`).join("")}</div>`, `<div class="d-type-good"><b>${d.title}</b><p>${d.text}</p>${d.numbers.map((n) => `<span>${n}</span>`).join("")}</div>`],
   layout: (d) => [`<div class="d-form d-same">${d.fields.map((name) => `<b>${name}</b><u></u>`).join("")}</div>`, `<div class="d-form d-grouped">${d.fields.map((name) => `<div><b>${name}</b><u></u></div>`).join("")}</div>`],
   ui: () => [`<div class="d-nest d-sharp"><i></i></div>`, `<div class="d-nest d-round"><i></i></div>`],
   accessibility: (d) => [`<div class="d-focus d-none"><span>${d.no}</span><span>${d.yes}</span></div>`, `<div class="d-focus d-seen"><span>${d.no}</span><span>${d.yes}</span></div>`],

@@ -14,4 +14,4 @@ Think of the ability, and use the first way that exists in this session. Tool na
 
 Offer to install something only when its absence stops the current work. Prefer what is already there. Say what it is for, one thing at a
 time, and do the technical part after the yes. Passwords are always typed by the person, in the service's own window. After a no,
-save it under "Process" and do not offer it again.
+do not offer it again in this conversation.

@@ -5,6 +5,8 @@ A designer's quick drawing in brush pen: one dark uneven line over flat color th
 **It fits** friendly explanations, characters, small scenes and empty screens. **It does not fit** interface icons under 24 px,
 technical diagrams that need exact measures, serious or legal messages, and realistic products.
 
+**The people, the robot and their colors below are only examples of proportion.** Never put them in another person's work: the characters, the palette and the objects come from the subject.
+
 - **Canvas:** spots are 240 × 200 with the ground at y=184. Line widths below are for that size.
 - **Light:** always from the upper left, also when a character is mirrored. The shadow is one darker flat shape on the right and bottom.
 - **Line:** ink `#1d2440`. Draw each stroke as a filled shape, not with `stroke`: go along one side of the line, then return along the other, 2 to 3.3
@@ -18,7 +20,7 @@ technical diagrams that need exact measures, serious or legal messages, and real
 - **People:** about four heads tall, with a neck, sloping shoulders, a waist, elbows and wrists. Put the weight on one leg and tilt the hips against the shoulders.
   Loose hair is four to six large curly masses with scalloped edges, in two tones, plus a few curl lines. Clothes are plain.
 - **Robot:** about 2.3 heads tall without the antenna. A wide rounded box for the head, cream face plate turned to one side, coral ear and antenna tip, pencil behind the ear, short neck,
-  pear body, arms with a clear shoulder and elbow (the near one `#5b92f6` over the body, the far one `#2f63cf` behind it), cream mittens, coral sneakers with a cream sole. Keep its size and colors. Change the lean, gaze, brows and hands.
+  pear body, arms with a clear shoulder and elbow (the near one `#5b92f6` over the body, the far one `#2f63cf` behind it), cream mittens, coral sneakers with a cream sole. From one drawing to the next, keep the size and the colors of a character. Change the lean, gaze, brows and hands.
 - **Face:** the robot has tall dark ovals with one white dot. People have small white eyes with the pupil against the side they look at. Both have short brows, a small mouth and
   coral cheeks. A person also has a tiny nose. Move eyes, brows and mouth together toward the subject.
 - **Hands:** a mitten with a separate thumb and two or three finger lines. The wrist is narrower than the hand. A person's hand, from wrist to fingertip, is as long as the face from chin to brow, or shorter. A hand touches what it holds and covers its edge.

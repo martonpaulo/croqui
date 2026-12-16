@@ -17,12 +17,9 @@ Jakob Nielsen's ten, each with the question to ask:
 
 - One main action per screen, and it looks like the main one.
 - What can be undone happens at once and offers Undo. What cannot asks first, with the action in the button: "Delete 3 photos".
-- A field is judged after the person leaves it. A failed submission keeps what was typed.
+- For fields and their errors, follow [forms](forms.md#errors).
 - A toggle shows its current state and a visible way back.
 - Red means danger, error or loss, and nothing else. What cannot be used looks different, and says why.
 - One thing has one name in the whole product. Write the names down when two people use different ones.
 
-## The generated look
-
-For each free choice of color, layout, image, words or motion, ask if a similar request for another product would give the same
-result. Then remove each decoration in your mind. When nothing is lost, it goes.
+For a look that could belong to any product, follow the [signs of generated work](generic.md).

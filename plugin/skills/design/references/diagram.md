@@ -37,17 +37,7 @@ For a group that will edit it, offer a Mermaid version for FigJam or Miro.
 
 ## 3. When it is about numbers
 
-Use a chart, and Claude's own chart skill when the session has one.
-
-| To show | Chart |
-| --- | --- |
-| which is larger | bars, sorted, from zero |
-| how it changed | a line |
-| the parts of one whole | one divided bar |
-| a relation | points |
-| one number | the number, large, with what it is compared to |
-
-The title says what the numbers mean. Put names beside the data instead of a legend. Show the source, the date and what is missing.
+Follow the [chart rules](dashboard.md#4-charts). Show the source, the date and what is missing.
 
 ## 4. Motion
 

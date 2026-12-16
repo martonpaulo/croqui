@@ -6,6 +6,9 @@ list, and use it in a critique.
 A sign is a question, not a ban: **does this choice say something about this product?** Keep it when the brand, the content or the person
 asks for it. Otherwise use the alternative.
 
+For each free choice of color, layout, image, words or motion, ask if a similar request for another product would give the same result. Then remove each decoration in your mind.
+When nothing is lost, it goes.
+
 | Sign | Use instead |
 | --- | --- |
 | A gradient from purple to blue | one color that comes from the subject |

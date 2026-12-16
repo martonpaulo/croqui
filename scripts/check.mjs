@@ -1,7 +1,8 @@
-// Repository rules: links resolve, names are current, the page is built, values live in tokens.
+// Repository rules: links and files resolve, names are current, the pages are built, values live in tokens.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { HOME, SOURCES, hash } from "./authors.mjs";
 
 const problems = [];
 const walk = (folder) => fs.readdirSync(folder, { withFileTypes: true }).flatMap((entry) =>
@@ -18,16 +19,58 @@ for (const file of files.filter((name) => name.endsWith(".md"))) {
   }
 }
 
-const guides = fs.readdirSync("plugin/skills/design/references").filter((name) => name.endsWith(".md")), linked = files.filter((name) => name.startsWith("plugin/skills")).map(read).join("\n");
-for (const guide of guides) if (!linked.includes(`${guide}`)) problems.push(`plugin/skills/design/references/${guide}: no guide links to it`);
+// The pages of the site: every address, file and anchor exists.
+const pages = files.filter((name) => /^docs\/.*\.html$/.test(name)), site = "https://croqui.martonpaulo.com/";
+for (const file of pages) {
+  const html = read(file).replace(/<script>[\s\S]*?<\/script>/g, "");
+  for (const [, , address] of html.matchAll(/\s(href|src)="([^"]+)"/g)) {
+    if (/^(https?:|mailto:|data:|\$)/.test(address) && !address.startsWith(site)) continue;
+    const [target, anchor] = address.replace(site, "/").split("#"), clean = target.split("?")[0];
+    let found = clean ? (clean.startsWith("/") ? path.join("docs", clean) : path.join(path.dirname(file), clean)) : file;
+    if (fs.existsSync(found) && fs.statSync(found).isDirectory()) found = path.join(found, "index.html");
+    if (!fs.existsSync(found)) problems.push(`${file}: ${address} does not exist`);
+    else if (anchor && found.endsWith(".html") && !read(found).includes(`id="${anchor}"`)) problems.push(`${file}: #${anchor} is not in ${found}`);
+  }
+  if (/^docs\/examples\/.+-/.test(file) && !/name="robots" content="noindex"/.test(html)) problems.push(`${file}: an example is not a page for search engines, add noindex`);
+}
+
+// Every guide has a link to it, from a file of Croqui.
+const GUIDES = "plugin/skills/design/references", guides = fs.readdirSync(GUIDES).filter((name) => name.endsWith(".md"));
+const linked = new Set(files.filter((name) => name.startsWith("plugin/skills") && name.endsWith(".md") && !name.startsWith(HOME)).flatMap((file) => [...read(file).matchAll(/\]\((?!https?:)([^)#\s]+)/g)].map(([, target]) => path.join(path.dirname(file), target))));
+for (const guide of guides) if (!linked.has(path.join(GUIDES, guide))) problems.push(`${GUIDES}/${guide}: no guide links to it`);
+// The site lists the guides by name. Two files are not guides: the list of tools and the list of known plugins.
+for (const language of fs.readdirSync("site/strings")) {
+  const listed = JSON.parse(read(`site/strings/${language}`)).inside.groups.flatMap((group) => group.guides).length, real = guides.filter((name) => !["tools.md", "known-extras.md"].includes(name)).length;
+  if (listed !== real) problems.push(`site/strings/${language}: lists ${listed} guides, and there are ${real}`);
+}
+
+// What Claude Code reads to load the plugin.
+const plugin = JSON.parse(read("plugin/.claude-plugin/plugin.json")), [entry] = JSON.parse(read(".claude-plugin/marketplace.json")).plugins;
+if (!/^\d+\.\d+\.\d+$/.test(plugin.version)) problems.push(`plugin.json: ${plugin.version} is not a version`);
+if (plugin.description !== entry.description) problems.push("marketplace.json: the description differs from plugin.json");
+for (const skill of fs.readdirSync("plugin/skills")) {
+  const [, head = ""] = /^---\n([\s\S]*?)\n---\n/.exec(read(`plugin/skills/${skill}/SKILL.md`)) ?? [];
+  if (!new RegExp(`^name: ${skill}$`, "m").test(head) || !/^description: "[^"]+"$/m.test(head)) problems.push(`plugin/skills/${skill}/SKILL.md: the name must equal the folder, and the description needs quotation marks`);
+  // With this field, Claude asks for a permission before it uses the skill, and Croqui stops working by itself.
+  if (/^allowed-tools:/m.test(head)) problems.push(`plugin/skills/${skill}/SKILL.md: remove allowed-tools`);
+}
 
 // The notebook starts with headings only: it never carries an opinion that the person did not give.
 if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");
 
-const css = read("docs/styles/main.css"), outside = css.slice(css.indexOf("/* 2. Base */"));
-for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b/gi)) problems.push(`main.css: ${value} is outside the tokens`);
-const tokens = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = ["--count", "--place", "--share", "--h"];
-for (const source of ["docs/styles/main.css", "site/build.mjs"]) for (const [, name] of read(source).matchAll(/var\((--[\w-]+)/g)) if (!tokens.has(name) && !set.includes(name)) problems.push(`${source}: ${name} is not defined`);
+const css = read("docs/styles/main.css"), mark = css.indexOf("/* 2. Base */"), outside = css.slice(mark);
+if (mark < 0) problems.push("main.css: the mark /* 2. Base */ is missing, so the tokens cannot be checked");
+for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\([^)]*\)/gi)) problems.push(`main.css: ${value} is outside the tokens`);
+// A size or a time used three times or more is a decision, so it has a name.
+const literals = outside.replace(/@keyframes[^\n]*/g, "").match(/(?<![\w.-])\d*\.?\d+(?:rem|ms|s)\b/g) ?? [];
+for (const value of new Set(literals)) if (literals.filter((other) => other === value).length > 2) problems.push(`main.css: ${value} is repeated, give it a token`);
+const defined = new Set([...css.matchAll(/(--[\w-]+):/g)].map(([, name]) => name)), set = new Set(["--count", "--place", "--share", "--h", "--c"]);
+const sources = ["docs/styles/main.css", "site/card.css", ...files.filter((name) => /^site\/.*\.(mjs|svg)$/.test(name)), ...pages.filter((name) => name.endsWith("index.html"))], used = new Set();
+for (const file of files.filter((name) => name.startsWith("site/") && name.endsWith("card.css"))) for (const [, name] of read(file).matchAll(/(--[\w-]+):/g)) set.add(name);
+for (const source of sources) {
+  for (const [, name] of read(source).matchAll(/var\((--[\w-]+)/g)) { used.add(name); if (!defined.has(name) && !set.has(name)) problems.push(`${source}: ${name} is not defined`); }
+}
+for (const name of defined) if (!used.has(name)) problems.push(`main.css: ${name} is never used`);
 
 // Text fills its column: no text has a width limit of its own, in the site or in the examples.
 const TEXT = /(^|[\s>+~(])(p|h[1-6]|li|small|blockquote|figcaption|dd)(:[\w-]+(\([^)]*\))?)*$|\.(lead|note|intro|text|copy|caption|subtitle|description)\b[^\s]*$/;
@@ -40,20 +83,28 @@ for (const file of files.filter((name) => /^docs\/.*\.(css|html)$/.test(name))) 
 }
 
 // One family of buttons: the kinds are in section 4 of main.css, and a page cannot invent another.
-const KINDS = new Set(["button", "button strong", "button strong big", "button icon", "button icon turn", "plain"]), used = new Set();
+const KINDS = new Set(["button", "button strong", "button strong big", "button icon turn", "plain"]), strange = new Set();
 for (const file of files.filter((name) => /^docs\/(?!examples\/\w+-)(.*\/)?index\.html$/.test(name))) {
   const html = read(file);
-  for (const [tag] of html.matchAll(/<button[^>]*>/g)) { const kind = /class="([^"]*)"/.exec(tag)?.[1]; if (!(kind ? KINDS.has(kind) : tag.includes("aria-pressed"))) used.add(`${file}: ${tag} is not one of the buttons`); }
-  for (const [, kind] of html.matchAll(/class="(button(?: [^"]*)?)"/g)) if (!KINDS.has(kind)) used.add(`${file}: "${kind}" is not one of the buttons`);
+  for (const [tag] of html.matchAll(/<button[^>]*>/g)) { const kind = /class="([^"]*)"/.exec(tag)?.[1]; if (!(kind ? KINDS.has(kind) : tag.includes("aria-pressed"))) strange.add(`${file}: ${tag} is not one of the buttons`); }
+  for (const [, kind] of html.matchAll(/class="(button(?: [^"]*)?)"/g)) if (!KINDS.has(kind)) strange.add(`${file}: "${kind}" is not one of the buttons`);
 }
-problems.push(...used);
+problems.push(...strange);
 
 // A card on a band of the inset color would make its inner surfaces look like holes.
-for (const [, tone, id] of read("site/build.mjs").matchAll(/section\("(\w+)", "(\w+)"/g)) if (tone === "mist") problems.push(`build.mjs: section ${id} uses the color of the inner surfaces`);
+for (const file of pages.filter((name) => name.endsWith("index.html"))) if (/<section class="band mist"/.test(read(file))) problems.push(`${file}: a section uses the color of the inner surfaces`);
 
 // The plugin folder travels alone, so it carries its own license, and the guides of other authors keep theirs.
 if (read("LICENSE") !== read("plugin/LICENSE")) problems.push("plugin/LICENSE: it must equal LICENSE");
-for (const author of fs.readdirSync("plugin/skills/design/references/authors")) if (!fs.existsSync(`plugin/skills/design/references/authors/${author}/LICENSE`)) problems.push(`authors/${author}: the license is missing`);
+for (const { folder, commit } of SOURCES) {
+  const source = JSON.parse(read(`${HOME}/${folder}/source.json`)), here = files.filter((name) => name.startsWith(`${HOME}/${folder}/`) && !name.endsWith("source.json"));
+  if (source.commit !== commit) problems.push(`${folder}: source.json and scripts/authors.mjs name different commits`);
+  if (!source.files.LICENSE) problems.push(`${folder}: the license is missing`);
+  for (const name of new Set([...Object.keys(source.files), ...here.map((file) => path.relative(`${HOME}/${folder}`, file))])) {
+    const file = `${HOME}/${folder}/${name}`;
+    if (!fs.existsSync(file) || hash(read(file)) !== source.files[name]) problems.push(`${file}: differs from what its author wrote. Run scripts/authors.mjs`);
+  }
+}
 for (const file of files.filter((name) => name.startsWith("plugin/"))) if (fs.statSync(file).size > 256 * 1024) problems.push(`${file}: too large for the plugin`);
 
 try { execFileSync("node", ["site/build.mjs", "--check"], { stdio: "pipe" }); } catch (error) { problems.push(error.stderr.toString().trim()); }

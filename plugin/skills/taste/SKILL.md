@@ -1,6 +1,6 @@
 ---
 name: taste
-description: "Learns a person's design taste from their reactions and keeps it as rules for the next work, in any language. Use when they react to a design result or to the process ('I like it', 'I hate this', 'too tight', 'always do it like this', 'never again', 'remember this', 'ask me less'), when they correct the same thing twice, to show, change, clean or forget preferences, to save their own way of working as a guide, and for 'prepare Croqui'."
+description: "Learns a person's design taste from their reactions and keeps it as rules for the next work, in any language. Use when they react to a design result or to the process ('I like it', 'I hate this', 'too tight', 'always do it like this', 'never again', 'remember this', 'ask me less'), when they correct the same thing twice, to show, change, clean or forget preferences, to save their own way of working as a guide, and to prepare, undo or remove Croqui."
 ---
 
 # Taste
@@ -18,10 +18,10 @@ Answer in the person's language, in plain words, with no code, file paths or ski
 | `design/taste.md`, `design/guides/` in a project | that project only, and it wins |
 
 They are plain text outside the plugin, so an update never touches them. Create a file with its first rule, from the
-[template](references/notebook-template.md). Never fill it with opinions the person did not give. For "prepare Croqui", follow
+[template](references/notebook-template.md). Never fill it with opinions the person did not give. To prepare, undo or remove Croqui, follow
 [setup](references/setup.md).
 
-**In a chat with no access to the computer**, there is no file to write. Follow the rule in this conversation and show the line at the end, so that the person can paste it in the
+**In a chat with no access to the computer**, such as claude.ai, there is no file to write. The temporary disk of the chat is not the person's computer. Follow the rule in this conversation and show the line at the end, so that the person can paste it in the
 instructions of their Claude project. Say once that the notebook works in the Code tab of the app.
 
 ## When the person reacts
@@ -37,10 +37,9 @@ instructions of their Claude project. Say once that the notebook works in the Co
    - Your own conclusion: show the line and save it only after a yes.
    - A reaction to this piece only: do not save it.
 
-The notebook holds design preferences and nothing else: no conversation, no personal fact, no description of the person.
+The notebook is the person's own file. It holds design preferences and nothing else: no conversation, no personal fact, no description of the person. Use it only in design work.
 
-The design skill reads the notebook before each work, so a saved rule is already active. When Claude Code had to ask for permission to
-save it, offer the setup once.
+The design skill reads the notebook before each work, so a saved rule counts from the next one on.
 
 ## Format
 

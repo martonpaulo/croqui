@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Bakery shelf: today's orders</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -311,7 +312,7 @@ function openLetter(l){
   sheet('',`<h2 id="st" tabindex="-1">${T.letter(l)}</h2><ul class="items">${m.map(o=>`<li><button class="item who" data-open="${o.id}"><span class="name">${o.name}</span><span class="when">${when(o)}</span></button></li>`).join('')}</ul>`,`<button class="soft" data-letters>${T.letters}</button>`);
 }
 function go(){
-  const o=current, before=JSON.stringify(o);
+  const o=current; if(!o)return; const before=JSON.stringify(o);
   const undo=()=>{Object.assign(o,{gone:0,todo:0},JSON.parse(before));render();$(`[data-open="${o.id}"]`)?.focus()};
   if(o.todo){o.todo=0;o.items.forEach(i=>i.in=true);shut(()=>{hopId=o.id;render();toast(T.tPacked(o.name),T.undo,undo)},o.id)}
   else{o.gone=1;shut(()=>{render();toast(T.tGone(o.name),T.undo,undo)})}

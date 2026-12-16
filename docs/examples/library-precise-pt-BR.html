@@ -2,6 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Livros emprestados, protótipo</title>
 <style>
@@ -257,7 +258,7 @@ function undo(list) {
 $('screen').addEventListener('click', e => {
   const button = e.target.closest('button');
   if (!button || button.getAttribute('aria-disabled')) return;
-  if (button.id === 'retry') { $('state').value = 'normal'; return reset('normal'); }
+  if (button.id === 'retry') { $('state').value = 'normal'; reset('normal'); const title = $('screen').querySelector('h1'); title.tabIndex = -1; title.style.outline = 'none'; return title.focus(); }
   if (button.id === 'all') {
     const list = waiting();
     return list.length ? renew(list, true) : undo(loans.filter(l => l.status === 'renewed'));

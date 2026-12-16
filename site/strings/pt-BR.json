@@ -2,14 +2,10 @@
   "lang": "pt-BR",
   "locale": "pt_BR",
   "path": "pt-br/",
-  "title": "Croqui | Plugin do Claude para design de UX e UI",
-  "description": "Plugin gratuito do Claude para design de UX e UI. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
   "imageAlt": "Croqui, um parceiro de design dentro do Claude. Um pedido de três jeitos de fazer uma tela, três opções com a melhor marcada e um robô com um caderno.",
   "newTab": "abre em nova aba",
   "languages": "Idioma",
   "skip": "Pular para o conteúdo",
-  "pause": "Pausar animações",
-  "play": "Ligar animações",
   "copy": "Copiar",
   "copied": "Copiado",
   "noscript": "Alguns exemplos precisam do JavaScript, que está desligado.",
@@ -408,8 +404,8 @@
     }
   },
   "system": {
-    "title": "Como ele organiza um design system",
-    "text": "Cole um link do Figma. O Croqui procura valores quase iguais, nomes repetidos e variantes que faltam. Ele também compara o design com o produto publicado.",
+    "title": "Como ele confere um design system",
+    "text": "Conecte o Figma e cole um link. O Croqui procura valores quase iguais, nomes repetidos e variantes que faltam. Ele também compara o design com o produto publicado.",
     "label": "Escolha uma versão",
     "versions": [
       "Antes",
@@ -446,7 +442,7 @@
     "label": "Escolha uma resposta",
     "items": [
       {
-        "name": "IA comum",
+        "name": "Resposta comum de IA",
         "html": "<p>Ótima pergunta! Analisei cuidadosamente a sua tela e identifiquei diversas oportunidades de melhoria que podemos explorar juntos. É importante considerar que a experiência móvel tem um papel fundamental. Existem várias abordagens possíveis, cada uma com vantagens e desvantagens. Como você gostaria de prosseguir?</p>"
       },
       {
@@ -481,7 +477,7 @@
     ],
     "after": [
       "Diga “sempre” ou “nunca” e ele guarda a regra e mostra para você. Quando ele mesmo percebe um padrão, pergunta antes. Você também pode explicar como trabalha e dizer “guarda isso como um guia”.",
-      "O caderno é um arquivo de texto no seu computador. Peça para ver, mudar ou apagar qualquer linha. As atualizações do Croqui não mexem nele."
+      "O caderno é um arquivo de texto no seu computador, por isso funciona na aba Code do aplicativo e no Terminal. No chat, o Croqui segue o seu gosto só naquela conversa. Peça para ver, mudar ou apagar qualquer linha. As atualizações do Croqui não mexem nele."
     ]
   },
   "install": {
@@ -492,7 +488,7 @@
       "No chat: “Criar e editar arquivos” ativado, em Configurações, Funcionalidades.",
       "Para trabalhar com os seus arquivos: <a href=\"https://claude.com/download\">o aplicativo do Claude</a> no computador."
     ],
-    "phone": "Sem Terminal e sem código. Leva uns dois minutos.",
+    "phone": "No site ou no aplicativo do Claude, leva uns dois minutos, sem código.",
     "label": "Escolha como prefere instalar",
     "ways": [
       "No site ou aplicativo do Claude",
@@ -507,7 +503,7 @@
         "command": "martonpaulo/croqui"
       },
       {
-        "text": "Abra o Croqui na lista e clique em Adicionar."
+        "text": "Abra o Croqui na lista e clique em Adicionar. Deu certo se ele aparecer entre os seus plugins."
       },
       {
         "text": "Comece uma conversa nova e peça algo de verdade. Na aba Code do aplicativo, escreva antes “Prepara o Croqui”, para criar o seu caderno de gosto. Se o Claude ainda não conhecer o Croqui, espere um minuto, feche o aplicativo e abra de novo."
@@ -544,7 +540,7 @@
       },
       {
         "q": "O que ele faz com os meus dados?",
-        "a": "Nada sai da sua conversa com o Claude. O Croqui não tem servidor, conta nem rastreamento. Quando você pede para ele lembrar uma preferência, ele escreve uma linha num arquivo de texto no seu computador. Você pode ler, mudar ou apagar.",
+        "a": "O Croqui não tem servidor, conta nem rastreamento. A sua conversa fica com o Claude. O Claude só usa outro serviço quando o trabalho pede, como uma busca na web, ou o Figma, se você conectar. Nada é publicado sem o seu sim. Na aba Code e no Terminal, o Croqui guarda o seu gosto e as decisões de cada projeto em arquivos no seu computador. Você pode ler, mudar ou apagar.",
         "id": "privacy"
       },
       {
@@ -569,14 +565,15 @@
       },
       {
         "q": "Como eu removo?",
-        "a": "Instalou pelo site ou aplicativo? Escreva antes “Desfaz a preparação do Croqui”. Depois abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui até você apagar."
+        "a": "Instalou pelo site ou aplicativo? Abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui até você apagar."
       }
     ]
   },
   "footer": {
     "license": "Croqui, 2026. Licença MIT.",
     "issue": "Relatar um problema",
-    "code": "Código no GitHub"
+    "code": "Código no GitHub",
+    "made": "Feito por"
   },
   "lost": {
     "title": "Esta página não existe",
@@ -605,7 +602,7 @@
     "home": {
       "name": "Conheça",
       "title": "Croqui | Plugin do Claude para design de UX e UI",
-      "description": "Plugin gratuito do Claude para design de UX e UI. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto."
+      "description": "Plugin gratuito do Claude para design de UX e UI. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos e revisa telas."
     },
     "examples": {
       "name": "Na prática",
@@ -615,7 +612,7 @@
     "signs": {
       "name": "Cara de IA?",
       "title": "12 sinais de que um design tem cara de IA | Croqui",
-      "description": "Doze sinais que deixam uma tela com cara de IA, cada um com antes, depois e o que usar no lugar."
+      "description": "Doze sinais de que uma tela foi gerada por IA, como o roxo que vira azul e os cartões que flutuam, cada um com antes, depois e o que usar no lugar."
     },
     "inside": {
       "name": "Como funciona",
@@ -761,7 +758,7 @@
         "id": "rainbow",
         "name": "Gráfico arco-íris",
         "why": "Cada barra grita, e o título só repete o eixo.",
-        "instead": "uma cor, outra forte para a novidade, e a conclusão no título.",
+        "instead": "uma cor discreta, uma forte para o que mudou e a conclusão no título.",
         "demo": {
           "bad": "Vendas por mês",
           "good": "As vendas caíram depois do novo preço"
@@ -907,7 +904,7 @@
       }
     ],
     "route": {
-      "title": "Cada pedido abre só alguns guias",
+      "title": "Quais guias cada pedido abre",
       "text": "Escolha um pedido e veja o que o Croqui lê para ele. O resto fica fechado e não gasta nada.",
       "label": "Escolha um pedido",
       "opens": "Ele abre {n} de {all} guias.",
@@ -1024,7 +1021,11 @@
           "text": "Tamanhos claros, espaço entre as linhas, títulos equilibrados e números alinhados.",
           "demo": {
             "title": "Seu pedido chega na sexta",
-            "text": "Vamos mandar uma mensagem quando a entrega estiver perto da sua rua."
+            "text": "Vamos mandar uma mensagem quando a entrega estiver perto da sua rua.",
+            "numbers": [
+              "1.111,10",
+              "8.888,80"
+            ]
           }
         },
         {
@@ -1067,7 +1068,7 @@
       "items": [
         {
           "image": "picture-book",
-          "name": "Livro infantil: suave e calmo",
+          "name": "Livro ilustrado: suave e calmo",
           "alt": "Uma designer e um robô conversam, em formas lisas e sem contorno"
         },
         {
@@ -1083,7 +1084,7 @@
       ]
     },
     "borrow": {
-      "title": "Outras skills de desenho que valem conhecer",
+      "title": "Outras skills de desenho que vale a pena conhecer",
       "text": "Para um estilo especial, estes projetos vão mais longe. O Croqui avisa quando vale a pena instalar um, e você decide. As imagens são amostras dos próprios autores.",
       "items": [
         {
@@ -1161,10 +1162,10 @@
           },
           {
             "image": "library-precise",
-            "name": "Caderno 2: preciso e quieto, tudo de uma vez",
+            "name": "Caderno 2: preciso e discreto, tudo de uma vez",
             "alt": "Aplicativo de biblioteca como uma tabela de datas, antes e depois de renovar",
             "notebook": [
-              "Preciso e quieto, como uma boa tabela de horários: branco, preto, uma cor forte e linhas finas.",
+              "Preciso e discreto, como uma boa tabela de horários: branco, preto, uma cor forte e linhas finas.",
               "Tudo de uma vez. Prefiro uma lista densa a ter de rolar.",
               "Sem ilustração, sem sombra, sem cartão arredondado."
             ],
@@ -1226,7 +1227,7 @@
           "O erro não dizia qual campo arrumar. Agora cada mensagem diz o que fazer.",
           "O formulário pedia três códigos que a empresa já tem. Agora eles vêm preenchidos.",
           "A pessoa contava os dias na mão. Agora ela toca em duas datas.",
-          "Cinco botões pequenos disputavam atenção. Agora um só diz o que faz."
+          "Cinco botões pequenos disputavam atenção. Agora há um só, e ele diz o que faz."
         ]
       },
       {
@@ -1254,7 +1255,7 @@
         "notes": [
           "Antes, 41% mais devoluções apareciam em verde, como boa notícia.",
           "Agora, ele começa pelo problema, pela causa e por duas coisas a fazer.",
-          "Dois gráficos saíram, porque não havia dados por trás deles."
+          "Ele tirou dois gráficos, porque não havia dados por trás deles."
         ]
       },
       {
@@ -1274,7 +1275,8 @@
             "name": "O que testar primeiro",
             "alt": "Celular com uma lista de ferramentas, cada uma disponível ou não",
             "file": "research",
-            "action": "Abrir a página"
+            "action": "Abrir a página",
+            "part": "try"
           }
         ],
         "notesTitle": "O que ele fez com as anotações",
@@ -1305,5 +1307,6 @@
         ]
       }
     ]
-  }
+  },
+  "copyFailed": "Copie o texto marcado"
 }

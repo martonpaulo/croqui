@@ -12,7 +12,8 @@ For people who maintain or extend it.
 | `~/croqui/` | the person's notebook and their own guides | the person |
 | `design/` in a project | its brief, decisions, taste and guides | the project |
 | `site/` | texts, drawings and template of the web page | Croqui |
-| `docs/` | the published page, written by `site/build.mjs` | the build |
+| `docs/` | the published site. `site/build.mjs` writes the 8 `index.html` pages, `404.html`, `sitemap.xml` and `images/styles/` | the build |
+| `docs/styles/`, `docs/scripts/`, `docs/examples/`, the fonts and the other pictures | the look, the behavior and the prototypes, edited there | Croqui |
 
 An update replaces only what belongs to Croqui. The notebook is outside `~/.claude` because Claude Code asks for a confirmation for every
 change in that folder.
@@ -41,14 +42,18 @@ change in that folder.
 | Privacy, price and consent | `references/trust.md` |
 | Motion and reduced motion | `references/motion.md` |
 | Words | `references/writing.md` and `references/words/` |
+| Width of the page, buttons, what to look at | `references/build.md` |
+| Charts | `references/dashboard.md` |
+| Fields and their errors | `references/forms.md` |
 | Notebook, personal guides and setup | `plugin/skills/taste/` |
 
 ## Dependencies
 
 | What | Needed? | For |
 | --- | --- | --- |
-| Claude Code with plugins | yes | run Croqui |
-| Git | yes | download it |
+| Claude, in the chat, the app or the Terminal | yes | run Croqui |
+| The Code tab of the app, or Claude Code | for files and the notebook | read and write on the person's computer |
+| Git | only in the Terminal | download it |
 | A browser | optional | see screens |
 | The Figma connection | optional | read variables and components |
 
@@ -65,25 +70,27 @@ Only the `plugin/` folder is installed. The site, the examples and the scripts s
 1. Write `references/<name>.md`: the result, the steps and how to check. Leave out what the model does well alone.
 2. Add one line to "Paths" in the door.
 3. When people would ask for it with new words, add them to the `description`.
-4. Run the checks, try three natural requests and raise the `version` in `plugin/.claude-plugin/plugin.json`.
+4. Add its name to `inside.groups` in each file of `site/strings/`. The checks compare the number.
+5. Run the checks, try three natural requests and raise the `version` in `plugin/.claude-plugin/plugin.json`.
 
 ## Change the page
 
-There are three buttons, in section 4 of `docs/styles/main.css`: the main one, the common one and the one that looks like a link. The checks refuse a fourth.
+There are three buttons, in section 4 of `docs/styles/main.css`: the main one, the common one and the one that looks like a link. The checks refuse an unknown kind of `.button`.
 
-Edit the texts in `site/strings/`, the template in `site/build.mjs` the characters in `site/drawings/` or the drawings with words in `site/scenes.mjs`. Then run `node site/build.mjs`. The share
+Edit the texts in `site/strings/`, the template in `site/build.mjs`, the characters in `site/drawings/`, the drawings with words in `site/scenes.mjs`
+or the small comparisons in `site/demos.mjs`. The pictures of the cases are captures of `docs/examples/`, 4 by 3, as JPEG: 1120 px wide and at most 200 KB, or 2256 px and 400 KB for a picture alone in its row. Then run `node site/build.mjs`. The share
 images come from `site/card.css` and the texts: run it with `--cards`, and capture each page of `.scratch/cards/` as a JPEG of 1200 by 630 px. A new
 language is a new file in `site/strings/`.
 
 ## Release
 
 Raise `version` in `plugin/.claude-plugin/plugin.json` by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
-one. After the checks pass on `main`, tag the commit as `croqui--v<version>`. Other collections depend on those tags to stay at a version
-they tested.
+one. After the checks pass on `main`, tag the commit as `croqui--v<version>`. An installed copy can stay at a tag.
 
 ## Checks
 
 ```sh
 node scripts/check.mjs
 claude plugin validate . --strict
+claude plugin validate ./plugin --strict
 ```

@@ -39,7 +39,7 @@
     const label = button.textContent;
     button.addEventListener("click", async () => {
       try { await navigator.clipboard.writeText(button.dataset.copy); button.textContent = button.dataset.done; setTimeout(() => { button.textContent = label; }, 1500); }
-      catch { getSelection().selectAllChildren(button.previousElementSibling); }
+      catch { getSelection().selectAllChildren(button.previousElementSibling); button.textContent = button.dataset.failed; }
     });
   }
 
@@ -49,9 +49,10 @@
   function show(link) {
     const isLive = "live" in link.dataset, element = document.createElement(isLive ? "iframe" : "img");
     element.src = tab.href = link.href;
-    element[isLive ? "title" : "alt"] = caption.textContent = link.dataset.caption;
-    // Inside a prototype, the keyboard belongs to its page, so Escape is heard there too.
-    if (isLive) element.addEventListener("load", () => { try { element.contentDocument.addEventListener("keydown", (event) => { if (event.key === "Escape") viewer.close(); }); } catch { /* opened from the disk: the button still closes it */ } });
+    caption.textContent = link.dataset.caption;
+    element[isLive ? "title" : "alt"] = isLive ? link.dataset.caption : link.querySelector("img").alt;
+    // Inside a prototype, the keyboard belongs to its page, so Escape is heard there too. A dialog of the prototype closes first.
+    if (isLive) element.addEventListener("load", () => { try { element.contentDocument.addEventListener("keydown", (event) => { if (event.key === "Escape" && !element.contentDocument.querySelector("dialog[open],[role=dialog]:not([hidden])")) viewer.close(); }, true); } catch { /* opened from the disk: the button still closes it */ } });
     viewer.classList.toggle("live", isLive);
     slot.replaceChildren(element);
     for (const turn of turns) turn.hidden = shown.length < 2;
@@ -70,10 +71,17 @@
   viewer.addEventListener("click", (event) => { if (event.target === viewer || event.target === slot || event.target.closest("[data-close]")) viewer.close(); });
   viewer.addEventListener("close", () => slot.replaceChildren());
 
-  // Motion follows the system until the person uses the button.
-  const motion = byId("motion"), reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const still = (value) => { document.documentElement.classList.toggle("still", value); motion.title = value ? motion.dataset.off : motion.dataset.on; motion.setAttribute("aria-label", motion.title); };
-  motion.addEventListener("click", () => still(!document.documentElement.classList.contains("still")));
-  reduced.addEventListener("change", () => still(reduced.matches));
-  still(reduced.matches);
+  // A drawing plays when it appears, and again when the pointer enters it. It stops by itself in less than five seconds.
+  const eye = new IntersectionObserver((entries) => entries.forEach((entry) => { if (entry.isIntersecting) play(entry.target); }), { threshold: 0.35 });
+  const scenes = new Map(all(".spot,.stage,.demo,.moves").map((scene) => [scene, scene.getAnimations({ subtree: true })]).filter(([, moves]) => moves.length));
+  const play = (scene) => scenes.get(scene).forEach((move) => { move.currentTime = 0; move.play(); });
+  for (const [scene, moves] of scenes) {
+    moves.forEach((move) => { move.currentTime = 0; move.pause(); });
+    scene.addEventListener("pointerenter", () => { if (scenes.get(scene).every((move) => move.playState !== "running")) play(scene); });
+    eye.observe(scene);
+  }
+
+  const languages = document.querySelector(".languages");
+  addEventListener("click", (event) => { if (!languages.contains(event.target)) languages.open = false; });
+  languages.addEventListener("keydown", (event) => { if (event.key === "Escape" && languages.open) { languages.open = false; languages.querySelector("summary").focus(); } });
 }

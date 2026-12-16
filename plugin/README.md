@@ -10,16 +10,38 @@ Start with one of these:
 - "People leave in the middle of the sign-up. Help me understand why."
 - "Show me the same character in six illustration styles."
 - "Does this screen look made by AI?"
-- "Prepare Croqui", to create your taste notebook.
+- "Prepare Croqui", in the Code tab of the app, to create your taste notebook.
+
+## Install
+
+On the Plugins page of Claude, click Add, then Add marketplace, paste `martonpaulo/croqui` and confirm. In the Terminal:
+
+```sh
+claude plugin marketplace add martonpaulo/croqui
+claude plugin install croqui@croqui
+```
+
+## What it writes
+
+Croqui runs no program, and sends nothing anywhere. It is instructions in plain text, and Claude can write two things for you:
+
+- **Your notebook**, `~/croqui/notebook.md`, with the design preferences that you ask to keep or say yes to. Claude can ask you before it opens or changes that folder.
+- **A `design` folder in your project**, with the brief and the decisions. It tells you the first time, and you can say no.
+
+It never changes the settings of Claude.
 
 ## Privacy
 
-Croqui collects nothing and sends nothing anywhere. When you ask it to remember a design preference, it writes one line in a text file on your own computer, `~/croqui/notebook.md`. You can
-read, change or delete it at any time.
+Croqui has no server, no account and no data collection. Your notebook stays on your computer, and holds no personal data. You can read, change or delete it at any time.
+
+## Remove it
+
+Open Croqui on the Plugins page of Claude and remove it there, or run `claude plugin uninstall croqui@croqui`. Your notebook and your `design` folders stay until you delete them.
 
 ## When something goes wrong
 
 If Claude does not use it, start the message with "Use Croqui:". In the chat on claude.ai, "Create and edit files" must be on, in Settings, Capabilities. For anything else,
-[open an issue](https://github.com/martonpaulo/croqui/issues).
+[open an issue](https://github.com/martonpaulo/croqui/issues). For a security problem, use
+[Report a vulnerability](https://github.com/martonpaulo/croqui/security/advisories/new), which is private.
 
 See the examples at [croqui.martonpaulo.com](https://croqui.martonpaulo.com/). The [credits](NOTICE.md) name the projects that inspired it. License: [MIT](LICENSE).

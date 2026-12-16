@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ask for days off</title>
 <style>
@@ -362,7 +363,7 @@ $('days').addEventListener('keydown', e => {
 });
 $('prev').onclick = () => move(-1);
 $('next').onclick = () => move(1);
-$('clear').onclick = () => { s.start = s.end = null; s.dateError = ''; resetTotal(); draw(); focusDay(); };
+$('clear').onclick = () => { if (s.sending) return; s.start = s.end = null; s.dateError = ''; resetTotal(); draw(); focusDay(); };
 $('type').onchange = drawSummary;
 $('correct').onclick = () => {
   if (s.typed !== null) { resetTotal(); drawSummary(); return; }

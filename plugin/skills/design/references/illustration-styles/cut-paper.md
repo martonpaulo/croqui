@@ -5,6 +5,8 @@ A scene made of scissor-cut paper pieces, stacked and lit by one lamp at the upp
 **Use it for** warm stories with people, mascots and objects: opening scenes, empty states, teaching, food, children, crafts.
 **Do not use it for** icons under 48 px, dense diagrams, realistic products, or a serious subject such as illness or loss.
 
+**Any character named below is only an example.** The characters, the palette and the objects come from the person's subject.
+
 ## Recipe
 1. **Papers.** Use six flat colors: one light, one dark, two warm, one strong cool, one skin or kraft. The sample uses `#fff1d6`, `#22305a`, `#e9674a`, `#f4b63f`, `#2f66c8`, `#d99c70`. Take the colors from the brand, and change the skin tone freely. A darker tone of a paper is allowed only for a nose or one finger crease. Touching pieces need different papers, or a clear shadow.
 2. **Layers.** Draw from back to front: ground, legs, shoes, trousers, neck, body, clothes, far arm, held object, near arm, head. In the head: back hair, face, ear, front hair, features. Each part that can move is one `<g>` with an id, and its shadows stay inside it.

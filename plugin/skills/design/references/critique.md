@@ -25,7 +25,7 @@ Before any checklist, write what draws the eye first, which action looks availab
 | [Finish](finish.md) and [generic signs](generic.md) | what looks careless | yes |
 | [Motion](motion.md) | when there is any | when there is any |
 
-Use quick by default, with about five findings, and up to fifteen in a complete one. Say how many you left out. A whole product is an
+For a quick one, open only heuristics and accessibility, and another guide when you see a problem of its kind. Use quick by default, with about five findings, and up to fifteen in a complete one. Say how many you left out. A whole product is an
 [audit](audit.md).
 
 ## 4. Try to drop each finding
