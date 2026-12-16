@@ -1,7 +1,7 @@
 {
   "name": "croqui",
   "description": "A design partner for UX and UI in Claude, in plain words: interviews, options, prototypes, screen reviews, illustration, dashboards, diagrams, design systems, and a notebook that learns your taste.",
-  "version": "3.2.0",
+  "version": "3.2.1",
   "author": {
     "name": "croqui contributors"
   },
@@ -27,7 +27,7 @@
   "homepage": "https://croqui.martonpaulo.com/",
   "repository": "https://github.com/martonpaulo/croqui",
   "displayName": "Croqui",
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://croqui.martonpaulo.com/inside/",
   "supportUrl": "https://github.com/martonpaulo/croqui/issues",
   "privacyPolicyUrl": "https://croqui.martonpaulo.com/#privacy"
