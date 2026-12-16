@@ -1,7 +1,7 @@
 {
   "name": "croqui",
   "description": "A design partner in plain words: interviews, options, prototypes, reviews, illustration styles, dashboards, diagrams, pages to present, design systems, and a notebook that learns your taste.",
-  "version": "3.0.0",
+  "version": "3.0.1",
   "author": {
     "name": "croqui contributors"
   },
@@ -10,12 +10,15 @@
     "design",
     "ux",
     "ui",
+    "illustration",
+    "prototype",
     "personas",
     "figma",
-    "motion",
+    "accessibility",
     "ux-writing"
   ],
   "homepage": "https://croqui.martonpaulo.com/",
   "repository": "https://github.com/martonpaulo/croqui",
-  "displayName": "Croqui"
+  "displayName": "Croqui",
+  "icon": "./icon.png"
 }

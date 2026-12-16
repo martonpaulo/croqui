@@ -34,7 +34,7 @@
     },
     "after": {
       "name": "Depois",
-      "title": "Planta pronta",
+      "title": "Sua planta está pronta",
       "fields": [
         "E-mail para o recibo"
       ],
@@ -510,7 +510,7 @@
         "text": "Abra o Croqui na lista e clique em Add."
       },
       {
-        "text": "No aplicativo, abra a aba Code, comece uma conversa nova e escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim."
+        "text": "No aplicativo, abra a aba Code, comece uma conversa nova e escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim. Se o Claude ainda não conhecer o Croqui, espere um minuto, feche o aplicativo, abra de novo e comece outra conversa."
       }
     ],
     "terminalNeed": "Você precisa do <a href=\"https://code.claude.com/docs/pt/setup\">Claude Code</a> e do <a href=\"https://git-scm.com/downloads\">Git</a>.",
@@ -564,11 +564,11 @@
       },
       {
         "q": "Como eu removo?",
-        "a": "Peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui do seu computador até você apagar."
+        "a": "Instalou pelo site ou aplicativo? Escreva antes “Desfaz a preparação do Croqui”. Depois abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui até você apagar."
       },
       {
         "q": "Quem inspirou?",
-        "a": "O Croqui usa ideias de vários projetos abertos. Eles estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/NOTICE.md\">créditos</a>."
+        "a": "O Croqui usa ideias de vários projetos abertos. Eles estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">créditos</a>."
       }
     ]
   },
@@ -625,7 +625,7 @@
   },
   "signs": {
     "title": "Isso tem cara de IA?",
-    "text": "Algumas escolhas aparecem em quase toda tela feita por IA. As pessoas percebem e confiam menos no trabalho. O Croqui procura esses sinais antes de mostrar qualquer coisa para você.",
+    "text": "Algumas escolhas se repetem em muitas telas feitas por IA. Quem reconhece esses sinais pode confiar menos no trabalho. O Croqui procura por eles antes de mostrar qualquer coisa para você.",
     "list": "Os sinais",
     "names": [
       "Cara de IA",
@@ -824,7 +824,7 @@
         "demo": {
           "label": "Insights de IA",
           "bad": "Sua loja apresenta um crescimento robusto em métricas-chave, destacando novas oportunidades.",
-          "good": "O Vento teve 118 devoluções. Em 96, ficou pequeno. Reveja a tabela de tamanhos."
+          "good": "O tênis Vento teve 118 devoluções. Em 96, o motivo foi “ficou pequeno”. Reveja a tabela de tamanhos."
         }
       },
       {
@@ -844,7 +844,7 @@
   },
   "inside": {
     "title": "O Croqui por dentro",
-    "text": "O Croqui é um conjunto de guias curtos. O Claude abre só os que o seu pedido precisa. Aqui você vê cada parte funcionando.",
+    "text": "O Croqui é um conjunto de guias curtos. O Claude abre só os guias de que o seu pedido precisa. Aqui você vê cada parte funcionando.",
     "groups": [
       {
         "name": "Entender",
@@ -868,7 +868,8 @@
           "Diagrama",
           "Página visual",
           "Design system",
-          "Documento longo"
+          "Documento longo",
+          "Construção"
         ]
       },
       {
@@ -919,7 +920,8 @@
             "Acabamento",
             "Cara de IA",
             "Heurísticas",
-            "Acessibilidade"
+            "Acessibilidade",
+            "Construção"
           ]
         },
         {
@@ -933,7 +935,8 @@
             "Textos",
             "Sentimento",
             "Acabamento",
-            "Cara de IA"
+            "Cara de IA",
+            "Construção"
           ]
         },
         {
@@ -948,10 +951,12 @@
             "Sentimento",
             "Acabamento",
             "Cara de IA",
-            "Confiança"
+            "Confiança",
+            "Construção"
           ]
         }
-      ]
+      ],
+      "none": "Ele não abre nenhum guia. Só faz o que você pediu."
     },
     "skills": {
       "title": "Skills de outros autores",
@@ -968,7 +973,9 @@
           "by": "Emil Kowalski",
           "text": "O menu começa depressa e desacelera no fim. Leva um quarto de segundo, ou menos.",
           "demo": {
-            "menu": "Menu"
+            "menu": "Menu",
+            "slow": "1,6 segundo, começa devagar",
+            "fast": "0,2 segundo, começa depressa"
           }
         },
         {
@@ -982,6 +989,10 @@
               "Abrir o menu",
               "Trocar de aba",
               "Pedido enviado"
+            ],
+            "marks": [
+              "com movimento",
+              "sem movimento"
             ]
           }
         },
@@ -1100,7 +1111,7 @@
     }
   },
   "teaser": {
-    "title": "Ele segue você, e não um estilo próprio",
+    "title": "O resultado tem o seu estilo",
     "text": "As duas primeiras imagens são o mesmo pedido, feito para dois cadernos de gosto diferentes.",
     "more": "Ver os exemplos completos",
     "items": [
@@ -1123,7 +1134,7 @@
   },
   "examples": {
     "title": "Exemplos",
-    "text": "O Croqui fez tudo nesta página com o Claude Opus 5.5, a partir dos pedidos que você lê aqui. As pessoas e os números são inventados. Ninguém mexeu no design à mão.",
+    "text": "O Croqui fez tudo nesta página com o Claude Opus 5.5. Os pedidos estão um pouco resumidos, e as pessoas e os números são inventados. Ninguém mexeu no design à mão.",
     "items": [
       {
         "id": "two-tastes",
@@ -1133,12 +1144,22 @@
           {
             "image": "library-warm",
             "name": "Caderno 1: aconchegante e feito à mão, uma coisa por vez",
-            "alt": "Aplicativo de biblioteca com a capa grande de um livro na estante e os outros embaixo"
+            "alt": "Aplicativo de biblioteca com a capa grande de um livro na estante e os outros embaixo",
+            "notebook": [
+              "Aconchegante e feito à mão: tons de papel, uma serifa com personalidade nos títulos e capas de livro grandes.",
+              "Uma coisa por vez. O próximo livro a devolver ocupa a tela.",
+              "Nunca fundo cinza, nunca texto pequeno."
+            ]
           },
           {
             "image": "library-precise",
             "name": "Caderno 2: preciso e quieto, tudo de uma vez",
-            "alt": "Aplicativo de biblioteca como uma tabela de datas, antes e depois de renovar"
+            "alt": "Aplicativo de biblioteca como uma tabela de datas, antes e depois de renovar",
+            "notebook": [
+              "Preciso e quieto, como uma boa tabela de horários: branco, preto, uma cor forte e linhas finas.",
+              "Tudo de uma vez. Prefiro uma lista densa a ter de rolar.",
+              "Sem ilustração, sem sombra, sem cartão arredondado."
+            ]
           }
         ],
         "notesTitle": "O que o caderno mudou",
@@ -1150,11 +1171,13 @@
         "open": [
           {
             "file": "library-warm",
-            "name": "Abrir o aconchegante"
+            "name": "Abrir o aconchegante",
+            "title": "Um pedido, dois gostos: Caderno 1"
           },
           {
             "file": "library-precise",
-            "name": "Abrir o preciso"
+            "name": "Abrir o preciso",
+            "title": "Um pedido, dois gostos: Caderno 2"
           }
         ]
       },
@@ -1179,7 +1202,8 @@
         "open": [
           {
             "file": "styles",
-            "name": "Abrir o quadro"
+            "name": "Abrir o quadro",
+            "title": "Uma personagem, seis estilos"
           }
         ]
       },
@@ -1209,18 +1233,20 @@
         "open": [
           {
             "file": "leave-after",
-            "name": "Abrir o novo"
+            "name": "Abrir o novo",
+            "title": "Um formulário que todo mundo odiava: Depois"
           },
           {
             "file": "leave-before",
-            "name": "Abrir o antigo"
+            "name": "Abrir o antigo",
+            "title": "Um formulário que todo mundo odiava: Antes"
           }
         ]
       },
       {
         "id": "dashboard",
         "title": "Um dashboard com cara de IA",
-        "request": "Isso tem cara de IA? Me diz quais sinais você vê. Depois faz a versão que ajuda de verdade quem cuida da loja.",
+        "request": "Isso tem cara de IA? Me diz quais sinais você vê. Depois faz a versão que ajuda de verdade quem cuida da loja. Junto vão as anotações com os números de dezembro e o motivo de cada devolução.",
         "shots": [
           {
             "image": "dashboard-before",
@@ -1242,11 +1268,13 @@
         "open": [
           {
             "file": "dashboard-after",
-            "name": "Abrir o novo"
+            "name": "Abrir o novo",
+            "title": "Um dashboard com cara de IA: Depois"
           },
           {
             "file": "dashboard-before",
-            "name": "Abrir o antigo"
+            "name": "Abrir o antigo",
+            "title": "Um dashboard com cara de IA: Antes"
           }
         ]
       },
@@ -1275,7 +1303,8 @@
         "open": [
           {
             "file": "research",
-            "name": "Abrir a página"
+            "name": "Abrir a página",
+            "title": "De anotações a uma apresentação"
           }
         ]
       },
@@ -1299,7 +1328,8 @@
         "open": [
           {
             "file": "bakery",
-            "name": "Abrir o protótipo"
+            "name": "Abrir o protótipo",
+            "title": "Pedidos com farinha nas mãos"
           }
         ]
       }

@@ -90,16 +90,16 @@ When two rules disagree, the first one in this list wins:
 
 ## Update or remove
 
-```sh
-claude plugin marketplace update croqui
-claude plugin update croqui@croqui
-```
-
 Before you remove it, say "Undo the Croqui setup" to take back the permission. Your notebook stays until you delete it.
 
-```sh
-claude plugin uninstall croqui@croqui
-```
+- **Installed on the Claude site or app:** open [the Plugins page](https://claude.ai/customize/plugins), then Croqui. You remove it there.
+- **Installed in the Terminal:**
+
+  ```sh
+  claude plugin marketplace update croqui
+  claude plugin update croqui@croqui
+  claude plugin uninstall croqui@croqui
+  ```
 
 ## Help improve it
 

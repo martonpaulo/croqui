@@ -510,7 +510,7 @@
         "text": "Open Croqui in the list and click Add."
       },
       {
-        "text": "In the desktop app, open the Code tab, start a new conversation and write “Prepare Croqui”. It explains what it will create and asks for your yes."
+        "text": "In the desktop app, open the Code tab, start a new conversation and write “Prepare Croqui”. It explains what it will create and asks for your yes. If Claude does not know Croqui yet, wait a minute, close the app, open it again and start another conversation."
       }
     ],
     "terminalNeed": "You need <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a> and <a href=\"https://git-scm.com/downloads\">Git</a>.",
@@ -564,11 +564,11 @@
       },
       {
         "q": "How do I remove it?",
-        "a": "Ask Claude: “Uninstall Croqui.” Your notebook stays in the croqui folder of your computer until you delete it."
+        "a": "Did you install it on the site or in the app? First write “Undo the Croqui setup”. Then open the Plugins page of Claude, open Croqui and remove it there. If you used the Terminal, ask Claude: “Uninstall Croqui.” Your notebook stays in the croqui folder until you delete it."
       },
       {
         "q": "Who inspired it?",
-        "a": "Croqui builds on ideas from several open projects. They are listed in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/NOTICE.md\">credits</a>."
+        "a": "Croqui builds on ideas from several open projects. They are listed in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">credits</a>."
       }
     ]
   },
@@ -625,7 +625,7 @@
   },
   "signs": {
     "title": "Does it look made by AI?",
-    "text": "Some choices appear in almost every generated screen. People notice them, and trust the work less. Croqui looks for these signs before it shows you anything.",
+    "text": "Some choices repeat in many screens made by AI. Who recognizes them may trust the work less. Croqui looks for these signs before it shows you anything.",
     "list": "The signs",
     "names": [
       "Looks generated",
@@ -733,7 +733,7 @@
       {
         "id": "chips",
         "name": "A color for each label",
-        "why": "Six colors with no rule hide the one that needs attention.",
+        "why": "Many colors with no rule hide the one that needs attention.",
         "instead": "color only for the exception.",
         "demo": {
           "people": [
@@ -824,7 +824,7 @@
         "demo": {
           "label": "AI Insights",
           "bad": "Your store shows robust growth across key metrics, highlighting new opportunities.",
-          "good": "Vento had 118 returns. 96 say it is too small. Review its size chart."
+          "good": "The Vento shoe had 118 returns. In 96, the reason was \"too small\". Review the size chart."
         }
       },
       {
@@ -844,7 +844,7 @@
   },
   "inside": {
     "title": "What is inside Croqui",
-    "text": "Croqui is a set of short guides. Claude opens only the ones that your request needs. Here you see each part work.",
+    "text": "Croqui is a set of short guides. Claude opens only the ones your request needs. Here you see each part work.",
     "groups": [
       {
         "name": "Understand",
@@ -868,7 +868,8 @@
           "Diagram",
           "Visual page",
           "Design system",
-          "Long document"
+          "Long document",
+          "Building rules"
         ]
       },
       {
@@ -919,7 +920,8 @@
             "Finish",
             "AI signs",
             "Heuristics",
-            "Accessibility"
+            "Accessibility",
+            "Building rules"
           ]
         },
         {
@@ -933,7 +935,8 @@
             "Writing",
             "Meaning",
             "Finish",
-            "AI signs"
+            "AI signs",
+            "Building rules"
           ]
         },
         {
@@ -948,10 +951,12 @@
             "Meaning",
             "Finish",
             "AI signs",
-            "Trust"
+            "Trust",
+            "Building rules"
           ]
         }
-      ]
+      ],
+      "none": "It opens no guide. It just does what you asked."
     },
     "skills": {
       "title": "Skills from other authors",
@@ -968,7 +973,9 @@
           "by": "Emil Kowalski",
           "text": "A menu starts quickly and slows at the end. It takes a quarter of a second or less.",
           "demo": {
-            "menu": "Menu"
+            "menu": "Menu",
+            "slow": "1.6 seconds, starts slowly",
+            "fast": "0.2 seconds, starts quickly"
           }
         },
         {
@@ -982,6 +989,10 @@
               "Open the menu",
               "Change tabs",
               "Order sent"
+            ],
+            "marks": [
+              "moves",
+              "still"
             ]
           }
         },
@@ -1100,7 +1111,7 @@
     }
   },
   "teaser": {
-    "title": "It follows you, not a style of its own",
+    "title": "The result has your style",
     "text": "The first two pictures are the same request, made for two different taste notebooks.",
     "more": "See the complete examples",
     "items": [
@@ -1123,7 +1134,7 @@
   },
   "examples": {
     "title": "Examples",
-    "text": "Croqui made everything on this page with Claude Opus 5.5, from the requests you read here. The people and numbers are invented. Nobody changed the design by hand.",
+    "text": "Croqui made everything on this page with Claude Opus 5.5. The requests are slightly shortened, and the people and numbers are invented. Nobody changed the design by hand.",
     "items": [
       {
         "id": "two-tastes",
@@ -1133,12 +1144,22 @@
           {
             "image": "library-warm",
             "name": "Notebook 1: warm and handmade, one thing at a time",
-            "alt": "Library app with a large book cover on a shelf, and the other books below"
+            "alt": "Library app with a large book cover on a shelf, and the other books below",
+            "notebook": [
+              "Warm and handmade: paper tones, a serif with character for titles, real book covers drawn large.",
+              "One thing at a time. The next book to return fills the screen.",
+              "Never gray backgrounds, never small text."
+            ]
           },
           {
             "image": "library-precise",
             "name": "Notebook 2: precise and quiet, everything at a glance",
-            "alt": "Library app as a table of dates, before and after renewing"
+            "alt": "Library app as a table of dates, before and after renewing",
+            "notebook": [
+              "Precise and quiet, like a good timetable: white, black, one strong color, thin lines.",
+              "Everything at a glance. I prefer a dense list to scrolling.",
+              "No illustrations, no shadows, no rounded cards."
+            ]
           }
         ],
         "notesTitle": "What the notebook changed",
@@ -1150,11 +1171,13 @@
         "open": [
           {
             "file": "library-warm",
-            "name": "Open the warm one"
+            "name": "Open the warm one",
+            "title": "One request, two tastes: Notebook 1"
           },
           {
             "file": "library-precise",
-            "name": "Open the precise one"
+            "name": "Open the precise one",
+            "title": "One request, two tastes: Notebook 2"
           }
         ]
       },
@@ -1179,7 +1202,8 @@
         "open": [
           {
             "file": "styles",
-            "name": "Open the board"
+            "name": "Open the board",
+            "title": "One character, six styles"
           }
         ]
       },
@@ -1209,18 +1233,20 @@
         "open": [
           {
             "file": "leave-after",
-            "name": "Open the new form"
+            "name": "Open the new form",
+            "title": "A form that people hated: After"
           },
           {
             "file": "leave-before",
-            "name": "Open the old one"
+            "name": "Open the old one",
+            "title": "A form that people hated: Before"
           }
         ]
       },
       {
         "id": "dashboard",
         "title": "A dashboard that looked made by AI",
-        "request": "Does this look made by AI? Say which signs you see. Then make the version that really helps the owner of the store.",
+        "request": "Does this look made by AI? Say which signs you see. Then make the version that really helps the owner of the store. The notes with the December numbers and the reason of each return are attached.",
         "shots": [
           {
             "image": "dashboard-before",
@@ -1242,11 +1268,13 @@
         "open": [
           {
             "file": "dashboard-after",
-            "name": "Open the new one"
+            "name": "Open the new one",
+            "title": "A dashboard that looked made by AI: After"
           },
           {
             "file": "dashboard-before",
-            "name": "Open the old one"
+            "name": "Open the old one",
+            "title": "A dashboard that looked made by AI: Before"
           }
         ]
       },
@@ -1275,7 +1303,8 @@
         "open": [
           {
             "file": "research",
-            "name": "Open the page"
+            "name": "Open the page",
+            "title": "From notes to a presentation"
           }
         ]
       },
@@ -1299,7 +1328,8 @@
         "open": [
           {
             "file": "bakery",
-            "name": "Open the prototype"
+            "name": "Open the prototype",
+            "title": "Orders with flour on your hands"
           }
         ]
       }

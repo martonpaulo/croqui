@@ -49,7 +49,9 @@
   function show(link) {
     const isLive = "live" in link.dataset, element = document.createElement(isLive ? "iframe" : "img");
     element.src = tab.href = link.href;
-    element[isLive ? "title" : "alt"] = caption.textContent = isLive ? link.textContent : link.dataset.caption;
+    element[isLive ? "title" : "alt"] = caption.textContent = link.dataset.caption;
+    // Inside a prototype, the keyboard belongs to its page, so Escape is heard there too.
+    if (isLive) element.addEventListener("load", () => { try { element.contentDocument.addEventListener("keydown", (event) => { if (event.key === "Escape") viewer.close(); }); } catch { /* opened from the disk: the button still closes it */ } });
     viewer.classList.toggle("live", isLive);
     slot.replaceChildren(element);
     for (const turn of turns) turn.hidden = shown.length < 2;
