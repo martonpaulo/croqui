@@ -16,6 +16,8 @@ const bubble = (x, y, w, content, tx, ty, fill = "white", ink = "ink") => {
 };
 
 function screen(x, y, data, done) {
+  // The drawn phone is narrow. A longer title would touch its edge.
+  if (data.title.length > 19) throw new Error(`"${data.title}" is too long for the drawn phone`);
   const w = 196, h = 284, field = done ? 46 : 36;
   let out = text(data.name, x + w / 2, y - 14, 16) + rect(x + 5, y + 7, w, h, "shade", 24) + rect(x, y, w, h, "ink", 24) + rect(x + 8, y + 8, w - 16, h - 16, "white", 17);
   out += text(data.title, x + 22, y + 40, 16, "ink", "start");

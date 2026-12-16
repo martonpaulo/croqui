@@ -14,6 +14,7 @@
   --line: #c4c4c4;
   --signal: #d0021b;
   --bench: #ececec;
+  --ground: #d61f26;
   /* type */
   --font: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --size-title: 1.75rem;
@@ -35,6 +36,7 @@
   --col-action: 5.5rem;
   --phone-width: 375px;
   --phone-height: 740px;
+  --phone-radius: 44px;
   --bar: .625rem;
   /* border */
   --hair: 1px solid var(--line);
@@ -43,19 +45,19 @@
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 [hidden] { display: none !important; }
-body { font: var(--regular) var(--size-body)/var(--leading) var(--font); color: var(--ink); background: var(--bench); }
+body { font: var(--regular) var(--size-body)/var(--leading) var(--font); color: var(--ink); background: var(--ground); display: flex; flex-direction: column; justify-content: center; min-height: 100vh; min-height: 100dvh; padding-block: var(--s4); }
 button, select { font: inherit; color: inherit; border-radius: 0; }
 button { cursor: pointer; }
 :focus-visible { outline: var(--focus); outline-offset: 2px; }
 .unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Prototype controls, outside the design */
-.bench { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s4); padding: var(--s3) var(--s4); font-size: var(--size-note); }
+.bench { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: var(--s2) var(--s4); padding: 0 var(--s4) var(--s3); font-size: var(--size-note); color: var(--paper); }
 .bench label { display: flex; align-items: center; gap: var(--s2); }
-.bench select { min-height: 32px; padding: 0 var(--s2); background: var(--paper); border: var(--rule); }
+.bench select { min-height: 32px; padding: 0 var(--s2); color: var(--ink); background: var(--paper); border: var(--rule); }
 
 /* The app */
-.phone { container-type: inline-size; width: var(--phone-width); max-width: 100%; min-height: var(--phone-height); margin: 0 auto var(--s5); background: var(--paper); border: var(--rule); }
+.phone { container-type: inline-size; width: var(--phone-width); max-width: 100%; min-height: var(--phone-height); margin: 0 auto; background: var(--paper); border: var(--rule); border-radius: var(--phone-radius); overflow: hidden; }
 .screen { padding: var(--s5) var(--s4); }
 .today { font-size: var(--size-note); color: var(--ink-quiet); }
 h1 { font-size: var(--size-title); line-height: 1.1; letter-spacing: -.02em; margin: var(--s1) 0 var(--s2); }
@@ -78,7 +80,8 @@ h2 { font-size: var(--size-body); font-weight: var(--regular); overflow-wrap: br
 .act:hover { background: var(--ink); color: var(--paper); }
 .act.urgent { background: var(--signal); border-color: var(--signal); color: var(--paper); }
 .act.urgent:hover, .act.urgent:active { background: var(--ink); border-color: var(--ink); }
-.act.undo { border-color: transparent; text-decoration: underline; text-underline-offset: .2em; }
+.act.undo { padding-inline: 0; border-color: transparent; border-inline-width: 0; text-align: left; text-decoration: underline; text-underline-offset: .2em; }
+.act.undo:hover { background: none; color: var(--ink); text-decoration-thickness: 2px; }
 .act[aria-disabled=true] { background: var(--paper); border-color: var(--line); color: var(--ink-quiet); cursor: default; }
 .all { margin-top: var(--s4); }
 .rule { margin-top: var(--s3); }
@@ -95,10 +98,10 @@ h2 { font-size: var(--size-body); font-weight: var(--regular); overflow-wrap: br
   .grid { column-gap: var(--s2); }
 }
 @media (max-width: 480px) {
-  body { background: var(--paper); }
-  .bench { background: var(--bench); }
+  body { display: block; padding-block: 0; background: var(--paper); }
+  .bench { padding-block: var(--s3); background: var(--ground); }
   .size { display: none !important; }
-  .phone { width: 100%; border-width: 1px 0 0; margin-bottom: 0; }
+  .phone { width: 100%; border-width: 1px 0 0; border-radius: 0; }
 }
 @media (min-width: 1000px) and (min-height: 1050px) { .phone { zoom: 1.25; } }
 </style>

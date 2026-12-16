@@ -12,4 +12,14 @@ Start with one of these:
 - "Does this screen look made by AI?"
 - "Prepare Croqui", to create your taste notebook.
 
+## Privacy
+
+Croqui collects nothing and sends nothing anywhere. When you ask it to remember a design preference, it writes one line in a text file on your own computer, `~/croqui/notebook.md`. You can
+read, change or delete it at any time.
+
+## When something goes wrong
+
+If Claude does not use it, start the message with "Use Croqui:". In the chat on claude.ai, "Create and edit files" must be on, in Settings, Capabilities. For anything else,
+[open an issue](https://github.com/martonpaulo/croqui/issues).
+
 See the examples at [croqui.martonpaulo.com](https://croqui.martonpaulo.com/). The [credits](NOTICE.md) name the projects that inspired it. License: [MIT](LICENSE).

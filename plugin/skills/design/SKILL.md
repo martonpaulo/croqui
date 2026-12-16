@@ -54,6 +54,18 @@ Before the first answer, even a short one, read `design/taste.md`, `design/decis
 the conversation. When one is missing, continue without it and do not mention it. **Follow a guide that the house rules name.** When it does
 not open, say so in one line, because the person expects it.
 
+## Work that already exists
+
+When there is a project, a product, a file or a brand, its identity is the starting point, not an obstacle.
+
+- **Look before you draw:** open two or three existing screens, the styles, the components and the brand. Use their colors, typefaces, spacing, shapes, icons, tone of voice and
+  names. A new screen must look as if the same team made it.
+- **Change only what was asked.** Do not restyle, rename, move or "improve" anything else. When you see a problem outside the request, say it in one line at the end, and leave it.
+- The signs of generated work and the taste in the notebook guide what is **new**. They are not a reason to repaint what exists.
+- A new piece that the system does not have follows the nearest existing one, and you say that it is new.
+- **Change the identity only when the person asks for it:** "redesign", "new look", "it looks old". When a request could mean both, ask one question: keep the look, or rethink it?
+- At the end, say what changed and that the rest stayed as it was.
+
 ## The right size
 
 - **An exact request** ("make this title smaller"): do it and show it. Open no guide.

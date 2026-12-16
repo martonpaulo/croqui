@@ -66,6 +66,8 @@ function structured(t) {
 // Opens over the page: a picture, or a live prototype. Without the script, both are normal links.
 const view = (group, src, alt, caption = alt) => `<a class="shot" data-view="${group}" data-caption="${escape(caption)}" href="${src}"><img src="${src}" alt="${escape(alt)}" loading="lazy"></a>`;
 const live = (href, label, cls = "button strong", title = label) => `<a class="${cls}" data-live data-caption="${escape(title)}" href="${href}">${label}</a>`;
+// One picture, one name and one button that do the same thing: the whole piece opens the live prototype.
+const tryIt = (shot, t, up, title) => `<a class="try" data-live data-caption="${escape(title)}" href="${up}examples/${shot.file}-${t.lang}.html"><img src="${up}images/cases/${shot.image}-${t.lang}.jpg" alt="${escape(shot.alt)}" loading="lazy"><span class="try-name">${shot.name}</span><span class="button${shot.old ? "" : " strong"}">${shot.action}</span></a>`;
 const versus = (names, [before, after]) => `<div class="versus"><div class="bad"><p class="tag">${names[0]}</p><div class="demo">${before}</div></div><div class="good"><p class="tag">${names[1]}</p><div class="demo">${after}</div></div></div>`;
 
 // The pages, in the order of the menu. The slug is the same in every language.
@@ -79,23 +81,23 @@ const BODY = {
 <div class="actions"><a class="button strong big" href="#install">${h.install}</a>${live(`${up}examples/bakery-${t.lang}.html`, h.proof, "plain")}</div>
 <p class="soft">${h.need}</p>
 <div class="stage">${hero(h, art)}</div>`,
-    `${section("water", "sample", teaser, `<div class="shots">${list(teaser.items, (item) => `<figure>${view("teaser", `${up}images/cases/${item.image}-${t.lang}.jpg`, item.alt, item.name)}<figcaption>${item.name}</figcaption></figure>`)}</div><p><a class="button" href="${up}${address(t, "examples")}">${teaser.more}</a></p>`)}
+    `${section("water", "sample", teaser, `<div class="shots">${list(teaser.items, (item) => tryIt(item, t, up, item.name))}</div><p><a class="button" href="${up}${address(t, "examples")}">${teaser.more}</a></p>`)}
 ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, look: "many", names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li class="enter">${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
 ${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, look: "many", names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
 <div class="card">${switcher({ label: install.label, fits: true, names: install.ways, panels: [steps(install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
-<section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><div class="intro"><div><h2 id="questions-title">${faq.title}</h2></div>${spot("questions")}</div><div class="questions">${list(faq.items, (item) => `<details><summary>${item.q}</summary><p>${links(item.a, t)}</p></details>`)}</div></div></section>`];
+<section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><div class="intro"><div><h2 id="questions-title">${faq.title}</h2></div>${spot("questions")}</div><div class="questions">${list(faq.items, (item) => `<details${item.id ? ` id="${item.id}" open` : ""}><summary>${item.q}</summary><p>${links(item.a, t)}</p></details>`)}</div></div></section>`];
   },
   examples(t, up) {
     const tones = ["water", "paper", "peach", "mint", "lilac", "sun"], { examples: e } = t;
     return [opening(e, "sample"), list(e.items, (item, i) => `<section class="band ${tones[i]}" id="${item.id}" aria-labelledby="${item.id}-title"><div class="in"><h2 id="${item.id}-title">${item.title}</h2>
-<p class="say">${item.request}</p><div class="shots${["", " one", " two"][item.shots.length] ?? ""}">${list(item.shots, (shot) => `<figure>${shot.notebook ? `<div class="notebook small"><ul>${list(shot.notebook, (line) => `<li>${line}</li>`)}</ul></div>` : ""}${view(item.id, `${up}images/cases/${shot.image}-${shot.same ? "en" : t.lang}.jpg`, shot.alt, shot.name)}<figcaption>${shot.name}</figcaption></figure>`)}</div>
-<div class="card${tones[i] === "paper" ? " mist" : ""}"><h3>${item.notesTitle}</h3><ul class="ticks">${list(item.notes, (note) => `<li>${note}</li>`)}</ul></div><div class="actions">${list(item.open, (link, n) => live(`${up}examples/${link.file}-${t.lang}.html`, link.name, n ? "button" : "button strong", link.title))}</div></div></section>`) + closing(t, up)];
+<p class="say">${item.request}</p><div class="shots${["", " one", " two"][item.shots.length] ?? ""}">${list(item.shots, (shot) => `<div class="case">${shot.notebook ? `<div class="notebook small"><ul>${list(shot.notebook, (line) => `<li>${line}</li>`)}</ul></div>` : ""}${tryIt(shot, t, up, `${item.title}: ${shot.name}`)}</div>`)}</div>
+<div class="card${tones[i] === "paper" ? " mist" : ""}"><h3>${item.notesTitle}</h3><ul class="ticks">${list(item.notes, (note) => `<li>${note}</li>`)}</ul></div></div></section>`) + closing(t, up)];
   },
   signs(t, up) {
     const { signs: s, review, talk } = t;
-    return [opening(s, "questions"), `<section class="band paper" id="signs"><div class="in wide"><h2 class="hidden">${s.list}</h2><div class="pairs">${list(s.items, (item, i) => `<article class="card mist"><h3>${i + 1}. ${item.name}</h3><p>${item.why}</p>${versus(s.names, SIGNS[item.id](item.demo))}<p><b>${s.instead}</b> ${item.instead}</p></article>`)}</div><p>${links(s.credit, t)}</p></div></section>
+    return [opening(s, "questions"), `<section class="band paper" id="signs"><div class="in"><h2 class="hidden">${s.list}</h2><div class="signs-list">${list(s.items, (item, i) => `<article><div><h3>${i + 1}. ${item.name}</h3><p>${item.why}</p><p><b>${s.instead}</b> ${item.instead}</p></div>${versus(s.names, SIGNS[item.id](item.demo))}</article>`)}</div><p>${links(s.credit, t)}</p></div></section>
 ${section("peach", "review", review, `<div class="card">${switcher({ label: review.label, names: review.versions, panels: [reviewed(review, false), reviewed(review, true)] })}</div><p>${review.after}</p>`)}
 ${section("lilac", "talk", talk, `<div class="card">${switcher({ label: talk.label, start: 1, names: talk.items.map((item) => item.name), panels: talk.items.map((item) => `<div class="say pile">${item.html}</div>`) })}</div><p>${talk.after}</p>`)}` + closing(t, up)];
   },
@@ -110,13 +112,13 @@ ${section("paper", "prototype", prototype, `<div class="card tone">${switcher({ 
 ${section("lilac", "meaning", meaning, `<div class="card">${switcher({ label: meaning.label, names: meaning.items.map((item) => item.name), panels: meaning.items.map(signal) })}</div>`)}
 ${section("mint", "flow", f, `<figure><div class="stage">${flow(f)}</div><figcaption class="soft">${f.caption}</figcaption></figure>`)}
 ${section("water", "system", system, `<div class="card">${switcher({ label: system.label, names: system.versions, panels: system.notes.map((note, after) => `<ul class="blues">${list(system.colors, ([name, color]) => `<li style="--c:${after ? "var(--action)" : color}"><b>${name}</b>${after ? system.token : color}</li>`)}</ul><p>${note}</p>`) })}</div><p>${system.after}</p>`)}
-<section class="band paper" id="skills" aria-labelledby="skills-title"><div class="in wide"><div class="intro"><div><h2 id="skills-title">${n.skills.title}</h2><p>${links(n.skills.text, t)}</p></div>${spot("review")}</div><div class="pairs">${list(n.skills.items, (item) => `<article class="card mist"><h3>${item.name}</h3><p class="soft">${item.skill}, ${n.skills.by} ${item.by}</p><p>${item.text}</p>${item.moves ? `<div class="moves">${list(MOVES, (kind, i) => `<div>${move(kind)}<b>${item.moves[i]}</b></div>`)}</div>` : versus(n.skills.names, SKILLS[item.id](item.demo ?? {}))}</article>`)}</div></div></section>
-<section class="band sun" id="styles" aria-labelledby="styles-title"><div class="in wide"><div class="intro"><div><h2 id="styles-title">${n.styles.title}</h2><p>${n.styles.text}</p></div>${spot("taste")}</div><div class="shots">${list(n.styles.items, (item) => `<figure>${view("styles", `${up}images/styles/${item.image}.svg`, item.alt, item.name)}<figcaption>${item.name}</figcaption></figure>`)}</div>
+<section class="band paper" id="skills" aria-labelledby="skills-title"><div class="in"><div class="intro"><div><h2 id="skills-title">${n.skills.title}</h2><p>${links(n.skills.text, t)}</p></div>${spot("review")}</div><div class="pairs">${list(n.skills.items, (item) => `<article class="card mist"><h3>${item.name}</h3><p class="soft">${item.skill}, ${n.skills.by} ${item.by}</p><p>${item.text}</p>${item.moves ? `<div class="moves">${list(MOVES, (kind, i) => `<div>${move(kind)}<b>${item.moves[i]}</b></div>`)}</div>` : versus(n.skills.names, SKILLS[item.id](item.demo ?? {}))}</article>`)}</div></div></section>
+<section class="band sun" id="styles" aria-labelledby="styles-title"><div class="in"><div class="intro"><div><h2 id="styles-title">${n.styles.title}</h2><p>${n.styles.text}</p></div>${spot("taste")}</div><div class="shots">${list(n.styles.items, (item) => `<figure>${view("styles", `${up}images/styles/${item.image}.svg`, item.alt, item.name)}<figcaption>${item.name}</figcaption></figure>`)}</div>
 <h3>${n.borrow.title}</h3><p>${n.borrow.text}</p><div class="shots">${list(n.borrow.items, (item) => `<figure>${view("borrow", `${up}images/extras/${item.image}.jpg`, item.alt, `${item.name}. ${item.text}`)}<figcaption>${external(item.url, item.name, t)}<br>${item.text}</figcaption></figure>`)}</div></div></section>` + closing(t, up)];
   },
 };
 const opening = (t, drawing) => `<div class="intro"><div><h1>${t.title}</h1><p>${t.text}</p></div>${spot(drawing)}</div>`;
-const closing = (t, up) => `<section class="band night"><div class="in"><h2>${t.closing.title}</h2><p>${t.closing.text}</p><p><a class="button strong light" href="${up}${t.path}#install">${t.hero.install}</a></p></div></section>`;
+const closing = (t, up) => `<section class="band night"><div class="in"><h2>${t.closing.title}</h2><p>${t.closing.text}</p><p><a class="button strong" href="${up}${t.path}#install">${t.hero.install}</a></p></div></section>`;
 
 function page(t, id) {
   groups = 0;
@@ -155,7 +157,7 @@ ${top}</div></header>
 <noscript><p class="band paper"><span class="in">${t.noscript}</span></p></noscript>
 ${main}
 </main>
-<footer class="band mist"><div class="in"><span>${t.footer.license}</span><button type="button" class="plain" id="motion" data-off="${t.play}" data-on="${t.pause}">${t.pause}</button><span class="pack">${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
+<footer class="band mist"><div class="in"><span>${t.footer.license}</span><span class="pack"><button type="button" class="plain" id="motion" data-off="${t.play}" data-on="${t.pause}">${t.pause}</button>${external(REPOSITORY, t.footer.code, t)}${external(`${REPOSITORY}/issues`, t.footer.issue, t)}</span></div></footer>
 <dialog id="viewer" aria-label="${t.viewer.name}"><div class="viewer-bar"><p></p><a class="plain" target="_blank" rel="noopener"><span>${ending(t.viewer.tab)}</span></a><button type="button" class="button light" data-close autofocus>${t.viewer.close}</button></div><div class="viewer-body"><button type="button" class="turn" data-turn="-1" aria-label="${t.viewer.previous}">‹</button><div class="viewer-slot"></div><button type="button" class="turn" data-turn="1" aria-label="${t.viewer.next}">›</button></div></dialog>
 <script type="application/json" id="texts">${JSON.stringify({ none: t.options.none })}</script>
 <script src="${up}scripts/main.js" defer></script>

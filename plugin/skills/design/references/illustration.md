@@ -64,4 +64,4 @@ In a game, a lesson, a sign or an icon, a wrong guess is an error.
 ## 7. When this is not enough
 
 For painted or very specific styles, or a large cast, look at the [known list](known-extras.md) and follow
-[extras](extras.md#borrow-without-installing). When the project can pay for it, an illustrator is a good answer. Offer to write the brief.
+[extras](extras.md). When the project can pay for it, an illustrator is a good answer. Offer to write the brief.

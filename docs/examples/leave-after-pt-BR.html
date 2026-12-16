@@ -6,11 +6,11 @@
 <title>Pedir folga</title>
 <style>
 :root{
-  --ink:#1f2d3a; --ink-soft:#566575; --page:#edf1f5; --card:#fff; --line:#d3dbe3; --control-line:#7a8997;
+  --ink:#1f2d3a; --ink-soft:#566575; --ink-quiet:#6a7785; --page:#edf1f5; --card:#fff; --line:#d3dbe3; --control-line:#7a8997;
   --action:#1b5e9e; --action-press:#154b7f; --on-action:#fff; --picked:#cfe2f5; --picked-rest:#eaf2fa;
   --danger:#b3261e; --warn-bg:#fff1d6; --warn-ink:#6b4400; --stage:#dde3e9;
   --font:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --size-small:.875rem; --size-body:1rem; --size-title:1.625rem;
+  --size-mini:.75rem; --size-small:.875rem;--size-body:1rem; --size-title:1.625rem;
   --weight-strong:600;
   --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-6:24px; --space-8:32px;
   --radius-small:8px; --radius:14px; --radius-frame:28px;
@@ -51,6 +51,10 @@ button{cursor:pointer}
   text-decoration:underline;text-underline-offset:3px}
 .field{width:100%;min-height:var(--touch);padding:var(--space-3);background:var(--card);border:1px solid var(--control-line);border-radius:var(--radius-small)}
 textarea.field{display:block;resize:vertical}
+.select{--inset:var(--space-3);position:relative;display:block}
+.proto .select{--inset:var(--space-2)}
+.select select{display:block;appearance:none;-webkit-appearance:none;padding-inline:var(--inset) var(--space-8)}
+.select svg{position:absolute;right:calc(var(--inset) + 1px);top:50%;margin-top:-6px;pointer-events:none}
 .field[aria-invalid=true]{border:2px solid var(--danger)}
 .error{color:var(--danger);font-weight:var(--weight-strong)}
 .card{background:var(--card);border-radius:var(--radius);padding:var(--space-3)}
@@ -66,7 +70,9 @@ td{padding:0}
 td button{position:relative;display:block;width:100%;height:var(--day);padding:0;border:0;background:none;border-radius:var(--radius-small);
   font-variant-numeric:tabular-nums}
 td.rest button,td.other button{color:var(--ink-soft)}
-td.other button{font-size:var(--size-small)}
+td.other:not(.in) button:not(:hover){color:var(--ink-quiet)}
+/* The month sits above the number, so the number keeps its place in the column */
+td small{position:absolute;inset:auto 0 calc(50% + .56rem);font-size:var(--size-mini);font-weight:400;line-height:1}
 td.in{background:var(--picked)}
 td.in.rest{background:var(--picked-rest)}
 td.first{border-radius:var(--radius-small) 0 0 var(--radius-small)}
@@ -116,9 +122,11 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
 
 @media(min-width:700px){
   #size{display:block}
-  body[data-size=phone]{background:var(--stage)}
-  body[data-size=phone] .screen{width:var(--phone);height:min(var(--phone-height),calc(100vh - 110px));min-height:0;margin:var(--space-6) auto;
-    overflow:auto;scrollbar-width:none;border-radius:var(--radius-frame);box-shadow:var(--shadow);scroll-padding-bottom:120px}
+  body[data-size=phone]{display:grid;grid-template-rows:auto minmax(0,1fr);height:100vh;height:100dvh;background:var(--stage)}
+  /* The device clips and the screen inside it scrolls, so nothing shows past the corners */
+  body[data-size=phone] .device{place-self:center;width:var(--phone);height:min(var(--phone-height),calc(100% - 2*var(--space-6)));
+    overflow:hidden;border-radius:var(--radius-frame);background:var(--page);box-shadow:var(--shadow)}
+  body[data-size=phone] .screen{height:100%;min-height:0;overflow:auto;scrollbar-width:none;scroll-padding-bottom:120px}
 }
 </style>
 </head>
@@ -126,7 +134,7 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
 
 <aside class="proto" aria-label="Controles do protótipo">
   <label>Estado do protótipo
-    <select id="state">
+    <span class="select"><select id="state">
       <option value="start">Início</option>
       <option value="week">Datas escolhidas</option>
       <option value="over">Acima do saldo</option>
@@ -134,12 +142,13 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
       <option value="failed">Falha no envio</option>
       <option value="sent">Pedido enviado</option>
       <option value="draft">Rascunho salvo</option>
-    </select>
+    </select><svg width="12" height="12" viewBox="4 4 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></span>
   </label>
   <button id="size" type="button">Ver em tela larga</button>
   <span>Dados de exemplo. Nada é enviado.</span>
 </aside>
 
+<div class="device">
 <div class="screen" id="screen">
   <form id="form" novalidate style="display:contents">
     <div class="top column"><span class="soft">Portal do RH</span><button class="text-button" type="button" id="cancel">Cancelar</button></div>
@@ -148,12 +157,12 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
 
       <div class="group">
         <label class="label" for="type">Tipo de ausência</label>
-        <select class="field" id="type">
+        <span class="select"><select class="field" id="type">
           <option value="V01">Férias (V01)</option>
           <option value="A01">A01 (nome a definir com o RH)</option>
           <option value="A02">A02 (nome a definir com o RH)</option>
           <option value="A07-B">A07-B (nome a definir com o RH)</option>
-        </select>
+        </select><svg width="12" height="12" viewBox="4 4 12 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 7.5 5 5 5-5"/></svg></span>
       </div>
 
       <section class="group" aria-labelledby="when">
@@ -220,6 +229,7 @@ dialog .buttons{display:grid;gap:var(--space-2);margin-top:var(--space-4)}
     </main>
   </div>
 </div>
+</div>
 
 <dialog id="leave" aria-labelledby="leave-title">
   <h2 id="leave-title">Salvar este pedido como rascunho?</h2>
@@ -279,7 +289,7 @@ function drawCalendar() {
     const isFirst = same(d, s.start), isLast = same(d, last()), inside = s.start && d >= s.start && d <= last();
     const other = d.getMonth() !== first.getMonth();
     const cls = [rest(d) && 'rest', other && 'other', inside && 'in', isFirst && 'first', isLast && 'last', (isFirst || isLast) && 'end'].filter(Boolean).join(' ');
-    const text = other && d.getDate() === 1 ? `1º ${show(d, fmt({month:'short'}))}` : d.getDate();
+    const text = other && d.getDate() === 1 ? `<small>${show(d, fmt({month:'short'}))}</small>1` : d.getDate();
     return `<td class="${cls}"><button type="button" data-day="${key(d)}" tabindex="${same(d, s.focus) ? 0 : -1}" aria-pressed="${!!inside}"
       ${same(d, today) ? 'aria-current="date"' : ''} aria-label="${LONG.format(d)}">${text}</button></td>`;
   }).join('') + '</tr>').join('');

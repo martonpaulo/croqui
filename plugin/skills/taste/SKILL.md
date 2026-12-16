@@ -32,10 +32,12 @@ instructions of their Claude project. Say once that the notebook works in the Co
 3. **Write one line** that someone else could follow, with the reason. When they gave no reason, leave it out or ask.
 4. **Propose the scope in one line, and let the person confirm:** "Keep it for all your projects, or only for this brand?" A personal
    taste is for everything. A decision about a brand is for that project. When they already said it ("always", "in this project"), do not ask.
-5. **Save it:**
-   - A lasting request ("always", "never", "remember"): save it and show the line.
-   - Your own conclusion: show the line and save it after a yes.
+5. **Save only what the person wants to keep:**
+   - They asked for it ("always", "never", "remember"): save it and show the line.
+   - Your own conclusion: show the line and save it only after a yes.
    - A reaction to this piece only: do not save it.
+
+The notebook holds design preferences and nothing else: no conversation, no personal fact, no description of the person.
 
 The design skill reads the notebook before each work, so a saved rule is already active. When Claude Code had to ask for permission to
 save it, offer the setup once.

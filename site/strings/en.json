@@ -17,7 +17,7 @@
     "title": "A design partner inside Claude Code",
     "text": "Croqui is a free plugin for people who design. Say what you need in plain words, and it interviews you, compares options, makes a prototype you can click and reviews it. You don't write code.",
     "install": "Install",
-    "need": "Free. You need a computer and a paid Claude plan.",
+    "need": "Free. It works in the Claude chat, in the app and in the Terminal.",
     "scene": "A designer says that people leave at the sign-up. A robot asks to hear more. The long form on the left becomes a screen with one clear button on the right.",
     "person": "People leave here.",
     "robot": "Tell me more.",
@@ -489,8 +489,9 @@
     "title": "Install",
     "needTitle": "Before you start",
     "need": [
-      "A paid Claude plan. The free plan doesn't include Claude Code.",
-      "A computer with macOS or Windows, and <a href=\"https://claude.com/download\">the Claude app</a>."
+      "A Claude account. In the chat at claude.ai, the free plan is enough. The Code tab and the Terminal need a paid plan.",
+      "In the chat, “Create and edit files” must be on, in Settings, Capabilities.",
+      "To work with your files: a Mac or Windows computer and <a href=\"https://claude.com/download\">the Claude app</a>."
     ],
     "phone": "No Terminal and no code. It takes about two minutes.",
     "label": "Choose how you prefer to install",
@@ -510,7 +511,7 @@
         "text": "Open Croqui in the list and click Add."
       },
       {
-        "text": "In the desktop app, open the Code tab, start a new conversation and write “Prepare Croqui”. It explains what it will create and asks for your yes. If Claude does not know Croqui yet, wait a minute, close the app, open it again and start another conversation."
+        "text": "Start a new conversation and ask for something real. In the Code tab of the app, write “Prepare Croqui” first, to create your taste notebook. If Claude does not know Croqui yet, wait a minute, close the app and open it again."
       }
     ],
     "terminalNeed": "You need <a href=\"https://code.claude.com/docs/en/setup\">Claude Code</a> and <a href=\"https://git-scm.com/downloads\">Git</a>.",
@@ -540,7 +541,12 @@
     "items": [
       {
         "q": "Is it free?",
-        "a": "Croqui is free and open source, with the MIT license. Claude is a paid service from Anthropic, and Croqui uses your plan. It adds about 260 tokens to each conversation, and reads your notebook and longer guides only when the work needs them."
+        "a": "Croqui is free and open source, with the MIT license. By Claude's documentation, plugins also work in the chat of the free plan, within its usage limits. The Code tab and the Terminal need a paid plan. Croqui adds about 260 tokens to each conversation, and reads the rest only when the work needs it."
+      },
+      {
+        "q": "What does it do with my data?",
+        "a": "Nothing leaves your conversation with Claude. Croqui has no server, no account and no analytics. When you ask it to remember a preference, it writes one line in a text file on your computer. You can read, change or delete it.",
+        "id": "privacy"
       },
       {
         "q": "I am a developer. Is it for me?",
@@ -1083,8 +1089,8 @@
       ]
     },
     "borrow": {
-      "title": "Other skills it can consult",
-      "text": "For a special style, Croqui can read one of these for a single task, without installing it. The pictures are samples by their authors.",
+      "title": "Other drawing skills worth knowing",
+      "text": "For a special style, these projects go further. Croqui tells you when one is worth installing, and you decide. The pictures are samples by their authors.",
       "items": [
         {
           "image": "anidoodle",
@@ -1118,17 +1124,23 @@
       {
         "image": "library-warm",
         "name": "A library app, for someone who likes warm and handmade",
-        "alt": "Library app with a large book cover on a wooden shelf and a paper slip with the date"
+        "alt": "Library app with a large book cover on a wooden shelf and a paper slip with the date",
+        "file": "library-warm",
+        "action": "Try the prototype"
       },
       {
         "image": "library-precise",
         "name": "The same app, for someone who likes precise and quiet",
-        "alt": "Library app as a black and white timetable with one red button"
+        "alt": "Library app as a black and white timetable with one red button",
+        "file": "library-precise",
+        "action": "Try the prototype"
       },
       {
         "image": "styles",
         "name": "One character in six illustration styles",
-        "alt": "The same woman waters a plant in six illustration styles"
+        "alt": "The same woman waters a plant in six illustration styles",
+        "file": "styles",
+        "action": "Open the board"
       }
     ]
   },
@@ -1149,7 +1161,9 @@
               "Warm and handmade: paper tones, a serif with character for titles, real book covers drawn large.",
               "One thing at a time. The next book to return fills the screen.",
               "Never gray backgrounds, never small text."
-            ]
+            ],
+            "file": "library-warm",
+            "action": "Try the prototype"
           },
           {
             "image": "library-precise",
@@ -1159,7 +1173,9 @@
               "Precise and quiet, like a good timetable: white, black, one strong color, thin lines.",
               "Everything at a glance. I prefer a dense list to scrolling.",
               "No illustrations, no shadows, no rounded cards."
-            ]
+            ],
+            "file": "library-precise",
+            "action": "Try the prototype"
           }
         ],
         "notesTitle": "What the notebook changed",
@@ -1167,18 +1183,6 @@
           "In the first one, the late book fills the screen. In the second, the four books fit with no scrolling.",
           "The first one draws the covers. The second one has no drawing, because the notebook asks for none.",
           "Both show the new date before you renew, and both let you undo."
-        ],
-        "open": [
-          {
-            "file": "library-warm",
-            "name": "Open the warm one",
-            "title": "One request, two tastes: Notebook 1"
-          },
-          {
-            "file": "library-precise",
-            "name": "Open the precise one",
-            "title": "One request, two tastes: Notebook 2"
-          }
         ]
       },
       {
@@ -1189,7 +1193,9 @@
           {
             "image": "styles",
             "name": "Picture book, sketch, cut paper, geometric, woodcut and pixel",
-            "alt": "The same woman waters a plant in six illustration styles"
+            "alt": "The same woman waters a plant in six illustration styles",
+            "file": "styles",
+            "action": "Open the board"
           }
         ],
         "notesTitle": "How it made the comparison fair",
@@ -1198,13 +1204,6 @@
           "Each style appears large and at the small size of the app.",
           "It says what each style communicates, and how much work many drawings would take.",
           "You mark yes, maybe or no, and it draws your two favorites in another scene."
-        ],
-        "open": [
-          {
-            "file": "styles",
-            "name": "Open the board",
-            "title": "One character, six styles"
-          }
         ]
       },
       {
@@ -1215,12 +1214,17 @@
           {
             "image": "leave-before",
             "name": "Before",
-            "alt": "Old form with codes, small fields and the message ERR_VAL_0032"
+            "alt": "Old form with codes, small fields and the message ERR_VAL_0032",
+            "file": "leave-before",
+            "action": "See the old one",
+            "old": true
           },
           {
             "image": "leave-after",
             "name": "After",
-            "alt": "New form with a calendar and a button that says: Send request for 5 days"
+            "alt": "New form with a calendar and a button that says: Send request for 5 days",
+            "file": "leave-after",
+            "action": "Try the prototype"
           }
         ],
         "notesTitle": "What it found, worst first",
@@ -1229,18 +1233,6 @@
           "The form asked for three codes that the company already has.",
           "People counted the days by hand. Now they tap two dates.",
           "Five small buttons competed. Now one says what it does."
-        ],
-        "open": [
-          {
-            "file": "leave-after",
-            "name": "Open the new form",
-            "title": "A form that people hated: After"
-          },
-          {
-            "file": "leave-before",
-            "name": "Open the old one",
-            "title": "A form that people hated: Before"
-          }
         ]
       },
       {
@@ -1251,12 +1243,17 @@
           {
             "image": "dashboard-before",
             "name": "Before",
-            "alt": "Purple dashboard with four equal cards, rainbow bars, a ring and a comment"
+            "alt": "Purple dashboard with four equal cards, rainbow bars, a ring and a comment",
+            "file": "dashboard-before",
+            "action": "See the old one",
+            "old": true
           },
           {
             "image": "dashboard-after",
             "name": "After",
-            "alt": "Page that explains that a shoe comes back because it is too small, with two actions"
+            "alt": "Page that explains that a shoe comes back because it is too small, with two actions",
+            "file": "dashboard-after",
+            "action": "Try the prototype"
           }
         ],
         "notesTitle": "What changed",
@@ -1264,18 +1261,6 @@
           "The old one showed 41% more returns in green, as good news.",
           "The new one starts with the problem, the cause and two things to do.",
           "It removed two charts, because there was no data behind them."
-        ],
-        "open": [
-          {
-            "file": "dashboard-after",
-            "name": "Open the new one",
-            "title": "A dashboard that looked made by AI: After"
-          },
-          {
-            "file": "dashboard-before",
-            "name": "Open the old one",
-            "title": "A dashboard that looked made by AI: Before"
-          }
         ]
       },
       {
@@ -1286,12 +1271,16 @@
           {
             "image": "research-1",
             "name": "The opening",
-            "alt": "Person in front of a tool wall where the drill is missing"
+            "alt": "Person in front of a tool wall where the drill is missing",
+            "file": "research",
+            "action": "Open the page"
           },
           {
             "image": "research-2",
             "name": "What to try first",
-            "alt": "Phone with a list of tools, each one in or out"
+            "alt": "Phone with a list of tools, each one in or out",
+            "file": "research",
+            "action": "Open the page"
           }
         ],
         "notesTitle": "What it did with the notes",
@@ -1299,13 +1288,6 @@
           "It chose one problem to open with: people go home without the tool.",
           "It suggested a small test, and said how to know if it works.",
           "It said what nobody knows yet, instead of filling the gap."
-        ],
-        "open": [
-          {
-            "file": "research",
-            "name": "Open the page",
-            "title": "From notes to a presentation"
-          }
         ]
       },
       {
@@ -1316,7 +1298,9 @@
           {
             "image": "bakery",
             "name": "The shelf, an open bag and a day with no orders",
-            "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders"
+            "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders",
+            "file": "bakery",
+            "action": "Try the prototype"
           }
         ],
         "notesTitle": "What came from the request",
@@ -1324,13 +1308,6 @@
           "Large targets, because the person has flour on their hands.",
           "The breads sleep in the bags and wake up when you open one.",
           "It also shows a late order, an unpaid one, no connection and an error."
-        ],
-        "open": [
-          {
-            "file": "bakery",
-            "name": "Open the prototype",
-            "title": "Orders with flour on your hands"
-          }
         ]
       }
     ]

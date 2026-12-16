@@ -17,7 +17,7 @@
     "title": "Um parceiro de design dentro do Claude Code",
     "text": "O Croqui é um plugin gratuito para quem faz design. Conte o que precisa com as suas palavras. Ele faz uma entrevista, compara opções, monta um protótipo clicável e revisa o resultado. Você não escreve código.",
     "install": "Instalar",
-    "need": "Gratuito. Você precisa de um computador e de um plano pago do Claude.",
+    "need": "Gratuito. Funciona no chat do Claude, no aplicativo e no Terminal.",
     "scene": "Uma designer conta que as pessoas saem no cadastro. Um robô pede para ouvir mais. O formulário comprido da esquerda vira, na direita, uma tela com um botão claro.",
     "person": "As pessoas saem aqui.",
     "robot": "Me conta mais.",
@@ -34,7 +34,7 @@
     },
     "after": {
       "name": "Depois",
-      "title": "Sua planta está pronta",
+      "title": "Planta reservada",
       "fields": [
         "E-mail para o recibo"
       ],
@@ -489,8 +489,9 @@
     "title": "Instalar",
     "needTitle": "Antes de começar",
     "need": [
-      "Um plano pago do Claude. O plano gratuito não inclui o Claude Code.",
-      "Um computador com macOS ou Windows e <a href=\"https://claude.com/download\">o aplicativo do Claude</a>."
+      "Uma conta do Claude. No chat do claude.ai, o plano gratuito basta. A aba Code e o Terminal pedem um plano pago.",
+      "No chat, “Create and edit files” precisa estar ligado, em Settings, Capabilities.",
+      "Para trabalhar com os seus arquivos: um computador com macOS ou Windows e <a href=\"https://claude.com/download\">o aplicativo do Claude</a>."
     ],
     "phone": "Sem Terminal e sem código. Leva uns dois minutos.",
     "label": "Escolha como prefere instalar",
@@ -510,7 +511,7 @@
         "text": "Abra o Croqui na lista e clique em Add."
       },
       {
-        "text": "No aplicativo, abra a aba Code, comece uma conversa nova e escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim. Se o Claude ainda não conhecer o Croqui, espere um minuto, feche o aplicativo, abra de novo e comece outra conversa."
+        "text": "Comece uma conversa nova e peça algo de verdade. Na aba Code do aplicativo, escreva antes “Prepara o Croqui”, para criar o seu caderno de gosto. Se o Claude ainda não conhecer o Croqui, espere um minuto, feche o aplicativo e abra de novo."
       }
     ],
     "terminalNeed": "Você precisa do <a href=\"https://code.claude.com/docs/pt/setup\">Claude Code</a> e do <a href=\"https://git-scm.com/downloads\">Git</a>.",
@@ -540,7 +541,12 @@
     "items": [
       {
         "q": "É gratuito?",
-        "a": "O Croqui é gratuito e de código aberto, com licença MIT. O Claude é um serviço pago da Anthropic, e o Croqui usa o seu plano. Ele acrescenta cerca de 260 tokens a cada conversa, e só lê o seu caderno e os guias maiores quando o trabalho pede."
+        "a": "O Croqui é gratuito e de código aberto, com licença MIT. Pela documentação do Claude, plugins também funcionam no chat do plano gratuito, dentro do limite de uso dele. A aba Code e o Terminal pedem um plano pago. O Croqui acrescenta cerca de 260 tokens a cada conversa, e só lê o resto quando o trabalho pede."
+      },
+      {
+        "q": "O que ele faz com os meus dados?",
+        "a": "Nada sai da sua conversa com o Claude. O Croqui não tem servidor, conta nem rastreamento. Quando você pede para ele lembrar uma preferência, ele escreve uma linha num arquivo de texto no seu computador. Você pode ler, mudar ou apagar.",
+        "id": "privacy"
       },
       {
         "q": "Eu programo. Serve para mim?",
@@ -1083,8 +1089,8 @@
       ]
     },
     "borrow": {
-      "title": "Outras skills que ele consulta",
-      "text": "Para um estilo especial, o Croqui pode ler uma destas para uma tarefa só, sem instalar. As imagens são amostras dos próprios autores.",
+      "title": "Outras skills de desenho que valem conhecer",
+      "text": "Para um estilo especial, estes projetos vão mais longe. O Croqui avisa quando vale a pena instalar um, e você decide. As imagens são amostras dos próprios autores.",
       "items": [
         {
           "image": "anidoodle",
@@ -1118,17 +1124,23 @@
       {
         "image": "library-warm",
         "name": "Um aplicativo de biblioteca, para quem gosta de aconchego",
-        "alt": "Aplicativo de biblioteca com a capa grande de um livro na estante e um papel com a data"
+        "alt": "Aplicativo de biblioteca com a capa grande de um livro na estante e um papel com a data",
+        "file": "library-warm",
+        "action": "Testar o protótipo"
       },
       {
         "image": "library-precise",
         "name": "O mesmo aplicativo, para quem gosta de precisão",
-        "alt": "Aplicativo de biblioteca como uma tabela em preto e branco, com um botão vermelho"
+        "alt": "Aplicativo de biblioteca como uma tabela em preto e branco, com um botão vermelho",
+        "file": "library-precise",
+        "action": "Testar o protótipo"
       },
       {
         "image": "styles",
         "name": "Uma personagem em seis estilos de ilustração",
-        "alt": "A mesma mulher rega uma planta em seis estilos de ilustração"
+        "alt": "A mesma mulher rega uma planta em seis estilos de ilustração",
+        "file": "styles",
+        "action": "Abrir o quadro"
       }
     ]
   },
@@ -1149,7 +1161,9 @@
               "Aconchegante e feito à mão: tons de papel, uma serifa com personalidade nos títulos e capas de livro grandes.",
               "Uma coisa por vez. O próximo livro a devolver ocupa a tela.",
               "Nunca fundo cinza, nunca texto pequeno."
-            ]
+            ],
+            "file": "library-warm",
+            "action": "Testar o protótipo"
           },
           {
             "image": "library-precise",
@@ -1159,7 +1173,9 @@
               "Preciso e quieto, como uma boa tabela de horários: branco, preto, uma cor forte e linhas finas.",
               "Tudo de uma vez. Prefiro uma lista densa a ter de rolar.",
               "Sem ilustração, sem sombra, sem cartão arredondado."
-            ]
+            ],
+            "file": "library-precise",
+            "action": "Testar o protótipo"
           }
         ],
         "notesTitle": "O que o caderno mudou",
@@ -1167,18 +1183,6 @@
           "No primeiro, o livro atrasado ocupa a tela. No segundo, os quatro cabem sem rolar.",
           "O primeiro desenha as capas. O segundo não tem desenho, porque o caderno pede assim.",
           "Os dois mostram a data nova antes de renovar, e os dois deixam desfazer."
-        ],
-        "open": [
-          {
-            "file": "library-warm",
-            "name": "Abrir o aconchegante",
-            "title": "Um pedido, dois gostos: Caderno 1"
-          },
-          {
-            "file": "library-precise",
-            "name": "Abrir o preciso",
-            "title": "Um pedido, dois gostos: Caderno 2"
-          }
         ]
       },
       {
@@ -1189,7 +1193,9 @@
           {
             "image": "styles",
             "name": "Livro ilustrado, rascunho, papel recortado, geométrico, xilogravura e pixel",
-            "alt": "A mesma mulher rega uma planta em seis estilos de ilustração"
+            "alt": "A mesma mulher rega uma planta em seis estilos de ilustração",
+            "file": "styles",
+            "action": "Abrir o quadro"
           }
         ],
         "notesTitle": "Como ele deixou a comparação justa",
@@ -1198,13 +1204,6 @@
           "Cada estilo aparece grande e no tamanho pequeno do aplicativo.",
           "Ele diz o que cada estilo passa e quanto trabalho dá fazer muitos desenhos.",
           "Você marca sim, talvez ou não, e ele desenha os dois favoritos em outra cena."
-        ],
-        "open": [
-          {
-            "file": "styles",
-            "name": "Abrir o quadro",
-            "title": "Uma personagem, seis estilos"
-          }
         ]
       },
       {
@@ -1215,12 +1214,17 @@
           {
             "image": "leave-before",
             "name": "Antes",
-            "alt": "Formulário antigo com códigos, campos pequenos e a mensagem ERR_VAL_0032"
+            "alt": "Formulário antigo com códigos, campos pequenos e a mensagem ERR_VAL_0032",
+            "file": "leave-before",
+            "action": "Ver o antigo",
+            "old": true
           },
           {
             "image": "leave-after",
             "name": "Depois",
-            "alt": "Formulário novo com calendário e um botão que diz: Enviar pedido de 5 dias"
+            "alt": "Formulário novo com calendário e um botão que diz: Enviar pedido de 5 dias",
+            "file": "leave-after",
+            "action": "Testar o protótipo"
           }
         ],
         "notesTitle": "O que ele achou, do mais grave para o menos grave",
@@ -1229,18 +1233,6 @@
           "O formulário pedia três códigos que a empresa já tem.",
           "A pessoa contava os dias na mão. Agora ela toca em duas datas.",
           "Cinco botões pequenos disputavam atenção. Agora um só diz o que faz."
-        ],
-        "open": [
-          {
-            "file": "leave-after",
-            "name": "Abrir o novo",
-            "title": "Um formulário que todo mundo odiava: Depois"
-          },
-          {
-            "file": "leave-before",
-            "name": "Abrir o antigo",
-            "title": "Um formulário que todo mundo odiava: Antes"
-          }
         ]
       },
       {
@@ -1251,12 +1243,17 @@
           {
             "image": "dashboard-before",
             "name": "Antes",
-            "alt": "Dashboard roxo com quatro cartões iguais, barras coloridas, uma rosca e um comentário"
+            "alt": "Dashboard roxo com quatro cartões iguais, barras coloridas, uma rosca e um comentário",
+            "file": "dashboard-before",
+            "action": "Ver o antigo",
+            "old": true
           },
           {
             "image": "dashboard-after",
             "name": "Depois",
-            "alt": "Página que explica que um tênis está voltando porque fica pequeno, com duas ações"
+            "alt": "Página que explica que um tênis está voltando porque fica pequeno, com duas ações",
+            "file": "dashboard-after",
+            "action": "Testar o protótipo"
           }
         ],
         "notesTitle": "O que mudou",
@@ -1264,18 +1261,6 @@
           "O antigo mostrava 41% mais devoluções em verde, como boa notícia.",
           "O novo começa pelo problema, pela causa e por duas coisas a fazer.",
           "Ele tirou dois gráficos, porque não havia dados por trás deles."
-        ],
-        "open": [
-          {
-            "file": "dashboard-after",
-            "name": "Abrir o novo",
-            "title": "Um dashboard com cara de IA: Depois"
-          },
-          {
-            "file": "dashboard-before",
-            "name": "Abrir o antigo",
-            "title": "Um dashboard com cara de IA: Antes"
-          }
         ]
       },
       {
@@ -1286,12 +1271,16 @@
           {
             "image": "research-1",
             "name": "A abertura",
-            "alt": "Pessoa diante de um painel de ferramentas em que falta a furadeira"
+            "alt": "Pessoa diante de um painel de ferramentas em que falta a furadeira",
+            "file": "research",
+            "action": "Abrir a página"
           },
           {
             "image": "research-2",
             "name": "O que testar primeiro",
-            "alt": "Celular com uma lista de ferramentas, cada uma disponível ou não"
+            "alt": "Celular com uma lista de ferramentas, cada uma disponível ou não",
+            "file": "research",
+            "action": "Abrir a página"
           }
         ],
         "notesTitle": "O que ele fez com as anotações",
@@ -1299,13 +1288,6 @@
           "Escolheu um problema para abrir: a pessoa volta para casa sem a ferramenta.",
           "Sugeriu um teste pequeno e disse como saber se funcionou.",
           "Contou o que ninguém sabe ainda, em vez de inventar."
-        ],
-        "open": [
-          {
-            "file": "research",
-            "name": "Abrir a página",
-            "title": "De anotações a uma apresentação"
-          }
         ]
       },
       {
@@ -1316,7 +1298,9 @@
           {
             "image": "bakery",
             "name": "A prateleira, uma sacola aberta e um dia sem pedidos",
-            "alt": "Três momentos do protótipo: sacolas de pão em uma prateleira, uma sacola aberta com a lista e uma prateleira sem pedidos"
+            "alt": "Três momentos do protótipo: sacolas de pão em uma prateleira, uma sacola aberta com a lista e uma prateleira sem pedidos",
+            "file": "bakery",
+            "action": "Testar o protótipo"
           }
         ],
         "notesTitle": "O que veio do pedido",
@@ -1324,13 +1308,6 @@
           "Alvos grandes, porque a pessoa está com farinha nas mãos.",
           "Os pães dormem nas sacolas e acordam quando você abre uma.",
           "Ele também mostra pedido atrasado, pedido sem pagar, falta de internet e erro."
-        ],
-        "open": [
-          {
-            "file": "bakery",
-            "name": "Abrir o protótipo",
-            "title": "Pedidos com farinha nas mãos"
-          }
         ]
       }
     ]

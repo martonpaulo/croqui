@@ -40,10 +40,21 @@ For more than a small detail, follow [illustration](illustration.md).
 
 ## The mockup around it
 
-- Inside a drawn phone there is no computer scroll bar, and the content continues behind the edge in a way that invites scrolling.
-- The phone is centered, has a natural size, and grows on a large monitor instead of floating in an empty page.
-- The controls of the mockup are discreet, and clearly not part of the design. They stay right beside it, as one group in the middle of
-  the window, at every window size.
+- The device and its controls are one group in the middle of the window, in both directions, at every window size.
+- A drawn phone has the rounded corners of a phone, even when the design inside has square ones. The content is clipped by those corners, with no strip or line of
+  another color at the edges.
+- A picture of the design and its live version have the same device, the same ground color and the same starting state. People compare them.
+- The controls of the mockup are discreet, and clearly not part of the design.
+- Inside the phone there is no computer scroll bar, and the content continues behind the edge in a way that invites scrolling.
+
+## Details that give it away
+
+- The arrow of a select has the same inset as the text on the other side.
+- Text that replaces a button, such as "Undo", starts at the edge of its column, like the text above and below it.
+- In a calendar, the days of another month have the size of the others and only a quieter color.
+- The main button of a page is clearly the strongest thing after the title: color, size and space around it. If someone needs to look for it, it is weak.
+- One page has one content width. A second width needs a reason that people can see.
+- A picture of a screen begins and ends at a natural edge: a whole section, a whole title. No cut title, and no strip of the next section.
 
 ## Two rounds
 
