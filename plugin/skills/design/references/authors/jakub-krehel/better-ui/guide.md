@@ -35,7 +35,7 @@ Give content images a `1px` outline inset by `1px`. Use `oklch(0 0 0 / 0.1)` in 
 
 ## Hover effects only on hover-capable pointers
 
-Put hover-only styling behind `@media (hover: hover)`. On touch, `:hover` latches after a tap and reads as a stuck selected state. Tailwind 4's `hover:` variant already compiles under that query, and Tailwind 3's does not. Where a control draws its own pressed state, set `-webkit-tap-highlight-color: transparent` so the default gray flash does not double it.
+Put hover-only styling behind `@media (hover: hover)`. On touch, `:hover` latches after a tap and reads as a stuck selected state. Tailwind 4's `hover:` variant already compiles under that query, and Tailwind 3's does not. Where a control draws its own pressed state, make its tap highlight color transparent, so that the default gray flash does not double it.
 
 ## Contain scroll inside overlays
 
@@ -53,9 +53,9 @@ Icons use `currentColor` and take hover, selected and disabled states from CSS c
 
 | Detection | Fix |
 | --- | --- |
-| Padded parent and child with the same `rounded-*` or `border-radius` | Add the padding to the outer radius |
+| Padded parent and child with the same border radius | Add the padding to the outer radius |
 | `box-shadow: 0 0 0 1px` ring with no `border` beside it | `border: 1px solid transparent` |
-| `outline-slate-*`, `outline-zinc-*` or a hex outline color on `img` | `outline-black/10` and `dark:outline-white/10` |
+| A slate, zinc or hex outline color on an image | `outline-black/10` and `dark:outline-white/10` |
 | A fixed `fill` or `stroke` color inside an icon SVG | `currentColor` |
 | Plain-CSS `:hover` or Tailwind 3 `hover:` outside `@media (hover: hover)` | Wrap it in the query |
 | `overflow: auto` or `overflow-y-auto` on a dialog, drawer or menu with no `overscroll-behavior` | `overscroll-behavior: contain` |

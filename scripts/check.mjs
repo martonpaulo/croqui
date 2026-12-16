@@ -112,7 +112,7 @@ for (const { folder, commit } of SOURCES) {
 for (const file of files.filter((name) => /^(plugin|code)\//.test(name) && !name.endsWith(".claude-plugin/icon.png"))) {
   if (/\.(png|jpe?g|gif|webp|svg|ico|avif|woff2?|ttf|otf)$/i.test(file)) problems.push(`${file}: the directory refuses pictures and fonts in a plugin`);
   // Words that its automatic filter reads as a command or a settings file. croqui-code needs some of them, and explains why in its README.
-  if (file.startsWith("plugin/") && file.endsWith(".md")) for (const [word] of read(file).matchAll(/\b(?:npm|npx|pnpm|yarn|brew|curl|wget|sudo)\b|claude plugin|(?:CLAUDE|AGENTS|SKILL)\.md\b|settings\.json|\.mcp\.json|\$\{|\$[A-Z]{2,}|&#?\w+;|window\.top|Node\.js/g)) problems.push(`${file}: the directory refuses "${word}" in a text`);
+  if (file.startsWith("plugin/") && file.endsWith(".md")) for (const [word] of read(file).matchAll(/\b(?:npm|npx|pnpm|yarn|brew|curl|wget|sudo)\b|claude plugin|(?:CLAUDE|AGENTS|SKILL)\.md\b|settings\.json|\.mcp\.json|\$\{|\$[A-Z]{2,}|&#?\w+;|window\.top|Node\.js|\b(?:set|export|source|eval|exec|chmod|rm|cp|mv) `?-\w/g)) problems.push(`${file}: the directory refuses "${word}" in a text`);
   if (/\.(md|json)$/.test(file)) for (const [name] of read(file).matchAll(/[\w-]+\.(?:png|jpe?g|gif|webp|svg|ico|avif)\b/gi)) problems.push(`${file}: the directory refuses a text that names a picture (${name})`);
 }
 for (const file of files.filter((name) => name.startsWith("plugin/"))) if (fs.statSync(file).size > 256 * 1024) problems.push(`${file}: too large for the plugin`);
