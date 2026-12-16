@@ -19,7 +19,7 @@ When the settings file is a link, or says that another tool manages it, leave it
 ## Undo it
 
 When the person asks to remove Croqui: take out the three permissions of step 2, then uninstall the plugin with the two that came with it
-(`claude plugin uninstall croqui@croqui --prune`). Ask before you delete the `croqui` folder, because the notebook is theirs.
+(`claude plugin uninstall croqui@croqui --prune -y`). Ask before you delete the `croqui` folder, because the notebook is theirs.
 
 ## After a no
 

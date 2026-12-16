@@ -34,7 +34,7 @@
     },
     "after": {
       "name": "Depois",
-      "title": "Sua samambaia",
+      "title": "Planta pronta",
       "fields": [
         "E-mail para o recibo"
       ],
@@ -492,12 +492,12 @@
     "need": [
       "Um computador com macOS ou Windows.",
       "Um plano pago do Claude. O plano gratuito não inclui o Claude Code.",
-      "O Claude Code no Terminal. É a sua primeira vez? Siga o <a href=\"https://code.claude.com/docs/en/terminal-guide\">guia da Anthropic para iniciantes</a>, em inglês.",
+      "O Claude Code no Terminal. É a sua primeira vez? Siga o <a href=\"https://code.claude.com/docs/pt/terminal-guide\">guia da Anthropic para iniciantes</a>.",
       "O <a href=\"https://git-scm.com/downloads\">Git</a>, um programa gratuito que baixa o plugin. Muitos Macs já têm."
     ],
     "steps": [
       {
-        "text": "Abra o Terminal. No Mac, aperte Command e a barra de espaço e digite Terminal. No Windows, procure por PowerShell."
+        "text": "Abra uma janela nova do Terminal, mesmo que o Claude já esteja aberto em outra. No Mac, aperte Command e a barra de espaço, digite Terminal e aperte Enter. No Windows, procure por PowerShell."
       },
       {
         "text": "Copie esta linha, cole lá e aperte Enter.",
@@ -508,11 +508,11 @@
         "command": "claude plugin install croqui@croqui"
       },
       {
-        "text": "Na mesma janela, digite isto e aperte Enter. Entre na sua conta, se ele pedir.",
+        "text": "Na mesma janela, digite isto e aperte Enter. Entre na sua conta, se ele pedir. Se ele perguntar se você confia na pasta, confirme.",
         "command": "claude"
       },
       {
-        "text": "Escreva “Prepara o Croqui”. Ele cria o seu caderno e pede permissão uma vez para manter o caderno em dia."
+        "text": "Escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim. O Claude Code pode pedir mais uma ou duas confirmações."
       }
     ],
     "app": "Prefere o aplicativo do Claude? Você ainda precisa do Claude Code no Terminal para os passos 2 e 3. Depois disso, o Croqui também funciona na aba Code.",

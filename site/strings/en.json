@@ -34,7 +34,7 @@
     },
     "after": {
       "name": "After",
-      "title": "Your fern is ready",
+      "title": "Your plant is ready",
       "fields": [
         "Email for the receipt"
       ],
@@ -127,7 +127,7 @@
           ],
           [
             "What did she do?",
-            "She closed the app and bought one at the market."
+            "She closed the app and bought a plant at the market."
           ]
         ],
         "learn": "Now there is a moment and a reason: the form asks for the address too early."
@@ -142,10 +142,10 @@
     "weights": "How much does each pain matter to you?",
     "result": "How much each structure solves",
     "levels": [
-      "not at all",
-      "a little",
-      "somewhat",
-      "a lot"
+      "none",
+      "low",
+      "medium",
+      "high"
     ],
     "pains": [
       {
@@ -497,7 +497,7 @@
     ],
     "steps": [
       {
-        "text": "Open the Terminal. On a Mac, press Command and the space bar, then type Terminal. On Windows, look for PowerShell."
+        "text": "Open a new Terminal window, even if Claude is already open in another one. On a Mac, press Command and the space bar, type Terminal and press Enter. On Windows, look for PowerShell."
       },
       {
         "text": "Copy this line, paste it there and press Enter.",
@@ -508,11 +508,11 @@
         "command": "claude plugin install croqui@croqui"
       },
       {
-        "text": "In the same window, type this and press Enter. Sign in if it asks.",
+        "text": "In the same window, type this and press Enter. Sign in if it asks. If it asks whether you trust the folder, confirm.",
         "command": "claude"
       },
       {
-        "text": "Write “Prepare Croqui”. It creates your notebook and asks once for permission to keep it up to date."
+        "text": "Write “Prepare Croqui”. It explains what it will create and asks for your yes. Claude Code may ask you to confirm once or twice more."
       }
     ],
     "app": "Prefer the Claude desktop app? You still need Claude Code in the Terminal for steps 2 and 3. After that, Croqui also works in the app's Code tab.",

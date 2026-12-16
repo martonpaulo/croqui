@@ -97,7 +97,7 @@ Before you remove it, say "Undo the Croqui setup" to take back the permission. Y
 claude plugin uninstall croqui@croqui --prune
 ```
 
-## Help to improve it
+## Help improve it
 
 - Something went wrong, or you have an idea: [tell us in an issue](https://github.com/martonpaulo/croqui/issues).
 - You want to add a guide or a language: read [how to contribute](CONTRIBUTING.md).

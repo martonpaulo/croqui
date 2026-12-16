@@ -40,7 +40,7 @@ const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}
 
 const order = ([name, status, tone]) => `<li class="order"><span>${name}</span><b class="${tone}">${status}</b></li>`;
 const phone = (t, state) => `<div class="phone"><div class="screen"><h3>${t.heading}</h3>${
-  state.orders ? `<ul>${list(state.orders, order)}</ul>`
+  state.orders ? `<ul${state.orders.length > 4 ? ` class="scrolls" tabindex="0" aria-label="${t.heading}"` : ""}>${list(state.orders, order)}</ul>`
   : state.loading ? `<p class="hidden">${state.status}</p>${'<div class="bone"></div>'.repeat(state.loading)}`
   : `<div class="middle"><p>${state.message}</p><span class="fake">${state.button}</span></div>`}</div></div>`;
 
