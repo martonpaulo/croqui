@@ -4,7 +4,7 @@
   "path": "pt-br/",
   "title": "Croqui | Parceiro de design dentro do Claude Code",
   "description": "Plugin gratuito para designers. Conte o que precisa com as suas palavras. O Croqui entrevista, compara opções, faz protótipos, revisa telas e aprende o seu gosto.",
-  "imageAlt": "Croqui. Um cadastro comprido vira uma tela com um botão claro.",
+  "imageAlt": "Croqui, um parceiro de design dentro do Claude Code. Um pedido de três jeitos de fazer uma tela, três opções com a melhor marcada e um robô com um caderno.",
   "newTab": "abre em nova aba",
   "languages": "Idioma",
   "skip": "Pular para o conteúdo",
@@ -568,5 +568,10 @@
     "alt": "Três momentos do protótipo: sacolas de pão em uma prateleira, uma sacola aberta com a lista e uma prateleira sem pedidos",
     "open": "Abrir o protótipo"
   },
-  "name": "Português"
+  "name": "Português",
+  "card": {
+    "offer": "Gratuito, no Claude Code",
+    "ask": "Me mostra três jeitos de fazer esta tela.",
+    "best": "Melhor"
+  }
 }

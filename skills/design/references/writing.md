@@ -18,7 +18,10 @@ Read the copy around it and the voice guide first. An intentional voice is not a
 ## Sentences
 
 - The information comes first. One idea per sentence, one word per thing.
-- Common words. No idiom and no joke that depends on a culture.
+- Common words, and one precise verb. Many readers learned the language later, so leave out idioms, slang and jokes that depend on a culture.
+- Short sentences: about 20 words is a good limit for an instruction, and 25 for an explanation. A brand with its own voice can decide otherwise.
+- The condition comes before the action: "If the payment fails, try another card." One instruction per sentence.
+- Say who does it: "We sent the receipt", not "The receipt was sent". An action is a verb: "check the order", not "perform a check of the order".
 - Avoid gender when it does not matter.
 - Use the punctuation and quotation marks of the language.
 - Check plurals, long names, cut text and translations longer than the original.

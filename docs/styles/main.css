@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;cursor:pointer}img,svg{display:block;max-width
 a{color:var(--action);text-decoration:none}a .label,.languages a[lang],details a .label{text-decoration:underline;text-underline-offset:.2em}a.button,a.button .label{text-decoration:none}
 /* The external-link symbol is never underlined: only the label is. */
 .out{display:inline-block;width:.75em;height:.75em;margin-left:.25em;vertical-align:-.02em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.keep{white-space:nowrap}.hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .skip{position:absolute;z-index:1;left:var(--s4);top:var(--s4);transform:translateY(-200%);background:var(--white);color:var(--ink);padding:var(--s3) var(--s4);border-radius:var(--r1)}.skip:focus{transform:none}
 
 /* 3. Layout */

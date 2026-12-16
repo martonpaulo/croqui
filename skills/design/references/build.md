@@ -48,7 +48,7 @@ button and an error wrap instead of being cut. Text cut on purpose has a way to 
 ## Links
 
 A link to another site carries the symbol that the icon set of the project uses for it, usually a box with an arrow leaving it. Only
-the words are underlined, never the symbol. The accessible name says that it opens in a new tab.
+the words are underlined, never the symbol. The last word and the symbol stay together, so the symbol never starts a line alone. The accessible name says that it opens in a new tab.
 
 ## People
 

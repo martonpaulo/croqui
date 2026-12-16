@@ -15,6 +15,9 @@
 | journey, outside user research | steps, process |
 | curated, tailored, bespoke | how it was chosen |
 | in order to | to |
+| find out, figure out | discover, learn |
+| get rid of | remove |
+| carry out | do |
 | could potentially | can |
 | additionally, moreover | also, or nothing |
 | it is important to note, at its core, let that sink in | nothing |
@@ -24,4 +27,4 @@
 - Cut the trailing -ing phrase: ", highlighting", ", reflecting", ", ensuring".
 - Write "is" instead of "serves as" or "stands as".
 - Use sentence case in titles and buttons, unless the brand does otherwise.
-- Prefer the common verb. People who learned English later must understand it.
+- Prefer one common verb to a phrasal verb. Keep the ones that interfaces made standard: log in, sign up, set up, back up, check out.

@@ -68,8 +68,8 @@ install with an empty `CLAUDE_CONFIG_DIR`.
 
 ## Change the page
 
-Edit the texts in `site/strings/`, the template in `site/build.mjs` or the drawings in `site/scenes.mjs`. Then run `node site/build.mjs`. When the first
-screen changes, run it with `--cards` too and capture the share images. A new
+Edit the texts in `site/strings/`, the template in `site/build.mjs` the characters in `site/drawings/` or the drawings with words in `site/scenes.mjs`. Then run `node site/build.mjs`. The share
+images come from `site/card.css` and the texts: run it with `--cards`, and capture each page of `.scratch/cards/` as a JPEG of 1200 by 630 px. A new
 language is a new file in `site/strings/`.
 
 ## Release

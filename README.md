@@ -9,7 +9,7 @@
 Claude app that works with the files on your computer. You describe what you need. It asks good questions, compares options, builds a prototype
 you can click, and reviews screens.
 
-[![A designer tells a robot that people leave at the address step. The long form becomes a short one.](docs/social-card.jpg)](https://croqui.martonpaulo.com/)
+[![A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.](docs/social-card.jpg)](https://croqui.martonpaulo.com/)
 
 **[See it working](https://croqui.martonpaulo.com/)** · [Em português](https://croqui.martonpaulo.com/pt-br/) · [Click a prototype it made](https://croqui.martonpaulo.com/examples/bakery-en.html)
 

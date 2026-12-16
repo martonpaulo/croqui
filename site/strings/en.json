@@ -4,7 +4,7 @@
   "path": "",
   "title": "Croqui | Design partner inside Claude Code",
   "description": "A free plugin for designers. Say what you need in plain words. Croqui interviews, compares options, makes prototypes, reviews screens and learns your taste.",
-  "imageAlt": "Croqui. A long sign-up form becomes a screen with one clear button.",
+  "imageAlt": "Croqui, a design partner inside Claude Code. A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.",
   "newTab": "opens in a new tab",
   "languages": "Language",
   "skip": "Skip to the content",
@@ -568,5 +568,10 @@
     "alt": "Three moments of the prototype: bags of bread on a shelf, an open bag with its list, and a shelf with no orders",
     "open": "Open the prototype"
   },
-  "name": "English"
+  "name": "English",
+  "card": {
+    "offer": "Free for Claude Code",
+    "ask": "Show me three ways to do this screen.",
+    "best": "Best"
+  }
 }

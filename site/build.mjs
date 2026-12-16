@@ -19,7 +19,9 @@ const spot = (name) => `<div class="spot" aria-hidden="true">${art(name)}</div>`
 const list = (items, draw) => items.map(draw).join("");
 const escape = (value) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 const ICON = '<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 5H6a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2v-4M14 4h6v6M20 4l-9 9"/></svg>';
-const external = (href, label, t, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}" target="_blank" rel="noopener"><span class="label">${label}</span>${ICON}<span class="hidden">, ${t.newTab}</span></a>`;
+// The last word and the symbol are one piece, so the symbol never starts a line alone.
+const ending = (label) => { const cut = label.lastIndexOf(" ") + 1; return `${cut ? `<span class="label">${label.slice(0, cut)}</span>` : ""}<span class="keep"><span class="label">${label.slice(cut)}</span>${ICON}</span>`; };
+const external = (href, label, t, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}" target="_blank" rel="noopener">${cls.startsWith("button") ? `<span>${ending(label)}</span>` : ending(label)}<span class="hidden">, ${t.newTab}</span></a>`;
 // Links written inside the text files get the same symbol and the same attributes.
 const links = (html, t) => html.replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, href, label) => external(href, label, t));
 const pressed = (on) => `aria-pressed="${on}"`;
@@ -128,11 +130,14 @@ const problems = others.flatMap((t) => {
 const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="/styles/main.css"></head>
 <body>${list(LANGUAGES, (t, i) => `<main class="band ${i ? "paper" : "sky"}" lang="${t.lang}"><div class="in"><${i ? "h2" : "h1"}>${t.lost.title}</${i ? "h2" : "h1"}><p>${t.lost.text}</p><p><a class="button strong" href="/${t.path}">${t.lost.link}</a></p></div></main>`.replace(/main/g, i ? "section" : "main"))}</body></html>\n`;
 if (process.argv.includes("--cards")) {
-  const folder = path.join(ROOT, ".scratch/cards");
+  const folder = path.join(ROOT, ".scratch/cards"), styles = fs.readFileSync(path.join(ROOT, "site/card.css"), "utf8");
+  // The robot of the opening scene, alone.
+  const robot = art("pair").replace(/viewBox="[^"]+"/, 'viewBox="246 150 200 212" class="robot"');
+  const option = (kind, mark) => `<div class="option ${kind}">${mark ? `<em>${mark}</em>` : ""}<i></i><i></i><i></i><i></i><b></b></div>`;
   fs.mkdirSync(folder, { recursive: true });
-  for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}"><link rel="stylesheet" href="../../docs/styles/main.css">
-<style>html{scrollbar-gutter:auto}body{display:grid;grid-template-rows:auto 1fr;gap:26px;width:1200px;height:630px;padding:44px 56px 0;background:var(--sky);overflow:hidden}header{display:flex;justify-content:space-between;align-items:end}b{font:700 76px/1 var(--display)}p{font-size:34px;line-height:1.25}span{font-size:26px;color:var(--soft)}.stage{--tone:#8fcaff;border-radius:40px 40px 0 0}.scene{margin-top:-6px}</style>
-<header><div><b>Croqui</b><p>${t.hero.title}</p></div><span>croqui.martonpaulo.com</span></header><div class="stage">${hero(t.hero, art)}</div></html>`);
+  for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><link rel="stylesheet" href="${FONTS}"><style>${styles}</style>
+<div class="copy"><p class="pill">${t.card.offer}</p><h1>Croqui</h1><p class="promise">${t.hero.title}</p><p class="domain">croqui.martonpaulo.com</p></div>
+<div class="window"><p class="ask">${t.card.ask}</p><div class="options">${option("long")}${option("short", t.card.best)}${option("steps")}</div></div>${robot}</html>`);
 }
 const outputs = LANGUAGES.map((t) => [`docs/${t.path}index.html`, page(t)]);
 outputs.push(["docs/404.html", lost]);
