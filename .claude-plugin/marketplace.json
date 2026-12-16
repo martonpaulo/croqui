@@ -1,7 +1,7 @@
 {
   "name": "croqui",
   "owner": {
-    "name": "croqui contributors"
+    "name": "Marton Paulo"
   },
   "description": "A Claude plugin for UX and UI design, in plain words.",
   "plugins": [
