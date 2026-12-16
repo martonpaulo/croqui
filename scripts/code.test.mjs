@@ -1,7 +1,8 @@
 // The rules of croqui-code, each with a case that breaks it and one that does not.
 import assert from "node:assert/strict";
-import { spawnSync } from "node:child_process";
+import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
+import http from "node:http";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -36,6 +37,48 @@ test("comments and broken input do not stop it", () => {
   assert.deepEqual(rules("/* p{max-width:9rem} */ a{color:var(--x)"), []);
   assert.deepEqual(rules("}}} p{"), []);
 });
+test("a limit that is not a hole beside the text", () => {
+  assert.deepEqual(rules("p{max-width:40rem;margin:0 auto}h2{max-width:20ch;margin-inline:auto}.title{max-width:9rem;text-overflow:ellipsis}h1{max-width:var(--page-width)}p{max-width:calc(100% - 2rem)}p{max-width:0}"), []);
+  assert.deepEqual(rules("main{max-width:70ch}.wrapper{max-width:70ch}input{max-width:12ch}dt{width:8ch}"), []);
+  assert.deepEqual(rules("p{max-width:40rem;margin:0 0 0 auto}"), ["text-width:1"]);
+});
+test("a text is known by the last word of its name, by a measure and by nesting", () => {
+  assert.deepEqual(rules(".card-title{max-width:9rem}\n.heroTitle{max-width:9rem}\n.page-summary{max-width:9rem}\n.legal{max-width:var(--measure)}\np{width:60ch}"), [1, 2, 3, 4, 5].map((line) => `text-width:${line}`));
+  assert.deepEqual(rules(".hero{\n&__title{max-width:9rem}\n}\n:is(h1, .x){max-width:9rem}\n.body :deep(p){max-width:9rem}", "a.scss"), ["text-width:2", "text-width:4", "text-width:5"]);
+  assert.deepEqual(rules("h1, h2 { .icon { max-width: 9rem } }\n.card:not(.a, p){max-width:9rem}", "a.scss"), []);
+});
+test("a drawing made with borders is not a side border, and other ways to write one are", () => {
+  assert.deepEqual(rules(".a{border:5px solid transparent;border-left:5px solid red}.b{border-right:3px solid;border-bottom:3px solid}.c{border-left:4px solid;border-right:4px solid}", "theme.css"), []);
+  assert.deepEqual(rules(".a{border-left:.25rem solid}\n.b{border-width:0 0 0 4px}\n.c{box-shadow:inset 4px 0 0 var(--a)}\n.d{border-width:4px;box-shadow:inset 0 4px 8px var(--a)}"), ["side-border:1", "side-border:2", "side-border:3"]);
+});
+test("colors that are not outside the tokens", () => {
+  assert.deepEqual(rules(".a{color:var(--x,#fff);mask-image:linear-gradient(#000,transparent);background:color-mix(in srgb,var(--x) 80%,black);box-shadow:0 0 1px rgba(0,0,0,0)}@property --x{syntax:'<color>';initial-value:#fff}"), []);
+  assert.deepEqual(rules(".a{background:color-mix(in srgb,#ffd54a 16%,var(--x))}"), ["loose-color:1"]);
+  assert.deepEqual(rules(".a{color:rgba($ink,.5);width:calc(1px + #{$gap})}", "a.scss"), []);
+  assert.deepEqual(rules(".a{background:url(\"data:image/svg+xml;utf8,<svg style='color:#fff'>\") red}\n.b{color:white;transition:red 1s}", "a.css"), ["loose-color:1", "loose-color:2"]);
+  for (const name of ["_variables.scss", "design-tokens.css", "colors.css", "tokens/base.css"]) assert.deepEqual(rules(".a{color:#fff}", `src/${name}`), [], name);
+});
+test("SCSS and strings do not lose or invent a line", () => {
+  assert.deepEqual(rules("p{max-width:#{$w}}\n.a{content:\"}\"}\n// p{max-width:1px}\nh1{max-width:9rem}", "a.scss"), ["text-width:1", "text-width:4"]);
+  assert.deepEqual(rules(".a{background:url(x) //cdn\n}\np{color:red}", "a.css"), ["loose-color:3"]);
+});
+test("markup: code in attributes, repeated tags and comments", () => {
+  assert.deepEqual(rules('<p onClick={() => a > b}\n  className={cn("max-w-md", x && "y")}>x</p>', "a.tsx"), ["text-width:2"]);
+  assert.deepEqual(rules('<p class="max-w-md mx-auto">x</p><p class="max-w-md truncate">x</p><div class="max-w-md text-sm">x</div><h2 class="max-w-fit">x</h2>', "a.html"), []);
+  assert.deepEqual(rules('<b style="color:#fff">x</b>\n<b style="color:#fff">x</b>', "a.html"), ["loose-color:1", "loose-color:2"]);
+  assert.deepEqual(rules('<!-- <p style="max-width:9em"> -->\n{/* <p className="max-w-md"> */}\n  // <p className="max-w-md">', "a.tsx"), []);
+  assert.deepEqual(rules('<p\n  style={{ maxWidth: 400, color: "#fff" }}>x</p><Text style={{ color: "#fff" }} />', "a.tsx"), ["text-width:2", "loose-color:2"]);
+  assert.deepEqual(rules('<p :class="{ \'max-w-md\': on }">x</p>', "a.vue"), ["text-width:1"]);
+  assert.deepEqual(rules('<b class="bg-[#ff0000] md:hover:border-l-4">x</b>', "a.svelte"), ["loose-color:1", "side-border:1"]);
+  assert.deepEqual(rules("p{@apply mt-2 max-w-prose;}"), ["text-width:1"]);
+  assert.deepEqual(rules('<div class="prose">x</div>', "a.html"), []);
+  assert.deepEqual(rules('<div class="prose">x</div><div class="prose max-w-none">x</div>', "a.html", { typography: true }), ["text-width:1"]);
+});
+test("a large file is read fast", () => {
+  const start = performance.now();
+  inspect("a.html", '<b style="color:#fff">x</b>\n'.repeat(20000));
+  assert.ok(performance.now() - start < 3000);
+});
 
 const folder = fs.mkdtempSync(path.join(os.tmpdir(), "croqui-code-")), run = (script, ...args) => spawnSync("node", [path.resolve("code/scripts", script), ...args], { cwd: folder, encoding: "utf8" });
 test.after(() => fs.rmSync(folder, { recursive: true, force: true }));
@@ -43,14 +86,72 @@ test("exit codes of the styles", () => {
   fs.writeFileSync(path.join(folder, "ok.css"), "p{margin:0}"); fs.writeFileSync(path.join(folder, "bad.css"), "p{max-width:9rem}");
   assert.equal(run("styles.mjs", "ok.css").status, 0); assert.equal(run("styles.mjs", "bad.css").status, 1); assert.equal(run("styles.mjs", "no.css").status, 2);
 });
+test("the styles of a folder: what is read, and what is said", () => {
+  const write = (name, text) => { fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true }); fs.writeFileSync(path.join(folder, name), text); };
+  write("site/dist/a.css", "p{max-width:9rem}"); write("site/node_modules/a.css", "p{max-width:9rem}"); write("site/built.css", "p{max-width:9rem}".repeat(400)); write("site/b.css", "p{margin:0}");
+  const all = run("styles.mjs", "site"); assert.equal(all.status, 0, all.stdout); assert.match(all.stdout, /Files read: 1\..*1 built files/);
+  assert.equal(run("styles.mjs", "site/dist").status, 1, "a folder that the person names is read");
+  write("empty/a.txt", "x"); const none = run("styles.mjs", "empty"); assert.equal(none.status, 2); assert.match(none.stderr, /No style or page/);
+  write("app/one.css", ".a{color:#fff}"); assert.match(run("styles.mjs", "app").stdout, /no color tokens, so 1 colors/);
+  write("app/all.css", ":root{--a:#123456}"); assert.equal(run("styles.mjs", "app/one.css").status, 1, "the tokens are in a file that was not given");
+  assert.match(run("styles.mjs", "--wrong").stderr, /^Use:/);
+  write("long/a.css", ":root{--a:#123456}\n" + ".a-long-name-for-a-long-list{color:#fff}\n".repeat(5000)); assert.match(spawnSync("sh", ["-c", `node "${path.resolve("code/scripts/styles.mjs")}" --all long | (sleep 1; cat)`], { cwd: folder, encoding: "utf8" }).stdout, /Problems: 5000/);
+});
+const noBrowser = ({ status, stderr }) => status === 2 && /No Chrome/.test(stderr);
 test("pages in a real browser", (t) => {
   const head = '<!doctype html><meta name="viewport" content="width=device-width"><title>x</title>';
   fs.writeFileSync(path.join(folder, "ok.html"), `${head}<main style="padding:24px"><section><h1>Hello</h1><p>Text</p></section><section><h2>More</h2></section></main>`);
   fs.writeFileSync(path.join(folder, "bad.html"), `${head}<body style="margin:0"><main><section><h1>Hello</h1><div style="width:900px">wide</div></section><section style="padding-left:40px"><h2>More</h2><p style="max-width:100px">short column of text</p></section></main><script>nope()</script>`);
   const ok = run("pages.mjs", "--widths", "375,1440", "ok.html");
-  if (ok.status === 2 && /No Chrome/.test(ok.stderr)) return t.skip("no browser here");
+  if (noBrowser(ok)) return t.skip("no browser here");
   assert.equal(ok.status, 0, ok.stdout + ok.stderr);
   const bad = run("pages.mjs", "--widths", "375,1440", "bad.html");
   assert.equal(bad.status, 1, bad.stdout + bad.stderr);
   for (const rule of ["sideways-scroll", "glued-to-the-edge", "text-width", "left-edges", "script-error"]) assert.match(bad.stdout, new RegExp(rule));
+});
+const look = (t, name, body, ...args) => {
+  fs.mkdirSync(path.dirname(path.join(folder, name)), { recursive: true });
+  fs.writeFileSync(path.join(folder, name), `<!doctype html><meta name="viewport" content="width=device-width"><title>x</title><style>body{margin:24px}</style>${body}`);
+  const result = run("pages.mjs", "--widths", "375", ...args, name);
+  if (noBrowser(result)) t.skip("no browser here");
+  return result;
+};
+test("pages: what is right is not a problem", (t) => {
+  const result = look(t, "right.html", `<style>.off{position:absolute;width:1px;height:1px;overflow:hidden;white-space:nowrap;clip-path:inset(50%)}.big{width:16px;height:16px;padding:0;border:0;position:relative}.big::after{content:"";position:absolute;inset:-8px}</style>
+    <p style="max-width:200px;margin:0 auto">A centered text with a limit</p><p style="overflow:hidden">Open<span class="off"> a long note for a screen reader, far longer than the window of a phone</span></p><button class="big"></button>
+    <details><summary style="min-height:24px">More</summary><button style="width:9px;height:9px;padding:0"></button></details><input type="range" style="height:9px">
+    <main><section><h2>One</h2></section><section style="display:flex"><img alt="" width="50" height="50" src="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='9' height='9'/>"><h2>Two</h2></section>
+    <section><figure style="margin:0 60px"><h2>Drawing</h2></figure></section><section><section style="padding:20px"><h2>Inner</h2></section></section></main>`);
+  if (!noBrowser(result)) assert.equal(result.status, 0, result.stdout + result.stderr);
+});
+test("pages: what was missed", (t) => {
+  const result = look(t, "site/about/index.html", `<link rel="stylesheet" href="/app.css"><p class="own">x</p><img src="/no.png"><script>alert("hello")</script><button style="width:9px;height:9px;padding:0" aria-label="Close"></button><button style="width:9px;height:9px;padding:0" aria-label="Open"></button>
+    <div style="height:700px;overflow:auto;margin:0 -24px"><div class="wide" style="width:900px">wide</div></div><div style="height:20px;overflow:hidden;width:200px;line-height:20px">A text with many words that needs more than one line</div>`);
+  if (noBrowser(result)) return;
+  fs.writeFileSync(path.join(folder, "site/app.css"), ".own{position:absolute;left:0}");
+  const { stdout, status } = run("pages.mjs", "--widths", "375", "site/about"); assert.equal(status, 1, stdout);
+  for (const text of [/p\.own "x" starts at 0 px/, /\/no\.png/, /"Close" is 9 by 9 px, and 1 more like it/, /div\.wide "wide" makes the page 900 px wide/, /cut-text.*\n.*A text with many words/]) assert.match(stdout, text);
+  fs.writeFileSync(path.join(folder, "old.html"), "<!doctype html><p>x"); assert.match(run("pages.mjs", "--widths", "375", "old.html").stdout, /no-phone-width/);
+});
+test("pages: addresses that answer with an error, or send the person away", async (t) => {
+  const server = http.createServer((request, response) => request.url === "/go" ? response.writeHead(200, { "content-type": "text/html" }).end('<meta http-equiv="refresh" content="0;url=/end">') : response.writeHead(request.url === "/end" ? 200 : 404, { "content-type": "text/html" }).end('<meta name="viewport" content="width=device-width"><p style="margin:24px">x'));
+  await new Promise((done) => server.listen(0, "127.0.0.1", done)); t.after(() => server.close());
+  const base = `http://127.0.0.1:${server.address().port}`, child = spawn("node", [path.resolve("code/scripts/pages.mjs"), "--widths", "375", `${base}/go`, `${base}/lost`], { cwd: folder });
+  let text = ""; child.stdout.on("data", (data) => { text += data; }); child.stderr.on("data", (data) => { text += data; });
+  const status = await new Promise((done) => child.once("exit", done));
+  if (noBrowser({ status, stderr: text })) return t.skip("no browser here");
+  assert.match(text, /\/go: nothing found.*It went to .*\/end/); assert.match(text, /it answered 404/); assert.equal(status, 1);
+});
+test("pages: nothing stays behind, and the folder of the browser never changes the result", async (t) => {
+  const temporary = path.join(folder, "tmp"), script = path.resolve("code/scripts/pages.mjs"), env = { ...process.env, TMPDIR: temporary, TEMP: temporary }, left = () => fs.readdirSync(temporary).filter((name) => name.startsWith("croqui-"));
+  fs.mkdirSync(temporary); fs.writeFileSync(path.join(folder, "slow.html"), "<!doctype html><script>for(;;);</script>");
+  const missing = spawnSync("node", [script, "missing.html"], { cwd: folder, env, encoding: "utf8" });
+  if (noBrowser(missing)) return t.skip("no browser here");
+  assert.equal(missing.status, 2); assert.match(missing.stderr, /No such file/); assert.deepEqual(left(), []);
+  const child = spawn("node", [script, "slow.html"], { cwd: folder, env }), end = new Promise((done) => child.once("exit", done));
+  while (!left().length) await new Promise((done) => setTimeout(done, 50));
+  await new Promise((done) => setTimeout(done, 1500)); child.kill("SIGTERM");
+  assert.equal(await end, 2); assert.deepEqual(left(), []);
+  const stuck = 'data:text/javascript,import fs from "node:fs";fs.rmSync=()=>{throw new Error("ENOTEMPTY")}';
+  assert.equal(spawnSync("node", ["--import", stuck, script, "--widths", "375", "ok.html"], { cwd: folder, env }).status, 0);
 });

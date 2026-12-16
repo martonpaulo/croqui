@@ -2,7 +2,7 @@
   "name": "croqui-code",
   "displayName": "Croqui for code",
   "description": "Design checks for a project with code: text with a width limit of its own, borders on one side, colors outside the tokens, and pages measured in a real browser at phone and desktop widths.",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "author": {
     "name": "Marton Paulo",
     "url": "https://martonpaulo.com/"

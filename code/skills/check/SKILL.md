@@ -19,20 +19,20 @@ It reads CSS, SCSS, Less, HTML, Astro, Vue, Svelte, JSX and TSX, Tailwind classe
 
 | Rule | What it means |
 | --- | --- |
-| `text-width` | a text has a width limit of its own, and leaves a hole beside it |
+| `text-width` | a text has a width limit of its own, and leaves a hole beside it. A centered text and a line cut with "..." are fine |
 | `side-border` | a thick border on one side only, the most common sign of a generated page |
 | `loose-color` | a color written by hand, in a project that has color tokens |
 
 ## 2. Pages
 
-Start the project's own server when it needs one, and give the addresses. A folder of finished HTML needs no server.
+Start the project's own server when it needs one, and give the addresses. A folder of finished HTML, such as `dist`, needs no server: give the folder or the file.
 
 ```sh
 node "${CLAUDE_PLUGIN_ROOT}/scripts/pages.mjs" --shots .croqui http://localhost:3000/ http://localhost:3000/pricing
 ```
 
-It opens each page in the Chrome, Edge, Brave or Chromium of this computer, with no window, at 320, 375, 768, 1440 and 2500 px, and finds sideways scroll, cut text, text glued to the edge, text that
-does not fill its column, small targets, sections with different left edges, missing pictures and script errors. It needs Node 22. `--shots` saves one picture for each width: **look at them**, because a
+It opens each page in the Chrome, Edge, Brave or Chromium of this computer, with no window, at 320, 375, 768, 1440 and 2500 px, and finds pages that ignore the width of a phone, sideways scroll, cut text, text glued to the edge, text that
+does not fill its column, small targets, sections with different left edges, missing pictures, script errors and addresses that answer with an error. It needs Node 22. `--shots` saves one picture for each width: **look at them**, because a
 program does not see an ugly page. Do not commit that folder.
 
 ## 3. Decide
@@ -54,5 +54,5 @@ One place can be left out with a comment in the line or in the line above: `/* c
 
 ## In CI
 
-When the person asks for it, copy the two programs to the project, for example to `scripts/croqui/`, and call them from the workflow that already exists. Exit 0 is clean, 1 means that something was
-found, and 2 means that the check did not run. In an old project, start with one rule, or with the files that changed.
+When the person asks for it, copy the two programs to the project, for example to `scripts/croqui/`, and call them from the workflow that already exists. It finds the Chrome that the Linux machines of GitHub already have.
+Exit 0 is clean, 1 means that something was found, and 2 means that the check did not run. In an old project, start with one rule, or with the files that changed.
