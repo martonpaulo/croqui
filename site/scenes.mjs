@@ -55,7 +55,6 @@ export function hero(t) {
   const ground = (w, y) => `<ellipse cx="${w / 2}" cy="${y}" rx="${w * 0.46}" ry="18" fill="${v("glass")}"/>`;
   const wide = svg(930, 380, "wide", label,
     ground(930, 334) + person(96, 230) + bubble(118, 108, 200, t.person, 138, 186) + robot(342, 230) + move("appear", bubble(318, 62, 138, t.robot, 360, 150, "ink", "white"), 1) +
-    move("rise", `<path transform="translate(226 86) scale(1.1)" d="M0 9C-20-6-9-22 0-10C9-22 20-6 0 9z" fill="${v("coral")}"/>`, 1.5) +
     screen(482, 56, t.before, false) + move("nudge", path("M687 198h16M695 189l9 9l-9 9", null, "ink", 5)) + screen(718, 56, t.after, true));
   const tall = svg(360, 556, "tall", label,
     ground(360, 240) + person(86, 142) + bubble(26, 14, 206, t.person, 96, 92) + robot(266, 142) +
