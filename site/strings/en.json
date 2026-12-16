@@ -529,6 +529,14 @@
       {
         "text": "Write “Prepare Croqui”. It explains what it will create and asks for your yes. Claude Code may ask you to confirm once or twice more."
       }
+    ],
+    "store": [
+      {
+        "text": "Open <a href=\"https://claude.ai/customize/plugins\">the Plugins page of Claude</a> and search for Croqui."
+      },
+      {
+        "text": "Open it and click Add."
+      }
     ]
   },
   "faq": {
@@ -545,11 +553,15 @@
       },
       {
         "q": "I am a developer. Is it for me?",
-        "a": "Yes. In a project with code, Croqui changes the components you already have, uses your design tokens and tells you which files changed. It also follows the rules of your CLAUDE.md. Testing, security and deploys stay with your other tools."
+        "a": "Yes. In a project with code, Croqui changes the components you already have, uses your design tokens and tells you which files changed. It also follows the rules of your CLAUDE.md. For automatic checks in the project and in CI, there is a second plugin, <a href=\"https://github.com/martonpaulo/croqui/tree/main/code\">Croqui for code</a>."
       },
       {
         "q": "Does it work in the chat at claude.ai?",
         "a": "Yes. After you add it, Croqui also answers in the chat, on the web and on the phone. There it can draw, review and write, but it cannot open your files or keep the notebook. For that, use the Code tab of the desktop app."
+      },
+      {
+        "q": "How do I know that it used Croqui?",
+        "a": "In the chat and in the app, Claude shows the name of the skill that it opened, “design” or “taste”, above the answer. You can also ask: “Did you use Croqui for this?”"
       },
       {
         "q": "What comes with it?",
@@ -566,6 +578,11 @@
       {
         "q": "How do I remove it?",
         "a": "Did you install it on the site or in the app? Open the Plugins page of Claude, open Croqui and remove it there. If you used the Terminal, ask Claude: “Uninstall Croqui.” Your notebook stays in the croqui folder until you delete it."
+      },
+      {
+        "q": "What are the terms of use?",
+        "a": "You can use, copy and change Croqui for free, also in paid work, under the <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">MIT license</a>. What you make with it is yours. It comes with no warranty: check the result before you publish it. The use of Claude follows Anthropic's own terms.",
+        "id": "terms"
       }
     ]
   },
@@ -1108,6 +1125,52 @@
           "text": "People with correct proportions, by 2MeterScale",
           "alt": "Sample from figure-drawing: a face with a ponytail and a red scarf"
         }
+      ]
+    },
+    "code": {
+      "title": "Checks for a project with code",
+      "text": "Croqui for code is a second plugin, only for people who code. It reads the styles, opens the pages in a real browser at five widths, and says what breaks and where.",
+      "label": "Choose a check",
+      "names": [
+        "Styles",
+        "Pages"
+      ],
+      "after": "It changes nothing and sends nothing. Each rule can be turned off, and the same two programs run in CI.",
+      "need": "It needs the Code tab of the app or the Terminal, and Node 22.",
+      "sample": "Example with invented files.",
+      "out": [
+        [
+          "text-width",
+          "A text with a width limit of its own",
+          "pricing.css, line 14"
+        ],
+        [
+          "side-border",
+          "A thick border on one side",
+          "alert.css, line 3"
+        ],
+        [
+          "loose-color",
+          "A color outside the tokens",
+          "card.css, line 27"
+        ]
+      ],
+      "pages": [
+        [
+          "sideways-scroll",
+          "The page is wider than the phone",
+          "/pricing, at 320 and 375 px"
+        ],
+        [
+          "cut-text",
+          "A button whose text is cut",
+          "/sign-up, at 375 px"
+        ],
+        [
+          "left-edges",
+          "Sections that start at different places",
+          "/, at 1440 and 2500 px"
+        ]
       ]
     }
   },

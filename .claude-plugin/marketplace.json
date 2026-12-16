@@ -11,6 +11,13 @@
       "description": "A design partner for UX and UI in Claude, in plain words: interviews, options, prototypes, screen reviews, illustration, dashboards, diagrams, design systems, and a notebook that learns your taste.",
       "homepage": "https://croqui.martonpaulo.com/",
       "category": "design"
+    },
+    {
+      "name": "croqui-code",
+      "source": "./code",
+      "description": "Design checks for a project with code: text with a width limit of its own, borders on one side, colors outside the tokens, and pages measured in a real browser at phone and desktop widths.",
+      "homepage": "https://croqui.martonpaulo.com/",
+      "category": "design"
     }
   ]
 }

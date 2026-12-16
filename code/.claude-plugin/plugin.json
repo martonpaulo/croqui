@@ -1,0 +1,27 @@
+{
+  "name": "croqui-code",
+  "displayName": "Croqui for code",
+  "description": "Design checks for a project with code: text with a width limit of its own, borders on one side, colors outside the tokens, and pages measured in a real browser at phone and desktop widths.",
+  "version": "0.1.0",
+  "author": {
+    "name": "Marton Paulo",
+    "url": "https://martonpaulo.com/"
+  },
+  "license": "MIT",
+  "keywords": [
+    "design",
+    "design-system",
+    "design-tokens",
+    "css",
+    "lint",
+    "responsive",
+    "visual-testing",
+    "ci"
+  ],
+  "homepage": "https://croqui.martonpaulo.com/",
+  "repository": "https://github.com/martonpaulo/croqui",
+  "supportUrl": "https://github.com/martonpaulo/croqui/issues",
+  "privacyPolicyUrl": "https://croqui.martonpaulo.com/#privacy",
+  "termsOfServiceUrl": "https://croqui.martonpaulo.com/#terms",
+  "documentationUrl": "https://github.com/martonpaulo/croqui/tree/main/code"
+}

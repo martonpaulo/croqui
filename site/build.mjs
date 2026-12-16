@@ -11,6 +11,8 @@ import { flow, hero } from "./scenes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://croqui.martonpaulo.com/";
+// When the plugin is in the directory of Claude, write true: the two steps of `install.store` replace the steps that add the repository.
+const IN_DIRECTORY = false;
 const AUTHOR = { name: "Marton Paulo", url: "https://martonpaulo.com/" };
 const REPOSITORY = "https://github.com/martonpaulo/croqui";
 const LANGUAGES = fs.readdirSync(path.join(ROOT, "site/strings")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, "site/strings", file), "utf8")));
@@ -28,7 +30,9 @@ const size = (file) => {
   for (let at = 2; at < data.length; at += 2 + data.readUInt16BE(at + 2)) if (data[at + 1] >= 0xc0 && data[at + 1] <= 0xc2) return `width="${data.readUInt16BE(at + 7)}" height="${data.readUInt16BE(at + 5)}"`;
   throw new Error(`${file} has no size`);
 };
-const spot = (name) => `<div class="spot" aria-hidden="true">${art(name)}</div>`;
+// Two sections share a drawing of another one.
+const SAME = { code: "review" };
+const spot = (id, name = SAME[id] ?? id) => `<div class="spot" aria-hidden="true">${art(name)}</div>`;
 
 const list = (items, draw) => items.map(draw).join("");
 const escape = (value) => value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
@@ -101,7 +105,7 @@ ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.l
 ${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
-<div class="card">${switcher({ label: install.label, fits: true, names: install.ways, panels: [steps(install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
+<div class="card">${switcher({ label: install.label, fits: true, names: install.ways, panels: [steps(IN_DIRECTORY ? [...install.store, install.app.at(-1)] : install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
 <section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><div class="intro"><div><h2 id="questions-title">${faq.title}</h2></div>${spot("questions")}</div><div class="questions">${list(faq.items, (item) => `<article${item.id ? ` id="${item.id}"` : ""}><h3>${item.q}</h3><p>${links(item.a, t)}</p></article>`)}</div></div></section>`];
   },
   examples(t, up) {
@@ -127,6 +131,7 @@ ${section("paper", "prototype", prototype, `<div class="card tone">${switcher({ 
 ${section("lilac", "meaning", meaning, `<div class="card">${switcher({ label: meaning.label, names: meaning.items.map((item) => item.name), panels: meaning.items.map(signal) })}</div>`)}
 ${section("mint", "flow", f, `<figure><div class="stage">${flow(f)}</div><figcaption class="soft">${f.caption}</figcaption></figure>`)}
 ${section("water", "system", system, `<div class="card">${switcher({ label: system.label, names: system.versions, panels: system.notes.map((note, after) => `<ul class="blues">${list(system.colors, ([name, color]) => `<li style="--c:${after ? "var(--action)" : color}"><b>${name}</b>${after ? system.token : color}</li>`)}</ul><p>${note}</p>`) })}</div><p>${system.after}</p>`)}
+${section("lilac", "code", n.code, `<div class="card">${switcher({ label: n.code.label, names: n.code.names, panels: [n.code.out, n.code.pages].map((found) => `<ul class="found">${list(found, ([rule, name, where]) => `<li><b>${name}</b><span>${where}</span><code>${rule}</code></li>`)}</ul>`) })}<p class="soft">${n.code.sample}</p></div><p>${n.code.after}</p>${command("claude plugin install croqui-code@croqui", t)}<p class="soft">${n.code.need}</p>`)}
 <section class="band paper" id="skills" aria-labelledby="skills-title"><div class="in"><div class="intro"><div><h2 id="skills-title">${n.skills.title}</h2><p>${links(n.skills.text, t)}</p></div>${spot("review")}</div><div class="pairs">${list(n.skills.items, (item) => `<article class="card mist"><h3>${item.name}</h3><p class="soft">${item.skill}, ${n.skills.by} ${item.by}</p><p>${item.text}</p>${item.moves ? `<div class="moves">${list(MOVES, (kind, i) => `<div>${move(kind)}<b>${item.moves[i]}</b></div>`)}</div>` : versus(n.skills.names, SKILLS[item.id](item.demo ?? {}))}</article>`)}</div></div></section>
 <section class="band sun" id="styles" aria-labelledby="styles-title"><div class="in"><div class="intro"><div><h2 id="styles-title">${n.styles.title}</h2><p>${n.styles.text}</p></div>${spot("taste")}</div><div class="shots">${list(n.styles.items, (item) => `<figure>${view("styles", `${up}images/styles/${item.image}.svg`, item.alt, item.name)}<figcaption>${item.name}</figcaption></figure>`)}</div>
 <h3>${n.borrow.title}</h3><p>${n.borrow.text}</p><div class="shots">${list(n.borrow.items, (item) => `<figure>${view("borrow", `${up}images/extras/${item.image}.jpg`, item.alt, `${item.name}. ${item.text}`)}<figcaption>${external(item.url, item.name, t)}<br>${item.text}</figcaption></figure>`)}</div></div></section>` + closing(t, up)];

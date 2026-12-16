@@ -45,14 +45,18 @@ for (const language of fs.readdirSync("site/strings")) {
 }
 
 // What Claude Code reads to load the plugin.
-const plugin = JSON.parse(read("plugin/.claude-plugin/plugin.json")), [entry] = JSON.parse(read(".claude-plugin/marketplace.json")).plugins;
-if (!/^\d+\.\d+\.\d+$/.test(plugin.version)) problems.push(`plugin.json: ${plugin.version} is not a version`);
-if (plugin.description !== entry.description) problems.push("marketplace.json: the description differs from plugin.json");
-for (const skill of fs.readdirSync("plugin/skills")) {
-  const [, head = ""] = /^---\n([\s\S]*?)\n---\n/.exec(read(`plugin/skills/${skill}/SKILL.md`)) ?? [];
-  if (!new RegExp(`^name: ${skill}$`, "m").test(head) || !/^description: "[^"]+"$/m.test(head)) problems.push(`plugin/skills/${skill}/SKILL.md: the name must equal the folder, and the description needs quotation marks`);
+for (const entry of JSON.parse(read(".claude-plugin/marketplace.json")).plugins) {
+  const plugin = JSON.parse(read(`${entry.source}/.claude-plugin/plugin.json`));
+  if (plugin.name !== entry.name) problems.push(`marketplace.json: ${entry.name} is not the name in its plugin.json`);
+  if (!/^\d+\.\d+\.\d+$/.test(plugin.version)) problems.push(`${entry.source}: ${plugin.version} is not a version`);
+  if (plugin.description !== entry.description) problems.push(`marketplace.json: the description of ${entry.name} differs from its plugin.json`);
+  if (read("LICENSE") !== read(`${entry.source}/LICENSE`)) problems.push(`${entry.source}/LICENSE: it must equal LICENSE`);
+}
+for (const file of files.filter((name) => /\/skills\/[^/]+\/SKILL\.md$/.test(name))) {
+  const skill = path.basename(path.dirname(file)), [, head = ""] = /^---\n([\s\S]*?)\n---\n/.exec(read(file)) ?? [];
+  if (!new RegExp(`^name: ${skill}$`, "m").test(head) || !/^description: "[^"]+"$/m.test(head)) problems.push(`${file}: the name must equal the folder, and the description needs quotation marks`);
   // With this field, Claude asks for a permission before it uses the skill, and Croqui stops working by itself.
-  if (/^allowed-tools:/m.test(head)) problems.push(`plugin/skills/${skill}/SKILL.md: remove allowed-tools`);
+  if (/^allowed-tools:/m.test(head)) problems.push(`${file}: remove allowed-tools`);
 }
 
 // The notebook starts with headings only: it never carries an opinion that the person did not give.
@@ -95,7 +99,6 @@ problems.push(...strange);
 for (const file of pages.filter((name) => name.endsWith("index.html"))) if (/<section class="band mist"/.test(read(file))) problems.push(`${file}: a section uses the color of the inner surfaces`);
 
 // The plugin folder travels alone, so it carries its own license, and the guides of other authors keep theirs.
-if (read("LICENSE") !== read("plugin/LICENSE")) problems.push("plugin/LICENSE: it must equal LICENSE");
 for (const { folder, commit } of SOURCES) {
   const source = JSON.parse(read(`${HOME}/${folder}/source.json`)), here = files.filter((name) => name.startsWith(`${HOME}/${folder}/`) && !name.endsWith("source.json"));
   if (source.commit !== commit) problems.push(`${folder}: source.json and scripts/authors.mjs name different commits`);

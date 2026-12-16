@@ -11,6 +11,7 @@ For people who maintain or extend it.
 | `plugin/skills/taste/` | turns reactions into rules and guides | Croqui |
 | `~/croqui/` | the person's notebook and their own guides | the person |
 | `design/` in a project | its brief, decisions, taste and guides | the project |
+| `code/` | a second plugin, `croqui-code`, with checks for people who code. It shares no file with the first one | Croqui |
 | `site/` | texts, drawings and template of the web page | Croqui |
 | `docs/` | the published site. `site/build.mjs` writes the 8 `index.html` pages, `404.html`, `sitemap.xml` and `images/styles/` | the build |
 | `docs/styles/`, `docs/scripts/`, `docs/examples/`, the fonts and the other pictures | the look, the behavior and the prototypes, edited there | Croqui |
@@ -57,7 +58,7 @@ change in that folder.
 | A browser | optional | see screens |
 | The Figma connection | optional | read variables and components |
 
-There are no packages, scripts, hooks or servers. `references/tools.md` says what to do when something is missing.
+The main plugin has no packages, scripts, hooks or servers. `croqui-code` has two programs and no packages. `references/tools.md` says what to do when something is missing.
 
 The guides of two other authors live in `plugin/skills/design/references/authors/`, from a fixed commit. To update them: read what changed, replace the
 commit in `scripts/authors.mjs`, run it and read the difference. They are inside the plugin so that one click installs everything, and they cost nothing until a
@@ -82,15 +83,18 @@ or the small comparisons in `site/demos.mjs`. The pictures of the cases are capt
 images come from `site/card.css` and the texts: run it with `--cards`, and capture each page of `.scratch/cards/` as a JPEG of 1200 by 630 px. A new
 language is a new file in `site/strings/`.
 
+When Croqui is accepted in the directory of Claude, write `IN_DIRECTORY = true` in `site/build.mjs`, and shorten "Start in two minutes" in `README.md`.
+
 ## Release
 
-Raise `version` in `plugin/.claude-plugin/plugin.json` by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
-one. After the checks pass on `main`, tag the commit as `croqui--v<version>`. An installed copy can stay at a tag.
+Raise `version` in `plugin/.claude-plugin/plugin.json`, or in `code/.claude-plugin/plugin.json`, by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
+one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or `croqui-code--v<version>`. An installed copy can stay at a tag.
 
 ## Checks
 
 ```sh
 node scripts/check.mjs
+node --test scripts/code.test.mjs
 claude plugin validate . --strict
 claude plugin validate ./plugin --strict
 ```

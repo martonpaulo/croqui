@@ -86,10 +86,22 @@ Your notebook, and the `design` folder that Croqui can create in a project, stay
 
 ## For developers
 
+**Croqui for code** is a second plugin, with automatic design checks for a web project. It reads the styles, opens the pages in a real browser at five widths, and says what breaks and where:
+text that does not fill its column, thick borders on one side, colors outside the tokens, sideways scroll, cut text, small targets and sections out of line. The same two programs run in CI.
+
+```sh
+claude plugin install croqui-code@croqui
+```
+
+Then ask: "Check the design of this project." [See what it runs](code/README.md).
+
+### How it is built
+
 | Folder | What is inside |
 | --- | --- |
 | [`plugin/skills/design`](plugin/skills/design/SKILL.md) | the entry point, and one guide for each kind of work |
 | [`plugin/skills/taste`](plugin/skills/taste/SKILL.md) | how it learns what you like |
+| [`code`](code/README.md) | the second plugin, with the checks for a project with code |
 | [`site`](site) and [`docs`](docs) | the source of the website, and the built pages |
 
 Read [the architecture](docs/architecture.md) and [how to contribute](CONTRIBUTING.md).

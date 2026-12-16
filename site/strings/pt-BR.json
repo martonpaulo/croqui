@@ -529,6 +529,14 @@
       {
         "text": "Escreva “Prepara o Croqui”. Ele explica o que vai criar e pede o seu sim. O Claude Code pode pedir mais uma ou duas confirmações."
       }
+    ],
+    "store": [
+      {
+        "text": "Abra <a href=\"https://claude.ai/customize/plugins\">a página Plugins do Claude</a> e procure por Croqui."
+      },
+      {
+        "text": "Abra o Croqui e clique em Adicionar."
+      }
     ]
   },
   "faq": {
@@ -545,11 +553,15 @@
       },
       {
         "q": "Eu programo. Serve para mim?",
-        "a": "Sim. Num projeto com código, o Croqui muda os componentes que você já tem, usa os tokens do seu design system e diz quais arquivos mudaram. Ele também segue as regras do seu CLAUDE.md. Testes, segurança e publicação continuam com as suas outras ferramentas."
+        "a": "Sim. Num projeto com código, o Croqui muda os componentes que você já tem, usa os tokens do seu design system e diz quais arquivos mudaram. Ele também segue as regras do seu CLAUDE.md. Para verificações automáticas no projeto e no CI, existe um segundo plugin, o <a href=\"https://github.com/martonpaulo/croqui/tree/main/code\">Croqui para código</a>."
       },
       {
         "q": "Funciona no chat do claude.ai?",
         "a": "Sim. Depois de adicionar, o Croqui também responde no chat, na web e no celular. Ali ele desenha, revisa e escreve, mas não abre os seus arquivos nem guarda o caderno. Para isso, use a aba Code do aplicativo."
+      },
+      {
+        "q": "Como sei que ele usou o Croqui?",
+        "a": "No chat e no aplicativo, o Claude mostra acima da resposta o nome da skill que abriu: “design” ou “taste”. Você também pode perguntar: “Você usou o Croqui nisso?”"
       },
       {
         "q": "O que vem junto?",
@@ -566,6 +578,11 @@
       {
         "q": "Como eu removo?",
         "a": "Instalou pelo site ou aplicativo? Abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui até você apagar."
+      },
+      {
+        "q": "Quais são os termos de uso?",
+        "a": "Você pode usar, copiar e mudar o Croqui de graça, também em trabalho pago, pela <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">licença MIT</a>. O que você faz com ele é seu. Ele vem sem garantia: confira o resultado antes de publicar. O uso do Claude segue os termos da Anthropic.",
+        "id": "terms"
       }
     ]
   },
@@ -1108,6 +1125,52 @@
           "text": "Pessoas com proporções certas, de 2MeterScale",
           "alt": "Amostra do figure-drawing: um rosto com rabo de cavalo e cachecol vermelho"
         }
+      ]
+    },
+    "code": {
+      "title": "Verificações para um projeto com código",
+      "text": "O Croqui para código é um segundo plugin, só para quem programa. Ele lê os estilos, abre as páginas num navegador de verdade em cinco larguras e diz o que quebra e onde.",
+      "label": "Escolha uma verificação",
+      "names": [
+        "Estilos",
+        "Páginas"
+      ],
+      "after": "Ele não muda nada e não envia nada. Cada regra pode ser desligada, e os mesmos dois programas rodam no CI.",
+      "need": "Precisa da aba Code do aplicativo ou do Terminal, e do Node 22.",
+      "sample": "Exemplo com arquivos inventados.",
+      "out": [
+        [
+          "text-width",
+          "Um texto com limite de largura próprio",
+          "pricing.css, linha 14"
+        ],
+        [
+          "side-border",
+          "Uma borda grossa de um lado só",
+          "alert.css, linha 3"
+        ],
+        [
+          "loose-color",
+          "Uma cor fora dos tokens",
+          "card.css, linha 27"
+        ]
+      ],
+      "pages": [
+        [
+          "sideways-scroll",
+          "A página é mais larga que o celular",
+          "/pricing, em 320 e 375 px"
+        ],
+        [
+          "cut-text",
+          "Um botão com o texto cortado",
+          "/sign-up, em 375 px"
+        ],
+        [
+          "left-edges",
+          "Seções que começam em lugares diferentes",
+          "/, em 1440 e 2500 px"
+        ]
       ]
     }
   },
