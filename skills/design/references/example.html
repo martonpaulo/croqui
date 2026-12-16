@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="pt-BR">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kit de design: guia</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="Guia ilustrado e interativo, em português, de um kit de design para o Claude Code. Cada parte do processo tem sua tela: entrevista, alternativas, protótipo, crítica, diagramas, design system, jeito de conversar e memória de gosto. A pessoa clica em frases, muda pesos, troca estados e ensina preferências. Visual claro, colorido e animado.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Outfit:wght@600;700&display=swap">
+<style>
+:root,:root[data-theme]{color-scheme:only light;--ink:#1d2440;--soft:#4a5272;--line:#1d24401f;--blue:#2f63e6;--red:#b3261e;--green:#12704a;--r:1.25rem;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scrollbar-gutter:stable}
+body{margin:0;background:#fff;color:var(--ink);font:1.125rem/1.6 Figtree,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,ol{margin:0}ul,ol{padding:0;list-style:none}
+h1,h2,h3{font-family:Outfit,Figtree,sans-serif;font-weight:700;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(2.25rem,6.4vw,3.25rem)}h2{font-size:clamp(1.875rem,5vw,2.75rem)}h3{font-size:1.375rem}
+a{color:var(--blue);text-underline-offset:.2em}a i{font-style:normal;display:inline-block;margin-left:.15em}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.band{padding-block:clamp(3rem,8vw,6rem);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));background:var(--bg)}
+.in{max-width:54rem;margin-inline:auto}.in>p{margin-top:1rem}.soft{color:var(--soft);font-size:1rem}
+#capa{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(3rem,8vw,6rem))}
+svg{display:block;width:100%;height:auto}svg text{font-family:Figtree,"Segoe UI",sans-serif;font-weight:700}
+.palco{margin-top:2.5rem;border-radius:1.75rem;overflow:hidden;background:var(--h)}
+.card{background:#fff;border-radius:1.75rem;padding:clamp(1.25rem,4vw,2.25rem);margin-top:1rem}.card>*+*{margin-top:1rem}
+.ops{display:flex;flex-wrap:wrap;gap:.625rem}.ops button,.pill{border:2px solid var(--ink);background:#fff;border-radius:2rem;min-height:2.75rem;padding:.375rem 1.125rem;font-weight:600;font-size:1rem;line-height:1.3;text-align:left}
+.ops button:hover,.pill:hover{background:#eef1f8}.ops button[aria-pressed=true]{background:var(--ink);color:#fff}
+.pill{background:none;margin-top:1.5rem}
+.passos{display:flex;flex-wrap:wrap;gap:.5rem 1.75rem}.passos li{position:relative;background:var(--h);border-radius:1rem;padding:.5rem 1rem;font-weight:700;animation:entra .5s var(--ease) both}
+.passos li+li::before{content:"→";position:absolute;left:-1.45rem}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.5rem}
+.fala{border-radius:1.25rem 1.25rem 1.25rem .25rem;background:var(--bg);padding:1rem 1.25rem}.fala.eu{border-radius:1.25rem 1.25rem .25rem 1.25rem;background:var(--ink);color:#fff;margin-left:clamp(1rem,10vw,5rem)}
+label{display:flex;justify-content:space-between;gap:1rem;font-weight:700}output{color:var(--soft);font-weight:600}
+input[type=range]{width:100%;height:2.75rem;margin:0;accent-color:var(--blue);cursor:pointer}
+#rank{position:relative;height:15rem}#rank li{position:absolute;inset-inline:0;height:4.5rem;transition:transform .6s var(--ease)}
+#rank b{display:flex;justify-content:space-between}#rank i{display:block;height:1rem;border-radius:1rem;background:#1d24401f;margin-top:.375rem;overflow:hidden}#rank i::before{content:"";display:block;height:100%;width:var(--w);background:var(--c);border-radius:1rem;transition:width .6s var(--ease)}
+.fone{width:min(19rem,100%);margin-inline:auto;background:var(--ink);border-radius:2.25rem;padding:.75rem}.tela{background:#fff;border-radius:1.625rem;height:25rem;padding:1.5rem 1.125rem;font-size:1rem;line-height:1.4;overflow:hidden;display:flex;flex-direction:column;gap:.75rem}
+.tela h3{font-size:1.25rem}.ped{display:flex;justify-content:space-between;gap:.75rem;padding:.75rem;background:#eef1f8;border-radius:.75rem}.ped span{overflow-wrap:anywhere}.ped em{font-style:normal;white-space:nowrap;color:var(--green);font-weight:700}
+.meio{margin:auto;text-align:center;display:grid;gap:.75rem;justify-items:center}.fk{background:var(--ink);color:#fff;border-radius:2rem;padding:.5rem 1.25rem;font-weight:700}
+.osso{height:3.25rem;border-radius:.75rem;background:#e3e7f1;animation:respira 1.4s ease-in-out infinite}
+.mock{position:relative;background:#f6f7fb;border-radius:1.25rem;padding:1.5rem;display:grid;gap:1rem}.mock .cp{border:2px solid #98a0b8;background:#fff;border-radius:.75rem;padding:.625rem .875rem}.mock .bts{display:flex;flex-wrap:wrap;gap:.75rem}.mock .bt{background:var(--blue);color:#fff;border-radius:.75rem;padding:.625rem 1.125rem;font-weight:700}.mock .bt.lv{background:none;color:var(--blue)}
+.pin{border:0;background:#c43d2b;color:#fff;border-radius:50%;width:2.75rem;height:2.75rem;font-weight:700;padding:0;flex:none}.pin[aria-pressed=true]{background:var(--ink)}.lin{display:flex;gap:.75rem;align-items:center;flex-wrap:wrap}
+.azuis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem}.azuis span{height:6rem;border-radius:1rem;display:grid;place-items:end start;padding:.625rem;color:#fff;font-size:.875rem;font-weight:700;line-height:1.2;transition:background .6s}
+.cena2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:1.5rem;align-items:center}.amostra{border-radius:1.25rem;padding:1.5rem;min-height:10rem;display:grid;place-content:center;text-align:center;gap:.5rem}
+.cad{background:#fffdf3;border-radius:1rem;padding:1.25rem 1.5rem;min-height:15rem;background-image:repeating-linear-gradient(#0000 0 1.95rem,#8fb7e855 1.95rem 2rem);line-height:2rem;font-size:1rem}.cad{margin-top:.75rem}#achado>*+*{margin-top:.5rem}.cad li{animation:entra .5s var(--ease) both}.cad b{color:var(--green)}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--ink);color:#fff;border-radius:1rem;padding:1rem 1.25rem;font-size:.9375rem;margin:.5rem 0 0}
+.num{counter-reset:n}.num li{counter-increment:n;padding-left:3.25rem;position:relative}.num li+li{margin-top:1.5rem}.num li::before{content:counter(n);position:absolute;left:0;width:2.25rem;height:2.25rem;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:700}
+details{border-top:1px solid var(--line);padding-block:1rem}summary{cursor:pointer;font:700 1.375rem Outfit,sans-serif;min-height:2.75rem}details li{margin-top:.75rem}
+@keyframes entra{from{transform:translateY(14px);opacity:0}}@keyframes respira{50%{opacity:.5}}
+svg g:where([class]){transform-box:fill-box;transform-origin:center;animation:3s ease-in-out infinite}
+svg .flutua{animation-name:flutua}@keyframes flutua{50%{transform:translateY(-9px)}}
+svg .pisca{animation-name:pisca}@keyframes pisca{0%,90%,100%{transform:none}95%{transform:scaleY(.1)}}
+svg .pulsa{animation-name:pulsa}@keyframes pulsa{50%{transform:scale(1.12)}}
+svg .surge{animation-name:surge;animation-duration:6s}@keyframes surge{0%,6%{transform:scale(.6);opacity:0}18%,92%{transform:none;opacity:1}100%{opacity:0}}
+svg .escreve{animation-name:escreve;animation-duration:6s;transform-origin:0 50%}@keyframes escreve{0%,100%{transform:scaleX(.15)}35%,85%{transform:none}}
+svg .anda{animation:anda 7s ease-in-out infinite}@keyframes anda{0%,6%{transform:none}28%,34%{transform:translate(150px,0)}44%{transform:translate(235px,0)}52%{transform:translate(235px,-62px)}64%,70%{transform:translate(330px,-62px)}90%,100%{transform:translate(487px,-62px)}}
+.parado *,.parado{scroll-behavior:auto!important;transition:none!important;animation-play-state:paused!important}.parado li,.parado .osso{animation:none!important}.parado svg .surge,.parado svg .escreve{animation:none!important}
+@media(max-width:640px){body{font-size:1.0625rem}.par,.cena2{grid-template-columns:minmax(0,1fr)}.azuis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<header class="band" id="capa" style="--bg:#cfe6ff;--h:#8fcaff"><div class="in">
+<h1>Um jeito de fazer design com o Claude</h1>
+<p>Você conta o que precisa, com as suas palavras. Ele entrevista, desenha, critica e aprende o seu gosto. Tudo em linguagem comum, sem código.</p>
+<button type="button" class="pill" id="pausa">Pausar animações</button>
+<div class="palco" id="cena-capa"></div></div></header>
+
+<main>
+<section class="band" style="--bg:#fff;--h:#cfe6ff"><div class="in">
+<h2>Você fala. Ele acha o caminho.</h2>
+<p>Não há comando para decorar. Escolha uma frase e veja o que acontece.</p>
+<div class="card" style="background:#eef1f8"><div class="ops" id="frases" role="group" aria-label="Frases de exemplo"></div><ol class="passos" id="caminho" aria-live="polite"></ol><p id="porque"></p></div>
+</div></section>
+
+<section class="band" style="--bg:#fff4d6;--h:#ffd470"><div class="in">
+<h2>Primeiro, a dor. Depois, a tela.</h2>
+<p>A conversa começa pela última vez em que o problema aconteceu. Uma história real mostra mais do que uma opinião geral.</p>
+<div class="card"><div class="ops" id="perg" role="group" aria-label="Tipo de pergunta"></div><div id="papo" aria-live="polite" style="display:grid;gap:1rem"></div></div>
+<p>Da conversa saem personas, jornada e uma lista de dores por gravidade. O que veio de pesquisa aparece como <strong>evidência</strong>. O resto aparece como <strong>hipótese</strong>, porque persona criada por IA não substitui falar com usuários.</p>
+</div></section>
+
+<section class="band" style="--bg:#e2f8ec;--h:#86ddb6"><div class="in">
+<h2>Opções diferentes de verdade</h2>
+<p>Três estruturas, não três cores. Cada uma recebe nota pelas dores que resolve. Mude o peso das dores e veja qual passa na frente.</p>
+<div class="card"><div id="pesos"></div><ol id="rank" aria-label="Estruturas em ordem"></ol><p id="vence" aria-live="polite" style="font-weight:700"></p><p class="soft">Exemplo inventado: o cadastro de uma loja de plantas.</p></div>
+<p>Ele recomenda uma e explica o motivo. Se discordar de você, ele diz. A escolha é sua, e ele anota o porquê.</p>
+</div></section>
+
+<section class="band" style="--bg:#efeaff;--h:#baa8ff"><div class="in">
+<h2>A tela inteira, não só o dia bom</h2>
+<p>O protótipo abre no navegador e já vem com os estados que costumam faltar. Troque o estado desta padaria.</p>
+<div class="card" style="background:var(--h)"><div class="ops" id="estados" role="group" aria-label="Estado da tela"></div><div class="fone"><div class="tela" id="tela" aria-live="polite"></div></div></div>
+</div></section>
+
+<section class="band" style="--bg:#ffece3;--h:#ffb398"><div class="in">
+<h2>Uma crítica que mostra onde dói</h2>
+<p>Mande um print ou um link. Cada achado vem com o lugar, o efeito na pessoa e a menor correção. Toque nos números.</p>
+<div class="card"><div class="mock" id="mock"></div><div id="achado" aria-live="polite" style="min-height:9rem"></div><div class="ops"><button type="button" id="corrige" aria-pressed="false">Ver corrigida</button></div></div>
+<p>Para um produto inteiro, peça uma <strong>auditoria</strong>. Ele percorre os fluxos, junta os problemas pela causa e entrega um plano: corrigir agora, depois ou discutir.</p>
+<p>Ele confere heurísticas de Nielsen, acessibilidade, textos, estados e animação. Também diz o que não conseguiu verificar.</p>
+</div></section>
+
+<section class="band" style="--bg:#dff6f7;--h:#7dd7dc"><div class="in">
+<h2>Páginas e diagramas para apresentar</h2>
+<p>Uma ideia por tela, uma cena que explica e algo para mexer. Esta página foi feita com a receita do kit.</p>
+<div class="palco" id="cena-fluxo"></div>
+<p>Nos diagramas, toda seta tem um verbo e só um caminho se destaca. Servem para fluxo, jornada, mapa do site, estados e antes e depois.</p>
+</div></section>
+
+<section class="band" style="--bg:#e6f3ff;--h:#8fcaff"><div class="in">
+<h2>Quatro azuis, uma decisão</h2>
+<p>Cole um link do Figma. Ele procura valores quase iguais, nomes repetidos e variantes que faltam. Também compara o design com o produto publicado.</p>
+<div class="card"><div class="azuis" id="azuis"></div><div class="ops"><button type="button" id="junta" aria-pressed="false">Dar um dono só</button></div><p id="azultxt" aria-live="polite"></p></div>
+<p>No Figma, ele só lê. Para criar ou mudar algo, pede o seu sim e trabalha em uma página separada. A conexão com o Figma é feita uma vez, com o seu login.</p>
+</div></section>
+
+<section class="band" style="--bg:#ffece3;--h:#ffb398"><div class="in">
+<h2>Uma conversa que vai direto ao ponto</h2>
+<p>Ele começa pelo resultado, usa frases curtas e fecha com um passo só. Quando precisa de você, mostra opções prontas e diz qual recomenda.</p>
+<div class="card"><div class="ops" id="tom" role="group" aria-label="Jeito de responder"></div><div class="fala" id="resp" aria-live="polite" style="display:grid;gap:.75rem;min-height:15rem;align-content:start"></div></div>
+<p>Se você não entender, ele explica de outro jeito, com um exemplo do seu trabalho. Se preferir mais detalhe ou menos, é só dizer.</p>
+</div></section>
+
+<section class="band" style="--bg:#fff4d6;--h:#ffd470"><div class="in">
+<h2>Ele aprende o que você gosta</h2>
+<p>Reaja às amostras. Cada reação vira uma linha no caderno, que ele lê antes do próximo trabalho.</p>
+<div class="card cena2"><div style="display:grid;gap:1rem"><div class="amostra" id="amostra"></div><div class="ops"><button type="button" id="sim">Gostei</button><button type="button" id="nao">Não gostei</button></div></div><div><h3>Caderno de gosto</h3><ul class="cad" id="cad" aria-live="polite"></ul></div></div>
+<p>Uma reação isolada fica em teste. Só vira regra firme quando você confirma ou quando ela se repete. Vale também para o processo: «pergunta menos» muda o jeito de ele trabalhar.</p>
+<p>Quase tudo no kit é um ponto de partida: passos, formatos, estilo e quantidade de perguntas. Se você tem um jeito próprio de fazer algo, conte e diga «guarda isso como um guia». Ele passa a usar o seu.</p>
+<p>O caderno é um arquivo de texto no seu computador. Você pode pedir para ver, mudar ou esquecer, e uma atualização do kit não o apaga.</p>
+</div></section>
+
+<section class="band" style="--bg:#1d2440;--h:#fff;color:#fff"><div class="in" id="instalar">
+<h2>Instalar no Claude Code</h2>
+<ol class="num card" style="color:var(--ink)">
+<li>Abra o Claude Code e cole a linha abaixo.<pre>/plugin marketplace add martonpaulo/design-kit</pre></li>
+<li>Cole a segunda linha. Os dois extras vêm junto.<pre>/plugin install design-kit@design-kit</pre></li>
+<li>Feche e abra o Claude Code. Escreva «Prepara o design kit» e confirme. Ele cria o seu caderno de gosto.</li></ol>
+</div></section>
+
+<section class="band" style="--bg:#fff;--h:#cfe6ff"><div class="in">
+<h2>Leve e aberto</h2>
+<p>O kit precisa apenas do Claude Code. Ele abre um guia por vez, para gastar pouco do seu plano. O código é aberto, com licença MIT.</p>
+<div style="margin-top:2rem">
+<details><summary>Os dois extras que vêm junto</summary><ul>
+<li><a href="https://github.com/emilkowalski/skills" target="_blank" rel="noopener">Emil Kowalski<i aria-hidden="true">↗</i></a>: animação de interface em detalhe, com um dicionário de nomes de movimento.</li>
+<li><a href="https://github.com/jakubkrehel/skills" target="_blank" rel="noopener">Jakub Krehel<i aria-hidden="true">↗</i></a>: cor, tipografia, layout, acabamento e acessibilidade.</li>
+<li>Entram só as partes de design, em uma versão conferida. Para outras necessidades, pergunte «tem algum plugin bom para isso?». Ele pesquisa, lê antes de indicar e só instala com o seu sim.</li></ul></details>
+<details><summary>O que o kit não faz</summary><ul>
+<li>Não substitui pesquisa nem teste com usuários.</li>
+<li>Não acerta o seu gosto na primeira vez. As primeiras semanas de feedback fazem diferença.</li>
+<li>Não altera o Figma sem conexão e sem o seu sim.</li></ul></details>
+<details><summary>Quem inspirou</summary><ul><li>Matt Pocock, Jakub Krehel, Emil Kowalski, Christopher Greer, Diego Fernandes, Nico Bailon, Cathryn Lavery, Meng To, Siqi Chen e MSCREATIVE.SYSTEMS. Os links estão no arquivo de créditos do kit.</li></ul></details>
+</div></div></section>
+</main>
+
+<script>{
+const $=i=>document.getElementById(i),raiz=document.documentElement;
+const K="#1d2440",W="#fff",Am="#ffb82e",Co="#ff6b57",Te="#12a594",Az="#3d7bff",Vi="#7c5cff",Ve="#35b46a",Cz="#dfe4f2",Pe="#f3c6a0";
+const R=(x,y,w,h,f,r=8)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${f}"/>`,O=(x,y,r,f)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}"/>`,
+D=(d,f="none",s="none",w=4)=>`<path d="${d}" fill="${f}" stroke="${s}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`,
+X=(t,x,y,s=18,f=K,a="middle")=>`<text x="${x}" y="${y}" font-size="${s}" fill="${f}" text-anchor="${a}">${t}</text>`,A=(c,i,d=0)=>`<g class="${c}" style="animation-delay:-${d}s">${i}</g>`;
+const gente=(x,y,c,k)=>D(`M${x-40} ${y+92}v-18a40 40 0 0 1 80 0v18z`,c)+R(x-9,y+16,18,24,Pe,6)+D(`M${x-32} ${y+30}v-30a32 32 0 0 1 64 0v30z`,k)+O(x,y,25,Pe)+D(`M${x-26} ${y-2}a26 26 0 0 1 52 0c-14-3-24-9-30-15c-4 8-12 13-22 15z`,k)+A("pisca",O(x-9,y+5,3,K)+O(x+9,y+5,3,K))+D(`M${x-7} ${y+13}q7 6 14 0`,"none",K,2.6);
+const robo=(x,y)=>D(`M${x} ${y-34}v-14`,"none",K,4)+A("pulsa",O(x,y-54,7,Co))+R(x-40,y-36,80,62,Az,18)+R(x-29,y-23,58,32,K,11)+A("pisca",O(x-12,y-7,5.5,W)+O(x+12,y-7,5.5,W))+R(x-30,y+32,60,46,Az,14)+O(x,y+55,9,Am);
+const fala=(x,y,w,t,f=W,c=K)=>D(`M${x+24} ${y+38}l-6 20l24-18z`,f)+R(x,y,w,44,f,18)+X(t,x+w/2,y+29,17,c);
+const chao=(w,y)=>`<ellipse cx="${w/2}" cy="${y}" rx="${w*.44}" ry="20" fill="#ffffff66"/>`;
+$("cena-capa").innerHTML=`<svg viewBox="0 0 760 330" role="img" aria-label="Uma designer conta um problema, o robô ouve, uma tela se monta e um coração vai para o caderno de gosto">`+chao(760,290)+gente(110,192,Co,"#5a3427")+A("flutua",fala(44,62,236,"As pessoas somem aqui…"))+robo(330,206)+A("surge",fala(296,84,132,"Me conta!",K,W),-1)
++R(455,88,150,192,"#1d244022",20)+R(448,80,150,192,K,20)+R(456,88,134,176,W,14)+R(470,104,70,12,K,5)+A("escreve",R(470,128,106,9,Cz,4))+A("escreve",R(470,146,84,9,Cz,4),.4)+R(470,170,106,36,"#fff4d6",9)+O(488,188,9,Am)+A("pulsa",R(470,220,106,28,Vi,14))
++R(641,154,88,118,"#1d244022",10)+R(636,148,88,118,"#fffdf3",10)+R(636,148,14,118,Te,6)+A("escreve",R(660,172,50,7,Cz,3),1)+A("escreve",R(660,188,40,7,Cz,3),1.3)+A("escreve",R(660,204,46,7,Cz,3),1.6)+A("pulsa",`<path transform="translate(684 112) scale(1.7)" d="M0 8C-18-6-8-20 0-9C8-20 18-6 0 8z" fill="${Co}"/>`)+`</svg>`;
+const no=(x,y,w,t,f=W,c=K)=>R(x+3,y+5,w,54,"#1d244022",14)+R(x,y,w,54,f,14)+X(t,x+w/2,y+34,18,c),seta=(d)=>D(d,"none",K,3.5);
+$("cena-fluxo").innerHTML=`<svg viewBox="0 0 640 320" role="img" aria-label="Fluxo de compra. A pessoa busca, escolhe e paga. Se o cartão passa, o pedido é feito. Se falha, ela volta ao pagamento com outro cartão">`
++seta("M130 153H166M160 147l6 6l-6 6")+seta("M280 153H310V91H346M340 85l6 6l-6 6")+seta("M310 153V221H346M340 215l6 6l-6 6")+seta("M460 91H496M490 85l6 6l-6 6")+seta("M405 250V284H225V186M219 192l6-6l6 6")
++A("anda",O(75,153,9,Vi))+no(20,126,110,"Busca")+no(170,126,110,"Paga")+no(350,64,110,"Aprovado",Ve)+no(350,194,110,"Recusado",Co)+no(500,64,124,"Pedido feito")+X("escolhe",149,112,15)+X("passa",282,84,15)+X("falha",284,240,15)+X("envia",479,52,15)+X("tenta outro cartão",315,306,15)+`</svg>`;
+
+const grupo=(el,itens,fn,ini=0)=>{el.innerHTML=itens.map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join("");const ir=i=>{[...el.children].forEach((b,j)=>b.setAttribute("aria-pressed",i===j));fn(i)};el.onclick=e=>{const b=e.target.closest("button");if(b)ir(+b.dataset.i)};ir(ini)};
+
+const F=[["«As pessoas somem no meio do cadastro.»",["Entrevista","Personas e dores","Alternativas","Protótipo"],"O problema está aberto, então ele descobre a dor antes de desenhar."],
+["«Não gostei. Tem outro jeito?»",["Entende o motivo","Três caminhos","Você escolhe"],"Uma recusa mostra algo novo sobre o problema. Ele não volta com a mesma ideia ajustada."],
+["«Deixa esse título menor.»",["Faz","Mostra"],"O pedido é exato. Não precisa de entrevista."],
+["«Tem algo estranho neste print.»",["Olha a tela","Crítica","Correções em ordem"],"Ele só avalia. Corrigir é um segundo pedido seu."],
+["«Preciso apresentar esta pesquisa.»",["Entende quem vai ver","Plano em cinco linhas","Página animada"],"Você vê a ideia antes de a página ser feita."],
+["«Faz uma auditoria do meu site.»",["Combina o recorte","Percorre os fluxos","Plano de correção"],"Ele só olha e relata. Começa pelo caminho mais usado."],
+["«Onde a gente parou?»",["Lê as decisões","Conta o próximo passo"],"Cada projeto guarda as decisões e os motivos. Você não precisa explicar de novo."]];
+grupo($("frases"),F.map(f=>f[0]),i=>{$("caminho").innerHTML=F[i][1].map((p,j)=>`<li style="animation-delay:${j*.12}s">${p}</li>`).join("");$("porque").textContent=F[i][2]});
+
+const P=[[["O que você acha do nosso cadastro?","É bom, só achei meio longo."]],[["Conte a última vez que você tentou se cadastrar.","Foi ontem, no ônibus. Pediu o CEP e eu não sabia o da casa nova."],["E o que você fez?","Fechei. Comprei na feira."]]],Pt=["Uma opinião geral. Ainda não dá para saber o que mudar.","Agora há um momento, um gatilho e uma saída. A dor é pedir o endereço cedo demais."];
+grupo($("perg"),["Pergunta geral","Pergunta sobre a última vez"],i=>{$("papo").innerHTML=P[i].map(([a,b])=>`<p class="fala">${a}</p><p class="fala eu">${b}</p>`).join("")+`<p><strong>${Pt[i]}</strong></p><p class="soft">Conversa inventada, como exemplo.</p>`},1);
+
+const dor=["Pede dados cedo demais","Não mostra quanto falta","Perde tudo ao sair"],est=[["Comprar sem conta","#7c5cff",[2,1,0]],["Um passo por tela","#12a594",[1,2,1]],["Continuar depois","#ff6b57",[0,1,2]]],nomes=["não importa","pouco","médio","muito"];let pw=[3,1,1];
+$("pesos").innerHTML=dor.map((d,i)=>`<label for="p${i}">${d}<output id="o${i}"></output></label><input type="range" id="p${i}" min="0" max="3" step="1" value="${pw[i]}">`).join("");
+$("rank").innerHTML=est.map(e=>`<li><b><span>${e[0]}</span><span></span></b><i style="--c:${e[1]}"></i></li>`).join("");
+const conta=()=>{pw=dor.map((_,i)=>+$("p"+i).value);pw.forEach((v,i)=>{$("o"+i).textContent=nomes[v];$("p"+i).setAttribute("aria-valuetext",nomes[v])});const mx=2*pw.reduce((a,b)=>a+b,0)||1,n=est.map((e,i)=>({i,v:Math.round(100*e[2].reduce((a,x,j)=>a+x*pw[j],0)/mx)})).sort((a,b)=>b.v-a.v||a.i-b.i);
+n.forEach((o,pos)=>{const l=$("rank").children[o.i];l.style.transform=`translateY(${pos*5}rem)`;l.querySelector("i").style.setProperty("--w",o.v+"%");l.querySelector("b").lastElementChild.textContent=o.v+"%"});
+const emp=n.filter(o=>o.v===n[0].v);$("vence").textContent=!n[0].v?"Sem dor, não há o que escolher.":emp.length>1?"Empate: "+emp.map(o=>est[o.i][0]).join(" e ")+". Ele diz isso, em vez de inventar um vencedor.":"Na frente: "+est[n[0].i][0]+"."};
+$("pesos").oninput=conta;conta();
+
+const ped=(a,b)=>`<div class="ped"><span>${a}</span><em>${b}</em></div>`,T=[
+`<h3>Pedidos de hoje</h3>${ped("Ana, 6 pães","Pronto")}${ped("Léo, 1 bolo de cenoura","No forno")}${ped("Rui, 12 sonhos","Novo")}`,
+`<h3>Pedidos de hoje</h3><div class="meio"><p>Nenhum pedido ainda.<br>Mande o link da loja para os clientes.</p><span class="fk">Copiar link</span></div>`,
+`<h3>Pedidos de hoje</h3><div class="osso"></div><div class="osso"></div><div class="osso"></div>`,
+`<h3>Pedidos de hoje</h3><div class="meio"><p>Não foi possível carregar os pedidos. Eles continuam salvos.</p><span class="fk">Tentar de novo</span></div>`,
+`<h3>Pedidos de hoje (60)</h3>${ped("Maria Fernanda de Albuquerque Santos, 48 minissanduíches sem lactose","Novo")}${ped("Zé, 1 pão","Pronto")}${ped("Colégio Nossa Senhora das Dores, 300 pães","No forno")}`];
+grupo($("estados"),["Dia bom","Vazia","Carregando","Deu erro","Cheia e comprida"],i=>$("tela").innerHTML=T[i]);
+
+const Ac=[["O erro não ajuda","A pessoa não sabe o que houve nem o que fazer, e desiste.","Trocar «Erro 401» por «E-mail ou senha incorretos. Tente de novo ou crie uma nova senha.»"],["O rótulo do campo sumiu","Depois de digitar, não dá para lembrar o que o campo pedia.","Colocar «E-mail» acima do campo, sempre visível."],["Duas ações iguais","Os dois botões chamam a mesma atenção. É fácil tocar no errado.","Deixar «Entrar» em destaque e «Criar conta» como texto."]];
+let fix=false,sel=0;const mock=()=>{const pin=i=>fix?"":`<button type="button" class="pin" data-i="${i}" aria-pressed="${sel===i}" aria-label="Achado ${i+1}: ${Ac[i][0]}">${i+1}</button>`;
+$("mock").innerHTML=`<h3>Entrar</h3><div class="lin">${fix?"":pin(1)}<div style="flex:1 1 10rem">${fix?"<strong>E-mail</strong>":""}<div class="cp">ana@exemplo.com</div></div></div><div class="lin">${pin(0)}<span style="color:var(--red);font-weight:600;flex:1 1 10rem">${fix?"E-mail ou senha incorretos. Tente de novo ou crie uma nova senha.":"Erro 401"}</span></div><div class="lin">${pin(2)}<div class="bts"><span class="bt">Entrar</span><span class="bt${fix?" lv":""}">Criar conta</span></div></div>`;
+$("achado").innerHTML=fix?"<h3>Três correções pequenas</h3><p>A tela é a mesma. A pessoa agora sabe o que aconteceu, o que digitar e onde tocar.</p>":`<h3>${sel+1}. ${Ac[sel][0]}</h3><p><strong>Efeito:</strong> ${Ac[sel][1]}</p><p><strong>Correção:</strong> ${Ac[sel][2]}</p>`};
+$("mock").onclick=e=>{const b=e.target.closest(".pin");if(b){sel=+b.dataset.i;mock();$("mock").querySelector(`[data-i="${sel}"]`).focus()}};$("corrige").onclick=e=>{fix=!fix;e.target.setAttribute("aria-pressed",fix);e.target.textContent=fix?"Voltar ao original":"Ver corrigida";mock()};mock();
+
+const J=["<p>Claro! Analisei cuidadosamente a sua tela e identifiquei diversos pontos de melhoria que podemos explorar juntos. Primeiramente, é importante considerar que a experiência móvel tem um papel fundamental na jornada. Existem várias abordagens possíveis, cada uma com vantagens e desvantagens. Como você gostaria de prosseguir?</p>",
+"<p><strong>O botão principal some no celular.</strong> Ele fica abaixo do teclado. A pessoa digita e não acha como continuar.</p><p>Subi o botão para junto do campo. Como você quer deixar?</p><p><strong>Junto do campo (recomendado):</strong> sempre visível, mas o formulário fica mais alto.</p><p><strong>Fixo acima do teclado:</strong> não muda o formulário, mas cobre a última linha.</p>"];
+grupo($("tom"),["Resposta comum de IA","Resposta do kit"],i=>$("resp").innerHTML=J[i],1);
+
+const Z=[["#2f63e6","Botão"],["#2b5fe0","Link"],["#3366e8","Menu"],["#2a5bd7","Aviso"]];let um=false;const az=()=>{$("azuis").innerHTML||($("azuis").innerHTML=Z.map(()=>"<span></span>").join(""));Z.forEach(([c,n],i)=>{const s=$("azuis").children[i];s.style.background=um?Z[0][0]:c;s.innerHTML=n+"<br>"+(um?"ação-principal":c)});$("azultxt").textContent=um?"Um nome que diz o papel. Mudou ali, mudou em todo lugar.":"Quase iguais, em quatro lugares. Ninguém sabe qual é o certo."};
+$("junta").onclick=e=>{um=!um;e.target.setAttribute("aria-pressed",um);e.target.textContent=um?"Voltar aos quatro":"Dar um dono só";az()};az();
+
+const G=[["background:#d9d9d9;color:#333","<strong>Fundo cinza</strong><span>com texto cinza-escuro</span>","fundos com cor","fundo cinza"],["background:#e2f8ec;font:700 1.5rem Outfit","<span>Uma ideia<br>por tela</span>","uma ideia por tela","telas com uma ideia só"],["background:#efeaff","<span>Opa! Deu ruim por aqui. 🙈</span>","humor nas mensagens de erro","piada em mensagem de erro"],["background:#ffece3;border-radius:0;border:3px solid #1d2440","<strong>Canto reto, borda grossa</strong>","cantos retos e borda grossa","cantos retos com borda grossa"]];let g=0,notas=[];
+const am=()=>{const fim=g>=G.length;$("amostra").style.cssText=fim?"background:#fff4d6":G[g][0];$("amostra").innerHTML=fim?"<strong>Pronto. Ele já sabe um pouco de você.</strong>":G[g][1];$("sim").textContent=fim?"Começar de novo":"Gostei";$("nao").hidden=fim;$("cad").innerHTML=notas.length?notas.map((n,i)=>`<li${i<notas.length-1?' style="animation:none"':""}>${n}</li>`).join(""):"<li>Ainda em branco.</li>"};
+const voto=s=>{if(g>=G.length){g=0;notas=[]}else{notas.push(s?`<b>Usar</b> ${G[g][g===0?3:2]}. Em teste.`:`<strong style="color:var(--red)">Evitar</strong> ${G[g][3]}. Em teste.`);g++}am()};$("sim").onclick=()=>voto(true);$("nao").onclick=()=>voto(false);am();
+
+const calmo=matchMedia("(prefers-reduced-motion:reduce)");let par=calmo.matches;const pausa=()=>{raiz.classList.toggle("parado",par);$("pausa").textContent=par?"Ligar animações":"Pausar animações"};$("pausa").onclick=()=>{par=!par;pausa()};calmo.onchange=()=>{par=calmo.matches;pausa()};pausa();
+}</script>

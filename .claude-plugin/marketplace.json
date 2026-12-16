@@ -1,0 +1,53 @@
+{
+  "name": "design-kit",
+  "owner": {
+    "name": "design-kit contributors"
+  },
+  "description": "Processo de design com o Claude, adaptável ao gosto de quem usa.",
+  "plugins": [
+    {
+      "name": "design-kit",
+      "source": "./",
+      "description": "Entrevista, personas, alternativas, crítica, páginas visuais, design system e memória de gosto."
+    },
+    {
+      "name": "design-kit-motion",
+      "description": "Animação de interface, por Emil Kowalski (MIT). Só as partes de design, em uma versão conferida.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills",
+        "sha": "8660acef2380863cd8a6f40febd208e4f396d0d2"
+      },
+      "homepage": "https://github.com/emilkowalski/skills",
+      "strict": false,
+      "skills": [
+        "./animate",
+        "./animation-vocabulary",
+        "./find-animation-opportunities",
+        "./review-animations"
+      ],
+      "version": "1.0.0"
+    },
+    {
+      "name": "design-kit-interface",
+      "description": "Cor, tipografia, layout, acabamento e acessibilidade, por Jakub Krehel (MIT). Só as partes de design, em uma versão conferida.",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/jakubkrehel/skills.git",
+        "path": "skills",
+        "sha": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2"
+      },
+      "homepage": "https://github.com/jakubkrehel/skills",
+      "strict": false,
+      "skills": [
+        "./better-colors",
+        "./better-typography",
+        "./better-layout",
+        "./better-ui",
+        "./better-accessibility"
+      ],
+      "version": "1.0.0"
+    }
+  ]
+}
