@@ -19,7 +19,7 @@
 - Read [how Croqui is built](docs/architecture.md) first. It names the owner of each rule, the layers and the checks.
 - The reader is a designer who does not code. Every text follows the [writing guide](plugin/skills/design/references/writing.md).
 - Never name a private person, client or project. Examples use invented data and say so.
-- The 8 `index.html` pages, `404.html`, `sitemap.xml` and `images/styles/` in `docs/` are built from `site/`. Edit the other files of `docs/` directly.
+- The 8 `index.html` pages, `404.html` and `sitemap.xml` in `docs/` are built from `site/`. Edit the other files of `docs/` directly.
 - A value belongs to a token, a text to one file per language, and a rule to one owner.
 - Before a release: run the checks, install the plugin with an empty `CLAUDE_CONFIG_DIR`, try natural requests in two languages, look at the
   page at phone and desktop widths, and follow the [second look](plugin/skills/design/references/second-look.md).

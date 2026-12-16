@@ -108,6 +108,11 @@ for (const { folder, commit } of SOURCES) {
     if (!fs.existsSync(file) || hash(read(file)) !== source.files[name]) problems.push(`${file}: differs from what its author wrote. Run scripts/authors.mjs`);
   }
 }
+// The directory of Claude refuses a plugin with a picture or a font other than the icon, or with a text that names one.
+for (const file of files.filter((name) => /^(plugin|code)\//.test(name) && !name.endsWith(".claude-plugin/icon.png"))) {
+  if (/\.(png|jpe?g|gif|webp|svg|ico|avif|woff2?|ttf|otf)$/i.test(file)) problems.push(`${file}: the directory refuses pictures and fonts in a plugin`);
+  else if (/\.(md|json)$/.test(file)) for (const [name] of read(file).matchAll(/[\w-]+\.(?:png|jpe?g|gif|webp|svg|ico|avif)\b/gi)) problems.push(`${file}: the directory refuses a text that names a picture (${name})`);
+}
 for (const file of files.filter((name) => name.startsWith("plugin/"))) if (fs.statSync(file).size > 256 * 1024) problems.push(`${file}: too large for the plugin`);
 
 try { execFileSync("node", ["site/build.mjs", "--check"], { stdio: "pipe" }); } catch (error) { problems.push(error.stderr.toString().trim()); }

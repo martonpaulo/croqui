@@ -48,7 +48,7 @@ Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and the laws of Fitts, Hi
 ## Guides included from other authors
 
 `skills/design/references/authors/` holds guides by [Emil Kowalski](https://github.com/emilkowalski/skills) and [Jakub Krehel](https://github.com/jakubkrehel/skills), each with its
-MIT license and the exact commit. Their text is unchanged, except for the name of the main file.
+MIT license and the exact commit. Their text is unchanged, except for the name of the main file and of a picture in one example.
 
 The pictures of the collections on the site are samples by their authors: [anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0),
 [claude-drawing-skill](https://github.com/cloveric/claude-drawing-skill) and [figure-drawing](https://github.com/2MeterScale/figure-drawing) (MIT). Their

@@ -22,8 +22,9 @@ async function bring({ folder, repository, commit, guides }) {
   for (const guide of guides) {
     const mine = files.filter((name) => name.endsWith(".md") && name.startsWith(`skills/${guide}/`));
     if (!mine.length) throw new Error(`${repository} has no guide called ${guide} at ${commit}`);
-    // The main file is renamed, so that Claude Code does not load it as a skill of its own. The text stays as the author wrote it.
-    for (const file of mine) found.set(file.replace("skills/", "").replace("SKILL.md", "guide.md"), (await raw(file)).replaceAll("(SKILL.md", "(guide.md"));
+    // The main file is renamed, so that Claude Code does not load it as a skill of its own. The text stays as the author wrote it, but for the name of a picture in one example:
+    // the directory of Claude refuses a plugin whose text names a picture.
+    for (const file of mine) found.set(file.replace("skills/", "").replace("SKILL.md", "guide.md"), (await raw(file)).replaceAll("(SKILL.md", "(guide.md").replaceAll('src="icon.svg"', 'src="…"'));
   }
   // Everything arrived. Only now the old copy leaves.
   const target = path.join(HOME, folder), hashes = Object.fromEntries([...found].map(([name, content]) => [name, hash(content)]).sort(([a], [b]) => (a < b ? -1 : 1)));

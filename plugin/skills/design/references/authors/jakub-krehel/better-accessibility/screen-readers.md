@@ -75,7 +75,7 @@ A missing `alt` is worse than an empty one, because screen readers fall back to 
 
 - Decorative SVG: `aria-hidden="true"`. No title needed.
 - Meaningful inline SVG: `role="img"` plus `aria-label="…"`, or a `<title>` as the first child referenced by `aria-labelledby`.
-- Simple cases: `<img src="icon.svg" alt="…">` is the most reliable delivery.
+- Simple cases: `<img src="…" alt="…">` is the most reliable delivery.
 
 ```tsx
 // Decorative icon inside a labeled button

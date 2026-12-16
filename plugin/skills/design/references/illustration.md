@@ -10,14 +10,14 @@ hearts, stars, plants and floating shapes are the usual ones.
 
 ## 2. Choose the style with the person
 
-Three styles are ready. Each has a recipe and a sample of the same scene. Show the samples to the person as images, and open only the
-recipe of the chosen one. The samples are long files: show them, do not read them.
+Three styles are ready, each with a recipe. Samples of the same scene in the three are at [croqui.martonpaulo.com/inside/#styles](https://croqui.martonpaulo.com/inside/#styles): give the link, or draw the
+person's own scene in the styles that fit. Open only the recipe of the chosen one.
 
-| Style | Feels | Recipe | Sample |
-| --- | --- | --- | --- |
-| Picture book | soft, warm, calm | [recipe](illustration-styles/picture-book.md) | [image](illustration-styles/picture-book.svg) |
-| Sketch | lively, human, in progress | [recipe](illustration-styles/sketch.md) | [image](illustration-styles/sketch.svg) |
-| Cut paper | handmade, playful, strong | [recipe](illustration-styles/cut-paper.md) | [image](illustration-styles/cut-paper.svg) |
+| Style | Feels | Recipe |
+| --- | --- | --- |
+| Picture book | soft, warm, calm | [recipe](illustration-styles/picture-book.md) |
+| Sketch | lively, human, in progress | [recipe](illustration-styles/sketch.md) |
+| Cut paper | handmade, playful, strong | [recipe](illustration-styles/cut-paper.md) |
 
 To compare many styles, follow the [style board](style-board.md).
 

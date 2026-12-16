@@ -17,8 +17,8 @@ const AUTHOR = { name: "Marton Paulo", url: "https://martonpaulo.com/" };
 const REPOSITORY = "https://github.com/martonpaulo/croqui";
 const LANGUAGES = fs.readdirSync(path.join(ROOT, "site/strings")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, "site/strings", file), "utf8")));
 
-// The samples of the three styles belong to the plugin. The site shows the same files.
-const SAMPLES = "plugin/skills/design/references/illustration-styles";
+// The drawing of the sketch style is also the pair of characters of the opening. The directory of Claude refuses pictures inside a plugin, so the samples live here.
+const SAMPLES = "docs/images/styles";
 const art = (name) => fs.readFileSync(path.join(ROOT, name === "pair" ? `${SAMPLES}/sketch.svg` : `site/drawings/${name}.svg`), "utf8").trim();
 const CSS = fs.readFileSync(path.join(ROOT, "docs/styles/main.css"), "utf8");
 const token = (name) => new RegExp(`--${name}:([^;]+);`).exec(CSS)[1];
@@ -206,7 +206,6 @@ if (process.argv.includes("--cards")) {
 }
 const outputs = LANGUAGES.flatMap((t) => Object.keys(PAGES).map((id) => [`docs/${address(t, id)}index.html`, page(t, id)]));
 outputs.push(["docs/404.html", lost]);
-for (const name of ["picture-book", "sketch", "cut-paper"]) outputs.push([`docs/images/styles/${name}.svg`, fs.readFileSync(path.join(ROOT, SAMPLES, `${name}.svg`), "utf8")]);
 outputs.push(["docs/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${list(LANGUAGES, (t) => list(Object.keys(PAGES), (id) => `<url><loc>${SITE}${address(t, id)}</loc></url>`))}</urlset>\n`]);
 for (const [file, content] of outputs) {
   const target = path.join(ROOT, file);
