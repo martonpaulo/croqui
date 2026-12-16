@@ -15,7 +15,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: https://croqui.martonpaulo.com/
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -25,5 +25,17 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: docs
-      - id: deploy
+      # GitHub sometimes does not list the new artifact at once, so the deploy is tried again after 30 and 90 seconds.
+      - id: first
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.first.outcome == 'failure'
+        run: sleep 30
+      - id: second
+        if: steps.first.outcome == 'failure'
+        continue-on-error: true
+        uses: actions/deploy-pages@v4
+      - if: steps.second.outcome == 'failure'
+        run: sleep 90
+      - if: steps.second.outcome == 'failure'
         uses: actions/deploy-pages@v4
