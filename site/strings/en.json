@@ -496,7 +496,7 @@
     ],
     "app": [
       {
-        "text": "Open <a href=\"https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory\">Croqui in the directory of Claude</a> and click Add. You can also search for Croqui on the Plugins page."
+        "text": "Open <a href=\"https://croqui.martonpaulo.com/install/\">Croqui in the directory of Claude</a> and click Add. You can also search for Croqui on the Plugins page."
       },
       {
         "text": "Start a new conversation and ask for something real. In the Code tab of the app, write “Prepare Croqui” first, to create your taste notebook."
@@ -511,7 +511,8 @@
       {
         "text": "Start Claude in your project and ask for something real. To create your taste notebook, write “Prepare Croqui”."
       }
-    ]
+    ],
+    "open": "Open Croqui in Claude"
   },
   "faq": {
     "title": "Questions",

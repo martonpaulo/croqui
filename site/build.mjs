@@ -11,6 +11,8 @@ import { flow, hero } from "./scenes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = "https://croqui.martonpaulo.com/";
+// The page of Croqui in the directory of Claude. Everything else links to /install/, so a new address changes only here.
+const DIRECTORY = "https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory";
 const AUTHOR = { name: "Marton Paulo", url: "https://martonpaulo.com/" };
 const REPOSITORY = "https://github.com/martonpaulo/croqui";
 const LANGUAGES = fs.readdirSync(path.join(ROOT, "site/strings")).sort().map((file) => JSON.parse(fs.readFileSync(path.join(ROOT, "site/strings", file), "utf8")));
@@ -209,6 +211,7 @@ if (process.argv.includes("--cards")) {
 }
 const outputs = LANGUAGES.flatMap((t) => Object.keys(PAGES).map((id) => [`docs/${address(t, id)}index.html`, page(t, id)]));
 outputs.push(["docs/404.html", lost]);
+outputs.push(["docs/install/index.html", `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=${DIRECTORY}"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/${versioned("styles/main.css")}"></head>\n<body class="sky lost"><main class="band"><div class="in"><h1 class="hidden">Croqui</h1><p><a class="button strong big" href="${DIRECTORY}">${base.install.open}</a></p></div></main></body></html>\n`]);
 outputs.push(["docs/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${list(LANGUAGES, (t) => list(Object.keys(PAGES), (id) => `<url><loc>${SITE}${address(t, id)}</loc></url>`))}</urlset>\n`]);
 for (const [file, content] of outputs) {
   const target = path.join(ROOT, file);

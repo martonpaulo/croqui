@@ -13,7 +13,7 @@ For people who maintain or extend it.
 | `design/` in a project | its brief, decisions, taste and guides | the project |
 | `code/` | a second plugin, `croqui-code`, with checks for people who code. It shares no file with the first one | Croqui |
 | `site/` | texts, drawings and template of the web page | Croqui |
-| `docs/` | the published site. `site/build.mjs` writes the 12 `index.html` pages, `404.html` and `sitemap.xml` | the build |
+| `docs/` | the published site. `site/build.mjs` writes the 12 `index.html` pages, `install/` (the short address that leads to the directory of Claude), `404.html` and `sitemap.xml` | the build |
 | `docs/styles/`, `docs/scripts/`, `docs/examples/`, the fonts and the other pictures | the look, the behavior and the prototypes, edited there | Croqui |
 
 An update replaces only what belongs to Croqui. The notebook is outside `~/.claude` because Claude Code asks for a confirmation for every

@@ -496,7 +496,7 @@
     ],
     "app": [
       {
-        "text": "Abra <a href=\"https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory\">o Croqui na loja do Claude</a> e clique em Adicionar. Você também pode procurar por Croqui na página Plugins."
+        "text": "Abra <a href=\"https://croqui.martonpaulo.com/install/\">o Croqui na loja do Claude</a> e clique em Adicionar. Você também pode procurar por Croqui na página Plugins."
       },
       {
         "text": "Comece uma conversa nova e peça algo de verdade. Na aba Code do aplicativo, escreva antes “Prepara o Croqui”, para criar o seu caderno de gosto."
@@ -511,7 +511,8 @@
       {
         "text": "Abra o Claude no seu projeto e peça algo de verdade. Para criar o seu caderno de gosto, escreva “Prepara o Croqui”."
       }
-    ]
+    ],
+    "open": "Abrir o Croqui no Claude"
   },
   "faq": {
     "title": "Perguntas",

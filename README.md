@@ -8,7 +8,7 @@
 
 [Website](https://croqui.martonpaulo.com/) · [In practice](https://croqui.martonpaulo.com/examples/) · [Looks like AI?](https://croqui.martonpaulo.com/ai-signs/)
 
-[![Claude directory: available](https://img.shields.io/badge/Claude_directory-available-d97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory)
+[![Claude directory: available](https://img.shields.io/badge/Claude_directory-available-d97757?logo=claude&logoColor=white)](https://croqui.martonpaulo.com/install/)
 [![Checks](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml)
 [![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2f63e6)](plugin/.claude-plugin/plugin.json)
 [![License: MIT](https://img.shields.io/badge/license-MIT-12704a)](LICENSE)
@@ -40,7 +40,7 @@ Click a picture to open the real thing. The people and numbers are invented.
 
 ## Start in one minute
 
-1. Open [Croqui in the directory of Claude](https://claude.ai/customize/plugins/id/e9202b33-b2e3-4704-ab63-61d04791df60%40anthropic-plugin-directory?via=directory) and click **Add**. You can also search for Croqui on the Plugins page.
+1. Open [Croqui in the directory of Claude](https://croqui.martonpaulo.com/install/) and click **Add**. You can also search for Croqui on the Plugins page.
 2. Start a new conversation and ask for something real.
 
 It works in the chat at claude.ai. To work with your files, use the **Code** tab of the [Claude app](https://claude.com/download).
