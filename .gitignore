@@ -1,2 +1,6 @@
 .scratch/
 .DS_Store
+lan/
+cloud/
+.cache/
+/notes
