@@ -23,7 +23,7 @@ that changes no action leaves the screen, or goes to a detail page.
 
 - The title says what the chart shows: "Sales fell after the price change", not "Sales by month". Write the second one only when nothing
   stands out.
-- Use Claude's own chart skill when the session has one.
+- Use the session's own chart skill when it has one.
 - Choose by the question: a line for time, sorted bars from zero for comparing, one divided bar for the parts of a whole, points for a relation, a table for exact values, and the number alone, large,
   when there is only one. A ring hides differences: use it only for two or three parts.
 - One color for the data, and a strong one for what matters. A rainbow says nothing.

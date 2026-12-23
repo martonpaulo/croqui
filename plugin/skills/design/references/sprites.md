@@ -23,5 +23,5 @@ Deliver the editable drawing, a transparent PNG at normal and double size, a fil
 
 ## Limits
 
-Claude does well: flat, line, cut paper and geometric characters, and pixel characters up to about 48 px. Painted textures, complex anatomy and a real person's likeness need an
+You do well: flat, line, cut paper and geometric characters, and pixel characters up to about 48 px. Painted textures, complex anatomy and a real person's likeness need an
 image model or an illustrator. See the [known list](known-extras.md).

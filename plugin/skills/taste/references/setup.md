@@ -2,7 +2,7 @@
 
 Optional, and once. Without it Croqui works the same: the notebook is created with its first rule.
 
-**In the claude.ai chat, stop here:** create nothing, and say that the notebook works in the Code tab of the Claude app. The temporary disk of the chat is not the person's computer.
+**In a chat with no access to the computer, stop here** (in Claude, the chat on claude.ai): create nothing. In Claude, say that the notebook works in the Code tab of the app. In another host, say that it works where you can open the files of their computer. The temporary disk of the chat is not the person's computer.
 
 Say first, in the person's words: "I will create your taste notebook, a text file in a folder called croqui. Can I do it?"
 
@@ -15,7 +15,7 @@ The app can ask the person before Croqui opens or changes that folder. Say that 
 
 ## Undo or remove it
 
-1. Croqui leaves by the Plugins page of Claude: open it, open Croqui and remove it there. Only the person can do that when it came from their Claude account, so never say that it is gone before they
+1. In Claude, Croqui leaves by the Plugins page: open it, open Croqui and remove it there. In another host, it leaves by the place where that host lists its plugins. Only the person can do that when it came from their account, so never say that it is gone before they
    do it. When it came from the Terminal, you can remove it after a yes.
 2. Say that the `croqui` folder and the `design` folders inside projects stay, because they belong to the person. Delete one only when they ask, after showing what is inside.
 

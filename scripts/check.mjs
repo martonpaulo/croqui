@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { HOME, SOURCES, hash } from "./authors.mjs";
 import { refused } from "./directory.mjs";
+import { unscoped } from "./hosts.mjs";
 
 const problems = [];
 const walk = (folder) => fs.readdirSync(folder, { withFileTypes: true }).flatMap((entry) =>
@@ -59,6 +60,10 @@ for (const file of files.filter((name) => /\/skills\/[^/]+\/SKILL\.md$/.test(nam
   // With this field, Claude asks for a permission before it uses the skill, and Croqui stops working by itself.
   if (/^allowed-tools:/m.test(head)) problems.push(`${file}: remove allowed-tools`);
 }
+
+// The same skills run in Claude, Codex and Antigravity. The guides of other authors stay as they wrote them.
+for (const file of files.filter((name) => name.startsWith("plugin/skills/") && name.endsWith(".md") && !name.startsWith(HOME)))
+  for (const sentence of unscoped(read(file))) problems.push(`${file}: "${sentence}" names one host. Use words for any host, or start with "In Claude,"`);
 
 // The notebook starts with headings only: it never carries an opinion that the person did not give.
 if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");

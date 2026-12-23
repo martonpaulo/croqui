@@ -5,6 +5,7 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 import test from "node:test";
+import { unscoped } from "./hosts.mjs";
 import { pack } from "./pack.mjs";
 
 const temporary = (t) => { const folder = fs.mkdtempSync(path.join(os.tmpdir(), "croqui-pack-")); t.after(() => fs.rmSync(folder, { recursive: true, force: true })); return folder; };
@@ -48,6 +49,15 @@ test("antigravity: the package has the listing that the Marketplace asks for", (
   assert.ok(manifest.description.length >= 120 && manifest.description.length <= 160, `the description has ${manifest.description.length} characters, and 120 to 160 fit`);
   assert.ok(manifest.suggestedPrompts.length <= 3);
   assert.ok(fs.existsSync(path.join(folder, manifest.logo)), "the logo is not in the package");
+});
+
+test("a skill names one host only after its scope", () => {
+  for (const text of ["Claude draws it well.", "Do not copy it to Claude's memory.", "Look in Anthropic's directory.", "It works in the Code tab of the app.", "| Share a page | an Artifact, private |",
+    "Ask Codex first.", "Open it in ChatGPT.", "Antigravity can do it.", "Claude is good, and in Claude, it works.", "In Codex, use an Artifact."]) assert.equal(unscoped(text).length, 1, text);
+  // The scope ends with its sentence, and a line break does not end a sentence.
+  assert.deepEqual(unscoped("In Claude, open the Code tab. Then ask Claude."), ["Then ask Claude."]);
+  assert.deepEqual(unscoped("In Claude, say that it works\nin the Code tab of the app."), []);
+  assert.deepEqual(unscoped("| Share a page | in Claude, an Artifact | a file |\n- The directory of this host (in Claude, Anthropic's).\n- `someone/claude-drawing-skill`, [a guide](https://claude.ai/x)"), []);
 });
 
 test("a new package replaces the old one", (t) => {

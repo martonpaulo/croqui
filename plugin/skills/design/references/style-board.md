@@ -23,7 +23,7 @@ Show **six**, or the number the person asks for. Above nine, people stop compari
 
 Families to choose from:
 
-| Claude draws it well as SVG | With work, or simplified | Needs an image model or an illustrator |
+| You draw it well as SVG | With work, or simplified | Needs an image model or an illustrator |
 | --- | --- | --- |
 | picture book, ink sketch, cut paper, line only, geometric flat, sticker, one-color stamp | pixel art, isometric, comic, soft volumes, crayon or chalk texture | watercolor, gouache, oil, clay or 3D render, realistic portrait, anime with detail |
 

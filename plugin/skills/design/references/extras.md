@@ -22,8 +22,8 @@ Never search in the middle of another task.
 
 ## How
 
-1. Say the need in one sentence. Check if this plugin, Claude itself or something that is already there solves it.
-2. Search little: the [known list](known-extras.md), Anthropic's plugin directory, then the web. Read a few candidates well.
+1. Say the need in one sentence. Check if this plugin, what you can already do or something that is already there solves it.
+2. Search little: the [known list](known-extras.md), the plugin directory of this host (in Claude, Anthropic's), then the web. Read a few candidates well.
 3. **Read before you recommend:** the instructions, who maintains it, the license, the last update, and what it runs, such as scripts
    and connections. Popularity does not prove safety.
 4. Weigh the cost in every conversation, and what it repeats.

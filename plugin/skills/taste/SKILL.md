@@ -21,8 +21,8 @@ They are plain text outside the plugin, so an update never touches them. Create 
 [template](references/notebook-template.md). Never fill it with opinions the person did not give. To prepare, undo or remove Croqui, follow
 [setup](references/setup.md).
 
-**In a chat with no access to the computer**, such as claude.ai, there is no file to write. The temporary disk of the chat is not the person's computer. Follow the rule in this conversation and show the line at the end, so that the person can paste it in the
-instructions of their Claude project. Say once that the notebook works in the Code tab of the app.
+**In a chat with no access to the computer** (in Claude, the chat on claude.ai), there is no file to write. The temporary disk of the chat is not the person's computer. Follow the rule in this conversation and show the line at the end, so that the person can keep it.
+In Claude, they can paste it in the instructions of their project, and you say once that the notebook works in the Code tab of the app. In another host, say once that the notebook works where you can open the files of their computer.
 
 ## When the person reacts
 
@@ -69,7 +69,7 @@ finds it. It adds to the built-in guide on the same subject and wins where they 
 ## Limits
 
 - A preference that harms contrast, focus or reading can be saved. Say it at the moment you use it.
-- Keep a rule in one place. Do not copy it to Claude's automatic memory.
+- Keep a rule in one place. Do not copy it to your automatic memory.
 - Never save personal data, client names, confidential content or passwords.
 
 ## What the person can ask
