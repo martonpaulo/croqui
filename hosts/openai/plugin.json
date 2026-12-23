@@ -1,0 +1,35 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "A design partner for UX and UI, in plain words: interviews, options, prototypes, screen reviews, illustration, dashboards, diagrams, design systems, and a notebook that learns your taste.",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Croqui",
+        "shortDescription": "Your UX and UI design partner",
+        "longDescription": "Say what you need as you would to a colleague, in your own language. Croqui interviews you, compares options, makes prototypes you can click, reviews screens, draws, writes interface copy and presents research as a page.\n\nIt is for designers, product teams and anyone who needs a screen, with or without code. In a project with files, it follows the identity that is already there.\n\nIt learns your taste in a notebook, a text file that belongs to you. The notebook needs access to your computer, as in Codex. In a chat without that access, your preferences count only in that conversation.\n\nCroqui is made of short guides in plain text. It has no server, no account and no data collection.",
+        "developerName": "Marton Paulo",
+        "category": "Design",
+        "websiteURL": "https://croqui.martonpaulo.com/",
+        "supportURL": "https://github.com/martonpaulo/croqui/issues",
+        "privacyPolicyURL": "https://croqui.martonpaulo.com/privacy/",
+        "termsOfServiceURL": "https://croqui.martonpaulo.com/terms/",
+        "defaultPrompt": [
+          "People leave in the middle of the sign-up. Help me understand why.",
+          "Show me three ways to do this screen.",
+          "Does this screen look made by AI?"
+        ],
+        "brandColor": "#2F63E6",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "publication": {
+        "translations": {
+          "pt-BR": {
+            "subtitle": "Seu parceiro de design",
+            "description": "Diga o que você precisa como diria a um colega, na sua língua. O Croqui entrevista você, compara opções, faz protótipos em que dá para clicar, avalia telas, desenha, escreve textos de interface e apresenta pesquisas numa página.\n\nEle é para designers, equipes de produto e quem precisa de uma tela, com ou sem código. Num projeto com arquivos, ele segue a identidade que já existe.\n\nEle aprende o seu gosto num caderno, um arquivo de texto que é seu. O caderno precisa de acesso ao seu computador, como no Codex. Numa conversa sem esse acesso, as suas preferências valem só naquela conversa.\n\nO Croqui é feito de guias curtos em texto simples. Não tem servidor, conta nem coleta de dados."
+          }
+        }
+      }
+    }
+  }
+}

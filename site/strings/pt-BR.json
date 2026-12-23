@@ -1364,16 +1364,16 @@
       "text": "O Croqui não tem servidor, conta nem rastreamento. O autor não recebe nada sobre você ou sobre o seu trabalho.",
       "parts": [
         {
-          "title": "O que você escreve para o Claude",
-          "text": "As suas mensagens, arquivos e imagens vão para o Claude, como em qualquer conversa. A Anthropic cuida deles pela <a href=\"https://www.anthropic.com/legal/privacy\">política de privacidade dela</a>. O Croqui acrescenta instruções a essa conversa, e nada sai dela por causa do Croqui."
+          "title": "O que você escreve",
+          "text": "As suas mensagens, arquivos e imagens vão para o Claude, como em qualquer conversa. A Anthropic cuida deles pela <a href=\"https://www.anthropic.com/legal/privacy\">política de privacidade dela</a>. O Croqui acrescenta instruções a essa conversa, e nada sai dela por causa do Croqui. No Codex ou no ChatGPT, a conversa vai para a OpenAI, pela <a href=\"https://openai.com/policies/privacy-policy/\">política de privacidade dela</a>."
         },
         {
           "title": "O que fica no seu computador",
-          "text": "Na aba Code do aplicativo e no Terminal, o Croqui pode escrever dois tipos de arquivo de texto: o seu caderno de gosto, na pasta <b>croqui</b>, e o resumo e as decisões de um projeto, numa pasta chamada <b>design</b>. O caderno guarda preferências de design que você pediu para guardar ou aprovou. Ele não guarda dados pessoais. Você pode ler, mudar ou apagar esses arquivos quando quiser."
+          "text": "Com acesso ao seu computador, como na aba Code do aplicativo do Claude, no Terminal ou no Codex, o Croqui pode escrever dois tipos de arquivo de texto: o seu caderno de gosto, na pasta <b>croqui</b>, e o resumo e as decisões de um projeto, numa pasta chamada <b>design</b>. O caderno guarda preferências de design que você pediu para guardar ou aprovou. Ele não guarda dados pessoais. Você pode ler, mudar ou apagar esses arquivos quando quiser."
         },
         {
           "title": "Outros serviços",
-          "text": "Quando o trabalho pede, o Claude pode usar ferramentas que você já tem, como a busca na web ou o Figma, se você conectou. Cada uma tem as suas regras. Nada é publicado sem o seu sim."
+          "text": "Quando o trabalho pede, o assistente pode usar ferramentas que você já tem, como a busca na web ou o Figma, se você conectou. Cada uma tem as suas regras. Nada é publicado sem o seu sim."
         },
         {
           "title": "Croqui para código",
@@ -1394,7 +1394,7 @@
       ]
     },
     "terms": {
-      "updated": "Última mudança: 16 de dezembro de 2026.",
+      "updated": "Última mudança: 23 de dezembro de 2026.",
       "title": "Termos de uso",
       "text": "O Croqui é gratuito e aberto. Ao usar, você concorda com estes poucos pontos.",
       "parts": [
@@ -1408,11 +1408,11 @@
         },
         {
           "title": "Sem garantia",
-          "text": "O Croqui é oferecido como está. O Claude pode errar: confira textos, números, acessibilidade e direitos de imagem antes de publicar. O autor não responde por perdas causadas pelo uso, até onde a lei permite."
+          "text": "O Croqui é oferecido como está. O assistente pode errar: confira textos, números, acessibilidade e direitos de imagem antes de publicar. O autor não responde por perdas causadas pelo uso, até onde a lei permite."
         },
         {
-          "title": "O Claude",
-          "text": "O Croqui funciona dentro do Claude, um produto da Anthropic, e você também segue <a href=\"https://www.anthropic.com/legal\">os termos da Anthropic</a>. O Croqui é um projeto independente: a Anthropic não o fez e não dá suporte a ele."
+          "title": "Claude, Codex e ChatGPT",
+          "text": "O Croqui funciona dentro do Claude, um produto da Anthropic, e você também segue <a href=\"https://www.anthropic.com/legal\">os termos da Anthropic</a>. No Codex ou no ChatGPT, produtos da OpenAI, você segue <a href=\"https://openai.com/policies/terms-of-use/\">os termos da OpenAI</a>. O Croqui é um projeto independente: nenhuma dessas empresas o fez ou dá suporte a ele."
         },
         {
           "title": "Mudanças",

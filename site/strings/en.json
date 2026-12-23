@@ -1364,16 +1364,16 @@
       "text": "Croqui has no server, no account and no analytics. Its author receives nothing about you or your work.",
       "parts": [
         {
-          "title": "What you write to Claude",
-          "text": "Your messages, files and images go to Claude, as in any conversation. Anthropic handles them by <a href=\"https://www.anthropic.com/legal/privacy\">its own privacy policy</a>. Croqui adds instructions to that conversation, and nothing leaves it because of Croqui."
+          "title": "What you write",
+          "text": "Your messages, files and images go to Claude, as in any conversation. Anthropic handles them by <a href=\"https://www.anthropic.com/legal/privacy\">its own privacy policy</a>. Croqui adds instructions to that conversation, and nothing leaves it because of Croqui. In Codex or ChatGPT, the conversation goes to OpenAI, under <a href=\"https://openai.com/policies/privacy-policy/\">its privacy policy</a>."
         },
         {
           "title": "What stays on your computer",
-          "text": "In the Code tab of the app and in the Terminal, Croqui can write two kinds of text files: your taste notebook, in the folder <b>croqui</b>, and the brief and the decisions of a project, in a folder called <b>design</b>. The notebook holds design preferences that you asked to keep or said yes to. It holds no personal data. You can read, change or delete these files at any time."
+          "text": "With access to your computer, as in the Code tab of the Claude app, in the Terminal or in Codex, Croqui can write two kinds of text files: your taste notebook, in the folder <b>croqui</b>, and the brief and the decisions of a project, in a folder called <b>design</b>. The notebook holds design preferences that you asked to keep or said yes to. It holds no personal data. You can read, change or delete these files at any time."
         },
         {
           "title": "Other services",
-          "text": "When the work needs it, Claude can use tools that you already have, such as web search or Figma, if you connected it. Each one has its own rules. Nothing is published without your yes."
+          "text": "When the work needs it, the assistant can use tools that you already have, such as web search or Figma, if you connected it. Each one has its own rules. Nothing is published without your yes."
         },
         {
           "title": "Croqui for code",
@@ -1394,7 +1394,7 @@
       ]
     },
     "terms": {
-      "updated": "Last change: 16 December 2026.",
+      "updated": "Last change: 23 December 2026.",
       "title": "Terms of use",
       "text": "Croqui is free and open. By using it, you agree with these few points.",
       "parts": [
@@ -1408,11 +1408,11 @@
         },
         {
           "title": "No warranty",
-          "text": "Croqui comes as it is. Claude can make mistakes: check texts, numbers, accessibility and rights over images before you publish. The author does not answer for losses caused by its use, as far as the law allows."
+          "text": "Croqui comes as it is. The assistant can make mistakes: check texts, numbers, accessibility and rights over images before you publish. The author does not answer for losses caused by its use, as far as the law allows."
         },
         {
-          "title": "Claude",
-          "text": "Croqui works inside Claude, a product of Anthropic, and you also follow <a href=\"https://www.anthropic.com/legal\">the terms of Anthropic</a>. Croqui is an independent project: Anthropic did not make it and does not support it."
+          "title": "Claude, Codex and ChatGPT",
+          "text": "Croqui works inside Claude, a product of Anthropic, and you also follow <a href=\"https://www.anthropic.com/legal\">the terms of Anthropic</a>. In Codex or ChatGPT, products of OpenAI, you follow <a href=\"https://openai.com/policies/terms-of-use/\">the terms of OpenAI</a>. Croqui is an independent project: none of these companies made it or supports it."
         },
         {
           "title": "Changes",

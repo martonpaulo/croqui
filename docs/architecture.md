@@ -12,6 +12,7 @@ For people who maintain or extend it.
 | `~/croqui/` | the person's notebook and their own guides | the person |
 | `design/` in a project | its brief, decisions, taste and guides | the project |
 | `code/` | a second plugin, `croqui-code`, with checks for people who code. It shares no file with the first one | Croqui |
+| `hosts/` | one adapter for each catalog that is not the directory of Claude. [What it holds](#other-hosts) | Croqui |
 | `site/` | texts, drawings and template of the web page | Croqui |
 | `docs/` | the published site. `site/build.mjs` writes the 12 `index.html` pages, `install/` (the short address that leads to the directory of Claude), `404.html` and `sitemap.xml` | the build |
 | `docs/styles/`, `docs/scripts/`, `docs/examples/`, the fonts and the other pictures | the look, the behavior and the prototypes, edited there | Croqui |
@@ -52,7 +53,7 @@ change in that folder.
 
 | What | Needed? | For |
 | --- | --- | --- |
-| Claude, in the chat, the app or the Terminal | yes | run Croqui |
+| Claude, in the chat, the app or the Terminal, or [another host](#other-hosts) | yes | run Croqui |
 | The Code tab of the app, or Claude Code | for files and the notebook | read and write on the person's computer |
 | Git | only in the Terminal | download it |
 | A browser | optional | see screens |
@@ -99,6 +100,23 @@ After a release, move the branch of that plugin, and only that one:
 `code/README.md` tells the reviewer what the two programs read, start, contact and write. A change of the programs changes that table, and the privacy page of the site, in the same commit.
 A change of the icon needs an appeal, because the automatic check refuses any new picture.
 
+## Other hosts
+
+The core is `plugin/`: the skills, the license, the credits, the icon and the identity. Other hosts load the same skills, and install them from this repository with no other file.
+
+A catalog asks for more. So each one has an adapter, `hosts/<host>/`, with only what that host reads and the core does not have: the fields of its manifest, and a README if it asks for one.
+An adapter has no rule, no copy of a skill, no picture and no version. `node scripts/pack.mjs <host>` joins it with the core in `.scratch/packages/<host>/`, as a folder and as a ZIP, without the other adapters.
+`scripts/pack.test.mjs` checks each package alone. A new host is a new folder in `hosts/` and a test with its limits.
+
+| Host | Install from this repository | Catalog |
+| --- | --- | --- |
+| Codex, and the ChatGPT app on a computer | yes, it reads `.claude-plugin/marketplace.json` | [the directory of OpenAI](https://developers.openai.com/plugins/deploy/submission) takes the ZIP at <https://platform.openai.com/plugins>. Not submitted yet |
+| ChatGPT on the web and on the phone | no | the same one |
+
+Only the owner's account submits. Before the first submission to OpenAI, the skills need words that fit any host, because [its guide](https://developers.openai.com/plugins/guides/submit-claude-plugin) asks for it. That is a new version of Croqui.
+
+To try a package in Codex, put its folder in a marketplace file of your own and install it with an empty `CODEX_HOME`.
+
 ## Release
 
 Raise `version` in `plugin/.claude-plugin/plugin.json`, or in `code/.claude-plugin/plugin.json`, by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
@@ -109,6 +127,7 @@ one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or 
 ```sh
 node scripts/check.mjs
 node --test scripts/code.test.mjs
+node --test scripts/pack.test.mjs
 claude plugin validate . --strict
 claude plugin validate ./plugin --strict --profile directory
 claude plugin validate ./code --strict --profile directory
