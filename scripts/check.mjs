@@ -69,6 +69,9 @@ for (const file of files.filter((name) => name.startsWith("plugin/skills/") && n
 if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");
 
 const css = read("docs/styles/main.css"), mark = css.indexOf("/* 2. Base */"), outside = css.slice(mark);
+// A switcher never moves the page: every panel keeps its place in the one cell of its stack, and the ones not chosen are only invisible.
+for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
+  if (/\.panel(?![\w-])/.test(selectors) && /\b(display:\s*none|position:\s*(absolute|fixed))/.test(body)) problems.push(`main.css: ${selectors.trim()} takes a panel out of its place, so a switcher changes the height of the page`);
 if (mark < 0) problems.push("main.css: the mark /* 2. Base */ is missing, so the tokens cannot be checked");
 for (const [value] of outside.matchAll(/#[0-9a-f]{3,8}\b|\b(?:rgb|hsl|oklch)a?\([^)]*\)/gi)) problems.push(`main.css: ${value} is outside the tokens`);
 // A size or a time used three times or more is a decision, so it has a name.

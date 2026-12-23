@@ -1,0 +1,16 @@
+{
+ "start": "<!-- header:start: written by readme_header.py from product.json; never edit by hand -->",
+ "end": "<!-- header:end -->",
+ "product": "728693e2aa535bc3f2bfa940a21e9a1550f92cf02688f9ce7cbfce396991764c",
+ "block": "a8a0efec8e2b2e3b4f97ce5727d3c74182e5c969af2dd67cfc71aaa82aa96e07",
+ "pictures": {
+  "claude-dark.svg": "72222d9cad0bfd48a4e6a281bef7d0f49a8d93a07a0fdb65073fcf9beecbc767",
+  "claude-light.svg": "72222d9cad0bfd48a4e6a281bef7d0f49a8d93a07a0fdb65073fcf9beecbc767",
+  "website-dark.svg": "a3039ddf9a25cf4e396c7b06979231b85ab2aaba62e9951a2f4625f5ee685ae7",
+  "website-light.svg": "e1a6d287b1e4b10ae3c1b1415f54dc3b3f2d5b06a8c3dfc4e0f68bee5ac8e3f8"
+ },
+ "kept": [
+  "card.json",
+  "sums.json"
+ ]
+}

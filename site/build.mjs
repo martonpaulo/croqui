@@ -40,6 +40,8 @@ const ICON = '<svg class="out" viewBox="0 0 24 24" aria-hidden="true"><path d="M
 // The last word and the symbol are one piece, so the symbol never starts a line alone.
 const ending = (label) => { const cut = label.lastIndexOf(" ") + 1; return `${cut ? `<span class="label">${label.slice(0, cut)}</span>` : ""}<span class="keep"><span class="label">${label.slice(cut)}</span>${ICON}</span>`; };
 const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3q5 4 5 9t-5 9q-5-4-5-9t5-9z"/></svg>';
+// What the directory of Claude gives: the symbol of symbol("plugin") in Workbench's readme_pieces.py, which the README's button also draws.
+const PLUGIN = '<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true"><path d="M5 8h4.2a2.6 2.6 0 1 1 4.6 0H18v4.2a2.6 2.6 0 1 1 0 4.6V21H5v-4.2a2.6 2.6 0 1 0 0-4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg>';
 const external = (href, label, t, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}" target="_blank" rel="noopener">${cls.startsWith("button") ? `<span>${ending(label)}</span>` : ending(label)}<span class="hidden">, ${t.newTab}</span></a>`;
 // Links written inside the text files get the same symbol and the same attributes. A page of this site and an email address are plain links.
@@ -49,11 +51,11 @@ const pressed = (on) => `aria-pressed="${on}"`;
 let groups = 0;
 /**
  * Choices, with a visible instruction, and what they change, in two separate regions.
- * Every panel is in the page, in one cell, so a change never moves what follows. With `fits`, each panel keeps its own height: for steps of very different length.
+ * Every panel is in the page, in one cell, so the box has the height of the tallest one and a change never moves what follows.
  */
-function switcher({ label, names, panels, start = 0, fits = false }) {
+function switcher({ label, names, panels, start = 0 }) {
   const id = `choice-${++groups}`;
-  return `<div class="switcher${fits ? " fits" : ""}"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices${names.every((name) => name.length < 20) ? " short" : ""}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
+  return `<div class="switcher"><div class="picker"><p class="picker-label" id="${id}">${label}</p><div class="choices${names.every((name) => name.length < 20) ? " short" : ""}" role="group" aria-labelledby="${id}">${list(names, (name, i) => `<button type="button" aria-controls="${id}-${i}" ${pressed(i === start)}>${name}</button>`)}</div></div>
 <div class="stack">${list(panels, (panel, i) => `<div class="panel${i === start ? " on" : ""}" id="${id}-${i}"><p class="panel-name">${names[i]}</p>${panel}</div>`)}</div></div>`;
 }
 const section = (tone, id, t, inner) => `<section class="band ${tone}" id="${id}" aria-labelledby="${id}-title"><div class="in"><div class="intro"><div><h2 id="${id}-title">${t.title}</h2><p>${t.text}</p></div>${spot(id)}</div>${inner}</div></section>`;
@@ -107,7 +109,7 @@ ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.l
 ${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>
 <div class="card"><h3>${install.needTitle}</h3><ul class="ticks">${list(install.need, (item) => `<li>${links(item, t)}</li>`)}</ul></div>
-<div class="card">${switcher({ label: install.label, fits: true, names: install.ways, panels: [steps(install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
+<div class="card">${switcher({ label: install.label, names: install.ways, panels: [steps(install.app, t), `<p>${links(install.terminalNeed, t)}</p>${steps(install.terminal, t)}`] })}</div></div></section>
 <section class="band paper" id="questions" aria-labelledby="questions-title"><div class="in"><div class="intro"><div><h2 id="questions-title">${faq.title}</h2></div>${spot("questions")}</div><div class="questions">${list(faq.items, (item) => `<article${item.id ? ` id="${item.id}"` : ""}><h3>${item.q}</h3><p>${links(item.a, t)}</p></article>`)}</div></div></section>`];
   },
   examples(t, up) {
@@ -209,7 +211,7 @@ if (process.argv.includes("--cards")) {
   for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><style>${CSS.slice(CSS.indexOf("/* 1. Tokens */"), CSS.indexOf("/* 2. Base */")).replaceAll("../fonts/", "../../docs/fonts/")}${styles}</style>
 <div class="copy"><p class="name">${icon}Croqui</p><h1>${t.hero.title}</h1>
 <!-- The stores whose page for Croqui is public, and nothing else. -->
-<p class="stores">${t.card.stores}</p></div>
+<p class="stores">${PLUGIN}${t.card.stores}</p></div>
 <div class="window"><p class="ask">${t.card.ask}</p><div class="options">${option("long")}${option("short", t.card.best)}${option("steps")}</div></div>${robot}</html>`);
 }
 const outputs = LANGUAGES.flatMap((t) => Object.keys(PAGES).map((id) => [`docs/${address(t, id)}index.html`, page(t, id)]));
