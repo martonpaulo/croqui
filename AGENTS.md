@@ -4,7 +4,7 @@
 - Code name: `Croqui`
 - Slug: `croqui`
 - Identifier name: `croqui`
-- Description: a design partner inside Claude, in plain words.
+- Benefit-first description: A free Claude plugin for UX and UI design, in plain words: options, prototypes, screen reviews and a notebook that learns your taste.
 - Repository: `martonpaulo/croqui` (public)
 - Landing page: <https://croqui.martonpaulo.com/>, served by GitHub Pages from `docs/`
 - License: `MIT`
