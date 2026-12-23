@@ -8,7 +8,11 @@
 
 A free Claude plugin for UX and UI design, in plain words: interviews, options, prototypes, screen reviews, illustration styles and a notebook that learns your taste.
 
-<a href="https://croqui.martonpaulo.com/install/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/install-in-claude-dark.svg"><img src="docs/readme/header/install-in-claude-light.svg" height="66" align="middle" alt="Install in Claude"></picture></a> &nbsp; <a href="https://croqui.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/website-dark.svg"><img src="docs/readme/header/website-light.svg" height="56" align="middle" alt="Visit the Website"></picture></a>
+<img src="docs/icon.svg" height="28" align="absmiddle" alt=""> &nbsp; <b>Croqui</b>
+
+<a href="https://croqui.martonpaulo.com/install/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/claude-dark.svg"><img src="docs/readme/header/claude-light.svg" height="66" align="middle" alt="Croqui: Available in the Claude directory"></picture></a>
+
+<a href="https://croqui.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/website-dark.svg"><img src="docs/readme/header/website-light.svg" height="56" align="middle" alt="Visit the Website"></picture></a>
 
 <a href="https://github.com/martonpaulo/croqui/blob/main/plugin/.claude-plugin/plugin.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&amp;query=%24.version&amp;label=version&amp;style=flat&amp;labelColor=30363d&amp;color=2f63e6" height="20" alt="version"></a>
 <a href="https://croqui.martonpaulo.com/"><img src="https://img.shields.io/badge/works%20with-Claude%2C%20Codex%2C%20Antigravity-2f63e6?style=flat&amp;labelColor=30363d" height="20" alt="works with Claude, Codex, Antigravity"></a>

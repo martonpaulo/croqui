@@ -32,7 +32,7 @@
   "listings": [
     {
       "store": "claude",
-      "state": "planned",
+      "state": "published",
       "url": "https://croqui.martonpaulo.com/install/",
       "product": "Croqui"
     },
