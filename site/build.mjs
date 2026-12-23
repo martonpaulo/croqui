@@ -203,10 +203,13 @@ if (process.argv.includes("--cards")) {
   const folder = path.join(ROOT, ".scratch/cards"), styles = fs.readFileSync(path.join(ROOT, "site/card.css"), "utf8");
   // The robot of the opening scene, alone.
   const robot = art("pair").replace(/viewBox="[^"]+"/, 'viewBox="246 150 200 212" class="robot"');
+  const icon = fs.readFileSync(path.join(ROOT, "docs/icon.svg"), "utf8").trim();
   const option = (kind, mark) => `<div class="option ${kind}">${mark ? `<em>${mark}</em>` : ""}<i></i><i></i><i></i><i></i><b></b></div>`;
   fs.mkdirSync(folder, { recursive: true });
   for (const t of LANGUAGES) fs.writeFileSync(path.join(folder, `${t.lang}.html`), `<!doctype html><html lang="${t.lang}"><meta charset="utf-8"><style>${CSS.slice(CSS.indexOf("/* 1. Tokens */"), CSS.indexOf("/* 2. Base */")).replaceAll("../fonts/", "../../docs/fonts/")}${styles}</style>
-<div class="copy"><p class="pill">${t.card.offer}</p><h1>Croqui</h1><p class="promise">${t.hero.title}</p><p class="domain">croqui.martonpaulo.com</p></div>
+<div class="copy"><p class="name">${icon}Croqui</p><h1>${t.hero.title}</h1>
+<!-- The stores whose page for Croqui is public, and nothing else. -->
+<p class="stores">${t.card.stores}</p></div>
 <div class="window"><p class="ask">${t.card.ask}</p><div class="options">${option("long")}${option("short", t.card.best)}${option("steps")}</div></div>${robot}</html>`);
 }
 const outputs = LANGUAGES.flatMap((t) => Object.keys(PAGES).map((id) => [`docs/${address(t, id)}index.html`, page(t, id)]));

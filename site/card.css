@@ -1,9 +1,10 @@
-/* The share image, 1200 by 630 px. Copy starts at x 96 and the product at x 600. Colors come from the tokens of main.css, and the card adds only its own. */
-:root{--ground:linear-gradient(135deg,#a82a2c 0%,#c23a35 42%,#dd5a48 72%,#f58a6c 100%);--pill:#ffffff24;--pill-line:#ffffff61;--done:#b9e3cd;--cast:#4a0f1247}
+/* The share image, 1200 by 630 px. The promise is the largest text. Copy starts at x 64 and the product at x 600. Colors come from the tokens of main.css, and the card adds only its own. */
+:root{--ground:linear-gradient(135deg,#a82a2c 0%,#c23a35 42%,#dd5a48 72%,#f58a6c 100%);--done:#b9e3cd;--cast:#4a0f1247}
 *{box-sizing:border-box;margin:0}body{position:relative;width:1200px;height:630px;overflow:hidden;background:var(--ground);color:var(--white);font-family:Figtree,sans-serif}
-.copy{position:absolute;left:96px;top:50%;width:450px;transform:translateY(-50%)}
-.pill{display:inline-block;padding:8px 18px;border:1px solid var(--pill-line);border-radius:99px;background:var(--pill);font-size:21px;font-weight:700}
-h1{margin-top:20px;font:700 96px/1 Outfit,sans-serif;letter-spacing:-.02em}.promise{margin-top:18px;font-size:38px;font-weight:600;line-height:1.2;text-wrap:balance}.domain{margin-top:34px;font-size:24px;font-weight:600}
+.copy{position:absolute;left:64px;top:60px;display:flex;flex-direction:column;justify-content:space-between;width:510px;height:510px}
+.name{display:flex;align-items:center;gap:14px;font:700 34px/1 Outfit,sans-serif}.name svg{width:56px;height:56px}
+h1{font:700 80px/.98 Outfit,sans-serif;letter-spacing:-.025em}
+.stores{font-size:26px;font-weight:600;line-height:46px}
 .window{position:absolute;left:600px;top:72px;width:680px;height:640px;padding:36px;border-radius:30px;background:var(--white);color:var(--ink);box-shadow:0 40px 80px var(--cast)}
 .ask{width:max-content;max-width:400px;text-wrap:balance;padding:18px 26px;border-radius:26px 26px 26px 6px;background:var(--ink);color:var(--white);font-size:25px;font-weight:600;line-height:1.3}
 .options{display:flex;gap:20px;margin-top:44px}.option{position:relative;display:grid;gap:14px;align-content:start;width:158px;height:290px;padding:24px 18px;border-radius:24px;background:var(--mist)}

@@ -574,7 +574,7 @@
   },
   "name": "English",
   "card": {
-    "offer": "Free for Claude",
+    "stores": "Claude directory",
     "ask": "Show me three ways to do this screen.",
     "best": "Best"
   },

@@ -8,6 +8,7 @@
 - Repository: `martonpaulo/croqui` (public)
 - Landing page: <https://croqui.martonpaulo.com/>, served by GitHub Pages from `docs/`
 - License: `MIT`
+- Asset folders: `docs`
 - Development language: English.
 - Product copy: English at the root and Brazilian Portuguese at `/pt-br/`, from `site/strings/`. The plugin answers in the person's language.
 - Branch policy: `main` only. A change people will judge is reviewed before it is pushed.
