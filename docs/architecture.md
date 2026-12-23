@@ -112,7 +112,7 @@ An adapter has no rule, no copy of a skill, no picture and no version. `node scr
 
 | Host | Install from this repository | Catalog |
 | --- | --- | --- |
-| Codex, and the ChatGPT app on a computer | yes, it reads `.claude-plugin/marketplace.json` | [the directory of OpenAI](https://developers.openai.com/plugins/deploy/submission) takes the ZIP at <https://platform.openai.com/plugins>. Not submitted yet |
+| Codex, and the ChatGPT app on a computer | yes, it reads `.claude-plugin/marketplace.json` | [the directory of OpenAI](https://developers.openai.com/plugins/deploy/submission) takes the ZIP at <https://platform.openai.com/plugins>. On 2026-12-23 it refused the package before the review: «We are not accepting more skills-only submissions at this time» |
 | ChatGPT on the web and on the phone | no | the same one |
 | Antigravity | yes, it converts the Claude plugin | [the Marketplace](https://antigravity.google/docs/build-plugins/) has a [form](https://forms.gle/2EX5RFYPoJe1UgxR9), for a company or organization. Submitted on 2026-12-23 as an independent developer; the form does not say if one is accepted. No answer yet |
 
