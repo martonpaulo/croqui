@@ -52,9 +52,9 @@ In the Terminal, it is one line:
 claude plugin install croqui@anthropic-plugin-directory
 ```
 
-## In Codex
+## In Codex or Antigravity
 
-Croqui also works in Codex, with the same guides. In the Terminal:
+Croqui also works there, with the same guides. For Codex, in the Terminal:
 
 ```sh
 codex plugin marketplace add martonpaulo/croqui
@@ -64,6 +64,14 @@ codex plugin add croqui@croqui
 Then start a new conversation. The ChatGPT app on your computer shows it in Plugins after you open the app again. When Croqui does not start by itself, type `$` and choose `croqui:design`, because Codex reads only the names of the skills.
 
 ChatGPT on the web and on the phone needs Croqui in the public directory of OpenAI, and it is not there yet.
+
+For [Antigravity](https://antigravity.google/), in the Terminal:
+
+```sh
+agy plugin install https://github.com/martonpaulo/croqui/tree/main/plugin
+```
+
+Then start a new conversation. To remove it, use `agy plugin uninstall croqui`.
 
 ## Things you can say
 

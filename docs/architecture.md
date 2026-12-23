@@ -112,10 +112,11 @@ An adapter has no rule, no copy of a skill, no picture and no version. `node scr
 | --- | --- | --- |
 | Codex, and the ChatGPT app on a computer | yes, it reads `.claude-plugin/marketplace.json` | [the directory of OpenAI](https://developers.openai.com/plugins/deploy/submission) takes the ZIP at <https://platform.openai.com/plugins>. Not submitted yet |
 | ChatGPT on the web and on the phone | no | the same one |
+| Antigravity | yes, it converts the Claude plugin | [the Marketplace](https://antigravity.google/docs/build-plugins/) has a [form](https://forms.gle/2EX5RFYPoJe1UgxR9), for a company or organization. Not submitted yet |
 
 Only the owner's account submits. Before the first submission to OpenAI, the skills need words that fit any host, because [its guide](https://developers.openai.com/plugins/guides/submit-claude-plugin) asks for it. That is a new version of Croqui.
 
-To try a package in Codex, put its folder in a marketplace file of your own and install it with an empty `CODEX_HOME`.
+To try a package in Codex, put its folder in a marketplace file of your own and install it with an empty `CODEX_HOME`. For Antigravity, run `agy plugin validate --strict .scratch/packages/antigravity/croqui`, and install that folder with an empty `HOME`.
 
 ## Release
 

@@ -1365,11 +1365,11 @@
       "parts": [
         {
           "title": "O que você escreve",
-          "text": "As suas mensagens, arquivos e imagens vão para o Claude, como em qualquer conversa. A Anthropic cuida deles pela <a href=\"https://www.anthropic.com/legal/privacy\">política de privacidade dela</a>. O Croqui acrescenta instruções a essa conversa, e nada sai dela por causa do Croqui. No Codex ou no ChatGPT, a conversa vai para a OpenAI, pela <a href=\"https://openai.com/policies/privacy-policy/\">política de privacidade dela</a>."
+          "text": "As suas mensagens, arquivos e imagens vão para o Claude, como em qualquer conversa. A Anthropic cuida deles pela <a href=\"https://www.anthropic.com/legal/privacy\">política de privacidade dela</a>. O Croqui acrescenta instruções a essa conversa, e nada sai dela por causa do Croqui. No Codex ou no ChatGPT, a conversa vai para a OpenAI, pela <a href=\"https://openai.com/policies/privacy-policy/\">política de privacidade dela</a>. No Antigravity, ela vai para o Google, pela <a href=\"https://policies.google.com/privacy\">política do Google</a>."
         },
         {
           "title": "O que fica no seu computador",
-          "text": "Com acesso ao seu computador, como na aba Code do aplicativo do Claude, no Terminal ou no Codex, o Croqui pode escrever dois tipos de arquivo de texto: o seu caderno de gosto, na pasta <b>croqui</b>, e o resumo e as decisões de um projeto, numa pasta chamada <b>design</b>. O caderno guarda preferências de design que você pediu para guardar ou aprovou. Ele não guarda dados pessoais. Você pode ler, mudar ou apagar esses arquivos quando quiser."
+          "text": "Com acesso ao seu computador, como na aba Code do aplicativo do Claude, no Terminal, no Codex ou no Antigravity, o Croqui pode escrever dois tipos de arquivo de texto: o seu caderno de gosto, na pasta <b>croqui</b>, e o resumo e as decisões de um projeto, numa pasta chamada <b>design</b>. O caderno guarda preferências de design que você pediu para guardar ou aprovou. Ele não guarda dados pessoais. Você pode ler, mudar ou apagar esses arquivos quando quiser."
         },
         {
           "title": "Outros serviços",
@@ -1411,8 +1411,8 @@
           "text": "O Croqui é oferecido como está. O assistente pode errar: confira textos, números, acessibilidade e direitos de imagem antes de publicar. O autor não responde por perdas causadas pelo uso, até onde a lei permite."
         },
         {
-          "title": "Claude, Codex e ChatGPT",
-          "text": "O Croqui funciona dentro do Claude, um produto da Anthropic, e você também segue <a href=\"https://www.anthropic.com/legal\">os termos da Anthropic</a>. No Codex ou no ChatGPT, produtos da OpenAI, você segue <a href=\"https://openai.com/policies/terms-of-use/\">os termos da OpenAI</a>. O Croqui é um projeto independente: nenhuma dessas empresas o fez ou dá suporte a ele."
+          "title": "Claude, Codex, ChatGPT e Antigravity",
+          "text": "O Croqui funciona dentro do Claude, um produto da Anthropic, e você também segue <a href=\"https://www.anthropic.com/legal\">os termos da Anthropic</a>. No Codex ou no ChatGPT, produtos da OpenAI, você segue <a href=\"https://openai.com/policies/terms-of-use/\">os termos da OpenAI</a>. No Antigravity, um produto do Google, você segue <a href=\"https://antigravity.google/terms\">os termos do Antigravity</a>. O Croqui é um projeto independente: nenhuma dessas empresas o fez ou dá suporte a ele."
         },
         {
           "title": "Mudanças",

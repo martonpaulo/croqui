@@ -40,6 +40,16 @@ test("openai: the package has the listing that the directory asks for", (t) => {
   for (const key of ["logo", "composerIcon"]) assert.ok(fs.existsSync(path.join(folder, listing[key])), `${key} is not in the package`);
 });
 
+// https://antigravity.google/docs/build-plugins/, the list before publishing, read on 2026-12-23.
+test("antigravity: the package has the listing that the Marketplace asks for", (t) => {
+  const { folder, manifest } = packed(t, "antigravity", ["README.md"]);
+  assert.equal(manifest.$schema, "https://antigravity.google/schemas/v1/plugin.json");
+  for (const key of ["name", "displayName", "description", "version", "logo", "suggestedPrompts", "author"]) assert.ok(manifest[key], `${key} is missing`);
+  assert.ok(manifest.description.length >= 120 && manifest.description.length <= 160, `the description has ${manifest.description.length} characters, and 120 to 160 fit`);
+  assert.ok(manifest.suggestedPrompts.length <= 3);
+  assert.ok(fs.existsSync(path.join(folder, manifest.logo)), "the logo is not in the package");
+});
+
 test("a new package replaces the old one", (t) => {
   const out = temporary(t), { folder } = pack("openai", out);
   fs.writeFileSync(path.join(folder, "skills/old.md"), "old");

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "displayName": "Croqui",
+  "description": "A design partner for UX and UI, in plain words: options, prototypes, screen reviews, drawings, dashboards, and a notebook that learns your taste.",
+  "logo": "assets/icon.png",
+  "suggestedPrompts": [
+    "People leave in the middle of the sign-up. Help me understand why.",
+    "Show me three ways to do this screen.",
+    "Does this screen look made by AI?"
+  ]
+}
