@@ -1,19 +1,24 @@
+<!-- header:start: written by readme_header.py from product.json; never edit by hand -->
+
 <div align="center">
 
-[![A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.](docs/social-card.jpg)](https://croqui.martonpaulo.com/)
+<a href="https://croqui.martonpaulo.com/"><img src="docs/social-card.jpg" width="100%" alt="Croqui: a design partner inside Claude. In the Claude directory. A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook."></a>
 
 # Croqui
 
-**Your design partner inside Claude. You talk, it designs with you.**
+A free Claude plugin for UX and UI design, in plain words: interviews, options, prototypes, screen reviews, illustration styles and a notebook that learns your taste.
 
-[Website](https://croqui.martonpaulo.com/) · [In practice](https://croqui.martonpaulo.com/examples/) · [Looks like AI?](https://croqui.martonpaulo.com/ai-signs/)
+<a href="https://croqui.martonpaulo.com/install/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/install-in-claude-dark.svg"><img src="docs/readme/header/install-in-claude-light.svg" height="66" align="middle" alt="Install in Claude"></picture></a> &nbsp; <a href="https://croqui.martonpaulo.com/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/header/website-dark.svg"><img src="docs/readme/header/website-light.svg" height="56" align="middle" alt="Visit the Website"></picture></a>
 
-[![Claude directory: available](https://img.shields.io/badge/Claude_directory-available-d97757?logo=claude&logoColor=white)](https://croqui.martonpaulo.com/install/)
-[![Checks](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml/badge.svg)](https://github.com/martonpaulo/croqui/actions/workflows/validate.yml)
-[![Version](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&query=%24.version&label=version&color=2f63e6)](plugin/.claude-plugin/plugin.json)
-[![License: MIT](https://img.shields.io/badge/license-MIT-12704a)](LICENSE)
+<a href="https://github.com/martonpaulo/croqui/blob/main/plugin/.claude-plugin/plugin.json"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&amp;query=%24.version&amp;label=version&amp;style=flat&amp;labelColor=30363d&amp;color=2f63e6" height="20" alt="version"></a>
+<a href="https://croqui.martonpaulo.com/"><img src="https://img.shields.io/badge/works%20with-Claude%2C%20Codex%2C%20Antigravity-2f63e6?style=flat&amp;labelColor=30363d" height="20" alt="works with Claude, Codex, Antigravity"></a>
+
+<a href="https://github.com/martonpaulo/croqui/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/croqui/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
+<a href="https://github.com/martonpaulo/croqui/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/croqui/pages.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
+
+<!-- header:end -->
 
 Croqui is a free Claude plugin for UX and UI design. Ask for what you need, in your own words and your own language. It asks the right questions, shows options, builds prototypes you can click,
 reviews screens, draws, and remembers what you like.

@@ -1,0 +1,85 @@
+{
+  "id": "croqui",
+  "model": "install",
+  "colors": {
+    "action": {
+      "fill": "#ffb82e",
+      "text": "#1d2440"
+    },
+    "brand": "#2f63e6"
+  },
+  "sentence": "A free Claude plugin for UX and UI design, in plain words: interviews, options, prototypes, screen reviews, illustration styles and a notebook that learns your taste.",
+  "cover": {
+    "path": "docs/social-card.jpg",
+    "alt": "Croqui: a design partner inside Claude. In the Claude directory. A request for three ways to do a screen, three options with the best one marked, and a robot with a notebook.",
+    "offer": "Claude directory"
+  },
+  "site": "https://croqui.martonpaulo.com/",
+  "glyph": {
+    "path": "site/glyph.svg",
+    "colors": "own"
+  },
+  "products": [
+    {
+      "name": "Croqui",
+      "icon": "docs/icon.svg"
+    },
+    {
+      "name": "Croqui for code",
+      "icon": "code/.claude-plugin/icon.png"
+    }
+  ],
+  "listings": [
+    {
+      "store": "claude",
+      "state": "planned",
+      "url": "https://croqui.martonpaulo.com/install/",
+      "product": "Croqui"
+    },
+    {
+      "store": "chatgpt",
+      "state": "planned",
+      "issue": "https://github.com/martonpaulo/croqui/issues/11",
+      "product": "Croqui"
+    },
+    {
+      "store": "antigravity",
+      "state": "planned",
+      "issue": "https://github.com/martonpaulo/croqui/issues/10",
+      "product": "Croqui"
+    },
+    {
+      "store": "claude",
+      "state": "planned",
+      "issue": "https://github.com/martonpaulo/croqui/issues/12",
+      "product": "Croqui for code"
+    }
+  ],
+  "ways": [
+    {
+      "words": "Install in Claude",
+      "url": "https://croqui.martonpaulo.com/install/"
+    }
+  ],
+  "facts": [
+    {
+      "label": "version",
+      "from": "badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fmartonpaulo%2Fcroqui%2Fmain%2Fplugin%2F.claude-plugin%2Fplugin.json&query=%24.version",
+      "url": "https://github.com/martonpaulo/croqui/blob/main/plugin/.claude-plugin/plugin.json"
+    },
+    {
+      "label": "works with",
+      "value": "Claude, Codex, Antigravity",
+      "url": "https://croqui.martonpaulo.com/"
+    }
+  ],
+  "states": [
+    {
+      "label": "validate"
+    },
+    {
+      "label": "deploy",
+      "workflow": "pages.yml"
+    }
+  ]
+}

@@ -15,6 +15,7 @@ For people who maintain or extend it.
 | `hosts/` | one adapter for each catalog that is not the directory of Claude. [What it holds](#other-hosts) | Croqui |
 | `site/` | texts, drawings and template of the web page | Croqui |
 | `docs/` | the published site. `site/build.mjs` writes the 12 `index.html` pages, `install/` (the short address that leads to the directory of Claude), `404.html` and `sitemap.xml` | the build |
+| `product.json`, `site/glyph.svg` | the record of the project (colors, stores, ways to install) and its mark. The header of `README.md` and `docs/readme/header/` are written from them | Croqui |
 | `docs/styles/`, `docs/scripts/`, `docs/examples/`, the fonts and the other pictures | the look, the behavior and the prototypes, edited there | Croqui |
 
 An update replaces only what belongs to Croqui. The notebook is outside `~/.claude` because Claude Code asks for a confirmation for every
@@ -48,6 +49,7 @@ change in that folder.
 | Charts | `references/dashboard.md` |
 | Fields and their errors | `references/forms.md` |
 | Notebook, personal guides and setup | `plugin/skills/taste/` |
+| Header of the README | `product.json` |
 
 ## Dependencies
 
@@ -136,3 +138,6 @@ claude plugin validate . --strict
 claude plugin validate ./plugin --strict --profile directory
 claude plugin validate ./code --strict --profile directory
 ```
+
+The header of the README is not edited by hand. Change `product.json`, then the maintainer runs `readme_header.py write --root .` and `readme_header.py check --root .` from Workbench, the owner's shared tools.
+GitHub Actions has no copy of that script, so the check runs on the maintainer's computer. A store appears in the header only when its state is `published`: when a person with no account can open its page.
