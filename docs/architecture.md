@@ -86,9 +86,17 @@ language is a new file in `site/strings/`.
 ## The directory of Claude
 
 Published from <https://claude.ai/directory/manage>, only by the owner's account. The command with `--profile directory` runs a part of its checks. The portal runs more, on words: it refuses pictures and
-fonts other than the icon, install steps, commands, and names of settings files in any text of the plugin. `scripts/check.mjs` repeats the ones that refused a version.
+fonts other than the icon, install steps, commands, and names of settings files in any text of the plugin. `scripts/directory.mjs` repeats the ones that refused a version, for `plugin/` and `code/`, and `scripts/check.mjs` runs them.
 
-The portal follows the branch `directory`, not `main`, so a change of the site never restarts a review. After a release of the plugin, move it: `git push origin croqui--v<version>^{commit}:directory`.
+[Each plugin folder is a submission of its own](https://claude.com/docs/plugins/submit), with its own branch, not `main`. So a change of the site, or a release of the other plugin, never restarts a review.
+After a release, move the branch of that plugin, and only that one:
+
+| Plugin | Folder | Branch | After a release |
+| --- | --- | --- | --- |
+| `croqui` | `plugin` | `directory` | `git push origin croqui--v<version>^{commit}:refs/heads/directory` |
+| `croqui-code`, not submitted yet | `code` | `directory-code` | `git push origin croqui-code--v<version>^{commit}:refs/heads/directory-code` |
+
+`code/README.md` tells the reviewer what the two programs read, start, contact and write. A change of the programs changes that table, and the privacy page of the site, in the same commit.
 A change of the icon needs an appeal, because the automatic check refuses any new picture.
 
 ## Release

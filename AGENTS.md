@@ -12,9 +12,9 @@
 - Development language: English.
 - Product copy: English at the root and Brazilian Portuguese at `/pt-br/`, from `site/strings/`. The plugin answers in the person's language.
 - Branch policy: `main` only. A change people will judge is reviewed before it is pushed.
-- Published branch: `directory`. The directory of Claude reads it, so no cleanup deletes it. [How it moves](docs/architecture.md#the-directory-of-claude).
+- Published branches: `directory` for `plugin/`, and `directory-code` for `code/` from its first submission. The directory of Claude reads them, so no cleanup deletes them. [How it moves](docs/architecture.md#the-directory-of-claude).
 - Commits: Conventional Commits, one subject each.
-- Versioning: semantic, in `plugin/.claude-plugin/plugin.json`. Raise it when the plugin changes, because installed copies update only then.
+- Versioning: semantic, in the `plugin.json` of `plugin/` and of `code/`. Raise it when the plugin changes, because installed copies update only then.
 
 ## Rules
 

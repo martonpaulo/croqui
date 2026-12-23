@@ -5,7 +5,7 @@ description: "Design checks for a project with code. Use when the person asks to
 
 # Check
 
-Two small programs read the project and print what breaks a design rule. They change nothing and send nothing. Answer in the person's language.
+Two small programs read the project and print what breaks a design rule. They change nothing in the project, write only the pictures of `--shots`, and send no report. The second one opens the addresses that you give it, and each page loads as in any visit. Answer in the person's language.
 
 ## 1. Styles
 
@@ -51,7 +51,7 @@ Create `croqui.json` in the root only when the project needs it:
 { "rules": { "text-width": "off" }, "tokens": ["src/styles/palette.css"], "ignore": ["legacy/"] }
 ```
 
-`scrollbar-gutter` waits for `"on"`. Every other rule is on until the project says `"off"`.
+These settings are only for the styles. `scrollbar-gutter` waits for `"on"`. Every other rule is on until the project says `"off"`.
 
 One place can be left out with a comment in the line or in the line above: `/* croqui: ignore side-border */`.
 

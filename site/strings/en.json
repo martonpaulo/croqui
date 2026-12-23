@@ -1120,7 +1120,7 @@
         "Styles",
         "Pages"
       ],
-      "after": "It changes nothing and sends nothing. Each rule can be turned off, and the same two programs run in CI.",
+      "after": "It writes only the pictures of the pages and sends no report. Each rule for the styles can be turned off, and the same two programs run in CI.",
       "need": "It needs the Code tab of the app or the Terminal, and Node 22.",
       "sample": "Example with invented files.",
       "out": [
@@ -1358,8 +1358,8 @@
   },
   "copyFailed": "Copy the selected text",
   "legal": {
-    "updated": "Last change: 16 December 2026.",
     "privacy": {
+      "updated": "Last change: 23 December 2026.",
       "title": "Privacy",
       "text": "Croqui has no server, no account and no analytics. Its author receives nothing about you or your work.",
       "parts": [
@@ -1377,7 +1377,7 @@
         },
         {
           "title": "Croqui for code",
-          "text": "The second plugin reads the files of your project and opens the pages that you choose, on your own computer. It sends nothing."
+          "text": "The second plugin runs on your own computer. It reads the files of your project, and opens the pages that you choose in the browser that you already have, with an empty profile that it deletes at the end. Each page loads as in any visit, so its server sees that visit. Pictures of the pages are saved only when you or Claude ask for them, in the folder <b>.croqui</b> of the project unless you choose another. The results, and the pictures that Claude looks at, become part of the conversation. The author receives nothing."
         },
         {
           "title": "This website",
@@ -1394,6 +1394,7 @@
       ]
     },
     "terms": {
+      "updated": "Last change: 16 December 2026.",
       "title": "Terms of use",
       "text": "Croqui is free and open. By using it, you agree with these few points.",
       "parts": [

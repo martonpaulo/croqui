@@ -7,9 +7,20 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { inspect, scrollbarGutter } from "../code/scripts/styles.mjs";
+import { refused } from "./directory.mjs";
 
 const rules = (css, file = "a.css", settings) => inspect(file, css, settings).map((item) => `${item.rule}:${item.line}`);
 
+test("the words that the directory of Claude refuses, in the texts of both plugins", () => {
+  const install = "```sh\nclaude plugin install croqui-code@croqui\n```";
+  for (const file of ["plugin/README.md", "code/README.md", "code/skills/check/SKILL.md"]) assert.deepEqual(refused(file, install), ["claude plugin"]);
+  assert.deepEqual(refused("code/README.md", "It needs Node 22. Not Node.js, and no `npm`."), ["Node.js", "npm"]);
+  // The path of the programs, only where Claude reads it to run them.
+  const run = 'node "${CLAUDE_PLUGIN_ROOT}/scripts/styles.mjs" src';
+  assert.deepEqual(refused("code/skills/check/SKILL.md", run), []);
+  for (const file of ["plugin/skills/design/SKILL.md", "code/README.md"]) assert.deepEqual(refused(file, run), ["${"]);
+  assert.deepEqual(refused("code/skills/check/SKILL.md", "${HOME}"), ["${"]);
+});
 test("text has no width limit of its own", () => {
   assert.deepEqual(rules("main{max-width:70rem}\np{max-width:36rem}"), ["text-width:2"]);
   assert.deepEqual(rules(".hero .lead { color: var(--ink); max-inline-size: 60ch; }"), ["text-width:1"]);
@@ -186,4 +197,19 @@ test("pages: nothing stays behind, and the folder of the browser never changes t
   assert.equal(await end, 2); assert.deepEqual(left(), []);
   const stuck = 'data:text/javascript,import fs from "node:fs";fs.rmSync=()=>{throw new Error("ENOTEMPTY")}';
   assert.equal(spawnSync("node", ["--import", stuck, script, "--widths", "375", "ok.html"], { cwd: folder, env }).status, 0);
+});
+test("site: on a small phone, a drawing never covers the title beside it", (t) => {
+  const styles = fs.readFileSync("docs/styles/main.css", "utf8");
+  const result = look(t, "title.html", `<style>${styles}</style><div class="intro"><div><h1>Privacidade</h1><p>Text</p></div><div class="spot"><svg viewBox="0 0 10 10"></svg></div></div>
+    <script>const range = document.createRange(); range.selectNodeContents(document.querySelector("h1")); if (range.getBoundingClientRect().right > document.querySelector(".spot").getBoundingClientRect().left) throw new Error("covered title")</script>`, "--widths", "320");
+  if (!noBrowser(result)) assert.doesNotMatch(result.stdout, /covered title/);
+});
+test("pages: the scripts of a page cannot read the hidden files of the project", (t) => {
+  fs.writeFileSync(path.join(folder, ".env"), "KEY=invented"); fs.mkdirSync(path.join(folder, ".output/public"), { recursive: true }); fs.writeFileSync(path.join(folder, ".output/public/app.js"), "");
+  const reads = (address, wanted) => `<script>const request = new XMLHttpRequest(); request.open("GET", "${address}", false); request.send(); if (request.status !== ${wanted}) throw new Error("wrong answer " + request.status)</script>`;
+  // A page inside a hidden folder, as the output of some tools, still finds its own files.
+  for (const [name, body] of [["hidden.html", reads("/.env", 404)], [".output/public/index.html", reads("/app.js", 200) + reads("/.env", 404)]]) {
+    const result = look(t, name, body);
+    if (!noBrowser(result)) { assert.match(result.stdout, /at 375 px/); assert.doesNotMatch(result.stdout, /wrong answer/); }
+  }
 });

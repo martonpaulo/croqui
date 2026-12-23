@@ -1120,7 +1120,7 @@
         "Estilos",
         "Páginas"
       ],
-      "after": "Ele não muda nada e não envia nada. Cada regra pode ser desligada, e os mesmos dois programas rodam no CI.",
+      "after": "Ele só grava as imagens das páginas e não envia nenhum relatório. Cada regra dos estilos pode ser desligada, e os mesmos dois programas rodam no CI.",
       "need": "Precisa da aba Code do aplicativo ou do Terminal, e do Node 22.",
       "sample": "Exemplo com arquivos inventados.",
       "out": [
@@ -1358,8 +1358,8 @@
   },
   "copyFailed": "Copie o texto marcado",
   "legal": {
-    "updated": "Última mudança: 16 de dezembro de 2026.",
     "privacy": {
+      "updated": "Última mudança: 23 de dezembro de 2026.",
       "title": "Privacidade",
       "text": "O Croqui não tem servidor, conta nem rastreamento. O autor não recebe nada sobre você ou sobre o seu trabalho.",
       "parts": [
@@ -1377,7 +1377,7 @@
         },
         {
           "title": "Croqui para código",
-          "text": "O segundo plugin lê os arquivos do seu projeto e abre as páginas que você escolher, no seu próprio computador. Ele não envia nada."
+          "text": "O segundo plugin roda no seu próprio computador. Ele lê os arquivos do seu projeto e abre as páginas que você escolher no navegador que você já tem, com um perfil vazio, que ele apaga no fim. Cada página carrega como em qualquer visita, então o servidor dela vê essa visita. As imagens das páginas só são salvas quando você ou o Claude pedem, na pasta <b>.croqui</b> do projeto, se você não escolher outra. Os resultados, e as imagens que o Claude olha, passam a fazer parte da conversa. O autor não recebe nada."
         },
         {
           "title": "Este site",
@@ -1394,6 +1394,7 @@
       ]
     },
     "terms": {
+      "updated": "Última mudança: 16 de dezembro de 2026.",
       "title": "Termos de uso",
       "text": "O Croqui é gratuito e aberto. Ao usar, você concorda com estes poucos pontos.",
       "parts": [

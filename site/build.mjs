@@ -141,7 +141,7 @@ ${section("lilac", "code", n.code, `<div class="card">${switcher({ label: n.code
   privacy: (t) => legal(t, "privacy"),
   terms: (t) => legal(t, "terms"),
 };
-const legal = (t, id) => [`<div class="intro"><div><h1>${t.legal[id].title}</h1><p>${t.legal[id].text}</p><p class="soft">${t.legal.updated}</p></div>${spot(id === "privacy" ? "interview" : "talk")}</div>`, `<section class="band paper"><div class="in legal">${list(t.legal[id].parts, (part) => `<article><h2>${part.title}</h2><p>${links(part.text, t)}</p></article>`)}</div></section>`];
+const legal = (t, id) => [`<div class="intro"><div><h1>${t.legal[id].title}</h1><p>${t.legal[id].text}</p><p class="soft">${t.legal[id].updated}</p></div>${spot(id === "privacy" ? "interview" : "talk")}</div>`, `<section class="band paper"><div class="in legal">${list(t.legal[id].parts, (part) => `<article><h2>${part.title}</h2><p>${links(part.text, t)}</p></article>`)}</div></section>`];
 const opening = (part, drawing, t, up) => `<div class="intro"><div><h1>${part.title}</h1><p>${part.text}</p><p><a class="button strong" href="${up}${t.path}#install">${t.hero.install}</a></p></div>${spot(drawing)}</div>`;
 const closing = (t, up) => `<section class="band night"><div class="in closing"><div><h2>${t.closing.title}</h2><p>${t.closing.text}</p></div><a class="button strong big" href="${up}${t.path}#install">${t.hero.install}</a></div></section>`;
 

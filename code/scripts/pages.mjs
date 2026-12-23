@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Opens pages in the Chrome of this computer, with no window, and measures them at several widths. It changes nothing and sends nothing.
+// Opens pages in the Chrome of this computer, with no window, and measures them at several widths. It writes only the pictures of --shots and sends no report. Each page loads as in any visit.
 //   node pages.mjs [--widths 320,375,768,1440,2500] [--shots folder] [--chrome path] <address, HTML file or folder> ...
 // exit 0: nothing found, 1: something found, 2: the check did not run
 import { spawn } from "node:child_process";
@@ -120,10 +120,12 @@ async function address(target) {
   if (path.relative(root, full).startsWith("..") || path.isAbsolute(path.relative(root, full))) throw new Error(`${target} is outside this folder. Run the check from the root of the project.`);
   // "/app.css" in dist/about/index.html means dist/app.css: each folder of the page, from the outside, can be the root of the site.
   const roots = path.relative(root, path.dirname(full)).split(path.sep).reduce((list, part) => part ? [...list, path.join(list.at(-1), part)] : list, [root]);
+  // A script of the page could read a hidden file, such as .env. Only the hidden folders that hold the page itself are open.
+  const own = path.relative(root, path.dirname(full)).split(path.sep), hidden = (file) => path.relative(root, file).split(path.sep).some((part, index) => part.startsWith(".") && part !== own[index]);
   const server = http.createServer((request, response) => {
     let name = "";
     try { name = decodeURIComponent(new URL(request.url, "http://x").pathname); } catch { response.writeHead(400).end(); return; }
-    const file = roots.map((folder) => path.join(folder, name)).filter((one) => one.startsWith(root)).flatMap((one) => [one, path.join(one, "index.html")]).find(isFile);
+    const file = roots.map((folder) => path.join(folder, name)).filter((one) => one.startsWith(root)).flatMap((one) => [one, path.join(one, "index.html")]).find((one) => isFile(one) && !hidden(one));
     if (!file) { response.writeHead(404).end(); return; }
     response.writeHead(200, { "content-type": TYPES[path.extname(file).toLowerCase()] ?? "application/octet-stream" }).end(fs.readFileSync(file));
   });
@@ -134,7 +136,7 @@ async function address(target) {
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "croqui-"));
 // The browser of a person asks for updates and lists when it starts. This one stays quiet.
-const browser = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--hide-scrollbars", "--mute-audio", ...(process.env.CI || process.getuid?.() === 0 ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const browser = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--use-mock-keychain", "--password-store=basic", "--hide-scrollbars", "--mute-audio", ...(process.env.CI || process.getuid?.() === 0 ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const gone = new Promise((done) => { browser.once("exit", done); browser.once("error", done); }), wait = (time) => new Promise((done) => setTimeout(done, time));
 let quit = () => browser.kill();
 // The browser ends its own child processes when it is asked to close. A temporary folder that stays never changes the result.
