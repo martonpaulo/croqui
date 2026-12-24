@@ -83,7 +83,7 @@ There are three buttons, in section 4 of `docs/styles/main.css`: the main one, t
 
 Edit the texts in `site/strings/`, the template in `site/build.mjs`, the characters in `site/drawings/`, the drawings with words in `site/scenes.mjs`
 or the small comparisons in `site/demos.mjs`. The pictures of the cases are captures of `docs/examples/`, 4 by 3, as JPEG: 1120 px wide and at most 200 KB, or 2256 px and 400 KB for a picture alone in its row. Then run `node site/build.mjs`. The share
-images come from `site/card.css` and the texts: run it with `--cards`, and capture each page of `.scratch/cards/` as a JPEG of 1200 by 630 px. A new
+images come from `site/card.css` and the texts: run it with `--cards`, and capture each page of `.cache/cards/` as a JPEG of 1200 by 630 px. A new
 language is a new file in `site/strings/`.
 
 ## The directory of Claude
@@ -107,7 +107,7 @@ A change of the icon needs an appeal, because the automatic check refuses any ne
 The core is `plugin/`: the skills, the license, the credits, the icon and the identity. Other hosts load the same skills, and install them from this repository with no other file.
 
 A catalog asks for more. So each one has an adapter, `hosts/<host>/`, with only what that host reads and the core does not have: the fields of its manifest, and a README if it asks for one.
-An adapter has no rule, no copy of a skill, no picture and no version. `node scripts/pack.mjs <host>` joins it with the core in `.scratch/packages/<host>/`, as a folder and as a ZIP, without the other adapters.
+An adapter has no rule, no copy of a skill, no picture and no version. `node scripts/pack.mjs <host>` joins it with the core in `.cache/packages/<host>/`, as a folder and as a ZIP, without the other adapters.
 `scripts/pack.test.mjs` checks each package alone. A new host is a new folder in `hosts/` and a test with its limits.
 
 | Host | Install from this repository | Catalog |
@@ -121,7 +121,7 @@ Only the owner's account submits.
 The skills speak to any host, as [the guide of OpenAI](https://developers.openai.com/plugins/guides/submit-claude-plugin) asks: "you" for the model, "this host" for the product. What only one host has starts with its scope, "In Claude, …", in the same sentence, and says what to do
 elsewhere when that is known. `scripts/hosts.mjs` has the names, and `scripts/check.mjs` refuses one without its scope. The guides of other authors stay as they wrote them.
 
-To try a package in Codex, put its folder in a marketplace file of your own and install it with an empty `CODEX_HOME`. For Antigravity, run `agy plugin validate --strict .scratch/packages/antigravity/croqui`, and install that folder with an empty `HOME`.
+To try a package in Codex, put its folder in a marketplace file of your own and install it with an empty `CODEX_HOME`. For Antigravity, run `agy plugin validate --strict .cache/packages/antigravity/croqui`, and install that folder with an empty `HOME`.
 
 ## Release
 

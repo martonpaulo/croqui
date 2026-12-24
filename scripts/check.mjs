@@ -8,7 +8,7 @@ import { unscoped } from "./hosts.mjs";
 
 const problems = [];
 const walk = (folder) => fs.readdirSync(folder, { withFileTypes: true }).flatMap((entry) =>
-  [".git", ".scratch", "node_modules"].includes(entry.name) ? [] : entry.isDirectory() ? walk(path.join(folder, entry.name)) : [path.join(folder, entry.name)]);
+  [".git", ".scratch", ".cache", "node_modules"].includes(entry.name) ? [] : entry.isDirectory() ? walk(path.join(folder, entry.name)) : [path.join(folder, entry.name)]);
 const files = walk("."), read = (file) => fs.readFileSync(file, "utf8");
 const slug = (heading) => heading.toLowerCase().replace(/[^\p{L}\p{N}\- ]/gu, "").trim().replaceAll(" ", "-");
 

@@ -1,7 +1,7 @@
 // Writes the four pages of the site, in each language, from one template and one text file per language.
 //   node site/build.mjs           write the pages
 //   node site/build.mjs --check   fail when a page is stale or a language lacks a text
-//   node site/build.mjs --cards   write the share images as pages of 1200 by 630 px in .scratch/cards/, to capture as social-card.jpg
+//   node site/build.mjs --cards   write the share images as pages of 1200 by 630 px in .cache/cards/, to capture as social-card.jpg
 import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
@@ -202,7 +202,7 @@ if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
 const lost = `<!doctype html>\n<html lang="${base.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Croqui</title><link rel="icon" href="/icon.svg"><link rel="stylesheet" href="/${versioned("styles/main.css")}"></head>
 <body class="sky lost"><main class="band"><div class="in"><div class="spot" aria-hidden="true">${art("questions")}</div><div class="pairs">${list(LANGUAGES, (t, i) => `<section lang="${t.lang}"><${i ? "h2" : "h1"}>${t.lost.title}</${i ? "h2" : "h1"}><p>${t.lost.text}</p><p><a class="button strong" href="/${t.path}">${t.lost.link}</a></p></section>`)}</div></div></main></body></html>\n`;
 if (process.argv.includes("--cards")) {
-  const folder = path.join(ROOT, ".scratch/cards"), styles = fs.readFileSync(path.join(ROOT, "site/card.css"), "utf8");
+  const folder = path.join(ROOT, ".cache/cards"), styles = fs.readFileSync(path.join(ROOT, "site/card.css"), "utf8");
   // The robot of the opening scene, alone.
   const robot = art("pair").replace(/viewBox="[^"]+"/, 'viewBox="246 150 200 212" class="robot"');
   const icon = fs.readFileSync(path.join(ROOT, "docs/icon.svg"), "utf8").trim();

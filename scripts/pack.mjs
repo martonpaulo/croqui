@@ -1,5 +1,5 @@
 // Joins the core, plugin/, with one adapter, hosts/<host>/, in a package for the catalog of that host.
-// node scripts/pack.mjs openai writes .scratch/packages/openai/croqui/ and the ZIP of that folder.
+// node scripts/pack.mjs openai writes .cache/packages/openai/croqui/ and the ZIP of that folder.
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
@@ -34,5 +34,5 @@ export function pack(host, out, hosts = HOSTS) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(fs.realpathSync(process.argv[1])).href) {
   const host = process.argv[2];
-  try { console.log(pack(host, path.join(ROOT, ".scratch/packages", host ?? "")).zip); } catch (error) { console.error(error.message); process.exit(1); }
+  try { console.log(pack(host, path.join(ROOT, ".cache/packages", host ?? "")).zip); } catch (error) { console.error(error.message); process.exit(1); }
 }
