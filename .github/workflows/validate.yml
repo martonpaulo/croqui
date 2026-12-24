@@ -15,5 +15,6 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check.mjs
+      - run: node code/scripts/styles.mjs --all site plugin
       - run: node --test scripts/code.test.mjs
       - run: node --test scripts/pack.test.mjs

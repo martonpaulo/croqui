@@ -132,6 +132,7 @@ one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or 
 
 ```sh
 node scripts/check.mjs
+node code/scripts/styles.mjs --all site plugin
 node --test scripts/code.test.mjs
 node --test scripts/pack.test.mjs
 claude plugin validate . --strict
