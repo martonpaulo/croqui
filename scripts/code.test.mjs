@@ -66,6 +66,15 @@ test("a line between cells and a triangle of one border are not side borders", (
   assert.deepEqual(rules("td,th{border-left:3px solid var(--a)}.arrow{width:0;height:0;border-left:8px solid var(--a)}"), []);
   assert.deepEqual(rules("td .note{border-left:3px solid var(--a)}"), ["side-border:1"]);
 });
+test("a flat color behind a masked symbol in the line of a text is found, because Safari paints a frame", () => {
+  const link = (color, box = "") => rules(`a::after{content:"";padding-left:1em;${box}${color};-webkit-mask:var(--arrow) right/.8em no-repeat;mask:var(--arrow) right/.8em no-repeat}`);
+  for (const color of ["background:currentColor", "background-color:var(--a)"]) assert.deepEqual(link(color), ["mask-frame:1"], color);
+  assert.deepEqual(link("background:currentColor", "display:inline;"), ["mask-frame:1"]);
+  assert.deepEqual(rules("@mixin arrow{\n  background:currentColor;\n  mask:var(--arrow) right no-repeat;\n}", "a.scss"), ["mask-frame:2"]);
+  assert.deepEqual(link("background:linear-gradient(currentColor,currentColor) right/.8em no-repeat"), []);
+  for (const box of ["display:inline-block;", "position:absolute;", "width:1em;height:1em;"]) assert.deepEqual(link("background:currentColor", box), [], box);
+  assert.deepEqual(rules(".fade{background:var(--a);mask:linear-gradient(black,transparent)}.plain::after{padding-left:1em;background:var(--a)}"), []);
+});
 test("the place of the scrollbar", () => {
   const gap = (...texts) => scrollbarGutter(texts.map((text, index) => [text.startsWith("<") ? `${index}.html` : `${index}.css`, text]));
   assert.equal(gap("body{margin:0}", "a{color:red}").file, "0.css");

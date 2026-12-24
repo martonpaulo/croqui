@@ -12,6 +12,7 @@ export const RULES = {
   "text-width": "text has a width limit of its own. Let it fill its column, and give the limit to the column",
   "side-border": "a thick border on one side only. Use a soft surface, an icon with a word, or space",
   "loose-color": "a color outside the tokens. Use one of the tokens that the project already has",
+  "mask-frame": "a flat color behind a masked symbol in the line of the text. Safari paints a frame around the symbol. Color only its place: background: linear-gradient(currentColor, currentColor) right center / 0.85em 0.85em no-repeat",
   // Only for a project that asks for it, with "on".
   "scrollbar-gutter": "a short page and a long page start at different places, because only one has a scrollbar. Give html { scrollbar-gutter: stable }",
 };
@@ -107,6 +108,14 @@ function sideBorder(selector, property, value, block) {
   return !others.some((one) => /\btransparent\b/.test(one.value) || sizes(one.value)[0] >= 3);
 }
 
+const MASK = /^(-webkit-)?mask$/, FLAT = /^background(-color)?$/, BOX = /^(width|height|(min-|max-)?inline-size|block-size|aspect-ratio|float)$/;
+/** A symbol that a mask cuts in a flat color, in a box with no size of its own. Such a box stays in the line of the text, and there Safari paints the color outside the one place of the mask. */
+function maskFrame(property, value, block) {
+  if (!FLAT.test(property) || /gradient\(|url\(|\b(none|transparent)\b/.test(value)) return false;
+  if (!block.some((one) => MASK.test(one.property) && /\bno-repeat\b/.test(one.value))) return false;
+  return !block.some((one) => BOX.test(one.property) || (one.property === "display" && !/^(inline|contents)$/.test(one.value)) || (one.property === "position" && /^(absolute|fixed)$/.test(one.value)));
+}
+
 export function check({ line, selector, property, value, block = [] }, { tokens = false } = {}) {
   const clean = value.replace(/\s*!\s*important/i, "").trim(), out = [], ch = Number(/(?:^|[^\w.-])(\d*\.?\d+)ch\b/.exec(clean)?.[1] ?? 0);
   // One line that ends in "..." needs a limit to work, and a centered text leaves no hole on one side.
@@ -119,6 +128,7 @@ export function check({ line, selector, property, value, block = [] }, { tokens 
   // A token with the name of a reading measure is there to limit a text.
   if (/^--([\w-]+-)?(measure|line-length|prose|reading)(-|$)/.test(property) && (ch >= 20 || (/measure|line-length/.test(property) && /^\d*\.?\d+(px|r?em)$/.test(clean)))) out.push("text-width");
   if (sideBorder(selector, property, clean, block)) out.push("side-border");
+  if (maskFrame(property, clean, block)) out.push("mask-frame");
   // A color after the comma of var() is only a reserve, a token mixed with white or black is a shade of the token, and a mask uses a color as its transparency.
   const paint = clean.replace(/var\(\s*--[\w-]+\s*,(?:[^()]|\([^()]*\))*\)/g, "var()").replace(/color-mix\((?:[^()]|\([^()]*\))*\)/g, (mix) => mix.includes("var(") ? mix.replace(/\b(white|black)\b|#(fff|000)([0f]{3})?\b/gi, "") : mix).replace(/\b(rgb|hsl)a?\([^()]*[,/]\s*0\)/gi, "transparent");
   if (!tokens && !/^(--|[$@])|mask/.test(property) && (COLOR.test(paint) || (PAINTS.test(property) && NAMED.test(paint)))) out.push("loose-color");

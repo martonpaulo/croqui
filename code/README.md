@@ -11,7 +11,7 @@ Ask Claude Code, in your own words:
 
 ## What it finds
 
-- **In the styles:** text with a width limit of its own, thick borders on one side, and colors outside your tokens. A project can also ask that every page keeps the place of its scrollbar. It reads CSS, SCSS, Less, HTML, Astro, Vue, Svelte, JSX, TSX and Tailwind classes.
+- **In the styles:** text with a width limit of its own, thick borders on one side, colors outside your tokens, and symbols that Safari would draw inside a frame. A project can also ask that every page keeps the place of its scrollbar. It reads CSS, SCSS, Less, HTML, Astro, Vue, Svelte, JSX, TSX and Tailwind classes.
 - **In the pages, opened in a real browser at five widths:** pages that ignore the width of a phone, sideways scroll, cut text, text glued to the edge, text that does not fill its column, thick borders on one side, small targets, sections with different left edges, missing pictures, script errors and addresses that answer with an error.
 
 Each rule for the styles can be turned off in `croqui.json`.

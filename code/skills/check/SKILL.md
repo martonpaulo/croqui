@@ -21,6 +21,7 @@ It reads CSS, SCSS, Less, HTML, Astro, Vue, Svelte, JSX and TSX, Tailwind classe
 | --- | --- |
 | `text-width` | a text has a width limit of its own, and leaves a hole beside it. A centered text and a line cut with "..." are fine |
 | `side-border` | a thick border on one side only, the most common sign of a generated page |
+| `mask-frame` | a flat color behind a masked symbol in the line of a text, which Safari shows as a frame around the symbol |
 | `loose-color` | a color written by hand, in a project that has color tokens |
 | `scrollbar-gutter` | only when the project turns it on: a page does not keep the place of its scrollbar, so short and long pages start at different places |
 
