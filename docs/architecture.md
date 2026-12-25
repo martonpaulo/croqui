@@ -65,8 +65,16 @@ change in that folder.
 
 The main plugin has no packages, scripts, hooks or servers. The guide of the pose sheet holds a check as a block of text, which you copy into the preview page, and it runs only there. `scripts/poses.test.mjs` runs it in Chrome. `croqui-code` has two programs and no packages. `references/tools.md` says what to do when something is missing.
 
-The guides of two other authors live in `plugin/skills/design/references/authors/`, from a fixed commit. To update them: read what changed, replace the
-commit in `scripts/authors.mjs`, run it and read the difference. They are inside the plugin so that one click installs everything, and they cost nothing until a
+The guides of two other authors live in `plugin/skills/design/references/authors/`, from a fixed commit. `upstreams.json` holds the commit of each project Croqui
+follows: these two, and the two that gave the rules for diagrams and for generated text, with no file copied.
+
+Every Monday, the workflow `Upstream check` runs `scripts/upstream_check.py`, a copy of the shared tool of the owner's other projects. It only reads each
+project. When a project changed the files Croqui follows, it opens one issue for it, and updates that issue in the next weeks. A project with nothing new asks nothing, and its line is in the log of the run.
+
+- **Adopt:** read the difference, set `commit` of that project in `upstreams.json`, run `node scripts/authors.mjs` for a copied guide, and read the difference again.
+- **Refuse:** set `reviewed` of that project to the commit named in the issue.
+
+The next run closes the issue either way. They are inside the plugin so that one click installs everything, and they cost nothing until a
 request needs them.
 
 Only the `plugin/` folder is installed. The site, the examples and the scripts stay in the repository.
@@ -138,6 +146,7 @@ node code/scripts/styles.mjs --all site plugin
 node --test scripts/code.test.mjs
 node --test scripts/pack.test.mjs
 node --test scripts/poses.test.mjs
+node --test scripts/upstreams.test.mjs
 claude plugin validate . --strict
 claude plugin validate ./plugin --strict --profile directory
 claude plugin validate ./code --strict --profile directory

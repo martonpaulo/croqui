@@ -1,4 +1,4 @@
-// Brings the guides of other authors into the plugin, from one fixed commit of each. To update: read what changed, replace the commit, run it, read the diff.
+// Brings the guides of other authors into the plugin, from one fixed commit of each, which upstreams.json holds. To update: read what changed, set its commit there, run this, read the diff.
 //   node scripts/authors.mjs
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -6,10 +6,13 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 export const HOME = "plugin/skills/design/references/authors";
+// The id of each source in upstreams.json is the name of its folder here.
+const PINS = JSON.parse(fs.readFileSync(new URL("../upstreams.json", import.meta.url), "utf8")).sources;
+const pin = (folder) => { const source = PINS.find((entry) => entry.id === folder); if (!source) throw new Error(`upstreams.json has no source called ${folder}`); return source.commit; };
 export const SOURCES = [
-  { folder: "emil-kowalski", repository: "emilkowalski/skills", commit: "8660acef2380863cd8a6f40febd208e4f396d0d2", guides: ["animate", "animation-vocabulary", "find-animation-opportunities"] },
-  { folder: "jakub-krehel", repository: "jakubkrehel/skills", commit: "f8457b0f6c786ae1342d20ecd85ef8e332d652a2", guides: ["better-colors", "better-typography", "better-layout", "better-ui", "better-accessibility"] },
-];
+  { folder: "emil-kowalski", repository: "emilkowalski/skills", guides: ["animate", "animation-vocabulary", "find-animation-opportunities"] },
+  { folder: "jakub-krehel", repository: "jakubkrehel/skills", guides: ["better-colors", "better-typography", "better-layout", "better-ui", "better-accessibility"] },
+].map((source) => ({ ...source, commit: pin(source.folder) }));
 // The main file has another name here, and the directory of Claude refuses a few harmless pieces of code in a text. Nothing else changes.
 const CHANGES = [["(SKILL.md", "(guide.md"], ["src=\"icon.svg\"", "src=\"…\""], ["/SKILL.md`", "/guide.md`"], ["[SKILL.md]", "[guide.md]"], ["defined in SKILL.md", "defined in guide.md"], ["`&nbsp;`", "A no-break space"], ["`&shy;`", "A soft hyphen"], ["`translateY(${distance}px)`", "\"translateY(\" + distance + \"px)\""], ["`fill=\"#...\"` or `stroke=\"#...\"`", "A fixed `fill` or `stroke` color"], ["set `-webkit-tap-highlight-color: transparent` so the default gray flash does not double it", "make its tap highlight color transparent, so that the default gray flash does not double it"], ["`outline-slate-*`, `outline-zinc-*` or a hex outline color on `img`", "A slate, zinc or hex outline color on an image"], ["with the same `rounded-*` or `border-radius`", "with the same border radius"]];
 export const hash = (content) => createHash("sha256").update(content).digest("hex");

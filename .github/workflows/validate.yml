@@ -19,3 +19,4 @@ jobs:
       - run: node --test scripts/code.test.mjs
       - run: node --test scripts/pack.test.mjs
       - run: node --test scripts/poses.test.mjs
+      - run: node --test scripts/upstreams.test.mjs

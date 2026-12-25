@@ -1,0 +1,44 @@
+{
+  "sources": [
+    {
+      "id": "emil-kowalski",
+      "repo": "https://github.com/emilkowalski/skills",
+      "ref": "refs/heads/main",
+      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
+      "upstreamPaths": ["LICENSE", "skills/animate", "skills/animation-vocabulary", "skills/find-animation-opportunities"],
+      "localPaths": ["plugin/skills/design/references/authors/emil-kowalski"],
+      "patches": "scripts/authors.mjs",
+      "licence": "MIT"
+    },
+    {
+      "id": "jakub-krehel",
+      "repo": "https://github.com/jakubkrehel/skills",
+      "ref": "refs/heads/main",
+      "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+      "upstreamPaths": ["LICENSE", "skills/better-colors", "skills/better-typography", "skills/better-layout", "skills/better-ui", "skills/better-accessibility"],
+      "localPaths": ["plugin/skills/design/references/authors/jakub-krehel"],
+      "patches": "scripts/authors.mjs",
+      "licence": "MIT"
+    },
+    {
+      "id": "diagram-design",
+      "repo": "https://github.com/cathrynlavery/diagram-design",
+      "ref": "refs/heads/main",
+      "commit": "4c75ac50e77090c6b849a9df0938df92f63fb3ff",
+      "upstreamPaths": ["skills/diagram-design/SKILL.md"],
+      "localPaths": ["plugin/skills/design/references/diagram.md"],
+      "patches": null,
+      "licence": "MIT"
+    },
+    {
+      "id": "humanizer",
+      "repo": "https://github.com/blader/humanizer",
+      "ref": "refs/heads/main",
+      "commit": "772ddef05eaca885ea74a24eb3ff56c96a200a3b",
+      "upstreamPaths": ["SKILL.md"],
+      "localPaths": ["plugin/skills/design/references/writing.md", "plugin/skills/design/references/words/en.md"],
+      "patches": null,
+      "licence": "MIT"
+    }
+  ]
+}
