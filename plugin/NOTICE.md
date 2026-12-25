@@ -19,7 +19,9 @@ Croqui is written from scratch, with ideas from the projects below. All of them 
 
 Part of the list of generated-looking dashboards comes from a [public video](https://www.instagram.com/reel/DfprYblibPD/) by Juliano Faccioni.
 
-Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and the laws of Fitts, Hick and Tesler are also used as references.
+Jakob Nielsen's ten usability heuristics, the WCAG 2.2 and five laws are also used as references: Fitts, Hick, Tesler, the Doherty threshold
+and the Von Restorff effect. The 400 ms of the Doherty threshold comes from Walter J. Doherty and Arvind J. Thadhani, "The Economic Value of Rapid
+Response Time", IBM, 1982. The Von Restorff effect comes from Hedwig von Restorff, 1933.
 
 ## License of the adapted text
 

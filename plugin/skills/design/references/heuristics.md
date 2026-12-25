@@ -16,6 +16,10 @@ Jakob Nielsen's ten, each with the question to ask:
 ## Also check
 
 - One main action per screen, and it looks like the main one.
+- Is the main thing the only one that looks different? People notice and remember the one element that differs from the rest (Von Restorff
+  effect). Two equally strong buttons, or a badge on every card, make them stop and compare.
+- Does the screen answer every action within about 400 ms, or show that it is working? (Doherty threshold.) A button that shows nothing
+  while it works looks broken, and people press it again.
 - What can be undone happens at once and offers Undo. What cannot asks first, with the action in the button: "Delete 3 photos".
 - For fields and their errors, follow [forms](forms.md#errors).
 - A toggle shows its current state and a visible way back.

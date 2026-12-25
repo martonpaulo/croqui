@@ -37,7 +37,7 @@ difference a tie.
 
 Look for its weak points: every [state](states.md), long text, phone, keyboard, screen reader, the first use and the hundredth.
 Check the size and distance of targets (Fitts), the number of choices (Hick) and who carries the complexity that cannot be removed
-(Tesler). Record the change each one caused.
+(Tesler). Ask the questions on [response time and the one element that stands out](heuristics.md#also-check). Record the change each one caused.
 
 ## 5. Show
 
