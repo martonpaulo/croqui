@@ -1210,27 +1210,27 @@
       {
         "id": "none",
         "name": "No lines",
-        "text": "Both cards have the same words. On the left, every measure is equal. On the right, each one changed until it looked even."
+        "text": "Both cards have the same words. In the first, every measure is equal. In the second, each one changed until it looked even."
       },
       {
         "id": "edge",
         "name": "Title edge",
-        "text": "The red line is the left edge of the text. On the left, the box of the title starts on it, so the quotation mark pushes the words in. On the right, the mark hangs outside and the letters start on the line."
+        "text": "The red line is the left edge of the text. In the first card, the box of the title starts on it, so the quotation mark pushes the words in. In the second, the mark hangs outside and the letters start on the line."
       },
       {
         "id": "button",
         "name": "Button",
-        "text": "The boxes show the word and the arrow. With equal padding, the arrow side looks wider. On the right, that side has 3 px less, and both sides look the same."
+        "text": "The boxes show the word and the arrow. With equal padding, the arrow side looks wider. In the second card, that side has 3 px less, and both sides look the same."
       },
       {
         "id": "space",
         "name": "Space",
-        "text": "The blue bands are the space above and below the title. On the left they are equal, so the title floats. On the right, less space below joins the title to its text."
+        "text": "The blue bands are the space above and below the title. In the first card they are equal, so the title floats. In the second, less space below joins the title to its text."
       },
       {
         "id": "icons",
         "name": "Icons",
-        "text": "The boxes show the size of each icon. On the left, all have the same height, so the square and the envelope look bigger and the triangle looks small. On the right, the sizes differ and they look the same."
+        "text": "The boxes show the size of each icon. In the first card, all have the same height, so the square and the envelope look bigger and the triangle looks small. In the second, the sizes differ and they look the same."
       }
     ],
     "sample": "An invented card, to show the idea."

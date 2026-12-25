@@ -1210,27 +1210,27 @@
       {
         "id": "none",
         "name": "Sem linhas",
-        "text": "Os dois cartões têm as mesmas palavras. À esquerda, todas as medidas são iguais. À direita, cada uma mudou até parecer igual."
+        "text": "Os dois cartões têm as mesmas palavras. No primeiro, todas as medidas são iguais. No segundo, cada uma mudou até parecer igual."
       },
       {
         "id": "edge",
         "name": "Borda do título",
-        "text": "A linha vermelha é a borda esquerda do texto. À esquerda, a caixa do título começa nela, e as aspas empurram as palavras para dentro. À direita, as aspas ficam para fora e as letras começam na linha."
+        "text": "A linha vermelha é a borda esquerda do texto. No primeiro cartão, a caixa do título começa nela, e as aspas empurram as palavras para dentro. No segundo, as aspas ficam para fora e as letras começam na linha."
       },
       {
         "id": "button",
         "name": "Botão",
-        "text": "As caixas mostram a palavra e a seta. Com o mesmo espaço interno, o lado da seta parece mais largo. À direita, esse lado tem 3 px a menos, e os dois lados parecem iguais."
+        "text": "As caixas mostram a palavra e a seta. Com o mesmo espaço interno, o lado da seta parece mais largo. No segundo cartão, esse lado tem 3 px a menos, e os dois lados parecem iguais."
       },
       {
         "id": "space",
         "name": "Espaço",
-        "text": "As faixas azuis são o espaço acima e abaixo do título. À esquerda são iguais, e o título flutua. À direita, menos espaço abaixo junta o título ao seu texto."
+        "text": "As faixas azuis são o espaço acima e abaixo do título. No primeiro cartão são iguais, e o título flutua. No segundo, menos espaço abaixo junta o título ao seu texto."
       },
       {
         "id": "icons",
         "name": "Ícones",
-        "text": "As caixas mostram o tamanho de cada ícone. À esquerda, todos têm a mesma altura, então o quadrado e o envelope parecem maiores e o triângulo parece pequeno. À direita, os tamanhos mudam e eles parecem iguais."
+        "text": "As caixas mostram o tamanho de cada ícone. No primeiro cartão, todos têm a mesma altura, então o quadrado e o envelope parecem maiores e o triângulo parece pequeno. No segundo, os tamanhos mudam e eles parecem iguais."
       }
     ],
     "sample": "Um cartão inventado, para mostrar a ideia."
