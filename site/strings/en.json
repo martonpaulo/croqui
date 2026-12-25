@@ -1188,6 +1188,52 @@
       }
     ]
   },
+  "optical": {
+    "title": "Even to the eye",
+    "text": "Equal measures can look uneven. Croqui looks at type, space and icons at their real size, and changes a measure only when the eye asks for it.",
+    "names": [
+      "Before",
+      "After"
+    ],
+    "card": {
+      "title": "“Bring a sketchbook.”",
+      "text": "Open studio, Saturday from 10 to 4.",
+      "button": "Join",
+      "alt": [
+        "Before: a card where every measure is equal. The quotation mark pushes the title in, the title floats between the icons and the text, the arrow side of the button looks wider, and the icons look like different sizes.",
+        "After: the same card, balanced by eye. The letters of the title start on the edge of the text, the title sits close to its text, the button looks even, and the icons look like one size."
+      ]
+    },
+    "label": "Show the guide lines",
+    "lines": [
+      {
+        "id": "none",
+        "name": "No lines",
+        "text": "Both cards have the same words. On the left, every measure is equal. On the right, each one changed until it looked even."
+      },
+      {
+        "id": "edge",
+        "name": "Title edge",
+        "text": "The red line is the left edge of the text. On the left, the box of the title starts on it, so the quotation mark pushes the words in. On the right, the mark hangs outside and the letters start on the line."
+      },
+      {
+        "id": "button",
+        "name": "Button",
+        "text": "The boxes show the word and the arrow. With equal padding, the arrow side looks wider. On the right, that side has 3 px less, and both sides look the same."
+      },
+      {
+        "id": "space",
+        "name": "Space",
+        "text": "The blue bands are the space above and below the title. On the left they are equal, so the title floats. On the right, less space below joins the title to its text."
+      },
+      {
+        "id": "icons",
+        "name": "Icons",
+        "text": "The boxes show the size of each icon. On the left, all have the same height, so the square and the envelope look bigger and the triangle looks small. On the right, the sizes differ and they look the same."
+      }
+    ],
+    "sample": "An invented card, to show the idea."
+  },
   "examples": {
     "title": "In practice",
     "text": "Croqui made everything on this page with Claude Opus 5.5. The requests are slightly shortened, and the people and numbers are invented. Nobody changed the design by hand.",

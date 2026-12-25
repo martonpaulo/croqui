@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { MOVES, SIGNS, SKILLS, move } from "./demos.mjs";
+import { MOVES, OPTICAL, SIGNS, SKILLS, move } from "./demos.mjs";
 import { flow, hero } from "./scenes.mjs";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -31,7 +31,7 @@ const size = (file) => {
   throw new Error(`${file} has no size`);
 };
 // Two sections share a drawing of another one.
-const SAME = { code: "review" };
+const SAME = { code: "review", optical: "review" };
 const spot = (id, name = SAME[id] ?? id) => `<div class="spot" aria-hidden="true">${art(name)}</div>`;
 
 const list = (items, draw) => items.map(draw).join("");
@@ -99,12 +99,13 @@ const address = (t, id) => `${t.path}${PAGES[id]}`;
 
 const BODY = {
   home(t, up) {
-    const { hero: h, teaser, ask, taste, install, faq } = t;
+    const { hero: h, teaser, optical, ask, taste, install, faq } = t;
     return [`<h1>${h.title}</h1><p>${h.text}</p>
 <div class="actions"><a class="button strong big" href="#install">${h.install}</a></div>
 <p class="soft">${h.need}</p>
 <div class="stage">${hero(h, art)}</div>`,
     `${section("water", "sample", teaser, `<div class="shots">${list(teaser.items, (item) => tryIt(item, t, up, item.name))}</div><p class="more"><a class="button" href="${up}${address(t, "examples")}">${teaser.more}</a></p>`)}
+${section("lilac", "optical", optical, `<div class="card mist optical">${versus(optical.names, OPTICAL(optical.card))}${switcher({ label: optical.label, names: optical.lines.map((line) => line.name), panels: optical.lines.map((line) => `<p data-lines="${line.id}">${line.text}</p>`) })}</div><p class="soft">${optical.sample}</p>`)}
 ${section("paper", "ask", ask, `<div class="card mist">${switcher({ label: ask.label, names: ask.items.map((item) => `“${item.say}”`), panels: ask.items.map((item) => `<ol class="steps">${list(item.steps, (step) => `<li class="enter">${step}</li>`)}</ol><p>${item.why}</p>`) })}</div>`)}
 ${section("sun", "taste", taste, `<div class="card">${switcher({ label: taste.label, names: taste.items.map((item) => `“${item.say}”`), panels: taste.items.map((item) => `<div class="cause"><div><h3>${taste.kept}</h3><div class="notebook"><p>${item.kept}</p></div></div><div><h3>${taste.next}</h3><p>${item.next}</p></div></div>`) })}</div>${list(taste.after, (line) => `<p>${line}</p>`)}`)}
 <section class="band night" id="install" aria-labelledby="install-title"><div class="in"><div class="intro"><div><h2 id="install-title">${install.title}</h2><p>${install.phone}</p></div>${spot("install")}</div>

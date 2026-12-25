@@ -145,6 +145,16 @@ dialog{inset:0;width:100%;height:100dvh;max-width:none;max-height:none;margin:0;
 .moves{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s3);text-align:center;font-size:var(--t0)}.m{display:flex;align-items:center;justify-content:center;gap:var(--s1);height:6rem;margin-bottom:var(--s2);border-radius:var(--r2);background:var(--white);overflow:hidden}.m i{width:2.25rem;height:2.25rem;border-radius:var(--r1);background:var(--action)}.m-stagger i{width:1rem}.m-pop i{animation:pop var(--move-loop) var(--ease)}.m-slide i{animation:slide var(--move-loop) var(--ease)}.m-stagger i{animation:settle var(--move-loop) var(--ease)}.m-stagger i:nth-child(2){animation-delay:.12s}.m-stagger i:nth-child(3){animation-delay:.24s}.m-shake i{background:var(--coral);animation:shake var(--move-loop) linear}
 .guides{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5) var(--s4)}.guides div{display:flex;flex-wrap:wrap;align-content:start;gap:var(--s2)}.guides b{width:100%}.guides span{padding:var(--s1) var(--s3);border-radius:var(--round);border:1px dashed var(--border);font-size:var(--t0);color:var(--soft)}.guides .open{border:1px solid var(--ink);background:var(--ink);color:var(--white);font-weight:600}
 
+.optical .demo{--pad:var(--s6);position:relative;display:block;padding:var(--pad)}.o-card{display:grid;justify-items:start}.o-card p{margin-bottom:var(--s4)}
+.o-icons{position:relative;display:flex;align-items:center;gap:var(--s4)}.o-icons svg{flex:none;height:40px;fill:var(--ink)}.o-cut{fill:none;stroke:var(--white);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.o-gap{justify-self:stretch;height:20px}.o-title{font:700 var(--t4)/1.12 var(--display)}
+.o-button{display:inline-flex;align-items:center;gap:var(--s2);padding:12px 20px;border-radius:var(--round);background:var(--action);color:var(--white);font-weight:700}.o-button svg{width:var(--icon);height:var(--icon);fill:none;stroke:currentColor;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+/* After: the quotation mark hangs outside, less space below the title, 3 px less on the arrow side, and each icon at the size that looks equal. */
+.o-after .o-title{margin-left:-.06em;text-indent:-.49em}.o-after .o-gap{height:30px}.o-after .o-below{height:10px}.o-after .o-button{padding-right:17px}
+.o-after .o-square{height:37px}.o-after .o-play{height:42px;transform:translateX(2px)}.o-after .o-mail{height:32px}
+.o-g{position:absolute;opacity:0;pointer-events:none}.o-edge{top:0;bottom:0;left:var(--pad);border-left:var(--stroke) solid var(--coral)}.o-mid{left:0;right:0;top:50%;border-top:var(--stroke) solid var(--coral)}
+.optical:has(.on [data-lines=edge]) .o-edge,.optical:has(.on [data-lines=icons]) .o-mid{opacity:1}.optical:has(.on [data-lines=space]) .o-gap{background:var(--rule)}
+.optical:has(.on [data-lines=edge]) .o-title,.optical:has(.on [data-lines=icons]) .o-icons svg{outline:1px dashed var(--coral)}.optical:has(.on [data-lines=button]) .o-button>*{outline:1px dashed var(--white)}
 /* 6. Drawings */
 .scene{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.pack{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s5)}.spot svg{width:100%;height:auto;overflow:visible;clip-path:inset(-1rem 0 0 0)}
 .stage svg{width:100%;height:auto}.stage svg text{font-family:var(--text);font-weight:700}.stage>.tall{display:none}
@@ -194,7 +204,7 @@ svg .blink{animation-name:blink}svg .beat{animation-name:beat}svg .beat-soft{ani
   /* On a phone the title and its drawing share one row, the drawing gives way to a long word, and the text has the whole width below. */
   .intro{grid-template-columns:minmax(min-content,1fr) minmax(0,7.5rem);gap:var(--s3) var(--s4);align-items:center}.intro>div:first-child{display:contents}.intro :is(h1,h2){grid-column:1;grid-row:1}.intro>.spot{grid-column:2;grid-row:1;width:100%}.intro p{grid-column:1/-1;margin:0}.intro p .button{width:100%;justify-content:center}
   .choices{display:grid;grid-template-columns:minmax(0,1fr)}.choices button{justify-content:center;text-align:center}.choices.short{grid-template-columns:repeat(2,minmax(0,1fr))}.choices.short>:last-child:nth-child(odd){grid-column:1/-1}.command .button{justify-content:center}.card{padding:var(--s5) var(--s4)}.band{padding-block:var(--s6)}.closing{display:grid}.closing .button{width:100%}footer .in{justify-content:flex-start}.more .button{width:100%;justify-content:center}
-  .cause,.signs{grid-template-columns:minmax(0,1fr)}.blues{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cause,.signs,.optical .versus{grid-template-columns:minmax(0,1fr)}.optical .demo{--pad:var(--s5)}.blues{grid-template-columns:repeat(2,minmax(0,1fr))}
   .steps{display:grid;gap:var(--step-gap)}.steps li:not(:last-child)::after{content:"↓";left:0;top:100%;width:100%;line-height:var(--step-gap)}
   .command{flex-direction:column;align-items:stretch;padding:var(--s3)}
 }

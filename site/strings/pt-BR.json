@@ -1188,6 +1188,52 @@
       }
     ]
   },
+  "optical": {
+    "title": "Equilibrado para o olho",
+    "text": "Medidas iguais podem parecer desiguais. O Croqui olha textos, espaços e ícones no tamanho real, e muda uma medida só quando o olho pede.",
+    "names": [
+      "Antes",
+      "Depois"
+    ],
+    "card": {
+      "title": "“Traga um caderno.”",
+      "text": "Ateliê aberto, sábado, das 10 às 16.",
+      "button": "Participar",
+      "alt": [
+        "Antes: um cartão com todas as medidas iguais. As aspas empurram o título para dentro, o título flutua entre os ícones e o texto, o lado da seta do botão parece mais largo, e os ícones parecem de tamanhos diferentes.",
+        "Depois: o mesmo cartão, equilibrado pelo olho. As letras do título começam na borda do texto, o título fica perto do seu texto, o botão parece igual dos dois lados, e os ícones parecem de um só tamanho."
+      ]
+    },
+    "label": "Mostrar as linhas-guia",
+    "lines": [
+      {
+        "id": "none",
+        "name": "Sem linhas",
+        "text": "Os dois cartões têm as mesmas palavras. À esquerda, todas as medidas são iguais. À direita, cada uma mudou até parecer igual."
+      },
+      {
+        "id": "edge",
+        "name": "Borda do título",
+        "text": "A linha vermelha é a borda esquerda do texto. À esquerda, a caixa do título começa nela, e as aspas empurram as palavras para dentro. À direita, as aspas ficam para fora e as letras começam na linha."
+      },
+      {
+        "id": "button",
+        "name": "Botão",
+        "text": "As caixas mostram a palavra e a seta. Com o mesmo espaço interno, o lado da seta parece mais largo. À direita, esse lado tem 3 px a menos, e os dois lados parecem iguais."
+      },
+      {
+        "id": "space",
+        "name": "Espaço",
+        "text": "As faixas azuis são o espaço acima e abaixo do título. À esquerda são iguais, e o título flutua. À direita, menos espaço abaixo junta o título ao seu texto."
+      },
+      {
+        "id": "icons",
+        "name": "Ícones",
+        "text": "As caixas mostram o tamanho de cada ícone. À esquerda, todos têm a mesma altura, então o quadrado e o envelope parecem maiores e o triângulo parece pequeno. À direita, os tamanhos mudam e eles parecem iguais."
+      }
+    ],
+    "sample": "Um cartão inventado, para mostrar a ideia."
+  },
   "examples": {
     "title": "Na prática",
     "text": "O Croqui fez tudo nesta página com o Claude Opus 5.5. Os pedidos estão um pouco resumidos, e as pessoas e os números são inventados. Ninguém mexeu no design à mão.",

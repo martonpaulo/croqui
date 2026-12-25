@@ -38,3 +38,16 @@ export const SKILLS = {
 // The vocabulary skill gives names to movements, so it shows four of them instead of a comparison.
 export const MOVES = ["pop", "slide", "stagger", "shake"];
 export const move = (kind) => `<span class="m m-${kind}">${kind === "stagger" ? "<i></i><i></i><i></i>" : "<i></i>"}</span>`;
+
+// Optical adjustment: one card twice. Before, every measure is equal. After, each one changed until it looked even. The guide lines show the measures.
+const SHAPES = [
+  ["circle", "0 0 40 40", '<circle cx="20" cy="20" r="20"/><path class="o-cut" d="M20 10v10l7 4"/>'],
+  ["square", "0 0 40 40", '<rect width="40" height="40" rx="8"/><path class="o-cut" d="M9 14h22"/>'],
+  ["play", "0 0 35 40", '<path d="M0 0L35 20L0 40z"/>'],
+  ["mail", "0 0 54 40", '<rect width="54" height="40" rx="6"/><path class="o-cut" d="M7 8l20 15l20-15"/>'],
+];
+const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6l-6 6"/></svg>';
+const card = (d, after) => `<div class="o-card${after ? " o-after" : ""}" role="img" aria-label="${d.alt[+after]}"><i class="o-g o-edge"></i>
+<div class="o-icons"><i class="o-g o-mid"></i>${SHAPES.map(([name, box, shape]) => `<svg class="o-${name}" viewBox="${box}">${shape}</svg>`).join("")}</div>
+<i class="o-gap"></i><b class="o-title">${d.title}</b><i class="o-gap o-below"></i><p>${d.text}</p><span class="o-button"><span>${d.button}</span>${ARROW}</span></div>`;
+export const OPTICAL = (d) => [card(d, false), card(d, true)];
