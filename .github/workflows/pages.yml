@@ -22,9 +22,13 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check.mjs
+      # The deployed commit, which a check reads back at /build.txt.
+      - run: printf '%s\n' "$GITHUB_SHA" > docs/build.txt
+      # The folder .well-known starts with a dot, and the artifact leaves those out unless asked.
       - uses: actions/upload-pages-artifact@v5
         with:
           path: docs
+          include-hidden-files: true
       # GitHub sometimes does not list the new artifact at once, so the deploy is tried again after 30 and 90 seconds.
       - id: first
         continue-on-error: true

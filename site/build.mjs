@@ -87,8 +87,8 @@ function structured(t) {
 // Opens over the page: a picture, or a live prototype. Without the script, both are normal links.
 const view = (group, src, alt, caption = alt) => `<a class="shot" data-view="${group}" data-caption="${escape(caption)}" href="${src}"><img src="${src}" alt="${escape(alt)}" loading="lazy"></a>`;
 const live = (href, label, cls = "button strong", title = label) => `<a class="${cls}" data-live data-caption="${escape(title)}" href="${href}">${label}</a>`;
-// One picture, one name and one button that do the same thing: the whole piece opens the live prototype.
-const tryIt = (shot, t, up, title) => `<a class="try" data-live data-caption="${escape(title)}" href="${up}examples/${shot.file}-${t.lang}.html${shot.part ? `#${shot.part}` : ""}"><img src="${up}images/cases/${shot.image}-${t.lang}.jpg" ${size(`images/cases/${shot.image}-${t.lang}.jpg`)} alt="${escape(shot.alt)}" loading="lazy"><span class="try-name">${shot.name}</span><span class="button${shot.old ? "" : " strong"}">${shot.action}</span></a>`;
+// The picture opens at full size, as the shared web page standard asks, and the button opens the live prototype.
+const tryIt = (shot, t, up, title) => { const image = `images/cases/${shot.image}-${t.lang}.jpg`; return `<div class="try"><a class="shot" data-view="cases" data-caption="${escape(title)}" href="${up}${image}"><img src="${up}${image}" ${size(image)} alt="${escape(shot.alt)}" loading="lazy"></a><span class="try-name">${shot.name}</span>${live(`${up}examples/${shot.file}-${t.lang}.html${shot.part ? `#${shot.part}` : ""}`, shot.action, `button${shot.old ? "" : " strong"}`, title)}</div>`; };
 const versus = (names, [before, after]) => `<div class="versus"><div class="bad"><p class="tag">${names[0]}</p><div class="demo">${before}</div></div><div class="good"><p class="tag">${names[1]}</p><div class="demo">${after}</div></div></div>`;
 
 // The pages, in the order of the menu. The slug is the same in every language.

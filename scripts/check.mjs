@@ -36,6 +36,22 @@ for (const file of pages) {
   if (/^docs\/examples\/.+-/.test(file) && !/name="robots" content="noindex"/.test(html)) problems.push(`${file}: an example is not a page for search engines, add noindex`);
 }
 
+// The shared web page standard: every content picture opens at full size, in a link to its file or to an overlay of the page.
+for (const file of pages.filter((name) => /(^|\/)(index|404)\.html$/.test(name))) {
+  const html = read(file).replace(/<script>[\s\S]*?<\/script>/g, "");
+  for (const { 0: tag, index } of html.matchAll(/<img\b[^>]*>/g)) {
+    if (/\salt=""|aria-hidden="true"|role="(presentation|none)"/.test(tag)) continue;
+    const before = html.slice(0, index), open = before.lastIndexOf("<a "), href = open > before.lastIndexOf("</a>") ? /href="([^"]*)"/.exec(before.slice(open))?.[1] ?? "" : "";
+    if (!/^#.|\.(png|jpe?g|webp|avif|gif|svg)(\?|$)/i.test(href)) problems.push(`${file}: ${/src="([^"]*)"/.exec(tag)?.[1]} does not open at full size`);
+  }
+}
+// The same standard: a security contact that has not expired, and the deployed commit at /build.txt.
+const security = fs.existsSync("docs/.well-known/security.txt") ? read("docs/.well-known/security.txt") : "";
+for (const field of ["Contact", "Expires", "Policy"]) if (!new RegExp(`^${field}: \\S`, "m").test(security)) problems.push(`docs/.well-known/security.txt: ${field} is missing`);
+if (security && !(Date.parse(/^Expires: (\S+)/m.exec(security)?.[1]) > Date.now())) problems.push("docs/.well-known/security.txt: Expires has passed, give it a new date");
+const deploy = read(".github/workflows/pages.yml");
+if (!/GITHUB_SHA.*docs\/build\.txt/.test(deploy) || !/include-hidden-files: true/.test(deploy)) problems.push("pages.yml: the deploy must write docs/build.txt and keep the folder .well-known");
+
 // Every guide has a link to it, from a file of Croqui.
 const GUIDES = "plugin/skills/design/references", guides = fs.readdirSync(GUIDES).filter((name) => name.endsWith(".md"));
 const linked = new Set(files.filter((name) => name.startsWith("plugin/skills") && name.endsWith(".md") && !name.startsWith(HOME)).flatMap((file) => [...read(file).matchAll(/\]\((?!https?:)([^)#\s]+)/g)].map(([, target]) => path.join(path.dirname(file), target))));
