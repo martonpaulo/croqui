@@ -43,6 +43,7 @@ change in that folder.
 | Optical adjustment | `references/optical.md` |
 | Signs of generated work | `references/generic.md` |
 | Illustration | `references/illustration.md` |
+| Pose sheets and their check | `references/pose-sheet.md` |
 | Privacy, price and consent | `references/trust.md` |
 | Motion and reduced motion | `references/motion.md` |
 | Words | `references/writing.md` and `references/words/` |
@@ -62,7 +63,7 @@ change in that folder.
 | A browser | optional | see screens |
 | The Figma connection | optional | read variables and components |
 
-The main plugin has no packages, scripts, hooks or servers. `croqui-code` has two programs and no packages. `references/tools.md` says what to do when something is missing.
+The main plugin has no packages, scripts, hooks or servers. The guide of the pose sheet holds a check as a block of text, which you copy into the preview page, and it runs only there. `scripts/poses.test.mjs` runs it in Chrome. `croqui-code` has two programs and no packages. `references/tools.md` says what to do when something is missing.
 
 The guides of two other authors live in `plugin/skills/design/references/authors/`, from a fixed commit. To update them: read what changed, replace the
 commit in `scripts/authors.mjs`, run it and read the difference. They are inside the plugin so that one click installs everything, and they cost nothing until a
@@ -136,6 +137,7 @@ node scripts/check.mjs
 node code/scripts/styles.mjs --all site plugin
 node --test scripts/code.test.mjs
 node --test scripts/pack.test.mjs
+node --test scripts/poses.test.mjs
 claude plugin validate . --strict
 claude plugin validate ./plugin --strict --profile directory
 claude plugin validate ./code --strict --profile directory

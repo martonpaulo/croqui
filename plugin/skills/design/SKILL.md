@@ -98,6 +98,7 @@ with the one here, and wins where they differ. It replaces the one here only whe
 | A last check before other people see it | [second-look](references/second-look.md) |
 | A screen with numbers or charts | [dashboard](references/dashboard.md) |
 | A drawing, a character, a scene | [illustration](references/illustration.md) |
+| The same character in several pictures, such as a mascot | [pose sheet](references/pose-sheet.md) |
 | A character in motion, sprites, an icon set in one file | [sprites](references/sprites.md) |
 | To compare illustration styles, or one character in many styles | [style-board](references/style-board.md) |
 | Privacy, payment, consent, or trust before a launch | [trust](references/trust.md) |

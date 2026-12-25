@@ -53,6 +53,7 @@ When the same characters will appear for months:
 - Make a character sheet: front, side, three feelings, the hands, the colors, and what never changes.
 - Keep the approved drawings as editable files in one folder, with reusable parts. Start the next scene from them, never from a description.
 - Test it: from the sheet alone, with no memory of the conversation, the character must come out the same.
+- From the third picture of the same character, suggest a [pose sheet](pose-sheet.md): each part drawn once, and every pose built from them.
 
 ## 6. When the image replaces the words
 

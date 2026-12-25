@@ -1,9 +1,10 @@
 # Sprites
 
-The word has three meanings. The place where it will be used decides which one: ask when it is not clear.
+The word has four meanings. The place where it will be used decides which one: ask when it is not clear.
 
 | Meaning | For | Result |
 | --- | --- | --- |
+| The same character in several still poses | a mascot for empty screens, a lesson, slides | one SVG pose sheet, by [pose sheet](pose-sheet.md) |
 | The same character in many poses, frame by frame | a game, an animated mascot | a sheet and its data |
 | Pixel art | a game or a retro look | small images, enlarged by whole numbers |
 | Many icons in one file | a site or an app | one SVG with a named symbol for each icon |
@@ -12,7 +13,7 @@ For a site, a drawing with separate parts that CSS moves is usually lighter and 
 
 ## A character that moves
 
-1. **Approve one master drawing:** whole body, neutral pose, plain background. Every frame starts from it, never from the previous frame.
+1. **Approve one master drawing:** whole body, neutral pose, plain background. Every frame starts from it, never from the previous frame. A [pose sheet](pose-sheet.md) is a good way to approve it.
 2. **List the actions** with the person. A good start is standing (4 frames), walking (8) and jumping (5 or 6).
 3. **Build it with joints:** head, body, upper and lower arms and legs, each part with its pivot. Change the pose, never redraw the character.
 4. **Keep one cell size, one scale and one ground line**, with about 15% of empty margin. Only a jump leaves the ground.

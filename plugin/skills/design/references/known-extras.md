@@ -13,7 +13,7 @@ every conversation.
 | Illustration and animation in 32 styles | `alexgreensh/anidoodle` | Apache-2.0; the pictures need a separate program |
 | Illustration in 83 styles | `cloveric/claude-drawing-skill` | MIT; its guide is very long |
 | Pixel sprites and sheets, many times | `skulitom/Pixelbolt` | MIT, free, needs a developer tool, and adds a local connection |
-| Plan of the frames of a game character | `0x0funky/agent-sprite-forge` | MIT; made for developers |
+| Frames of a game character | `0x0funky/agent-sprite-forge` | MIT; made for developers. Its picture routes need a key or a signed-in tool, and its last route draws with joints in code |
 | One character in painted styles | Recraft, by its connection | an account; on the free plan the images are public and not for commercial use |
 | The same character from reference images | the Gemini image service | paid key; each image has an invisible mark |
 | A short launch video | `latent-spaces/brag` | makes a video file of a project you built. It uses HyperFrames, the next row, which fits any other video |

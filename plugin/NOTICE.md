@@ -13,7 +13,10 @@ Croqui is written from scratch, with ideas from the projects below. All of them 
 | [cathrynlavery/diagram-design](https://github.com/cathrynlavery/diagram-design) | 2025 Cathryn Lavery | the limit of elements in a diagram |
 | [MengTo/Skills](https://github.com/MengTo/Skills) | Meng To | removing decoration that says nothing |
 | [2MeterScale/figure-drawing](https://github.com/2MeterScale/figure-drawing) | 2MeterScale | people with correct proportions, in rounds with zooms |
-| [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0) | Alex Greenshpun | choosing an illustration style from samples |
+| [alexgreensh/anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0) | Alex Greenshpun | choosing an illustration style from samples, and a character guide for the pose sheet |
+| [Abhiramdadi17/Mascot-skill](https://github.com/Abhiramdadi17/Mascot-skill) | 2026 Abhiram Dadi | one set of parts for many poses of a mascot |
+| [stratease/gamescrye-svg-sprites-skill](https://github.com/stratease/gamescrye-svg-sprites-skill) | 2026 Gamescrye | poses of one character in one SVG file |
+| [zluckyhou/living-logo](https://github.com/zluckyhou/living-logo) | 2026 zluckyhou | a character with joints, kept in one SVG |
 | [blader/humanizer](https://github.com/blader/humanizer) | 2025 Siqi Chen | signs of generated text |
 | [1marcelserrano/nem-parece-ia](https://github.com/1marcelserrano/nem-parece-ia) | 2026 MSCREATIVE.SYSTEMS™ and contributors | the Portuguese word list, adapted in part |
 
