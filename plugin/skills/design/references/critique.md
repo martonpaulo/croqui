@@ -23,6 +23,7 @@ Before any checklist, write what draws the eye first, which action looks availab
 | [Writing](writing.md) | what confuses | yes |
 | [Meaning](meaning.md) | what contradicts the intent | yes |
 | [Finish](finish.md) and [generic signs](generic.md) | what looks careless | yes |
+| [Optical adjustment](optical.md) | what looks uneven | yes |
 | [Motion](motion.md) | when there is any | when there is any |
 
 For a quick one, open only heuristics and accessibility, and another guide when you see a problem of its kind. Use quick by default, with about five findings, and up to fifteen in a complete one. Say how many you left out. A whole product is an

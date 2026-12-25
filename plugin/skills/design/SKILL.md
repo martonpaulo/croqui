@@ -90,6 +90,7 @@ with the one here, and wins where they differ. It replaces the one here only whe
 | A name for a product or a feature | [naming](references/naming.md) |
 | The right feeling, style, symbol, icon or color | [meaning](references/meaning.md) |
 | Something prettier or more polished | [finish](references/finish.md) |
+| Something that looks off center, uneven, or not the same size | [optical](references/optical.md) |
 | To know if it looks made by AI | [generic](references/generic.md) |
 | Documentation, a report, a long text to consult | [document](references/document.md) |
 | A page to explain or present something | [visual-page](references/visual-page.md) |
@@ -128,9 +129,10 @@ In a product that already exists, check only the part you changed, against its o
 1. [One width](references/build.md#one-width): one left edge, and every text fills its column.
 2. [One family](references/build.md#once) of buttons, fields and cards, each with one look.
 3. Nothing cut, glued to an edge, or out of line with its neighbors.
-4. No [state](references/states.md) changes the size of the piece around it.
-5. The phone version was designed, not only squeezed.
-6. It is alive: color from the subject, something to look at, one strong contrast, generous margins. Correct and dull is not ready.
+4. To the eye, nothing looks off center, heavier or smaller than its neighbors, as in [optical adjustment](references/optical.md).
+5. No [state](references/states.md) changes the size of the piece around it.
+6. The phone version was designed, not only squeezed.
+7. It is alive: color from the subject, something to look at, one strong contrast, generous margins. Correct and dull is not ready.
 
 Say what you could not check. When a tool is
 missing, follow [tools](references/tools.md).

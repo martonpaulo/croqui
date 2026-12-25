@@ -40,6 +40,7 @@ change in that folder.
 | Severity and certainty | `references/critique.md` |
 | States | `references/states.md` |
 | Visual finish | `references/finish.md` |
+| Optical adjustment | `references/optical.md` |
 | Signs of generated work | `references/generic.md` |
 | Illustration | `references/illustration.md` |
 | Privacy, price and consent | `references/trust.md` |

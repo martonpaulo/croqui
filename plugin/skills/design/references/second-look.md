@@ -23,6 +23,7 @@ When no other reviewer is available, review it yourself from zero, in the order 
 - **The example that proves a quality has that quality.** A state called "full" holds the longest text without breaking.
 - **The text describes what really happens,** limits included.
 - **The shared link is right,** as in [publish](publish.md#after).
+- **It looks even at real size,** in type, space and icons, as in [optical adjustment](optical.md#how-to-look).
 
 ## 3. Decide
 
