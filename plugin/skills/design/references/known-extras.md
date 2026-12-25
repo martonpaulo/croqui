@@ -16,5 +16,6 @@ every conversation.
 | Plan of the frames of a game character | `0x0funky/agent-sprite-forge` | MIT; made for developers |
 | One character in painted styles | Recraft, by its connection | an account; on the free plan the images are public and not for commercial use |
 | The same character from reference images | the Gemini image service | paid key; each image has an invisible mark |
-| A short launch video | `latent-spaces/brag` | makes a video file |
+| A short launch video | `latent-spaces/brag` | makes a video file of a project you built. It uses HyperFrames, the next row, which fits any other video |
+| A video file made from a page: an explainer, a demo, 20 seconds of a site | `heygen-com/hyperframes` | Apache-2.0, free on the computer with no account, and needs Node 22.19 or newer and FFmpeg. The version in the browser needs a HeyGen account; it has a free plan and a paid one at $25 a month. Only for a real video file: motion on a page follows [motion](motion.md) |
 | Visual explanations of code and plans | `nicobailon/visual-explainer` | made for developers |
