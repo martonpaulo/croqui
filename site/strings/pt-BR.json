@@ -1197,12 +1197,12 @@
       "Depois"
     ],
     "card": {
-      "title": "“Traga um caderno.”",
+      "title": "Desenhe com a gente",
       "text": "Ateliê aberto, sábado, das 10 às 16.",
       "button": "Participar",
       "alt": [
-        "Antes: um cartão com todas as medidas iguais. As aspas empurram o título para dentro, o título flutua entre os ícones e o texto, o lado da seta do botão parece mais largo, e os ícones parecem de tamanhos diferentes.",
-        "Depois: o mesmo cartão, equilibrado pelo olho. As letras do título começam na borda do texto, o título fica perto do seu texto, o botão parece igual dos dois lados, e os ícones parecem de um só tamanho."
+        "Antes: um cartão com todas as medidas iguais. O título deixa a palavra “gente” sozinha na segunda linha, o título flutua entre os ícones e o texto, o lado da seta do botão parece mais largo, e os ícones parecem de tamanhos diferentes.",
+        "Depois: o mesmo cartão, equilibrado pelo olho. As duas linhas do título têm quase o mesmo comprimento, o título fica perto do seu texto, o botão parece igual dos dois lados, e os ícones parecem de um só tamanho."
       ]
     },
     "label": "Mostrar as linhas-guia",
@@ -1213,9 +1213,9 @@
         "text": "Os dois cartões têm as mesmas palavras. No primeiro, todas as medidas são iguais. No segundo, cada uma mudou até parecer igual."
       },
       {
-        "id": "edge",
-        "name": "Borda do título",
-        "text": "A linha vermelha é a borda esquerda do texto. No primeiro cartão, a caixa do título começa nela, e as aspas empurram as palavras para dentro. No segundo, as aspas ficam para fora e as letras começam na linha."
+        "id": "title",
+        "name": "Título",
+        "text": "As caixas mostram cada linha do título. No primeiro cartão, cada linha vai até onde pode, e a palavra “gente” fica sozinha. No segundo, as duas linhas têm quase o mesmo comprimento, e o título se lê como uma peça só."
       },
       {
         "id": "button",

@@ -145,6 +145,7 @@ node scripts/check.mjs
 node code/scripts/styles.mjs --all site plugin
 node --test scripts/code.test.mjs
 node --test scripts/pack.test.mjs
+node --test scripts/optical.test.mjs
 node --test scripts/poses.test.mjs
 node --test scripts/upstreams.test.mjs
 claude plugin validate . --strict

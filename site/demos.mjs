@@ -47,7 +47,7 @@ const SHAPES = [
   ["mail", "0 0 54 40", '<rect width="54" height="40" rx="6"/><path class="o-cut" d="M7 8l20 15l20-15"/>'],
 ];
 const ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6l-6 6"/></svg>';
-const card = (d, after) => `<div class="o-card${after ? " o-after" : ""}" role="img" aria-label="${d.alt[+after]}"><i class="o-g o-edge"></i>
+const card = (d, after) => `<div class="o-card${after ? " o-after" : ""}" role="img" aria-label="${d.alt[+after]}">
 <div class="o-icons"><i class="o-g o-mid"></i>${SHAPES.map(([name, box, shape]) => `<svg class="o-${name}" viewBox="${box}">${shape}</svg>`).join("")}</div>
-<i class="o-gap"></i><b class="o-title">${d.title}</b><i class="o-gap o-below"></i><p>${d.text}</p><span class="o-button"><span>${d.button}</span>${ARROW}</span></div>`;
+<i class="o-gap"></i><b class="o-title"><span>${d.title}</span></b><i class="o-gap o-below"></i><p>${d.text}</p><span class="o-button"><span>${d.button}</span>${ARROW}</span></div>`;
 export const OPTICAL = (d) => [card(d, false), card(d, true)];

@@ -1197,12 +1197,12 @@
       "After"
     ],
     "card": {
-      "title": "“Bring a sketchbook.”",
+      "title": "Come draw with us",
       "text": "Open studio, Saturday from 10 to 4.",
       "button": "Join",
       "alt": [
-        "Before: a card where every measure is equal. The quotation mark pushes the title in, the title floats between the icons and the text, the arrow side of the button looks wider, and the icons look like different sizes.",
-        "After: the same card, balanced by eye. The letters of the title start on the edge of the text, the title sits close to its text, the button looks even, and the icons look like one size."
+        "Before: a card where every measure is equal. The title leaves the word “us” alone on its second line, the title floats between the icons and the text, the arrow side of the button looks wider, and the icons look like different sizes.",
+        "After: the same card, balanced by eye. The two lines of the title have about the same length, the title sits close to its text, the button looks even, and the icons look like one size."
       ]
     },
     "label": "Show the guide lines",
@@ -1213,9 +1213,9 @@
         "text": "Both cards have the same words. In the first, every measure is equal. In the second, each one changed until it looked even."
       },
       {
-        "id": "edge",
-        "name": "Title edge",
-        "text": "The red line is the left edge of the text. In the first card, the box of the title starts on it, so the quotation mark pushes the words in. In the second, the mark hangs outside and the letters start on the line."
+        "id": "title",
+        "name": "Title",
+        "text": "The boxes show each line of the title. In the first card, each line goes as far as it can, so the word “us” sits alone. In the second, both lines have about the same length, and the title reads as one piece."
       },
       {
         "id": "button",

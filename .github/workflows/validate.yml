@@ -18,5 +18,6 @@ jobs:
       - run: node code/scripts/styles.mjs --all site plugin
       - run: node --test scripts/code.test.mjs
       - run: node --test scripts/pack.test.mjs
+      - run: node --test scripts/optical.test.mjs
       - run: node --test scripts/poses.test.mjs
       - run: node --test scripts/upstreams.test.mjs
