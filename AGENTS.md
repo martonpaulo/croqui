@@ -13,6 +13,7 @@
 - Product copy: English at the root and Brazilian Portuguese at `/pt-br/`, from `site/strings/`. The plugin answers in the person's language.
 - Branch policy: `main` only. A change people will judge is reviewed before it is pushed.
 - Push policy: push to `origin/main` on your own after the checks pass, as the other public repositories do (owner, 2026-12-27, [martonpaulo/workbench#3298](https://github.com/martonpaulo/workbench/issues/3298)).
+- Rule questions: on
 - Published branch: `directory`. It holds `plugin/`; the directory of Claude reads it, so no cleanup deletes it. [How it moves](docs/architecture.md#the-directory-of-claude).
 - Published branch: `directory-code`. It holds `code/` from its first submission, under the same rule.
 - Commits: Conventional Commits, one subject each.
