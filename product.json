@@ -79,7 +79,7 @@
     },
     {
       "label": "deploy",
-      "workflow": "pages.yml"
+      "workflow": "deploy.yml"
     }
   ]
 }

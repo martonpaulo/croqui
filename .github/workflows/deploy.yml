@@ -1,18 +1,20 @@
-name: Pages
+name: Deploy
 on:
   push:
     branches: [main]
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
 jobs:
   deploy:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: https://croqui.martonpaulo.com/
@@ -43,3 +45,6 @@ jobs:
         run: sleep 90
       - if: steps.second.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      # A green upload is not what the site serves: read the deployed commit back from the live site.
+      - name: Read the live site back
+        run: python3 scripts/live_build_check.py https://croqui.martonpaulo.com/build.txt "$GITHUB_SHA" --timeout 300

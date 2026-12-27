@@ -18,7 +18,7 @@ A free Claude plugin for UX and UI design, in plain words: interviews, options, 
 <a href="https://croqui.martonpaulo.com/"><img src="https://img.shields.io/badge/works%20with-Claude%2C%20Codex%2C%20Antigravity-2f63e6?style=flat&amp;labelColor=30363d" height="20" alt="works with Claude, Codex, Antigravity"></a>
 
 <a href="https://github.com/martonpaulo/croqui/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/croqui/validate.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=validate" height="20" alt="validate"></a>
-<a href="https://github.com/martonpaulo/croqui/actions/workflows/pages.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/croqui/pages.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
+<a href="https://github.com/martonpaulo/croqui/actions/workflows/deploy.yml"><img src="https://img.shields.io/github/actions/workflow/status/martonpaulo/croqui/deploy.yml?branch=main&amp;style=flat&amp;labelColor=30363d&amp;label=deploy" height="20" alt="deploy"></a>
 
 </div>
 

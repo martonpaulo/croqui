@@ -49,8 +49,8 @@ for (const file of pages.filter((name) => /(^|\/)(index|404)\.html$/.test(name))
 const security = fs.existsSync("docs/.well-known/security.txt") ? read("docs/.well-known/security.txt") : "";
 for (const field of ["Contact", "Expires", "Policy"]) if (!new RegExp(`^${field}: \\S`, "m").test(security)) problems.push(`docs/.well-known/security.txt: ${field} is missing`);
 if (security && !(Date.parse(/^Expires: (\S+)/m.exec(security)?.[1]) > Date.now())) problems.push("docs/.well-known/security.txt: Expires has passed, give it a new date");
-const deploy = read(".github/workflows/pages.yml");
-if (!/GITHUB_SHA.*docs\/build\.txt/.test(deploy) || !/include-hidden-files: true/.test(deploy)) problems.push("pages.yml: the deploy must write docs/build.txt and keep the folder .well-known");
+const deploy = read(".github/workflows/deploy.yml");
+if (!/GITHUB_SHA.*docs\/build\.txt/.test(deploy) || !/include-hidden-files: true/.test(deploy)) problems.push("deploy.yml: the deploy must write docs/build.txt and keep the folder .well-known");
 
 // Every guide has a link to it, from a file of Croqui.
 const GUIDES = "plugin/skills/design/references", guides = fs.readdirSync(GUIDES).filter((name) => name.endsWith(".md"));
