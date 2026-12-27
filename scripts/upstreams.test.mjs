@@ -13,7 +13,7 @@ const PINS = JSON.parse(fs.readFileSync("upstreams.json", "utf8")).sources;
 test("scripts/authors.mjs reads each commit from upstreams.json and has none of its own", () => {
   assert.doesNotMatch(fs.readFileSync("scripts/authors.mjs", "utf8"), /\b[0-9a-f]{40}\b/);
   for (const source of SOURCES) assert.equal(source.commit, PINS.find((pin) => pin.id === source.folder)?.commit, source.folder);
-  assert.deepEqual(PINS.map((pin) => pin.id), ["emil-kowalski", "jakub-krehel", "diagram-design", "humanizer"]);
+  assert.deepEqual(PINS.map((pin) => pin.id), ["emil-kowalski", "jakub-krehel", "diagram-design", "humanizer", "naming"]);
 });
 
 test("the workflow runs every Monday on GitHub's runners, and can write only issues", () => {

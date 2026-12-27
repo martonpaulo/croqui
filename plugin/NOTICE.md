@@ -19,6 +19,7 @@ Croqui is written from scratch, with ideas from the projects below. All of them 
 | [zluckyhou/living-logo](https://github.com/zluckyhou/living-logo) | 2026 zluckyhou | a character with joints, kept in one SVG |
 | [blader/humanizer](https://github.com/blader/humanizer) | 2025 Siqi Chen | signs of generated text |
 | [1marcelserrano/nem-parece-ia](https://github.com/1marcelserrano/nem-parece-ia) | 2026 MSCREATIVE.SYSTEMS™ and contributors | the Portuguese word list, adapted in part |
+| [glacierphonk/naming](https://github.com/glacierphonk/naming) | 2026 GlacierPhonk | territories before names, many names made and few shown, signs of a generated name |
 
 Part of the list of generated-looking dashboards comes from a [public video](https://www.instagram.com/reel/DfprYblibPD/) by Juliano Faccioni.
 

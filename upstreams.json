@@ -39,6 +39,16 @@
       "localPaths": ["plugin/skills/design/references/writing.md", "plugin/skills/design/references/words/en.md"],
       "patches": null,
       "licence": "MIT"
+    },
+    {
+      "id": "naming",
+      "repo": "https://github.com/glacierphonk/naming",
+      "ref": "refs/heads/main",
+      "commit": "e7af8a5d014a330ead84421274178e36e72ecd5f",
+      "upstreamPaths": ["SKILL.md", "metaphor-mapping.md", "anti-patterns.md"],
+      "localPaths": ["plugin/skills/design/references/naming.md"],
+      "patches": null,
+      "licence": "MIT"
     }
   ]
 }
