@@ -81,5 +81,27 @@
       "label": "deploy",
       "workflow": "deploy.yml"
     }
+  ],
+  "frozen": [
+    {
+      "what": "plugin and marketplace names",
+      "value": "croqui",
+      "files": [
+        "plugin/.claude-plugin/plugin.json",
+        "code/.claude-plugin/plugin.json",
+        ".claude-plugin/marketplace.json"
+      ],
+      "state": "kept",
+      "reason": "Installed copies and the directory of Claude find the plugins by these names"
+    },
+    {
+      "what": "public address",
+      "value": "croqui.martonpaulo.com",
+      "files": [
+        "site/build.mjs"
+      ],
+      "state": "kept",
+      "reason": "The install links and the links people shared point to it"
+    }
   ]
 }
