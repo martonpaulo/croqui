@@ -63,6 +63,8 @@ function measure(asked) {
     const cause = wide.findLast((node) => node.getBoundingClientRect().right >= end - 1);
     out.push(["sideways-scroll", cause ? name(cause) : "", cause ? words(cause) : "", `makes the page ${shell.scrollWidth} px wide`]);
   }
+  // An element can show a mistake on purpose: data-croqui-ignore="side-border" names the rules that skip that element, and only it.
+  const say = (node, rule, detail) => { if (!node.getAttribute("data-croqui-ignore")?.split(/\s+/).includes(rule)) out.push([rule, name(node), words(node), detail]); };
   const own = (node) => [...node.childNodes].filter((child) => child.nodeType === 3 && child.textContent.trim());
   for (const node of all) {
     const parts = own(node);
@@ -76,23 +78,23 @@ function measure(asked) {
     const cut = getComputedStyle(frame), edge = frame.getBoundingClientRect(), hides = (value) => value === "hidden" || value === "clip";
     const line = parseFloat(cut.lineHeight) || parseFloat(cut.fontSize) * 1.2;
     const lost = !shell && ink.right > width + 1 && ink.left >= 0 && ink.left < width && !inside(node, (up) => getComputedStyle(up).overflowX !== "visible" && !large(up));
-    if (lost || (edge.width > 1 && edge.height > 1 && ((hides(cut.overflowX) && cut.textOverflow !== "ellipsis" && (ink.right > edge.right + 1 || ink.left < edge.left - 1)) || (hides(cut.overflowY) && cut.webkitLineClamp === "none" && ink.bottom > edge.bottom + line / 2)))) out.push(["cut-text", name(node), words(node), ""]);
-    if (box.left >= 0 && ink.left >= 0 && ink.left < 8 && !node.closest("pre,code,table") && !inside(node, scrolls)) out.push(["glued-to-the-edge", name(node), words(node), `starts at ${Math.round(ink.left)} px`]);
+    if (lost || (edge.width > 1 && edge.height > 1 && ((hides(cut.overflowX) && cut.textOverflow !== "ellipsis" && (ink.right > edge.right + 1 || ink.left < edge.left - 1)) || (hides(cut.overflowY) && cut.webkitLineClamp === "none" && ink.bottom > edge.bottom + line / 2)))) say(node, "cut-text", "");
+    if (box.left >= 0 && ink.left >= 0 && ink.left < 8 && !node.closest("pre,code,table") && !inside(node, scrolls)) say(node, "glued-to-the-edge", `starts at ${Math.round(ink.left)} px`);
     const start = parent.getBoundingClientRect().left + parent.clientLeft + parseFloat(around.paddingLeft), room = parent.clientWidth - parseFloat(around.paddingLeft) - parseFloat(around.paddingRight), before = box.left - start, after = room - before - box.width;
-    if (/^(P|H[1-6]|LI|BLOCKQUOTE|DT|DD|FIGCAPTION)$/.test(node.tagName) && !/^(none|100%|calc\(100% - .*)$/.test(style.maxWidth) && around.display === "block" && ["static", "relative"].includes(style.position) && style.float === "none" && style.textOverflow !== "ellipsis" && box.width < room - 16 && Math.abs(before - after) > 2) out.push(["text-width", name(node), words(node), `uses ${Math.round(box.width)} of ${Math.round(room)} px`]);
+    if (/^(P|H[1-6]|LI|BLOCKQUOTE|DT|DD|FIGCAPTION)$/.test(node.tagName) && !/^(none|100%|calc\(100% - .*)$/.test(style.maxWidth) && around.display === "block" && ["static", "relative"].includes(style.position) && style.float === "none" && style.textOverflow !== "ellipsis" && box.width < room - 16 && Math.abs(before - after) > 2) say(node, "text-width", `uses ${Math.round(box.width)} of ${Math.round(room)} px`);
   }
   for (const node of all) {
     // A box with no width is a triangle, and a line between the cells of a table separates them.
     if (!node.clientWidth || node.matches("table,tr,td,th") || !seen(node)) continue;
     const style = getComputedStyle(node), thick = ["Top", "Right", "Bottom", "Left"].filter((side) => parseFloat(style[`border${side}Width`]) >= 3 && !/^(transparent|rgba\(.*, 0\))$/.test(style[`border${side}Color`]));
-    if (thick.length === 1 && /Left|Right/.test(thick[0])) out.push(["side-border", name(node), words(node), `has it on the ${thick[0].toLowerCase()}`]);
+    if (thick.length === 1 && /Left|Right/.test(thick[0])) say(node, "side-border", `has it on the ${thick[0].toLowerCase()}`);
   }
   for (const node of document.querySelectorAll("button,[role=button],input:not([type=hidden],[type=range]),select,summary")) {
     const box = node.getBoundingClientRect();
     if ((box.width >= 24 && box.height >= 24) || !seen(node) || node.closest("label") || node.labels?.length) continue;
     // A larger area can be drawn with ::before or ::after.
     if (["::before", "::after"].some((part) => { const area = getComputedStyle(node, part); return area.content !== "none" && area.position === "absolute" && parseFloat(area.width) >= 24 && parseFloat(area.height) >= 24; })) continue;
-    out.push(["small-target", name(node), words(node), `is ${Math.round(box.width)} by ${Math.round(box.height)} px`]);
+    say(node, "small-target", `is ${Math.round(box.width)} by ${Math.round(box.height)} px`);
   }
   const sections = [...document.querySelectorAll("main section")].filter((part) => !part.parentElement.closest("section") && seen(part)).map((part) => ({ part, box: part.getBoundingClientRect(), title: [...part.querySelectorAll("h1:not(figure *),h2:not(figure *)")].find((title) => title.closest("section") === part) }));
   const starts = [];

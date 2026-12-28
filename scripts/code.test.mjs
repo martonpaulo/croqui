@@ -172,9 +172,9 @@ test("pages: what is right is not a problem", (t) => {
 });
 test("pages: a thick border on one side", (t) => {
   const result = look(t, "borders.html", `<style>.bar{border-left:4px solid #06c}.full{border:3px solid #06c}.thin{border-left:1px solid #999}.clear{border-left:4px solid transparent}.arrow{width:0;height:0;border-left:8px solid #06c}td{border-left:3px solid #999}</style>
-    <p class="bar">Note</p><p class="full">Note</p><p class="thin">Note</p><p class="clear">Note</p><div class="arrow"></div><table><tr><td>Cell</td></tr></table>`);
+    <p class="bar">Note</p><p class="bar" data-croqui-ignore="text-width side-border">On purpose</p><div data-croqui-ignore="side-border"><div class="bar">Inside</div></div><p class="full">Note</p><p class="thin">Note</p><p class="clear">Note</p><div class="arrow"></div><table><tr><td>Cell</td></tr></table>`);
   if (noBrowser(result)) return;
-  assert.equal(result.status, 1); assert.match(result.stdout, /p\.bar "Note" has it on the left/); assert.match(result.stdout, /: 1 problem at/);
+  assert.equal(result.status, 1); assert.match(result.stdout, /p\.bar "Note" has it on the left/); assert.match(result.stdout, /div\.bar "Inside" has it on the left/); assert.doesNotMatch(result.stdout, /On purpose|more like it/); assert.match(result.stdout, /: 2 problems at/);
 });
 test("pages: what was missed", (t) => {
   const result = look(t, "site/about/index.html", `<link rel="stylesheet" href="/app.css"><p class="own">x</p><img src="/no.png"><script>alert("hello")</script><button style="width:9px;height:9px;padding:0" aria-label="Close"></button><button style="width:9px;height:9px;padding:0" aria-label="Open"></button>

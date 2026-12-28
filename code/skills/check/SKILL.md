@@ -37,6 +37,8 @@ It opens each page in the Chrome, Edge, Brave or Chromium of this computer, with
 does not fill its column, thick borders on one side, small targets, sections with different left edges, missing pictures, script errors and addresses that answer with an error. It needs Node 22. `--shots` saves one picture for each width: **look at them**, because a
 program does not see an ugly page. Do not commit that folder.
 
+An element that shows a mistake on purpose, such as the "before" of a comparison, can be left out of a rule with `data-croqui-ignore="side-border"` (several names, separated by spaces). It covers that element only, not what is inside it.
+
 ## 3. Decide
 
 - Check each result in the code before you call it a problem. A rule is a question, and the project can have a good reason.

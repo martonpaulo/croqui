@@ -12,7 +12,7 @@ const LINE_ICONS = [
   "M4 20h16M7 16v-5M12 16V5M17 16V9",
 ];
 export const SIGNS = {
-  side: (d) => [`<div class="d-box d-side"><b>${d.title}</b><p>${d.text}</p></div>`, `<div class="d-box d-tint">${warn}<div><b>${d.title}</b><p>${d.text}</p></div></div>`],
+  side: (d) => [`<div class="d-box d-side" data-croqui-ignore="side-border"><b>${d.title}</b><p>${d.text}</p></div>`, `<div class="d-box d-tint">${warn}<div><b>${d.title}</b><p>${d.text}</p></div></div>`],
   gradient: (d) => [`<div class="d-hero d-purple"><b>${d.bad}</b><span>${d.button}</span></div>`, `<div class="d-hero d-coffee"><b>${d.good}</b><span>${d.order}</span></div>`],
   shadow: (d) => [`<div class="d-grid d-float">${d.items.map((item) => `<div><small>${item[0]}</small><b>${item[1]}</b></div>`).join("")}</div>`, `<div class="d-grid d-flat">${d.items.map((item) => `<div><small>${item[0]}</small><b>${item[1]}</b></div>`).join("")}</div>`],
   eyebrow: (d) => [d.items.map(([tag, title]) => `<small class="d-eyebrow">${tag}</small><b class="d-title">${title}</b>`).join(""), d.items.map(([, title]) => `<b class="d-title">${title}</b>`).join("")],
