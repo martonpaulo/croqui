@@ -38,6 +38,8 @@ if (!CHROME) stop("No Chrome, Edge, Brave or Chromium was found. Give its path w
 // Runs inside the page: go down to the end and back, so that what waits for the scroll is there.
 async function settle() {
   const wait = (time) => new Promise((done) => setTimeout(done, time));
+  // A page that just arrived, or that another page led to, can still have no element.
+  for (let turns = 0; !document.body && turns < 200; turns++) await wait(50);
   for (let y = 0, steps = 0; y < document.documentElement.scrollHeight && steps < 40; y += innerHeight, steps++) { scrollTo({ top: y, behavior: "instant" }); await wait(50); }
   scrollTo({ top: 0, behavior: "instant" });
   await Promise.race([document.fonts.ready, wait(5000)]);

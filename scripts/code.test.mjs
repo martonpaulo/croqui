@@ -202,6 +202,17 @@ test("pages: addresses that answer with an error, or send the person away", asyn
   if (noBrowser({ status, stderr: text })) return t.skip("no browser here");
   assert.match(text, /\/go: nothing found.*It went to .*\/end/); assert.match(text, /it answered 404/); assert.equal(status, 1);
 });
+test("pages: a page that arrives in pieces is measured when it has a root", async (t) => {
+  // The first piece opens the document and has no element, as in the moment after a page sends the person away.
+  const server = http.createServer((request, response) => { if (request.url === "/go") return response.writeHead(200, { "content-type": "text/html" }).end('<script>setTimeout(() => { location = "/end"; }, 20)</script>');
+    response.writeHead(200, { "content-type": "text/html" }); response.write(`<!--${" ".repeat(4096)}-->`); setTimeout(() => response.end('<meta name="viewport" content="width=device-width"><p style="margin:24px">x'), 2500); });
+  await new Promise((done) => server.listen(0, "127.0.0.1", done)); t.after(() => server.close());
+  const child = spawn("node", [path.resolve("code/scripts/pages.mjs"), "--widths", "375", `http://127.0.0.1:${server.address().port}/go`], { cwd: folder });
+  let text = ""; child.stdout.on("data", (data) => { text += data; }); child.stderr.on("data", (data) => { text += data; });
+  const status = await new Promise((done) => child.once("exit", done));
+  if (noBrowser({ status, stderr: text })) return t.skip("no browser here");
+  assert.match(text, /\/go: nothing found/); assert.equal(status, 0);
+});
 test("pages: nothing stays behind, and the folder of the browser never changes the result", async (t) => {
   const temporary = path.join(folder, "tmp"), script = path.resolve("code/scripts/pages.mjs"), env = { ...process.env, TMPDIR: temporary, TEMP: temporary }, left = () => fs.readdirSync(temporary).filter((name) => name.startsWith("croqui-"));
   fs.mkdirSync(temporary); fs.writeFileSync(path.join(folder, "slow.html"), "<!doctype html><script>for(;;);</script>");
