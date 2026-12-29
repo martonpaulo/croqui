@@ -6,27 +6,7 @@ Focus rings, skip links, tabindex, focus trapping and the APG keyboard patterns.
 
 The browser shows `:focus-visible` for keyboard and assistive-tech focus. It suppresses it for mouse clicks on buttons and links but still shows it in text inputs. An `outline: none`, `focus:outline-none` or `focus:outline-hidden` with no visible replacement leaves sighted keyboard users with no way to see where they are.
 
-The browser's unmodified indicator adapts to platform and forced-color settings without the author predicting every background. Adding only `outline-offset` preserves it. A custom `outline: 2px solid` with no color renders `currentColor`, which may fail against the colors the outline crosses. The preference order:
-
-```css
-/* Best: keep the browser ring, just give it breathing room */
-:focus-visible {
-  outline-offset: 2px;
-}
-
-/* Custom ring when the design requires one: use the project's verified token */
-:focus-visible {
-  outline: 2px solid var(--focus-ring);
-  outline-offset: 2px;
-}
-```
-
-```tsx
-// Tailwind: use the project's focus token or established focus-ring utility
-<button className="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--focus-ring)]">
-  Save
-</button>
-```
+The browser's unmodified indicator adapts to platform and forced-color settings without the author predicting every background. Adding only `outline-offset` preserves it. A custom `outline: 2px solid` with no color renders `currentColor`, which may fail against the colors the outline crosses. Keep the browser ring first, with an `outline-offset` of `2px`. A ring of your own, `2px` solid in the project's focus token, comes second.
 
 Check the whole perimeter of a custom indicator against every adjacent color it crosses. That means component fills, page surfaces, images, gradients and hover and selected states.
 
@@ -36,26 +16,7 @@ Group focus styles with `:focus-within` when a wrapper should light up while an 
 
 ## Skip link
 
-Target `<main id="main">` and visually hide the link until focused:
-
-```css
-.skip-link {
-  position: absolute;
-  inset-inline-start: -999px;
-}
-.skip-link:focus {
-  inset-inline-start: 16px;
-  inset-block-start: 16px;
-}
-```
-
-```html
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
-  <header>…</header>
-  <main id="main">…</main>
-</body>
-```
+Target `<main id="main">` and visually hide the link until focused.
 
 ## tabindex rules
 
@@ -65,48 +26,15 @@ A scroll container with no focusable content is the one static element that take
 
 ### Roving tabindex
 
-Tabs, menus, toolbars and radio groups each occupy one Tab stop. Arrow keys move both focus and the `0`:
-
-```tsx
-<div role="tablist">
-  {tabs.map((tab, i) => (
-    <button
-      role="tab"
-      tabIndex={i === activeIndex ? 0 : -1}
-      aria-selected={i === activeIndex}
-      onKeyDown={handleArrowKeys} // ArrowLeft/ArrowRight move activeIndex, wrapping
-    >
-      {tab.label}
-    </button>
-  ))}
-</div>
-```
+Tabs, menus, toolbars and radio groups each occupy one Tab stop. Arrow keys move both focus and the `0`.
 
 A combobox keeps DOM focus in its input instead. Point `aria-activedescendant` on the input at the `id` of the highlighted option and update it on arrow keys.
 
 ## Focus trapping and restoration
 
-Native `<dialog>` with `showModal()` makes everything behind it inert and closes on Escape:
+Native `<dialog>` with `showModal()` makes everything behind it inert and closes on Escape.
 
-```tsx
-dialogRef.current.showModal(); // on open
-dialogRef.current.close(); // on close
-triggerRef.current?.focus(); // return focus to the element that opened it
-```
-
-A custom overlay that can't use `<dialog>` needs `role="dialog"`, `aria-modal="true"` and an accessible name via `aria-labelledby`. Put `inert` on everything behind it, which removes background content from the tab order and from assistive tech in one move. Render the overlay outside the inert container, in a portal or a sibling element, because `inert` on an ancestor disables the dialog too:
-
-```tsx
-// On open
-document.getElementById("app-content").inert = true;
-const dialog = dialogRef.current;
-(dialog.querySelector("[autofocus]") ??
-  dialog.querySelector("button, [href], input, select, textarea"))?.focus();
-
-// On close
-document.getElementById("app-content").inert = false;
-triggerRef.current?.focus();
-```
+A custom overlay that can't use `<dialog>` needs `role="dialog"`, `aria-modal="true"` and an accessible name via `aria-labelledby`. Put `inert` on everything behind it, which removes background content from the tab order and from assistive tech in one move. Render the overlay outside the inert container, in a portal or a sibling element, because `inert` on an ancestor disables the dialog too.
 
 Either way:
 
@@ -134,4 +62,4 @@ Universal rules:
 
 ## SPA route changes
 
-Client-side navigation doesn't reset focus or announce anything. On route change, update `document.title` to match the new context, then move focus to the new view's `<h1>` or to `<main>`, either given `tabindex="-1"`. Restore scroll position on history traversal with back and forward, and scroll to top on a new navigation.
+Client-side navigation doesn't reset focus or announce anything. On route change, update the title of the page to match the new context, then move focus to the new view's `<h1>` or to `<main>`, either given `tabindex="-1"`. Restore scroll position on history traversal with back and forward, and scroll to top on a new navigation.

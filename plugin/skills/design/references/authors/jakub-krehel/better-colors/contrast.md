@@ -39,16 +39,6 @@ Lc is signed. Positive means dark text on a light background, negative means lig
 
 Move the foreground away from the background in perceived lightness, holding hue and saturation, then remeasure. Keeping hue fixed is what stops a contrast fix becoming a palette change.
 
-```css
-/* Failing: text too close to its background in lightness (Lc ≈ 50) */
-color: #7d93b0;
-background: #eef2f7;
-
-/* Fixed: darker text, same hue (Lc ≈ 88) */
-color: #2b3a4f;
-background: #eef2f7;
-```
-
 Two constraints on the fix:
 
 - **Mid-lightness backgrounds cap what is achievable.** On a background near OKLCH `L` `0.75`, even pure black text reaches only about Lc 60. Body text needs a background near one extreme, so a mid-range background is the thing that has to change.

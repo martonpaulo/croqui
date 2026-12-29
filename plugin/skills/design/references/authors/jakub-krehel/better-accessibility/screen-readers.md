@@ -4,22 +4,7 @@ Visually hidden content, live regions, toasts, alt text and SVG.
 
 ## Visually hidden content
 
-The canonical `.sr-only` pattern hides content visually while keeping it in the accessibility tree:
-
-```css
-.sr-only {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
-  margin: -1px;
-  overflow: hidden;
-  clip: rect(0 0 0 0);
-  clip-path: inset(50%);
-  white-space: nowrap;
-  border: 0;
-}
-```
+The canonical `.sr-only` pattern hides content visually while keeping it in the accessibility tree.
 
 Use `1px` boxes, not `0`, because some screen readers skip zero-sized elements. `white-space: nowrap` stops words being read as one run-together string. Never `display: none` or `visibility: hidden`, which remove the content from assistive tech entirely.
 
@@ -43,13 +28,6 @@ Rules for reliable announcements:
 - Default to polite. `assertive` interrupts whatever the user was reading.
 - Keep messages short and self-contained. `aria-atomic="true"` re-reads the whole region on change.
 - Never move focus to a toast. Announce it and leave focus where the user is working.
-
-```tsx
-// Region rendered from the start, message injected later
-<div role="status" className="sr-only">
-  {statusMessage}
-</div>
-```
 
 For loading states: set `aria-busy="true"` on the updating region, announce "Loading…" politely, then announce the outcome ("Loaded, 12 results").
 
@@ -75,17 +53,7 @@ A missing `alt` is worse than an empty one, because screen readers fall back to 
 
 - Decorative SVG: `aria-hidden="true"`. No title needed.
 - Meaningful inline SVG: `role="img"` plus `aria-label="…"`, or a `<title>` as the first child referenced by `aria-labelledby`.
-- Simple cases: `<img src="…" alt="…">` is the most reliable delivery.
-
-```tsx
-// Decorative icon inside a labeled button
-<button aria-label="Close">
-  <svg aria-hidden="true">…</svg>
-</button>
-
-// Standalone meaningful icon
-<svg role="img" aria-label="Verified account">…</svg>
-```
+- Simple cases: An image with its `alt` text is the most reliable delivery.
 
 ## Video and audio
 

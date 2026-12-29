@@ -6,43 +6,11 @@ Labels, autocomplete, error messaging, input types and submit behavior.
 
 Every control needs a programmatic label: `<label for>` pointing at the input's `id`, or a wrapping `<label>`. A placeholder disappears the moment the user types and usually fails contrast, so it never stands in for a label.
 
-```html
-<!-- Good: explicit association -->
-<label for="email">Email</label>
-<input id="email" type="email" autocomplete="email" />
-
-<!-- Good: wrapping label, so label and control share one hit target -->
-<label>
-  <input type="checkbox" /> Send me updates
-</label>
-```
-
 Clicking "Send me updates" toggles the checkbox, with no dead zone between them. Mark required fields with native `required` plus a visible indicator explained once per form ("* required").
 
 ## Error messaging
 
-The complete pattern:
-
-```html
-<label for="email">Email</label>
-<input
-  id="email"
-  type="email"
-  autocomplete="email"
-  aria-invalid="true"
-  aria-describedby="email-error"
-/>
-<p id="email-error">Enter a valid email address.</p>
-```
-
-```css
-/* Good: the field keeps its error color while focused */
-[aria-invalid="true"],
-[aria-invalid="true"]:focus-visible {
-  border-color: var(--error);
-  outline-color: var(--error);
-}
-```
+The complete pattern has these parts.
 
 - `aria-invalid="true"` on the failing field, removed once fixed.
 - `aria-describedby` links the field to its inline error so screen readers announce it with the field.

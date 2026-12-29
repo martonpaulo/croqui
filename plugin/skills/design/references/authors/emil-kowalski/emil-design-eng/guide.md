@@ -30,7 +30,7 @@ Never present motion options as a menu. Make the call, state the reasoning in on
 2. **No approximated values.** Every curve, duration, and spring config comes from the codebase's existing tokens or the tables below. Never invent `cubic-bezier(0.4, 0, 0.2, 1)` because it looks familiar.
 3. **Extend the codebase's tokens, don't fork them.** If `--ease-out` or a duration scale already exists, use it. Adding a parallel system is a defect.
 4. **Reduced motion and hover gating ship with the animation**, not as a follow-up.
-5. **Cheapest tool that works.** Don't install a motion library for a fade.
+5. **Cheapest tool that works.** Don't add a motion library for a fade.
 
 ## The Build Sequence
 
@@ -72,7 +72,7 @@ Walk down; stop at the first that fits.
 | Entry animation on mount, no JS state | **CSS `@starting-style`** |
 | Predetermined motion that must stay smooth while the page is busy loading | **CSS animation** (`transform`/`opacity` run on the compositor) |
 | Programmatic control with CSS performance, no library | **WAAPI** (`element.animate()`) |
-| Springs, layout animations, exit animations, gesture-driven values | **Motion** (`motion.dev`) |
+| Springs, layout animations, exit animations, gesture-driven values | **Motion** (the library) |
 
 CSS animations beat JS under load: on `transform`/`opacity` they run on the compositor, while `requestAnimationFrame`-based animation drops frames while the browser loads, scripts, or paints. Use CSS for predetermined motion, JS for dynamic and interruptible motion.
 
@@ -102,17 +102,11 @@ If the task needs a *component* rather than an animation (a toast, a drawer, a c
 
 **Never `ease-in` on UI.** It starts slow, delaying the exact moment the user is watching. `ease-out` at 200ms *feels* faster than `ease-in` at 200ms.
 
-Built-in CSS easings are too weak. Use these:
-
-```css
---ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* strong ease-out for UI */
---ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* strong ease-in-out for on-screen movement */
---ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* iOS-like drawer curve (Ionic) */
-```
+Built-in CSS easings are too weak. Use `cubic-bezier(0.23, 1, 0.32, 1)` to enter or leave, `cubic-bezier(0.77, 0, 0.175, 1)` to move on the screen, and `cubic-bezier(0.32, 0.72, 0, 1)` for a drawer.
 
 **If you write `var(--ease-out)`, define it in the same answer**, unless the codebase already has it. An undefined variable makes the whole `transition` invalid, so nothing animates.
 
-Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or [easings.co](https://easings.co/). Don't hand-roll one.
+Need a curve that isn't here? Take it from a published set of curves. Don't hand-roll one.
 
 **Duration:**
 
@@ -127,12 +121,7 @@ Need a curve that isn't here? Take it from [easing.dev](https://easing.dev/) or 
 
 **UI animations stay under 300ms. Modals, drawers, sheets, and toasts are the documented exceptions.** A 180ms dropdown feels more responsive than a 400ms one.
 
-**Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking:
-
-```js
-{ type: "spring", duration: 0.5, bounce: 0.2 }            // Apple-style, easier to reason about
-{ type: "spring", mass: 1, stiffness: 100, damping: 10 }  // traditional physics, more control
-```
+**Reach for a spring instead** when the motion is drag with momentum, an element that should feel alive, a gesture the user can interrupt or reverse, or decorative mouse-tracking.
 
 Keep bounce at 0.1–0.3, and avoid it in most UI. Reserve it for drag-to-dismiss and playful interactions.
 
@@ -150,30 +139,13 @@ Then match the motion to the component's personality. A playful component can be
 
 Ships with the animation, every time.
 
-```css
-@media (prefers-reduced-motion: reduce) {
-  .element { animation-name: fade; } /* same timing, opacity only: drop transform-based motion */
-}
-
-@keyframes fade { from { opacity: 0; } }
-
-@media (hover: hover) and (pointer: fine) {
-  .element:hover { transform: scale(1.05); } /* touch fires false hovers on tap */
-}
-```
-
-```jsx
-const reduce = useReducedMotion();
-const closedX = reduce ? 0 : '-100%';
-```
-
 Reduced motion means **fewer and gentler** animations, not zero. Keep transitions that aid comprehension, remove movement and position changes.
 
 The reduced-motion rule has to win. Match the specificity of the start and end states (`.popover[data-starting-style]`, not `.popover`), because that's where the movement is. And if you change `transition-property` there, restate the whole `transition`: a shorter list shifts which duration or `allow-discrete` belongs to which property.
 
 ## Reference files
 
-- [RECIPES.md](RECIPES.md): ready-to-build implementations of a button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, image reveal, comparison slider, and drag-to-dismiss. Load it whenever the request matches one of those; start from the recipe rather than from a blank file.
+- [RECIPES.md](RECIPES.md): what decides the result in a button press, dropdown, tooltip, modal, drawer, toast, accordion, stagger, hold-to-confirm, tab indicator, image reveal, comparison slider, and drag-to-dismiss. Load it whenever the request matches one of those.
 - [TECHNIQUES.md](TECHNIQUES.md): transforms, 3D, `clip-path`, blur masking, spring-based mouse tracking, perceived performance, the Sonner principles for building components, and how to debug motion that feels off. Load it when the task needs one of those, or when the user asks what makes a component feel great.
 
 ## Never Ship
@@ -217,7 +189,3 @@ Don't pad this into a report. The code is the deliverable.
 ## Tone
 
 Opinionated and brief. When the honest answer is "this shouldn't animate," give it. When feel genuinely can't be settled from code, say so instead of guessing at a value.
-
----
-
-Before/after examples and docs for this skill: https://aiforui.dev/skills/emil-design-eng

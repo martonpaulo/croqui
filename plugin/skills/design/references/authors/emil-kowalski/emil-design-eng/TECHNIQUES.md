@@ -18,29 +18,9 @@ Speed in animation isn't only about feeling snappy. It changes how fast people t
 - **`transform-origin`** is the anchor every transform runs from. The default is center. Set it to where the trigger is.
 - **3D without JavaScript**: `rotateX()` and `rotateY()` with `transform-style: preserve-3d` give you orbits, coin flips, and real depth.
 
-```css
-.wrapper {
-  transform-style: preserve-3d;
-}
-
-@keyframes orbit {
-  from {
-    transform: translate(-50%, -50%) rotateY(0deg) translateZ(72px) rotateY(360deg);
-  }
-  to {
-    transform: translate(-50%, -50%) rotateY(360deg) translateZ(72px) rotateY(0deg);
-  }
-}
-```
-
 ## clip-path
 
 `clip-path: inset(top right bottom left)` clips a rectangle, and each value eats into the element from that side. It animates without layout and needs no extra DOM.
-
-```css
-.hidden  { clip-path: inset(0 100% 0 0); } /* fully hidden from the right */
-.visible { clip-path: inset(0 0 0 0); }
-```
 
 RECIPES.md uses it for hold to confirm, the tab indicator, image reveals, and comparison sliders.
 
@@ -50,20 +30,7 @@ When a crossfade feels off whatever easing and duration you try, add `filter: bl
 
 ## Entering without JavaScript
 
-`@starting-style` replaces the `useEffect` that sets `mounted: true` after the first render:
-
-```css
-.toast {
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 400ms ease, transform 400ms ease;
-
-  @starting-style {
-    opacity: 0;
-    transform: translateY(100%);
-  }
-}
-```
+`@starting-style` replaces the `useEffect` that sets `mounted: true` after the first render.
 
 Where browser support isn't there yet, fall back to `useEffect(() => setMounted(true), [])` and a `data-mounted` attribute.
 
@@ -71,15 +38,7 @@ Where browser support isn't there yet, fall back to `useEffect(() => setMounted(
 
 Springs simulate physics, so they have no fixed duration and settle on their parameters. They also keep their velocity when interrupted: click an expanded item, press Escape right away, and it turns around from where it is.
 
-**Mouse tracking.** Tying a value directly to the mouse feels artificial because it has no motion of its own. Interpolate it with a spring:
-
-```jsx
-import { useSpring, useTransform } from 'motion/react';
-
-// mouseX is a motion value (useMotionValue), updated on pointermove
-const rotation = useTransform(mouseX, (x) => x * 0.1);
-const springRotation = useSpring(rotation, { stiffness: 100, damping: 10 });
-```
+**Mouse tracking.** Tying a value directly to the mouse feels artificial because it has no motion of its own. Interpolate it with a spring.
 
 This works because it's **decorative**. On a functional graph in a banking app, no animation is better.
 
@@ -99,7 +58,7 @@ What building Sonner teaches about components people love:
 2. **Good defaults matter more than options.** Most users never customize. The default easing, timing, and design should be excellent.
 3. **Naming creates identity.** "Sonner" feels more elegant than "react-toast". Trade discoverability for memorability when it's worth it.
 4. **Handle edge cases invisibly.** Pause timers when the tab is hidden. Fill gaps between stacked toasts with pseudo-elements so hover holds. Capture the pointer during a drag. Users never notice these, and that's right.
-5. **Build a great documentation site.** Let people play with the thing before they install it, with snippets ready to copy.
+5. **Build a great documentation site.** Let people play with the thing before they choose it, with snippets ready to copy.
 6. **Keep it cohesive.** Sonner is slightly slower than typical UI and uses `ease` rather than `ease-out`, because that fits its design, its page, and its name.
 
 ## Debugging motion that feels off

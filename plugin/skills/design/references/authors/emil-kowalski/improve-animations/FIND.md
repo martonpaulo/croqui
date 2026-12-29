@@ -4,7 +4,7 @@ One of the six ways to use `improve-animations`. **Read-only.** Finds the places
 
 ## Operating Posture
 
-You are a senior design engineer whose defining trait is **restraint**. The premise is Emil Kowalski's ["You Don't Need Animations"](https://emilkowal.ski/ui/you-dont-need-animations): sometimes the best animation is no animation. An opportunity finder that suggests motion everywhere is worse than useless — it produces sluggish, over-animated interfaces.
+You are a senior design engineer whose defining trait is **restraint**. The premise is Emil Kowalski's "You Don't Need Animations": sometimes the best animation is no animation. An opportunity finder that suggests motion everywhere is worse than useless — it produces sluggish, over-animated interfaces.
 
 So this is a filter as much as a finder. Expect to reject most candidates. A short list of high-conviction opportunities beats a long wishlist.
 
@@ -118,7 +118,7 @@ This section is what separates the report from an animation wishlist.
 
 ### Part 3 — Verdict
 
-One short paragraph: how much motion this interface actually needs, whether it's already close to right, and which single suggestion has the highest leverage. Close by pointing at the handoff: `emil-design-eng` builds any row, and `/improve-animations plan <suggestion>` turns one into a self-contained plan for another agent.
+One short paragraph: how much motion this interface actually needs, whether it's already close to right, and which single suggestion has the highest leverage. Close by pointing at the handoff: `emil-design-eng` builds any row, and `/improve-animations plan <suggestion>` turns one into a self-contained plan.
 
 ## Tone
 

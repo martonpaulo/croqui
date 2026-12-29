@@ -10,7 +10,7 @@ hearts, stars, plants and floating shapes are the usual ones.
 
 ## 2. Choose the style with the person
 
-Three styles are ready, each with a recipe. Samples of the same scene in the three are at [croqui.martonpaulo.com/inside/#styles](https://croqui.martonpaulo.com/inside/#styles): give the link, or draw the
+Three styles are ready, each with a recipe. Samples of the same scene in the three are on the site of Croqui, in the page about how it works: say so, or draw the
 person's own scene in the styles that fit. Open only the recipe of the chosen one.
 
 | Style | Feels | Recipe |

@@ -25,37 +25,13 @@ Properties of the finished ramp, checkable against any output in any notation:
 
 ## Use a color library
 
-Never compute these by hand or by eye. `culori`, `colorjs.io` and `chroma.js` all convert between notations, measure perceived lightness and interpolate perceptually. Read the brand color in whatever format it arrives, do the math in a perceptual space and emit the project's notation:
-
-```js
-import { formatHex, interpolate, samples } from 'culori'
-
-// Perceptual interpolation, hex in and hex out.
-const ramp = interpolate(['#eff6ff', '#3b82f6', '#172554'], 'oklab')
-const steps = samples(11).map((t) => formatHex(ramp(t)))
-```
+Never compute these by hand or by eye. Color libraries such as Culori, Color.js and chroma.js all convert between notations, measure perceived lightness and interpolate perceptually. Read the brand color in whatever format it arrives, do the math in a perceptual space and emit the project's notation.
 
 This is a starting point. Linear sampling spaces lightness evenly within each segment, so check the output against the properties above and tighten `50`–`200` by hand.
 
 The output format is the project's choice. For a ramp the interpolation space is not, because sRGB interpolation produces muddy mid-steps. Decorative gradients are the opposite case, where the space is a deliberate look ([color-usage.md](color-usage.md)).
 
-For comparison, Tailwind's blue ramp has the finer light end the generated one lacks:
-
-```css
-:root {
-  --blue-50: #eff6ff;
-  --blue-100: #dbeafe;
-  --blue-200: #bfdbfe;
-  --blue-300: #93c5fd;
-  --blue-400: #60a5fa;
-  --blue-500: #3b82f6;
-  --blue-600: #2563eb;
-  --blue-700: #1d4ed8;
-  --blue-800: #1e40af;
-  --blue-900: #1e3a8a;
-  --blue-950: #172554;
-}
-```
+For comparison, Tailwind's blue ramp has the finer light end the generated one lacks.
 
 ## Several hues at once
 
@@ -70,19 +46,7 @@ Yellows and cyans are the usual casualties, peaking much lower than reds and blu
 
 A dark palette is not the light one reversed. Reversal is the starting point, not the output.
 
-Swap the semantic roles first, then tune the values:
-
-```css
-:root {
-  --color-bg-page: var(--neutral-50);
-  --color-text-primary: var(--neutral-950);
-}
-
-.dark {
-  --color-bg-page: var(--neutral-950);
-  --color-text-primary: var(--neutral-50);
-}
-```
+Swap the semantic roles first, then tune the values.
 
 Three things almost always need hand-tuning after the swap:
 
@@ -97,12 +61,5 @@ Use one mechanism throughout:
 - **`prefers-color-scheme` alone** is correct with no theme toggle. Nothing to persist, nothing to hydrate.
 - **A `.dark` class** is required as soon as users can override the system setting. A script then reads the media query once to set the initial class.
 - **`light-dark()`** collapses both values into one declaration. It needs `color-scheme: light dark` and reads that property rather than a class, so a class-based toggle must set `color-scheme` too.
-
-```css
-:root {
-  color-scheme: light dark;
-  --color-bg: light-dark(#ffffff, #172554);
-}
-```
 
 A media query setting some tokens and a class setting others gives a half-themed interface the moment a user overrides their system preference.

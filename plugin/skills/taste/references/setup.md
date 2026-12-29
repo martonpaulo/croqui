@@ -2,7 +2,7 @@
 
 Optional, and once. Without it Croqui works the same: the notebook is created with its first rule.
 
-**In a chat with no access to the computer, stop here** (in Claude, the chat on claude.ai): create nothing. In Claude, say that the notebook works in the Code tab of the app. In another host, say that it works where you can open the files of their computer. The temporary disk of the chat is not the person's computer.
+**In a chat with no access to the computer, stop here** (in Claude, the chat on the web): create nothing. In Claude, say that the notebook works in the Code tab of the app. In another host, say that it works where you can open the files of their computer. The temporary disk of the chat is not the person's computer.
 
 Say first, in the person's words: "I will create your taste notebook, a text file in a folder called croqui. Can I do it?"
 

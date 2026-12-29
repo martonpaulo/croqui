@@ -26,8 +26,6 @@ A scene made of scissor-cut paper pieces, stacked and lit by one lamp at the upp
 Blur, outlines, gradients, perfect circles, a second light direction, a seventh loud color, pattern everywhere, floating pieces, loose confetti, and edges so rough that they look torn. Also avoid two light papers on top of each other without a colored rim.
 
 ## Edge and shadow
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70"><defs><path id="cut-paper-leaf" d="M10 39.8q.2-5.9 4.2-14.5q4.6-6.1 10.9-11.5q6.8-2.9 15.1-4.5q8.5 .6 17.1 3.6q6.7 5.1 11.2 11.2q2.3 8 1.8 16.5q-2.1 4.7-5.4 9.1q-4.4 4.5-10.1 7.7q-8.6 2.9-17.3 3.6q-5.5-1.7-14-5.9q-7.6-6.5-13.5-15.3z"/></defs>
-<g id="cut-paper-piece"><use href="#cut-paper-leaf" x="2.1" y="3.3" fill="#14204a" opacity=".24"/><use href="#cut-paper-leaf" x="-.7" y="-.8" fill="#fff" opacity=".5"/><use href="#cut-paper-leaf" fill="#e9674a"/></g></svg>
-```
+Draw the shape of each piece once, and place it three times in the same order: the shadow in `#14204a` at 24%, 2 px to the right and 3 px down; the light rim in white at 50%, almost 1 px up and to the left; then the
+piece in its own color. The edge is a closed curve of 12 to 16 short parts, each a little off the smooth line, never a perfect circle or a straight side.
 Give every id a prefix of its own for each drawing, so that two drawings can share one page. Check the result at full size, at 120 px, and close up on the face and hands.

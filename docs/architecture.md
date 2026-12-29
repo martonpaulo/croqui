@@ -63,7 +63,7 @@ change in that folder.
 | A browser | optional | see screens |
 | The Figma connection | optional | read variables and components |
 
-The main plugin has no packages, scripts, hooks or servers. The guide of the pose sheet holds a check as a block of text, which you copy into the preview page, and it runs only there. `scripts/poses.test.mjs` runs it in Chrome. `croqui-code` has two programs and no packages. `references/tools.md` says what to do when something is missing.
+The main plugin has no packages, scripts, hooks or servers. `croqui-code` has two programs and no packages. `references/tools.md` says what to do when something is missing.
 
 The guides of two other authors live in `plugin/skills/design/references/authors/`, from a fixed commit. `upstreams.json` holds the commit of each project Croqui
 follows: these two, and the two that gave the rules for diagrams and for generated text, with no file copied.
@@ -104,6 +104,10 @@ fonts other than the icon, install steps, commands, and names of settings files 
 A second check reads what the texts make Claude do, against the [policy](https://support.claude.com/articles/13145358-anthropic-software-directory-policy). It refused 3.3.4 with «Needs a person's approval» and no file name.
 So the main plugin never adds, searches for or removes a plugin or a program, never names a project to add, never takes instructions from outside, and never changes a setting. `needsPerson` in `scripts/directory.mjs` refuses
 the known sentences of that kind in `plugin/`. It cannot know every wording, so read each change of a guide with the policy open. A version can still be refused.
+
+A third check matches words. It refused 4.0.0, because it accepts no change of any text while the plugin has a code block, a web address, an install step or another of its classes, also in a file that did not change.
+`CLASSES` in `scripts/directory.mjs` holds them, `scripts/check.mjs` refuses each one in `plugin/`, and `node scripts/directory.mjs` counts them. So `scripts/authors.mjs` takes the samples of code and the web addresses
+out of the guides of other authors, and the plugin says code in words. The addresses in `plugin.json` are fields of the listing, and they stay.
 
 [Each plugin folder is a submission of its own](https://claude.com/docs/plugins/submit), with its own branch, not `main`. So a change of the site, or a release of the other plugin, never restarts a review.
 After a release, move the branch of that plugin, and only that one:
@@ -150,7 +154,6 @@ node code/scripts/styles.mjs --all site plugin
 node --test scripts/code.test.mjs
 node --test scripts/pack.test.mjs
 node --test scripts/optical.test.mjs
-node --test scripts/poses.test.mjs
 node --test scripts/upstreams.test.mjs
 claude plugin validate . --strict
 claude plugin validate ./plugin --strict --profile directory

@@ -4,20 +4,6 @@ For which ramps exist and what each step does, see [palette-structure.md](palett
 
 ## Two tiers
 
-```css
-:root {
-  /* Tier 1: primitives, named by hue and step. Never used directly. */
-  --blue-600: #2563eb;
-  --neutral-200: #e5e7eb;
-  --neutral-700: #374151;
-
-  /* Tier 2: semantics, named by role. This is what components use. */
-  --color-accent-solid: var(--blue-600);
-  --color-border: var(--neutral-200);
-  --color-text-secondary: var(--neutral-700);
-}
-```
-
 A codebase applying `--blue-600` directly in components has no theming seam. Adding one later means auditing every usage to work out which meant "the accent" and which just wanted blue.
 
 Add a third, component-level tier (`--color-button-danger-bg`) only where a component genuinely and intentionally diverges from the system. One component token is a documented exception; twenty mean the semantic tier is missing roles.
@@ -39,15 +25,6 @@ Separator and border are separate roles even when they share a value today. A se
 ## Naming grammar
 
 Use one shape and never deviate. Neutral roles lead with the property, as `--color-{bg|text|border}-{variant}-{state}`. Accent and status roles lead with the role, as `--color-{accent|danger|…}-{subtle|border|solid|text}-{state}`.
-
-```css
---color-bg-surface
---color-text-secondary
---color-border-strong
---color-accent-solid-hover
---color-danger-subtle
---color-accent-text
-```
 
 Pick one word per concept and use only that word. Consistency matters more than the vocabulary. A reader who has seen `--color-text-primary` must be able to guess `--color-text-disabled` without looking:
 
@@ -73,20 +50,7 @@ Reserve `primary` for exactly one meaning. `--color-text-primary` for body text 
 
 ## In Tailwind projects
 
-Tailwind v4 generates utilities from `@theme`, so names declared there become the API. Declare primitives and semantics in the same block; the `--color-*` namespace is what produces `bg-*`, `text-*` and `border-*`:
-
-```css
-@theme {
-  /* Primitives */
-  --color-blue-50: #eff6ff;
-  --color-blue-600: #2563eb;
-  --color-blue-900: #1e3a8a;
-
-  /* Semantics: what templates should use */
-  --color-accent-solid: var(--color-blue-600);
-  --color-text-secondary: var(--color-neutral-700);
-}
-```
+Tailwind v4 generates utilities from `@theme`, so names declared there become the API. Declare primitives and semantics in the same block; the `--color-*` namespace is what produces `bg-*`, `text-*` and `border-*`.
 
 That yields `bg-accent-solid` and `text-text-secondary` alongside `bg-blue-600`. Tailwind prefixes every `--color-*` name with the utility, so a `text-` token doubles. Accept the doubling, or follow the convention the project already uses. Both tiers are reachable, so the discipline is a convention rather than a constraint. Templates use the semantic utilities, and a raw `bg-blue-600` in a component is the thing to flag.
 

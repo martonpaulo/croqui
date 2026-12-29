@@ -21,51 +21,9 @@ The visible element can stay small; the hit area is what must be big. Anything t
 
 Where the visible element is smaller, say a 20×20 checkbox, extend the hit area with a pseudo-element. Put it on the `<label>` wrapping the input or on the `<button>`, never on the `<input>`, because form controls don't render `::before`/`::after` reliably. A wrapper that is not the input's `<label>` takes the click and toggles nothing.
 
-### CSS example
-
-```css
-/* 20px checkbox with a 44px hit area, on the label wrapping the input */
-.checkbox-control {
-  display: inline-block;
-  position: relative;
-  width: 20px;
-  height: 20px;
-}
-
-.checkbox-control::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  left: 50%; /* physical centering: direction-independent */
-  transform: translate(-50%, -50%);
-  width: 44px;
-  height: 44px;
-}
-```
-
-### Tailwind example
-
-```tsx
-<button
-  aria-label="Mark done"
-  className="relative size-5 after:absolute after:top-1/2 after:left-1/2 after:size-11 after:-translate-1/2"
->
-  <CheckIcon aria-hidden="true" />
-</button>
-```
-
 ### Layout alternative
 
-Where the element can afford real box size, skip the pseudo-element and let the box be the target:
-
-```css
-.icon-button {
-  min-width: 44px;
-  min-height: 44px;
-  display: inline-grid;
-  place-items: center;
-}
-```
+Where the element can afford real box size, skip the pseudo-element and let the box be the target.
 
 ## Collision rule
 
@@ -75,15 +33,7 @@ Where the extended hit area overlaps another interactive element, shrink the pse
 
 A decorative layer painted over interactive content absorbs every pointer event its box covers: a gradient scrim, a glow, a blurred sheen, a full-bleed `::after`. The control underneath looks live and does nothing, and no hit-area sizing fixes it.
 
-Give each one `pointer-events: none` (Tailwind `pointer-events-none`) so events reach the control below. A layer that is an element rather than a pseudo-element also gets `aria-hidden="true"`:
-
-```css
-.card-glow {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-```
+Give each one `pointer-events: none` (Tailwind `pointer-events-none`) so events reach the control below. A layer that is an element rather than a pseudo-element also gets `aria-hidden="true"`.
 
 Keep pointer events on any layer the user is meant to hit: a modal scrim that dismisses on click is a control, not decoration.
 

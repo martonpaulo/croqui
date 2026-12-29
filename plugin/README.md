@@ -12,7 +12,7 @@ Start with one of these:
 - "Does this screen look made by AI?"
 - "Prepare Croqui", in the Code tab of the app, to create your taste notebook.
 
-The [website](https://croqui.martonpaulo.com/) shows examples, and how to start.
+The website of this listing shows examples, and how to start.
 
 ## What it writes
 
@@ -36,8 +36,7 @@ Open Croqui on the Plugins page of Claude and remove it there. Your notebook and
 
 ## When something goes wrong
 
-If Claude does not use it, start the message with "Use Croqui:". In the chat on claude.ai, "Create and edit files" must be on, in Settings, Capabilities. For anything else,
-[open an issue](https://github.com/martonpaulo/croqui/issues). For a security problem, use
-[Report a vulnerability](https://github.com/martonpaulo/croqui/security/advisories/new), which is private.
+If Claude does not use it, start the message with "Use Croqui:". In the chat on the web, "Create and edit files" must be on, in Settings, Capabilities. For anything else,
+use the support link of this listing. For a security problem, open the Security tab of the repository and choose Report a vulnerability, which is private.
 
-See the examples at [croqui.martonpaulo.com](https://croqui.martonpaulo.com/). The [credits](NOTICE.md) name the projects that inspired it. License: [MIT](LICENSE).
+The [credits](NOTICE.md) name the projects that inspired it. License: [MIT](LICENSE).

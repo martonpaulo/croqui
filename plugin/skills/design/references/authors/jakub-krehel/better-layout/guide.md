@@ -67,7 +67,7 @@ Flex items shrink by default, but never below their content's minimum width. A r
 
 Set `flex-shrink: 0` on icons, avatars, checkboxes and icon buttons, or a tight row squashes a circle into a capsule. It goes on the flex item, which is the wrapper when there is one.
 
-Set `min-width: 0` on the child that holds text and `minmax(0, 1fr)` on a `1fr` grid track. Without them a long word, URL, ID or wide table pushes the layout past the viewport. Ellipsis and `overflow-wrap: break-word` do nothing in a flex child until it has `min-width: 0`. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md#say-which-children-shrink).
+Set `min-width: 0` on the child that holds text and `minmax(0, 1fr)` on a `1fr` grid track. Without them a long word, URL, ID or wide table pushes the layout past the viewport. Ellipsis and `overflow-wrap: break-word` do nothing in a flex child until it has `min-width: 0`. See [spacing-and-adaptivity.md](spacing-and-adaptivity.md).
 
 ## Plan for growth and clipping
 

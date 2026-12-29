@@ -15,17 +15,9 @@ No ARIA is better than bad ARIA. A screen reader trusts your roles, so a wrong o
 
 | Element | Use for | Why |
 | --- | --- | --- |
-| `<a href>` | Navigation: anything that goes somewhere or changes the URL | Free Cmd/Ctrl/middle-click, right-click → copy link, Enter activation |
+| A link | Navigation: anything that goes somewhere or changes the URL | Free Cmd/Ctrl/middle-click, right-click → copy link, Enter activation |
 | `<button>` | Actions: submit, toggle, open, delete | Free focus, Enter *and* Space activation, form semantics |
 | `<div onClick>` | Nothing | No role, no focus, no keyboard; screen readers see plain text |
-
-```tsx
-// Bad: invisible to keyboard and screen readers
-<div onClick={openSettings}>Settings</div>
-
-// Good: focus, Enter/Space activation and semantics for free
-<button onClick={openSettings}>Settings</button>
-```
 
 A "button" that navigates is a styled `<a>`, and a "link" that performs an action is a styled `<button>`.
 
@@ -45,18 +37,6 @@ Name precedence: `aria-labelledby` > `aria-label` > native label (`<label>`, tex
 - Prefer visible text or `aria-labelledby` over `aria-label`, which is invisible, drifts out of sync with the UI and is handled inconsistently by translation tools.
 - Icon-only buttons always need a name: `<button aria-label="Close">` with the icon `aria-hidden="true"`.
 - WCAG 2.5.3 Label in Name: a button showing "Send" with `aria-label="Submit message"` breaks voice control users who say "click Send".
-
-```tsx
-// Good: name from visible text, icon hidden
-<button>
-  <TrashIcon aria-hidden="true" /> Delete
-</button>
-
-// Good: icon-only, explicit name
-<button aria-label="Delete">
-  <TrashIcon aria-hidden="true" />
-</button>
-```
 
 Keeping brand names and code tokens out of auto-translation with `translate="no"` belongs to `better-typography`.
 

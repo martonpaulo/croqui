@@ -34,12 +34,9 @@ A flat illustration with rounded shapes, no outlines and a soft shadow on each s
 Outlines, gradients, shadows on different sides, sharp corners, pure black, arms of the body's color, straight stiff poses, stars and hearts
 as filler, realistic lips or eyelashes, and a third tone on small parts.
 
-## The two tones in SVG
+## The two tones
 
-```svg
-<clipPath id="picture-book-head"><path d="M8 62C8 26 29 9 60 9S112 26 112 62C112 82 101 89 60 89S8 82 8 62Z"/></clipPath>
-<path d="M8 62C8 26 29 9 60 9S112 26 112 62C112 82 101 89 60 89S8 82 8 62Z" fill="#4a7bdc"/>
-<path clip-path="url(#picture-book-head)" d="M94 10C106 56 94 84 4 82V96H120V10Z" fill="#3a66c2"/>
-```
+Draw the shape once in its light tone. Use the same shape as a clip, and inside it draw a second shape in the dark tone, larger than the first one. Its inner edge is one long curve, from the top to the bottom on
+the side away from the light, with a thin band below. For a blue head, the light tone is `#4a7bdc` and the dark one is `#3a66c2`.
 
-Change the second path to move the shadow. Check the scene at 280 px wide: faces and hands must still be clear.
+Move the inner edge to move the shadow. Check the scene at 280 px wide: faces and hands must still be clear.

@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { HOME, SOURCES, hash } from "./authors.mjs";
-import { needsPerson, refused } from "./directory.mjs";
+import { flagged, needsPerson, refused } from "./directory.mjs";
 import { unscoped } from "./hosts.mjs";
 
 const problems = [];
@@ -137,6 +137,7 @@ for (const { folder, commit } of SOURCES) {
 for (const file of files.filter((name) => /^(plugin|code)\//.test(name) && !name.endsWith(".claude-plugin/icon.png"))) {
   if (/\.(png|jpe?g|gif|webp|svg|ico|avif|woff2?|ttf|otf)$/i.test(file)) problems.push(`${file}: the directory refuses pictures and fonts in a plugin`);
   if (file.endsWith(".md")) for (const word of refused(file, read(file))) problems.push(`${file}: the directory refuses "${word}" in a text`);
+  if (/^plugin\/.*(\.md|LICENSE)$/.test(file)) for (const [name, piece] of flagged(read(file))) problems.push(`${file}: ${name}, "${piece}". The directory accepts no change of a text while the plugin has one`);
   if (file.startsWith("plugin/") && file.endsWith(".md") && !file.startsWith(HOME) && !file.endsWith("NOTICE.md")) for (const found of needsPerson(read(file))) problems.push(`${file}: "${found}" is a behavior that the directory holds for a person's approval`);
   if (/\.(md|json)$/.test(file)) for (const [name] of read(file).matchAll(/[\w-]+\.(?:png|jpe?g|gif|webp|svg|ico|avif)\b/gi)) problems.push(`${file}: the directory refuses a text that names a picture (${name})`);
 }

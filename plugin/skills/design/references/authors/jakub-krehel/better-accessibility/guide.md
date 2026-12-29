@@ -17,7 +17,7 @@ A finding cites a WCAG 2.2 Level A or AA criterion by number, a concrete task an
 
 ## Native elements first
 
-The first rule of ARIA: don't use ARIA when a native element exists. `<button>` for actions, `<a href>` for navigation, never `<div onClick>`. A real link must support Cmd/Ctrl/middle-click. See [semantics-and-aria.md](semantics-and-aria.md) for landmarks and button-vs-link.
+The first rule of ARIA: don't use ARIA when a native element exists. `<button>` for actions, a real link for navigation, never `<div onClick>`. A real link must support Cmd/Ctrl/middle-click. See [semantics-and-aria.md](semantics-and-aria.md) for landmarks and button-vs-link.
 
 ## Disabled means unavailable
 
@@ -43,7 +43,7 @@ Use only `tabindex="0"` to join the natural tab order and `tabindex="-1"` for pr
 
 Prefer `<dialog>` opened with `showModal()`, which makes the background inert and handles Escape. A custom overlay sets `inert` on the background, `role="dialog"` and `aria-modal="true"` on itself. Either way, move focus inside on open and return it to the trigger on close.
 
-Client-side route changes reset nothing. Update `document.title` and move focus to the new view's `<h1>` or `<main>`. Both recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
+Client-side route changes reset nothing. Update the title of the page, and move focus to the new view's `<h1>` or `<main>`. Both recipes are in [focus-and-keyboard.md](focus-and-keyboard.md).
 
 ## Minimum hit area
 
@@ -112,7 +112,7 @@ Text must survive 200% resize (1.4.4), and the page must reflow at 320px width w
 | Pattern | Fix |
 | --- | --- |
 | `outline: none`, `outline-none` or `outline-hidden` with no `focus-visible` replacement nearby | Restore the browser ring or add a verified custom one |
-| `<div onClick` or `<span onClick` | Use `<button>`, or `<a href>` when it navigates |
+| `<div onClick` or `<span onClick` | Use `<button>`, or a real link when it navigates |
 | `role="button"` or `role="tab"` with no `onKeyDown` | Use the native element, or implement the APG key map |
 | `tabIndex={1}` or any positive `tabindex` | Fix the DOM order and use `0` |
 | `overflow: auto` or `overflow-x: auto` on a container with no focusable child | `tabindex="0"`, `role="region"` and an accessible name |

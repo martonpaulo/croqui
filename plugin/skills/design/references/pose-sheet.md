@@ -43,25 +43,8 @@ In Portuguese, call it "folha de poses".
 - The `svg` declares its rules: `data-lines` (the line widths), `data-ground` (the ground line, in the cell) and `data-max-bytes`.
   20 000 bytes for six poses is a starting value, and not a standard.
 
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 300" style="--coat:#e9674a;--line:#1d2440" data-lines="3" data-ground="284" data-max-bytes="20000">
-<title>Ana, an invented example</title>
-<style>.o{stroke:var(--line);stroke-width:3}</style>
-<defs>
-  <g id="ana-torso"><path class="o" fill="var(--coat)" d="M-20-60H20L16 0H-16Z"/></g>
-  <g id="ana-arm-near"><path class="o" fill="var(--coat)" d="M-8 0A8 8 0 0 1 8 0L7 32A7 7 0 0 1-7 32Z"/></g>
-</defs>
-<symbol id="ana-waving" viewBox="0 0 220 300">
-  <title>Ana waves, happy</title>
-  <g transform="translate(110 284)">
-    <use href="#ana-torso"/>
-    <g transform="translate(-19 -54) rotate(115)"><use href="#ana-arm-near"/></g>
-  </g>
-</symbol>
-<use href="#ana-waving" width="220" height="300"/>
-<view id="ana-view-waving" viewBox="0 0 220 300"/>
-</svg>
-```
+For an invented character called Ana, the parts are `ana-torso`, `ana-arm-near` and so on. The pose `ana-waving` places each part by its id: the torso at the feet, and
+the near arm at the shoulder, turned 115 degrees. The view is `ana-view-waving`.
 
 ## Add a pose later
 
@@ -70,9 +53,9 @@ other poses stay the same, byte for byte. Run the check again.
 
 ## The check
 
-It refuses the sheet when:
+Refuse the sheet when:
 
-- the file is not valid XML, read as text before a page repairs it;
+- the file is not valid XML: read it as text, because a browser can repair it;
 - a line width or a color is not in the declared list;
 - a transform has `scale`, `skew` or `matrix`;
 - a pose has a part missing that is not an extra one, or a shape of its own;
@@ -82,69 +65,8 @@ It refuses the sheet when:
 - the file has a script, an outside address, a picture or a filter;
 - the file is larger than the declared limit.
 
-Copy this function into the preview page, give it the text of the file, and show what it returns. Keep the text of the file in the page
-apart from the drawing, so that the browser cannot repair it first. An empty list passes.
-
-```js
-function checkSheet(text) {
-  var problems = [], NS = "http://www.w3.org/2000/svg";
-  var doc = new DOMParser().parseFromString(text, "image/svg+xml"), svg = doc.documentElement;
-  if (doc.getElementsByTagName("parsererror").length || svg.localName !== "svg") return ["The file is not valid XML."];
-  var size = new TextEncoder().encode(text).length, limit = Number(svg.getAttribute("data-max-bytes") || 20000);
-  if (size > limit) problems.push("The file has " + size + " bytes, and the limit is " + limit + ".");
-  if (/<(script|image|filter|foreignObject)\b|\son[a-z]+\s*=/i.test(text)) problems.push("The file has a script, a picture or a filter.");
-  if (/\bhttps?:|\bdata:|href\s*=\s*"(?!#)/i.test(text.replace(/xmlns(:\w+)?\s*=\s*"[^"]*"/g, ""))) problems.push("The file has an outside address.");
-  var names = {}, values = {};
-  (svg.getAttribute("style") || "").split(";").forEach(function (rule) {
-    var pair = rule.split(":");
-    if (pair.length === 2 && pair[0].trim().indexOf("--") === 0) { names[pair[0].trim()] = 1; values[pair[1].trim().toLowerCase()] = 1; }
-  });
-  var widths = (svg.getAttribute("data-lines") || "").split(/\s+/).filter(Boolean).map(Number);
-  var colors = text.match(/(?:^|[^\w-])(?:fill|stroke|stop-color)\s*[:=]\s*"?\s*[^;"'}\s>]+/g) || [];
-  colors.forEach(function (found) {
-    var value = found.replace(/^[^:=]*[:=]\s*"?\s*/, ""), variable = /^var\((--[\w-]+)\)$/.exec(value);
-    if (!/^(none|transparent|currentColor)$/i.test(value) && !(variable && names[variable[1]]) && !values[value.toLowerCase()]) problems.push("The color " + value + " is not declared.");
-  });
-  (text.match(/stroke-width\s*[:=]\s*"?\s*[\d.]+/g) || []).forEach(function (found) {
-    var width = Number(found.replace(/^[^\d.]*/, ""));
-    if (widths.indexOf(width) < 0) problems.push("The line width " + width + " is not declared.");
-  });
-  if (/transform\s*[:=]\s*"?[^;">]*\b(scale|skew|matrix)/i.test(text)) problems.push("A transform uses scale, skew or matrix.");
-  var ids = {};
-  Array.prototype.forEach.call(doc.querySelectorAll("[id]"), function (element) {
-    if (ids[element.id]) problems.push("The id " + element.id + " repeats.");
-    ids[element.id] = 1;
-  });
-  var target = function (use) { return (use.getAttribute("href") || use.getAttributeNS("http://www.w3.org/1999/xlink", "href") || "").slice(1); };
-  Array.prototype.forEach.call(doc.getElementsByTagName("use"), function (use) {
-    if (!ids[target(use)]) problems.push("A use leads to #" + target(use) + ", which does not exist.");
-  });
-  if (!doc.querySelector("svg > title")) problems.push("The sheet has no title.");
-  var parts = Array.prototype.map.call(doc.querySelectorAll("defs > g[id]:not([data-extra])"), function (part) { return part.id; });
-  var poses = doc.querySelectorAll("symbol"), ground = Number(svg.getAttribute("data-ground"));
-  var stage = document.createElementNS(NS, "svg");
-  stage.setAttribute("style", "position:absolute;left:-10000px;top:0");
-  Array.prototype.forEach.call(doc.querySelectorAll("defs, style"), function (node) { stage.appendChild(document.importNode(node, true)); });
-  document.body.appendChild(stage);
-  Array.prototype.forEach.call(poses, function (pose) {
-    var name = pose.id || "a pose", used = {};
-    if (!pose.querySelector(":scope > title")) problems.push("The pose " + name + " has no title.");
-    Array.prototype.forEach.call(pose.querySelectorAll("*"), function (node) {
-      if (["g", "use", "title", "desc"].indexOf(node.localName) < 0) problems.push("The pose " + name + " draws a " + node.localName + " of its own.");
-      if (node.localName === "use") used[target(node)] = 1;
-    });
-    parts.forEach(function (part) { if (!used[part] && !Object.keys(used).some(function (id) { var extra = doc.getElementById(id); return extra && extra.getAttribute("data-extra") === part; })) problems.push("The pose " + name + " has no " + part + "."); });
-    var cell = (pose.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number), group = document.createElementNS(NS, "g");
-    Array.prototype.forEach.call(pose.childNodes, function (node) { if (node.localName !== "title") group.appendChild(document.importNode(node, true)); });
-    stage.appendChild(group);
-    var box = group.getBBox(), bottom = box.y + box.height;
-    if (cell.length === 4 && (box.x < cell[0] - 0.5 || box.y < cell[1] - 0.5 || box.x + box.width > cell[0] + cell[2] + 0.5 || bottom > cell[1] + cell[3] + 0.5)) problems.push("The pose " + name + " leaves its cell.");
-    if (ground && (pose.hasAttribute("data-jump") ? bottom > ground + 2 : Math.abs(bottom - ground) > 2)) problems.push("The pose " + name + " leaves the ground line.");
-  });
-  stage.remove();
-  return problems;
-}
-```
+Go through this list with the file open, one line at a time, and look for each fault in the text of the file. Then open the sheet in a browser and look at every pose. Say
+which lines you could not check.
 
 The check proves that every pose uses the same parts, lines and colors. It does not prove that a pose is good: a hand can still go behind the
 hair. Looking stays required.

@@ -21,7 +21,7 @@ They are plain text outside the plugin, so an update never touches them. Create 
 [template](references/notebook-template.md). Never fill it with opinions the person did not give. To prepare, undo or remove Croqui, follow
 [setup](references/setup.md).
 
-**In a chat with no access to the computer** (in Claude, the chat on claude.ai), there is no file to write. The temporary disk of the chat is not the person's computer. Follow the rule in this conversation and show the line at the end, so that the person can keep it.
+**In a chat with no access to the computer** (in Claude, the chat on the web), there is no file to write. The temporary disk of the chat is not the person's computer. Follow the rule in this conversation and show the line at the end, so that the person can keep it.
 In Claude, they can paste it in the instructions of their project, and you say once that the notebook works in the Code tab of the app. In another host, say once that the notebook works where you can open the files of their computer.
 
 ## When the person reacts
@@ -43,9 +43,7 @@ The design skill reads the notebook before each work, so a saved rule counts fro
 
 ## Format
 
-```
-- [trying] Pages: one idea per screen, in one column. Why: side by side is tiring. (2026-12-16)
-```
+> - [trying] Pages: one idea per screen, in one column. Why: side by side is tiring. (2026-12-16)
 
 - `trying`: you concluded it, or it appeared once. Follow it, and say so when it changes an important choice.
 - `firm`: the person said "always" or "never", confirmed it, or repeated it in another work.

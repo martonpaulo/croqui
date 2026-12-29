@@ -30,16 +30,9 @@ technical diagrams that need exact measures, serious or legal messages, and real
 **What breaks it:** a uniform `stroke`, closed perfect outlines, color that fills the line exactly, a ball for a body, tube arms with no elbow, more than two shadow tones,
 hearts, stars, sparkles, and the same pose repeated.
 
-Snippet: a mug on the ground. Color first and slipped, then tapered strokes, with a gap at the upper left.
+Example, a mug on the ground in a space of 80 by 70. Color first and slipped, then tapered strokes, with a gap at the upper left.
 
-```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 70" fill="#1d2440">
-  <path fill="#ff7457" d="M19 17L53 17L50 56L23 56z"/>
-  <path fill="#d9553b" d="M44 17L53 17L50 56L39 56z"/>
-  <path d="M16 16.4C18 30 18 42 21 55L22 54.8C21 42 21 30 17.2 16z"/>
-  <path d="M15 14.6C28 13 40 13.4 53 15L53 16C40 16.2 28 16 15 15.6z"/>
-  <path d="M51 14C51.4 28 50 42 47.4 55.6L48.8 56C53 42 54.6 28 52.2 14z"/>
-  <path d="M51 24C62 20 67 27 64 34C61 41 55 43 49 43.4L49 44.6C57 45 64 42 66.6 35C70 25 62 17 51 22.8z"/>
-  <path d="M4 57C28 55.4 52 56 76 56.8L76 57.2C52 58.8 28 58.6 4 57.4z"/>
-</svg>
-```
+- The body is a coral shape a little narrower at the base, with a darker band on the right third. It is 1 to 2 units off the ink lines.
+- Each ink line is a thin filled shape, not a stroke: about 1.5 units wide in the middle and near zero at the ends, with a small bend.
+- The left side, the rim, the right side and the handle are four separate lines. The rim starts before the left side, and the two do not touch.
+- The ground is one long line, thickest in the middle, wider than the mug on both sides.

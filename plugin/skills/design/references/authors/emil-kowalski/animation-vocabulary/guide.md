@@ -19,9 +19,7 @@ Turn a vague description of a motion or effect into the precise term, so the use
 
 The user describes an effect loosely. You return the matching term(s) in this format:
 
-```
-**Stagger** — Animate several items one after another with a small delay between each, creating a cascade.
-```
+> **Stagger** — Animate several items one after another with a small delay between each, creating a cascade.
 
 If several terms could fit, list the best match first, then 1–2 alternates with a one-line note on how they differ.
 
@@ -39,27 +37,21 @@ If several terms could fit, list the best match first, then 1–2 alternates wit
 **Example 1 — feel-based**
 User: "What's it called when a popover seems to grow out of the button you clicked instead of from its middle?"
 Output:
-```
-**Origin-aware animation** — An element animates out of its trigger, like a popover growing from the button that opened it instead of from its own center which is the default in CSS.
-```
+> **Origin-aware animation** — An element animates out of its trigger, like a popover growing from the button that opened it instead of from its own center which is the default in CSS.
 
 **Example 2 — disambiguation**
 User: "The thing where one image turns into another image."
 Output:
-```
-**Morph** — One shape smoothly turns into another shape, e.g. Dynamic Island.
-
-Close alternates:
-- **Crossfade** — if they simply fade over each other in the same spot.
-- **Shared element transition** — if an element travels and transforms from one position into another.
-```
+> **Morph** — One shape smoothly turns into another shape, e.g. Dynamic Island.
+>
+> Close alternates:
+> - **Crossfade** — if they simply fade over each other in the same spot.
+> - **Shared element transition** — if an element travels and transforms from one position into another.
 
 **Example 3 — physics feel**
 User: "That iOS scroll where it resists and snaps back when you pull too far."
 Output:
-```
-**Rubber-banding** — Resistance and snap-back when you drag past a boundary (the iOS overscroll feel).
-```
+> **Rubber-banding** — Resistance and snap-back when you drag past a boundary (the iOS overscroll feel).
 
 ## Glossary
 
@@ -179,7 +171,3 @@ Output:
 - **Spatial consistency** — Animating so an element keeps its identity and position across states, so users never lose track of where things went.
 - **Hardware acceleration** — Animating transform and opacity lets the GPU keep motion smooth.
 - **Reduced motion** — Respecting the user's prefers-reduced-motion setting by toning down or removing motion.
-
----
-
-Before/after examples and docs for this skill: https://aiforui.dev/skills/animation-vocabulary
