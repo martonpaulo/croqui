@@ -2,6 +2,9 @@
 
 The result is a screen that looks even to the eye. Equal measures are where you start. The eye decides.
 
+When the person asked about the look, the answer has two parts: the fix, and the before and the after side by side, in one small page that opens or in a picture. Make
+both, even for one small fix, because only the eye can judge it.
+
 Use it when something looks off center, too heavy, too light or uneven, when people ask to "make these look the same size", and when the
 check before you show a result finds something uneven. A screen that already looks balanced stays as it is. The project's own tokens and
 components win: change a value only where the eye sees the problem, and say why in one line.
@@ -64,6 +67,6 @@ take a lighter weight than small text and still look as strong.
 
 ## Check
 
-When the person asked about the look, show the before and the after side by side, at real size. Say what changed in plain words: "The
+The before and the after are at real size, with nothing else changed. Say what changed in plain words: "The
 title moved 2 px to the left, so its first letter starts on the line of the text." When the after does not look better, keep the before.
 An adjustment never makes a target smaller or a text harder to read.
