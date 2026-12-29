@@ -970,7 +970,7 @@
         {
           "id": "animate",
           "name": "Motion that answers fast",
-          "skill": "animate",
+          "skill": "emil-design-eng",
           "by": "Emil Kowalski",
           "text": "A menu starts quickly and slows at the end. It takes a quarter of a second or less.",
           "demo": {
@@ -982,7 +982,7 @@
         {
           "id": "opportunities",
           "name": "Where motion helps",
-          "skill": "find-animation-opportunities",
+          "skill": "improve-animations",
           "by": "Emil Kowalski",
           "text": "It looks for the one moment that deserves motion, and refuses the others.",
           "demo": {

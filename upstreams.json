@@ -4,8 +4,8 @@
       "id": "emil-kowalski",
       "repo": "https://github.com/emilkowalski/skills",
       "ref": "refs/heads/main",
-      "commit": "8660acef2380863cd8a6f40febd208e4f396d0d2",
-      "upstreamPaths": ["LICENSE", "skills/animate", "skills/animation-vocabulary", "skills/find-animation-opportunities"],
+      "commit": "3ee2f065beba5b627beba0217d79d17b9c2a8423",
+      "upstreamPaths": ["LICENSE", "skills/emil-design-eng", "skills/animation-vocabulary", "skills/improve-animations/FIND.md"],
       "localPaths": ["plugin/skills/design/references/authors/emil-kowalski"],
       "patches": "scripts/authors.mjs",
       "licence": "MIT"

@@ -54,7 +54,7 @@ Response Time", IBM, 1982. The Von Restorff effect comes from Hedwig von Restorf
 ## Guides included from other authors
 
 `skills/design/references/authors/` holds guides by [Emil Kowalski](https://github.com/emilkowalski/skills) and [Jakub Krehel](https://github.com/jakubkrehel/skills), each with its
-MIT license and the exact commit. Their text is unchanged, except for the name of the main file and a few code samples, listed in
+MIT license and the exact commit. Their text is unchanged, except for the name of the main file and a few code samples and references, listed in
 [scripts/authors.mjs](https://github.com/martonpaulo/croqui/blob/main/scripts/authors.mjs).
 
 The pictures of the collections on the site are samples by their authors: [anidoodle](https://github.com/alexgreensh/anidoodle) (Apache-2.0),

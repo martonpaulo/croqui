@@ -970,7 +970,7 @@
         {
           "id": "animate",
           "name": "Movimento que responde rápido",
-          "skill": "animate",
+          "skill": "emil-design-eng",
           "by": "Emil Kowalski",
           "text": "O menu começa depressa e desacelera no fim. Leva um quarto de segundo, ou menos.",
           "demo": {
@@ -982,7 +982,7 @@
         {
           "id": "opportunities",
           "name": "Onde o movimento ajuda",
-          "skill": "find-animation-opportunities",
+          "skill": "improve-animations",
           "by": "Emil Kowalski",
           "text": "Ela procura o momento que merece movimento e recusa os outros.",
           "demo": {

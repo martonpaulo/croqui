@@ -113,7 +113,7 @@ For fine detail, open one guide by another author, only when the guide above is 
 
 | Detail | Guide |
 | --- | --- |
-| Build a motion, find where motion helps, or name an effect | [animate](references/authors/emil-kowalski/animate/guide.md), [find-animation-opportunities](references/authors/emil-kowalski/find-animation-opportunities/guide.md), [animation-vocabulary](references/authors/emil-kowalski/animation-vocabulary/guide.md) |
+| Build a motion, find where motion helps, or name an effect | [emil-design-eng](references/authors/emil-kowalski/emil-design-eng/guide.md), [where motion helps](references/authors/emil-kowalski/improve-animations/FIND.md), [animation-vocabulary](references/authors/emil-kowalski/animation-vocabulary/guide.md) |
 | Color, type, layout, surfaces and icons, accessibility | [better-colors](references/authors/jakub-krehel/better-colors/guide.md), [better-typography](references/authors/jakub-krehel/better-typography/guide.md), [better-layout](references/authors/jakub-krehel/better-layout/guide.md), [better-ui](references/authors/jakub-krehel/better-ui/guide.md), [better-accessibility](references/authors/jakub-krehel/better-accessibility/guide.md) |
 
 Take from them the knowledge, not the way to answer: this file still decides how to talk and what wins. Where they differ from a guide of the first table, the first
