@@ -1,9 +1,10 @@
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 // Words that the automatic filter of the directory of Claude reads as a command or a settings file, in any text of a plugin.
-const WORDS = /\b(?:npm|npx|pnpm|yarn|brew|curl|wget|sudo)\b|claude plugin|(?:CLAUDE|AGENTS|SKILL)\.md\b|settings\.json|\.mcp\.json|\$\{|\$[A-Z]{2,}|&#?\w+;|window\.top|Node\.js|\b(?:set|export|source|eval|exec|chmod|rm|cp|mv) `?-\w/g;
+const WORDS = /\b(?:npm|npx|pnpm|yarn|bunx?|brew|pipx?|uvx|curl|wget|sudo)\b|\bgit clone\b|claude plugin|(?:CLAUDE|AGENTS|SKILL)\.md\b|settings\.json|\.mcp\.json|(?<!\w)\.(?:env|npmrc|netrc)\b|--(?:allowedTools|dangerously-skip-permissions)\b|\b(?:SessionStart|PreToolUse|PostToolUse|UserPromptSubmit)\b|\$\{|\$[A-Z]{2,}|&#?\w+;|window\.top|Node\.js|\b(?:set|export|source|eval|exec|chmod|rm|cp|mv) `?-\w/g;
 // A skill of croqui-code finds its programs only with this variable, and the checklist of the directory asks for it:
 // https://claude.com/docs/plugins/pre-submission-checklist#review-what-the-plugin-runs-and-connects-to
 const ROOT = /\$\{CLAUDE_PLUGIN_ROOT\}/g;
@@ -52,7 +53,7 @@ export const CLASSES = {
   "shell command": /\b(?:curl|wget|sudo|chmod|bash|zsh|ssh|git (?:clone|push|pull))\b|\b(?:set|export|source|eval|exec|rm|cp|mv) `?-\w/g,
   "settings or credentials file": /\bsettings(?:\.local)?\.json\b|\.mcp\.json\b|(?<!\w)\.(?:env|npmrc|netrc|aws|ssh|claude)\b|\bcredentials?\b/gi,
   "variable": /\$\{|\$[A-Z_]{2,}/g,
-  "hook": /\b(?:SessionStart|SessionEnd|PreToolUse|PostToolUse|UserPromptSubmit|SubagentStop|PreCompact|Notification hook)\b/g,
+  "hook": /\b(?:Session(?:Start|End)|(?:Pre|Post)ToolUse(?:Failure)?|PermissionRequest|UserPromptSubmit|Subagent(?:Start|Stop)|(?:Pre|Post)Compact|InstructionsLoaded|ConfigChange|WorktreeCreate)\b/g,
   "agent file": /\b(?:CLAUDE|AGENTS|SKILL|GEMINI)\.md\b/g,
   "option of Claude Code": /--(?:allowed-?tools|disallowed-?tools|dangerously[\w-]*|permission-mode|mcp-config|plugin-dir|append-system-prompt|settings|print|model)\b/gi,
   "another agent": /\b(?:sub-?agents?|(?:another|a separate|any|new|parallel) agents?|(?:start|launch|spawn|run) (?:an?|the) agent)\b/gi,
@@ -68,8 +69,57 @@ const prose = (text) => text.replace(/\[[^\]]*\]\([^)\s]*\)/g, "[]()").replace(/
 export const flagged = (text, exempt = false) => Object.entries(CLASSES).filter(([name]) => !(exempt && EXEMPT.includes(name)))
   .flatMap(([name, rule]) => [...(name === "file name" ? prose(text) : text).matchAll(rule)].map(([piece]) => [name, piece.trim()]));
 
+// Every version that the directory answered, with its reason and the files it named: read in the portal, Versions, on 2026-12-29. Add a line after each answer.
+export const RECORD = JSON.parse(fs.readFileSync(new URL("./directory.json", import.meta.url), "utf8"));
+const IMAGE = /\.(?:png|jpe?g|gif|webp|svg|ico|avif|woff2?|ttf|otf)$/i, NAMED = /[\w-]+\.(?:png|jpe?g|gif|webp|svg|ico|avif)\b/gi, MANIFEST = ".claude-plugin/plugin.json", ICON = ".claude-plugin/icon.png";
+const git = (...args) => execFileSync("git", args, { maxBuffer: 1 << 28 });
+
+/** The files of a plugin folder, at a commit, or on the disk with no commit: name to content. */
+export function filesOf(folder, commit) {
+  const names = commit ? git("ls-tree", "-r", "--name-only", commit, `${folder}/`).toString().split("\n").filter(Boolean).map((name) => name.slice(folder.length + 1))
+    : fs.readdirSync(folder, { recursive: true, withFileTypes: true }).filter((entry) => entry.isFile() && entry.name !== ".DS_Store").map((entry) => path.relative(folder, path.join(entry.parentPath, entry.name)));
+  if (!names.length) throw new Error(`${folder} has no file at ${commit}`);
+  return new Map(names.sort().map((name) => [name, commit ? git("show", `${commit}:${folder}/${name}`) : fs.readFileSync(path.join(folder, name))]));
+}
+
+/** What the directory would say about these files, when `live` holds the files of the version that people have now, or nothing for a new plugin. The first one is the reason that it gives. */
+export function review(folder, files, live) {
+  const found = [], add = (reason, file, piece) => found.push({ reason, file, piece });
+  const texts = [...files].filter(([name]) => !IMAGE.test(name) && !/\.m?js$/.test(name)).map(([name, content]) => [name, content.toString()]);
+  const images = (all) => [...all].filter(([name]) => IMAGE.test(name)).map(([name, content]) => `${name} ${content.toString("base64")}`).sort().join();
+  // 1. A new plugin has no picture but the icon, and no text names one. An update keeps every picture as it is, or has none.
+  if (!live) {
+    for (const [name] of files) if (IMAGE.test(name) && name !== ICON) add("Images or fonts that can’t be checked", name, name);
+    for (const [name, text] of texts) if (name !== MANIFEST) for (const [piece] of text.matchAll(NAMED)) add("Images or fonts that can’t be checked", name, piece);
+  } else if (images(files) && images(files) !== images(live)) add("Images or fonts that can’t be checked", ICON, "a picture changed");
+  // 2. No version, new or not, has a command.
+  for (const [name, text] of texts) for (const piece of refused(`${folder}/${name}`, text)) add("Commands in the plugin’s text", name, piece);
+  // An update that changes only `version` changes no text.
+  const plain = (all) => [...all].filter(([name]) => !IMAGE.test(name)).map(([name, content]) => [name, name === MANIFEST ? JSON.stringify({ ...JSON.parse(content), version: "" }) : content.toString()]).join("\0");
+  if (!live || plain(files) === plain(live)) return found;
+  // 3. An update of a text brings no behavior that needs a person. 3.3.1 had these sentences and passed as a new plugin.
+  for (const [name, text] of texts) if (name.endsWith(".md") && !name.includes("/authors/")) for (const piece of needsPerson(text)) add("Needs a person’s approval", name, piece);
+  // 4. An update of a text has no command, code or address in any file, changed or not.
+  const reason = "Text changed in a plugin with commands";
+  let named = false;
+  for (const [name, text] of texts) if (name !== MANIFEST) for (const [kind, piece] of flagged(text, name === "LICENSE")) { add(reason, name, `${kind}: ${piece}`); named ||= kind === "listing field or top file"; }
+  for (const [kind, piece] of flagged(JSON.parse(files.get(MANIFEST)).description ?? "")) add(reason, MANIFEST, `${kind}: ${piece}`);
+  for (const [key, value] of Object.entries(JSON.parse(files.get(MANIFEST)))) if (/:\/\//.test(JSON.stringify(value)) && (named || !LINK_FIELDS.includes(key))) add(reason, MANIFEST, `web address: ${key}`);
+  return found;
+}
+
+/** The commit of the version that people have now, or nothing before the first one. */
+export const live = (folder) => RECORD[folder].findLast((entry) => entry.answer === "accepted")?.commit;
+export const reviewed = (folder, commit) => review(folder, filesOf(folder, commit), live(folder) && filesOf(folder, live(folder)));
+
+// node scripts/directory.mjs review <plugin|code> [commit]: what the directory would refuse. It ends with 1 when there is something.
 // node scripts/directory.mjs [folder]: the count of each class, and of each class in each file.
-if (process.argv[1] === fileURLToPath(import.meta.url)) {
+if (process.argv[1] === fileURLToPath(import.meta.url) && process.argv[2] === "review") {
+  const [folder, commit] = process.argv.slice(3), found = reviewed(folder, commit);
+  for (const { reason, file, piece } of found) console.error(`${folder}/${file}: ${reason}. ${piece}`);
+  console.log(`${folder}${commit ? ` at ${commit}` : ""}: ${found.length ? `${found.length} found. Do not send it to the directory` : "nothing found"}, against ${live(folder) ?? "no live version"}`);
+  process.exitCode = found.length ? 1 : 0;
+} else if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const folder = process.argv[2] ?? "plugin", total = {}, lines = [];
   for (const file of fs.readdirSync(folder, { recursive: true }).filter((name) => /(?:\.md|LICENSE)$/.test(name)).sort()) {
     const counts = {};

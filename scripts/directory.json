@@ -1,0 +1,17 @@
+{
+  "plugin": [
+    {"version": "3.2.3", "commit": "681689e", "answer": "none", "note": "Never picked up."},
+    {"version": "3.2.4", "commit": "17bb647", "answer": "refused", "reason": "Images or fonts that can’t be checked"},
+    {"version": "3.2.7", "commit": "8205f4f", "answer": "refused", "reason": "Commands in the plugin’s text", "files": ["skills/design/SKILL.md", "skills/taste/references/setup.md", "skills/design/references/authors/jakub-krehel/better-ui/guide.md", "README.md"]},
+    {"version": "3.3.0", "commit": "c1a9bb7", "answer": "refused", "reason": "Commands in the plugin’s text", "files": ["skills/design/references/authors/jakub-krehel/better-ui/guide.md"]},
+    {"version": "3.3.1", "commit": "0039198", "answer": "accepted"},
+    {"version": "3.3.2", "commit": "fc0d06f", "answer": "refused", "reason": "Images or fonts that can’t be checked"},
+    {"version": "3.3.2", "commit": "89c850b", "answer": "none", "note": "The result stayed pending."},
+    {"version": "3.3.2", "commit": "95aef08", "answer": "refused", "reason": "Images or fonts that can’t be checked"},
+    {"version": "3.3.3", "commit": "515296a", "answer": "accepted"},
+    {"version": "3.3.4", "commit": "50b611e", "answer": "refused", "reason": "Needs a person’s approval"},
+    {"version": "4.0.0", "commit": "dc8ea5a", "answer": "refused", "reason": "Text changed in a plugin with commands", "files": ["skills/design/references/authors/emil-kowalski/animate/RECIPES.md", "skills/design/references/authors/emil-kowalski/animate/guide.md", "skills/design/references/authors/emil-kowalski/animation-vocabulary/guide.md", "skills/design/references/authors/emil-kowalski/find-animation-opportunities/guide.md", "skills/design/references/authors/jakub-krehel/better-accessibility/focus-and-keyboard.md"]},
+    {"version": "4.2.0", "commit": "0560f76", "answer": "refused", "reason": "Text changed in a plugin with commands", "files": ["skills/design/references/authors/emil-kowalski/emil-design-eng/RECIPES.md", ".claude-plugin/plugin.json", "NOTICE.md"]}
+  ],
+  "code": []
+}

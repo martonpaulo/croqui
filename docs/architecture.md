@@ -111,12 +111,23 @@ out of the guides of other authors, and the plugin says code in words. The addre
 while no other text names that file or a link field. The record of the copied guides is in `scripts/authors/`, outside the plugin.
 
 [Each plugin folder is a submission of its own](https://claude.com/docs/plugins/submit), with its own branch, not `main`. So a change of the site, or a release of the other plugin, never restarts a review.
-After a release, move the branch of that plugin, and only that one:
+After a release, move the branch of that plugin, and only that one. **The review is a required step:** `scripts/release.mjs` moves the branch, and only when the version passes.
+Never move it with `git push`. The push publishes, so it needs the yes of the owner for that version:
 
 | Plugin | Folder | Branch | After a release |
 | --- | --- | --- | --- |
-| `croqui` | `plugin` | `directory` | `git push origin croqui--v<version>^{commit}:refs/heads/directory` |
-| `croqui-code`, not submitted yet | `code` | `directory-code` | `git push origin croqui-code--v<version>^{commit}:refs/heads/directory-code` |
+| `croqui` | `plugin` | `directory` | `node scripts/release.mjs croqui <version> --push` |
+| `croqui-code`, not submitted yet | `code` | `directory-code` | `node scripts/release.mjs croqui-code <version> --push` |
+
+`scripts/directory.json` records every version that the directory answered, with its reason and the files that it named. `scripts/directory.test.mjs` asks the review for the same answer on each one. So a new refusal starts
+with a new line there, which fails, and then the rule changes. The review is our reading of the answers: a version that passes can still be refused.
+
+It cannot reproduce or know:
+
+- 3.2.3, which was never picked up, and one 3.3.2 (`89c850b`), whose result stayed pending.
+- The exact list of files. It finds each file that the directory named, and also others. The directory says that «other files may have it too».
+- Why the sentences about other plugins passed in 3.3.1. The review takes that rule as one for updates of a text.
+- The programs of `croqui-code`. It reads the texts, and the directory never answered about that plugin.
 
 `code/README.md` tells the reviewer what the two programs read, start, contact and write. A change of the programs changes that table, and the privacy page of the site, in the same commit.
 A change of the icon needs an appeal, because the automatic check refuses any new picture.
@@ -145,12 +156,15 @@ To try a package in Codex, put its folder in a marketplace file of your own and 
 ## Release
 
 Raise `version` in `plugin/.claude-plugin/plugin.json`, or in `code/.claude-plugin/plugin.json`, by semantic versioning: a rule that changes its meaning is a major version, a new guide is a minor
-one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or `croqui-code--v<version>`. An installed copy can stay at a tag.
+one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or `croqui-code--v<version>`, and run `node scripts/release.mjs`, as [the directory of Claude](#the-directory-of-claude) says. An installed copy can stay at a tag.
 
 ## Checks
 
 ```sh
 node scripts/check.mjs
+node scripts/directory.mjs review plugin
+node scripts/directory.mjs review code
+node --test scripts/directory.test.mjs
 node code/scripts/styles.mjs --all site plugin
 node --test scripts/code.test.mjs
 node --test scripts/pack.test.mjs

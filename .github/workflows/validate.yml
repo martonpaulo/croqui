@@ -2,6 +2,7 @@ name: Validate
 on:
   push:
     branches: [main]
+    tags: ["croqui--v*", "croqui-code--v*"]
   pull_request:
 permissions:
   contents: read
@@ -10,11 +11,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
+      # The review reads every version that the directory answered, so it needs the whole history and the tags.
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v7
         with:
           node-version: 22
       - run: node scripts/check.mjs
+      # What the directory of Claude would refuse, in both plugins.
+      - run: node scripts/directory.mjs review plugin
+      - run: node scripts/directory.mjs review code
+      - run: node --test scripts/directory.test.mjs
       - run: node code/scripts/styles.mjs --all site plugin
       - run: node --test scripts/code.test.mjs
       - run: node --test scripts/pack.test.mjs

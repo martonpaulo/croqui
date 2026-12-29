@@ -31,7 +31,7 @@ Claude runs two programs from [`scripts`](scripts), only when you ask for a chec
 | **Contacts** | nothing | the addresses that it is given. Each page loads as in any visit, with its own scripts and files |
 | **Writes** | nothing | one picture for each width, only with `--shots`, in the folder that it is given, `.croqui` in the project unless you choose another |
 
-- For a local HTML file, the folder where the check runs is served on `127.0.0.1`, to your own computer only, and only while the check runs. The scripts of the page can read the files of that folder, except the hidden ones, such as `.env`.
+- For a local HTML file, the folder where the check runs is served on `127.0.0.1`, to your own computer only, and only while the check runs. The scripts of the page can read the files of that folder, except the hidden ones.
 - The programs open pages and measure them. They fill no field and press no button. When a page shows a message of the browser, they accept it, so that the check can continue.
 - They read no password, cookie or history of your browser, and they send no report to the author or to anyone. They print the result in the conversation with Claude.
 
