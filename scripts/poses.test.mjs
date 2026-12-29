@@ -22,6 +22,11 @@ const good = block("svg").replace("</svg>", `<symbol id="ana-jumping" viewBox="0
 const broken = (from, to) => { assert.ok(good.includes(from), from); return good.replace(from, to); };
 const CASES = {
   good: [good, null],
+  // Only the second pose holds the bread, and the first one passes without it.
+  extra: [good.replace("</defs>", '  <g id="ana-bread" data-extra=""><path class="o" fill="var(--coat)" d="M-8 0H8V8H-8Z"/></g>\n</defs>').replace(/(ana-jumping"[\s\S]*?<use href="#ana-torso"\/>)/, '$1<use href="#ana-bread" transform="translate(0 -20)"/>'), null],
+  // A pose without a part passes only when an extra one takes its place.
+  instead: [good.replace("</defs>", '  <g id="ana-arm-bent" data-extra="ana-arm-near"><path class="o" fill="var(--coat)" d="M-8 0H8V20H-8Z"/></g>\n</defs>').replace(/(ana-jumping"[\s\S]*?)<use href="#ana-arm-near"\/>/, '$1<use href="#ana-arm-bent"/>'), null],
+  notInstead: [good.replace("</defs>", '  <g id="ana-hat" data-extra=""><path class="o" fill="var(--coat)" d="M-8 0H8V20H-8Z"/></g>\n</defs>').replace(/(ana-jumping"[\s\S]*?)<use href="#ana-arm-near"\/>/, '$1<use href="#ana-hat"/>'), /ana-jumping has no ana-arm-near/],
   xml: [good.replace("</svg>", ""), /not valid XML/],
   width: [broken("stroke-width:3", "stroke-width:4"), /line width 4/],
   color: [broken('fill="var(--coat)"', 'fill="#00ff00"'), /color #00ff00/],

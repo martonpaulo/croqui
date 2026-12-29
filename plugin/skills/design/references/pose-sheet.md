@@ -34,6 +34,8 @@ In Portuguese, call it "folha de poses".
 ## The file
 
 - A part is a `g` with an id, inside `defs`. A `symbol` would cut a part that turns.
+- A part that only some poses need, such as closed eyes or an object in the hand, is also in `defs`, and has `data-extra`. When it takes the
+  place of a part, the value is the id of that part, as in `data-extra="ana-eyes"`. Every other part is in every pose.
 - A pose is a `symbol` with the cell as its `viewBox`, and a `title`. A pose that jumps has `data-jump`.
 - The sheet places every pose with a `use`, side by side, one cell apart, so the whole file shows all of them. A symbol alone is never drawn.
 - A `view` for each pose, with the `viewBox` of its place, so that a page or a slide shows one pose with the address of the file, a `#`, and the id of the view.
@@ -63,7 +65,7 @@ In Portuguese, call it "folha de poses".
 
 ## Add a pose later
 
-Start from the file alone. Copy the nearest pose, give it a new name and title, and change only its angles and positions. Place it one cell after the last pose, with its view, and widen the `viewBox` of the sheet. The parts and the
+Start from the file alone. Copy the nearest pose, give it a new name and title, and change only its angles and positions. When it needs something that no part has, add one part with `data-extra`. Place it one cell after the last pose, with its view, and widen the `viewBox` of the sheet. The parts and the
 other poses stay the same, byte for byte. Run the check again.
 
 ## The check
@@ -73,7 +75,7 @@ It refuses the sheet when:
 - the file is not valid XML, read as text before a page repairs it;
 - a line width or a color is not in the declared list;
 - a transform has `scale`, `skew` or `matrix`;
-- a pose has a part missing, or a shape of its own;
+- a pose has a part missing that is not an extra one, or a shape of its own;
 - a pose leaves its cell or its ground line, unless it is declared as a jump;
 - an id repeats, or a `use` leads to nothing;
 - the sheet or a pose has no title;
@@ -118,7 +120,7 @@ function checkSheet(text) {
     if (!ids[target(use)]) problems.push("A use leads to #" + target(use) + ", which does not exist.");
   });
   if (!doc.querySelector("svg > title")) problems.push("The sheet has no title.");
-  var parts = Array.prototype.map.call(doc.querySelectorAll("defs > g[id]"), function (part) { return part.id; });
+  var parts = Array.prototype.map.call(doc.querySelectorAll("defs > g[id]:not([data-extra])"), function (part) { return part.id; });
   var poses = doc.querySelectorAll("symbol"), ground = Number(svg.getAttribute("data-ground"));
   var stage = document.createElementNS(NS, "svg");
   stage.setAttribute("style", "position:absolute;left:-10000px;top:0");
@@ -131,7 +133,7 @@ function checkSheet(text) {
       if (["g", "use", "title", "desc"].indexOf(node.localName) < 0) problems.push("The pose " + name + " draws a " + node.localName + " of its own.");
       if (node.localName === "use") used[target(node)] = 1;
     });
-    parts.forEach(function (part) { if (!used[part]) problems.push("The pose " + name + " has no " + part + "."); });
+    parts.forEach(function (part) { if (!used[part] && !Object.keys(used).some(function (id) { var extra = doc.getElementById(id); return extra && extra.getAttribute("data-extra") === part; })) problems.push("The pose " + name + " has no " + part + "."); });
     var cell = (pose.getAttribute("viewBox") || "").split(/[\s,]+/).map(Number), group = document.createElementNS(NS, "g");
     Array.prototype.forEach.call(pose.childNodes, function (node) { if (node.localName !== "title") group.appendChild(document.importNode(node, true)); });
     stage.appendChild(group);
