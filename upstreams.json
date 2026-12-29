@@ -14,7 +14,7 @@
       "id": "jakub-krehel",
       "repo": "https://github.com/jakubkrehel/skills",
       "ref": "refs/heads/main",
-      "commit": "f8457b0f6c786ae1342d20ecd85ef8e332d652a2",
+      "commit": "0c1a63218beb7600046ab5e8b5bd6b6518468a36",
       "upstreamPaths": ["LICENSE", "skills/better-colors", "skills/better-typography", "skills/better-layout", "skills/better-ui", "skills/better-accessibility"],
       "localPaths": ["plugin/skills/design/references/authors/jakub-krehel"],
       "patches": "scripts/authors.mjs",
