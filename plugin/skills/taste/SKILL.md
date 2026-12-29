@@ -76,6 +76,6 @@ finds it. It adds to the built-in guide on the same subject and wins where they 
 
 - "What do you know about my taste?": the rules by subject, in plain words. When there are none, or the
   notebook does not open, say that you have nothing saved that you can see, and ask for one thing they love and one they avoid.
-- "Clean it up": join repeated rules, point out contradictions, ask about old `trying` ones, and suggest plugins to turn off.
+- "Clean it up": join repeated rules, point out contradictions, and ask about old `trying` ones.
   Keep the notebook short, because every design work reads it. Change it after a yes.
 - "Forget this": show the lines that leave, and delete them after a yes.

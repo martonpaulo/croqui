@@ -552,7 +552,7 @@
       },
       {
         "q": "Como eu removo?",
-        "a": "Instalou pelo site ou aplicativo? Abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, peça ao Claude: “Desinstala o Croqui.” O seu caderno continua na pasta croqui até você apagar."
+        "a": "Instalou pelo site ou aplicativo? Abra a página Plugins do Claude, entre no Croqui e remova por lá. Se instalou pelo Terminal, rode <code>claude plugin uninstall croqui@anthropic-plugin-directory</code>. O seu caderno continua na pasta croqui até você apagar."
       },
       {
         "q": "Quais são os termos de uso?",
@@ -903,7 +903,7 @@
         "name": "Ampliar",
         "guides": [
           "Publicação",
-          "Novos plugins"
+          "Outras ferramentas"
         ]
       }
     ],
@@ -1089,7 +1089,7 @@
     },
     "borrow": {
       "title": "Outras skills de desenho que vale a pena conhecer",
-      "text": "Para um estilo especial, estes projetos vão mais longe. O Croqui avisa quando vale a pena instalar um, e você decide. As imagens são amostras dos próprios autores.",
+      "text": "Para um estilo especial, estes projetos vão mais longe. Eles não fazem parte do Croqui, que nunca adiciona um: você decide. As imagens são amostras dos próprios autores.",
       "items": [
         {
           "image": "anidoodle",

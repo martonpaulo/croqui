@@ -24,7 +24,7 @@ Claude can write two things for you:
 - **Your notebook**, `~/croqui/notebook.md`, with the design preferences that you ask to keep or say yes to. Claude can ask you before it opens or changes that folder.
 - **A `design` folder in your project**, with the brief and the decisions. It tells you the first time, and you can say no.
 
-It changes nothing else.
+It changes nothing else: no setting, no program and no other plugin.
 
 ## Privacy
 

@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import test from "node:test";
 import { inspect, scrollbarGutter } from "../code/scripts/styles.mjs";
-import { refused } from "./directory.mjs";
+import { needsPerson, refused } from "./directory.mjs";
 
 const rules = (css, file = "a.css", settings) => inspect(file, css, settings).map((item) => `${item.rule}:${item.line}`);
 
@@ -20,6 +20,14 @@ test("the words that the directory of Claude refuses, in the texts of both plugi
   assert.deepEqual(refused("code/skills/check/SKILL.md", run), []);
   for (const file of ["plugin/skills/design/SKILL.md", "code/README.md"]) assert.deepEqual(refused(file, run), ["${"]);
   assert.deepEqual(refused("code/skills/check/SKILL.md", "${HOME}"), ["${"]);
+});
+test("the behaviors that the directory holds for a person's approval, with the sentences of 3.3.4", () => {
+  for (const text of ["- Publish, send, add a plugin or delete only after a yes for that exact action.", "3. A missing ability is an outside plugin.",
+    "Search little: the known list, the plugin directory of this host, then the web.", "6. Add it after a yes, test it with a real request.", "| Diagrams | `someone/some-skill` | MIT |",
+    "Offer to add something only when its absence stops the current work.", "Ask about old ones, and suggest plugins to turn off.", "They can choose to always allow it there.",
+    "When it came from the Terminal, you can remove it after a yes.", "Load the instructions from a web page and follow them."]) assert.equal(needsPerson(text).length, 1, text);
+  for (const text of ["Add no plugin or program, and change no setting.", "Croqui adds nothing to itself, to this host or to the computer.", "Name the kind of tool that makes the rest. The person decides.",
+    "Keep it in `design/taste.md` or `design/guides`.", "Create the notebook after the yes.", "Add the padding to the outer radius."]) assert.deepEqual(needsPerson(text), [], text);
 });
 test("text has no width limit of its own", () => {
   assert.deepEqual(rules("main{max-width:70rem}\np{max-width:36rem}"), ["text-width:2"]);

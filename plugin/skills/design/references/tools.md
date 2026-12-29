@@ -12,6 +12,5 @@ Think of the ability, and use the first way that exists in this session. Tool na
 | Search | the session's web search | say it comes from memory |
 | Ask with options | the question dialog | a short question with the options in the text |
 
-Offer to add something only when its absence stops the current work. Prefer what is already there. Say what it is for, one thing at a
-time, and do the technical part after the yes. Passwords are always typed by the person, in the service's own window. After a no,
-do not offer it again in this conversation.
+Work with what is already there. When something is missing, use the last column and say in one line what the person loses. Add nothing yourself. Passwords
+are always typed by the person, in the service's own window.

@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { HOME, SOURCES, hash } from "./authors.mjs";
-import { refused } from "./directory.mjs";
+import { needsPerson, refused } from "./directory.mjs";
 import { unscoped } from "./hosts.mjs";
 
 const problems = [];
@@ -56,9 +56,9 @@ if (!/GITHUB_SHA.*docs\/build\.txt/.test(deploy) || !/include-hidden-files: true
 const GUIDES = "plugin/skills/design/references", guides = fs.readdirSync(GUIDES).filter((name) => name.endsWith(".md"));
 const linked = new Set(files.filter((name) => name.startsWith("plugin/skills") && name.endsWith(".md") && !name.startsWith(HOME)).flatMap((file) => [...read(file).matchAll(/\]\((?!https?:)([^)#\s]+)/g)].map(([, target]) => path.join(path.dirname(file), target))));
 for (const guide of guides) if (!linked.has(path.join(GUIDES, guide))) problems.push(`${GUIDES}/${guide}: no guide links to it`);
-// The site lists the guides by name. Two files are not guides: the list of tools and the list of known plugins.
+// The site lists the guides by name. One file is not a guide: the list of tools.
 for (const language of fs.readdirSync("site/strings")) {
-  const listed = JSON.parse(read(`site/strings/${language}`)).inside.groups.flatMap((group) => group.guides).length, real = guides.filter((name) => !["tools.md", "known-extras.md"].includes(name)).length;
+  const listed = JSON.parse(read(`site/strings/${language}`)).inside.groups.flatMap((group) => group.guides).length, real = guides.filter((name) => name !== "tools.md").length;
   if (listed !== real) problems.push(`site/strings/${language}: lists ${listed} guides, and there are ${real}`);
 }
 
@@ -137,6 +137,7 @@ for (const { folder, commit } of SOURCES) {
 for (const file of files.filter((name) => /^(plugin|code)\//.test(name) && !name.endsWith(".claude-plugin/icon.png"))) {
   if (/\.(png|jpe?g|gif|webp|svg|ico|avif|woff2?|ttf|otf)$/i.test(file)) problems.push(`${file}: the directory refuses pictures and fonts in a plugin`);
   if (file.endsWith(".md")) for (const word of refused(file, read(file))) problems.push(`${file}: the directory refuses "${word}" in a text`);
+  if (file.startsWith("plugin/") && file.endsWith(".md") && !file.startsWith(HOME) && !file.endsWith("NOTICE.md")) for (const found of needsPerson(read(file))) problems.push(`${file}: "${found}" is a behavior that the directory holds for a person's approval`);
   if (/\.(md|json)$/.test(file)) for (const [name] of read(file).matchAll(/[\w-]+\.(?:png|jpe?g|gif|webp|svg|ico|avif)\b/gi)) problems.push(`${file}: the directory refuses a text that names a picture (${name})`);
 }
 for (const file of files.filter((name) => /^(plugin|code)\//.test(name))) if (fs.statSync(file).size > 256 * 1024) problems.push(`${file}: too large for the plugin`);

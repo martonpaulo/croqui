@@ -27,7 +27,7 @@ change in that folder.
 2. **Pluggable.** A new guide is one file and one line that says when to use it.
 3. **One owner per rule.** Other files link to it.
 4. **Cost on demand.** Every conversation carries only the descriptions of the skills. The notebook and the guides wait for design work.
-5. **Data apart from rules.** Lists that get old have their own file: word lists, one per language, and known plugins, with a date.
+5. **Data apart from rules.** Lists that get old have their own file: word lists, one per language, and [projects worth knowing](known-extras.md), with a date. The second list is for people and stays outside the plugin.
 6. **No loose values.** The page and everything Croqui creates use tokens.
 
 ## Who owns each rule
@@ -100,6 +100,10 @@ language is a new file in `site/strings/`.
 
 Published from <https://claude.ai/directory/manage>, only by the owner's account. The command with `--profile directory` runs a part of its checks. The portal runs more, on words: it refuses pictures and
 fonts other than the icon, install steps, commands, and names of settings files in any text of the plugin. `scripts/directory.mjs` repeats the ones that refused a version, for `plugin/` and `code/`, and `scripts/check.mjs` runs them.
+
+A second check reads what the texts make Claude do, against the [policy](https://support.claude.com/articles/13145358-anthropic-software-directory-policy). It refused 3.3.4 with «Needs a person's approval» and no file name.
+So the main plugin never adds, searches for or removes a plugin or a program, never names a project to add, never takes instructions from outside, and never changes a setting. `needsPerson` in `scripts/directory.mjs` refuses
+the known sentences of that kind in `plugin/`. It cannot know every wording, so read each change of a guide with the policy open. A version can still be refused.
 
 [Each plugin folder is a submission of its own](https://claude.com/docs/plugins/submit), with its own branch, not `main`. So a change of the site, or a release of the other plugin, never restarts a review.
 After a release, move the branch of that plugin, and only that one:

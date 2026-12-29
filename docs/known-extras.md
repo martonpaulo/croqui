@@ -1,6 +1,7 @@
-# Known extras
+# Projects worth knowing
 
-Seen in December 2026. Check again before you recommend.
+For people who look for more than Croqui does. This list is not part of the plugin: Croqui never adds another plugin or program, and the choice is yours.
+Seen in December 2026. Read each project before you use it.
 
 Parts of `emilkowalski/skills` and `jakubkrehel/skills` come with Croqui. The complete collections have more skills, and cost more in
 every conversation.
@@ -17,5 +18,5 @@ every conversation.
 | One character in painted styles | Recraft, by its connection | an account; on the free plan the images are public and not for commercial use |
 | The same character from reference images | the Gemini image service | paid key; each image has an invisible mark |
 | A short launch video | `latent-spaces/brag` | makes a video file of a project you built. It uses HyperFrames, the next row, which fits any other video |
-| A video file made from a page: an explainer, a demo, 20 seconds of a site | `heygen-com/hyperframes` | Apache-2.0, free on the computer with no account, and needs Node 22.19 or newer and FFmpeg. The version in the browser needs a HeyGen account; it has a free plan and a paid one at $25 a month. Only for a real video file: motion on a page follows [motion](motion.md) |
+| A video file made from a page: an explainer, a demo, 20 seconds of a site | `heygen-com/hyperframes` | Apache-2.0, free on the computer with no account, and needs Node 22.19 or newer and FFmpeg. The version in the browser needs a HeyGen account; it has a free plan and a paid one at $25 a month. Only for a real video file: motion on a page follows [motion](../plugin/skills/design/references/motion.md) |
 | Visual explanations of code and plans | `nicobailon/visual-explainer` | made for developers |
