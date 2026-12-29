@@ -19,6 +19,9 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/check.mjs
+      # The README header against product.json, an unchanged copy of Workbench's header_check.py.
+      - name: Check the README header
+        run: python3 scripts/header_check.py
       # What the directory of Claude would refuse, in both plugins.
       - run: node scripts/directory.mjs review plugin
       - run: node scripts/directory.mjs review code
