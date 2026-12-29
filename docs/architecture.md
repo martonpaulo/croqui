@@ -111,16 +111,24 @@ out of the guides of other authors, and the plugin says code in words. The addre
 while no other text names that file or a link field. The record of the copied guides is in `scripts/authors/`, outside the plugin.
 
 [Each plugin folder is a submission of its own](https://claude.com/docs/plugins/submit), with its own branch, not `main`. So a change of the site, or a release of the other plugin, never restarts a review.
-After a release, move the branch of that plugin, and only that one. **The review is a required step:** `scripts/release.mjs` moves the branch, and only when the version passes.
-Never move it with `git push`. The push publishes, so it needs the yes of the owner for that version:
+After a release, move the branch of that plugin, and only that one. **Only `scripts/release.mjs` moves it, never `git push`.** The steps, in this order, are the same for both plugins:
+
+1. Tag the commit of `main`, with green CI, and run `node scripts/release.mjs <plugin> <version>`. It runs the review, with the real answers of the directory, and then the official validator.
+2. Push the tag. It publishes nothing in the directory, which follows the branch.
+3. In the [portal](https://claude.ai/directory/manage), choose **Submit new**, **Plugin bundle**, and write the folder and `martonpaulo/croqui@<tag>`. Select **Validate**, and do not submit. The four warnings about fields of the listing are expected.
+4. With the yes of the owner for that version, run the command of the table. It publishes when the directory accepts it.
+5. Read the answer in the portal, in **Versions**, and add it to `scripts/directory.json`, also when it is accepted. A refusal that the review did not foresee fails there first, and then the rule changes.
+
+Steps 1 and 3 do not show the policy check on an update of a text: on 2026-12-29 the official validator and **Validate** passed 4.2.0, which the directory had refused. Only the push gives that answer. An
+[appeal](https://claude.com/docs/plugins/submit#appeal-a-refusal-or-a-rejection) is possible once for each decision, and a new commit ends it.
+
 
 | Plugin | Folder | Branch | After a release |
 | --- | --- | --- | --- |
 | `croqui` | `plugin` | `directory` | `node scripts/release.mjs croqui <version> --push` |
 | `croqui-code`, not submitted yet | `code` | `directory-code` | `node scripts/release.mjs croqui-code <version> --push` |
 
-`scripts/directory.json` records every version that the directory answered, with its reason and the files that it named. `scripts/directory.test.mjs` asks the review for the same answer on each one. So a new refusal starts
-with a new line there, which fails, and then the rule changes. The review is our reading of the answers: a version that passes can still be refused.
+`scripts/directory.json` records every version that the directory answered, with its reason and the files that it named. `scripts/directory.test.mjs` asks the review for the same answer on each one. The review is our reading of the answers: a version that passes can still be refused.
 
 It cannot reproduce or know:
 

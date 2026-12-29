@@ -26,5 +26,5 @@
 - Never name a private person, client or project. Examples use invented data and say so.
 - The 12 `index.html` pages, `404.html` and `sitemap.xml` in `docs/` are built from `site/`. Edit the other files of `docs/` directly.
 - A value belongs to a token, a text to one file per language, and a rule to one owner.
-- Before a release: run the checks, install the plugin with an empty `CLAUDE_CONFIG_DIR`, try natural requests in two languages, look at the
+- Before a release: follow the [five steps of the directory](docs/architecture.md#the-directory-of-claude), run the checks, install the plugin with an empty `CLAUDE_CONFIG_DIR`, try natural requests in two languages, look at the
   page at phone and desktop widths, and follow the [second look](plugin/skills/design/references/second-look.md).
