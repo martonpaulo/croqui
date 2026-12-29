@@ -34,7 +34,11 @@
       "store": "claude",
       "state": "published",
       "url": "https://croqui.martonpaulo.com/install/",
-      "product": "Croqui"
+      "product": "Croqui",
+      "counted": {
+        "number": 304,
+        "until": "2026-12-26"
+      }
     },
     {
       "store": "chatgpt",
@@ -60,6 +64,9 @@
       "words": "Install in Claude",
       "url": "https://croqui.martonpaulo.com/install/"
     }
+  ],
+  "counts": [
+    "downloads"
   ],
   "facts": [
     {

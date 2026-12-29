@@ -162,3 +162,6 @@ claude plugin validate ./code --strict --profile directory
 
 The header of the README is not edited by hand. Change `product.json`, then the maintainer runs `readme_header.py write --root .` and `readme_header.py check --root .` from Workbench, the owner's shared tools.
 GitHub Actions has no copy of that script, so the check runs on the maintainer's computer. A store appears in the header only when its state is `published`: when a person with no account can open its page.
+
+The install count of the header comes from `counted` in `product.json`: the number that the owner reads on the page of the directory, which asks for a sign-in, and the last day that it covers. Write a new number and its day together.
+Each deploy draws the picture with `scripts/render-download-count.sh` and `scripts/store_counts.py`, two copies of the owner's shared tools.
