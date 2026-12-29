@@ -22,7 +22,7 @@ export function pack(host, out, hosts = HOSTS) {
   fs.rmSync(folder, { recursive: true, force: true });
   fs.rmSync(path.join(out, zip), { force: true });
   fs.cpSync(path.join(hosts, host), folder, { recursive: true });
-  for (const name of ["skills", "LICENSE", "NOTICE.md"]) fs.cpSync(path.join(CORE, name), path.join(folder, name), { recursive: true });
+  for (const name of ["skills", "LICENSE"]) fs.cpSync(path.join(CORE, name), path.join(folder, name), { recursive: true });
   fs.mkdirSync(path.join(folder, "assets"), { recursive: true });
   fs.copyFileSync(path.join(CORE, ".claude-plugin/icon.png"), path.join(folder, "assets/icon.png"));
   const { $schema, ...listing } = adapter;

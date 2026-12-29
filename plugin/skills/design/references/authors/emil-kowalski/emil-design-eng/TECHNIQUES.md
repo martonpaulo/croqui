@@ -1,6 +1,6 @@
 # Techniques
 
-The details behind the build sequence in guide.md: what each technique is for, why it works, and when to reach for it. Component implementations live in [RECIPES.md](RECIPES.md).
+The details behind the build sequence in the main guide: what each technique is for, why it works, and when to reach for it. Component implementations live in [RECIPES.md](RECIPES.md).
 
 ## Perceived performance
 
@@ -22,11 +22,11 @@ Speed in animation isn't only about feeling snappy. It changes how fast people t
 
 `clip-path: inset(top right bottom left)` clips a rectangle, and each value eats into the element from that side. It animates without layout and needs no extra DOM.
 
-RECIPES.md uses it for hold to confirm, the tab indicator, image reveals, and comparison sliders.
+The recipes use it for hold to confirm, the tab indicator, image reveals, and comparison sliders.
 
 ## Blur to mask a crossfade
 
-When a crossfade feels off whatever easing and duration you try, add `filter: blur(2px)` during the transition. Without it the eye sees two distinct objects overlapping, the old state and the new one. Blur blends them into one transformation. Keep it under 20px, since heavy blur is expensive, especially in Safari. The recipe is in RECIPES.md.
+When a crossfade feels off whatever easing and duration you try, add `filter: blur(2px)` during the transition. Without it the eye sees two distinct objects overlapping, the old state and the new one. Blur blends them into one transformation. Keep it under 20px, since heavy blur is expensive, especially in Safari. The recipes have it.
 
 ## Entering without JavaScript
 

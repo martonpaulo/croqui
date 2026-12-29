@@ -540,7 +540,7 @@
       },
       {
         "q": "What comes with it?",
-        "a": "Two collections by other authors, also with the MIT license: motion by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and color, type, layout and accessibility by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Croqui uses only the design parts, in a fixed version. The projects that inspired it are in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">credits</a>."
+        "a": "Two collections by other authors, also with the MIT license: motion by <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, and color, type, layout and accessibility by <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. Croqui uses only the design parts, in a fixed version. The projects that inspired it are in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/LICENSE\">credits</a>."
       },
       {
         "q": "Do I need Figma?",
@@ -1444,7 +1444,7 @@
       "parts": [
         {
           "title": "What you can do",
-          "text": "Use, copy, change and share Croqui, also in paid work, under the <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">MIT license</a>. Keep the license in each copy. The guides of two other authors inside it have their own licenses, listed in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">credits</a>."
+          "text": "Use, copy, change and share Croqui, also in paid work, under the <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">MIT license</a>. Keep the license in each copy. The guides of two other authors inside it have their own licenses, listed in the <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/LICENSE\">credits</a>."
         },
         {
           "title": "What you make is yours",

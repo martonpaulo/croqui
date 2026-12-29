@@ -37,6 +37,6 @@ Open Croqui on the Plugins page of Claude and remove it there. Your notebook and
 ## When something goes wrong
 
 If Claude does not use it, start the message with "Use Croqui:". In the chat on the web, "Create and edit files" must be on, in Settings, Capabilities. For anything else,
-use the support link of this listing. For a security problem, open the Security tab of the repository and choose Report a vulnerability, which is private.
+use the support link of this listing. For a security problem, open the Security tab of Croqui on GitHub and choose Report a vulnerability, which is private.
 
-The [credits](NOTICE.md) name the projects that inspired it. License: [MIT](LICENSE).
+Croqui is free, under the MIT terms. The credits to the projects that inspired it come with the plugin.

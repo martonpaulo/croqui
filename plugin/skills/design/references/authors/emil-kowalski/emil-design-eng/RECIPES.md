@@ -2,7 +2,7 @@
 
 What decides the result in the cases that come up most.
 
-Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in guide.md.
+Curves are the `--ease-out`, `--ease-in-out`, and `--ease-drawer` tokens defined in the main guide.
 
 ---
 

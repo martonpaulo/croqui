@@ -2,8 +2,8 @@
 import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
-import { HOME, SOURCES, hash } from "./authors.mjs";
-import { flagged, needsPerson, refused } from "./directory.mjs";
+import { HOME, SOURCES, hash, record } from "./authors.mjs";
+import { LINK_FIELDS, flagged, needsPerson, refused } from "./directory.mjs";
 import { unscoped } from "./hosts.mjs";
 
 const problems = [];
@@ -68,7 +68,7 @@ for (const entry of JSON.parse(read(".claude-plugin/marketplace.json")).plugins)
   if (plugin.name !== entry.name) problems.push(`marketplace.json: ${entry.name} is not the name in its plugin.json`);
   if (!/^\d+\.\d+\.\d+$/.test(plugin.version)) problems.push(`${entry.source}: ${plugin.version} is not a version`);
   if (plugin.description !== entry.description) problems.push(`marketplace.json: the description of ${entry.name} differs from its plugin.json`);
-  if (read("LICENSE") !== read(`${entry.source}/LICENSE`)) problems.push(`${entry.source}/LICENSE: it must equal LICENSE`);
+  if (!read(`${entry.source}/LICENSE`).startsWith(read("LICENSE"))) problems.push(`${entry.source}/LICENSE: it must start with LICENSE`);
 }
 for (const file of files.filter((name) => /\/skills\/[^/]+\/SKILL\.md$/.test(name))) {
   const skill = path.basename(path.dirname(file)), [, head = ""] = /^---\n([\s\S]*?)\n---\n/.exec(read(file)) ?? [];
@@ -125,20 +125,22 @@ for (const file of pages.filter((name) => name.endsWith("index.html"))) if (/<se
 
 // The plugin folder travels alone, so it carries its own license, and the guides of other authors keep theirs.
 for (const { folder, commit } of SOURCES) {
-  const source = JSON.parse(read(`${HOME}/${folder}/source.json`)), here = files.filter((name) => name.startsWith(`${HOME}/${folder}/`) && !name.endsWith("source.json"));
-  if (source.commit !== commit) problems.push(`${folder}: source.json and scripts/authors.mjs name different commits`);
+  const source = JSON.parse(read(record(folder))), here = files.filter((name) => name.startsWith(`${HOME}/${folder}/`));
+  if (source.commit !== commit) problems.push(`${folder}: ${record(folder)} and upstreams.json name different commits`);
   if (!source.files.LICENSE) problems.push(`${folder}: the license is missing`);
   for (const name of new Set([...Object.keys(source.files), ...here.map((file) => path.relative(`${HOME}/${folder}`, file))])) {
     const file = `${HOME}/${folder}/${name}`;
     if (!fs.existsSync(file) || hash(read(file)) !== source.files[name]) problems.push(`${file}: differs from what its author wrote. Run scripts/authors.mjs`);
   }
 }
+// The addresses of plugin.json stay only in the fields of the listing that the directory reads.
+for (const [key, value] of Object.entries(JSON.parse(read("plugin/.claude-plugin/plugin.json")))) if (!LINK_FIELDS.includes(key) && /:\/\//.test(JSON.stringify(value))) problems.push(`plugin.json: ${key} holds a web address, and it is not a link field`);
 // The directory of Claude refuses a plugin with a picture or a font other than the icon, or with a text that names one.
 for (const file of files.filter((name) => /^(plugin|code)\//.test(name) && !name.endsWith(".claude-plugin/icon.png"))) {
   if (/\.(png|jpe?g|gif|webp|svg|ico|avif|woff2?|ttf|otf)$/i.test(file)) problems.push(`${file}: the directory refuses pictures and fonts in a plugin`);
   if (file.endsWith(".md")) for (const word of refused(file, read(file))) problems.push(`${file}: the directory refuses "${word}" in a text`);
-  if (/^plugin\/.*(\.md|LICENSE)$/.test(file)) for (const [name, piece] of flagged(read(file))) problems.push(`${file}: ${name}, "${piece}". The directory accepts no change of a text while the plugin has one`);
-  if (file.startsWith("plugin/") && file.endsWith(".md") && !file.startsWith(HOME) && !file.endsWith("NOTICE.md")) for (const found of needsPerson(read(file))) problems.push(`${file}: "${found}" is a behavior that the directory holds for a person's approval`);
+  if (/^plugin\/.*(\.md|LICENSE)$/.test(file)) for (const [name, piece] of flagged(read(file), file === "plugin/LICENSE")) problems.push(`${file}: ${name}, "${piece}". The directory accepts no change of a text while the plugin has one`);
+  if (file.startsWith("plugin/") && file.endsWith(".md") && !file.startsWith(HOME)) for (const found of needsPerson(read(file))) problems.push(`${file}: "${found}" is a behavior that the directory holds for a person's approval`);
   if (/\.(md|json)$/.test(file)) for (const [name] of read(file).matchAll(/[\w-]+\.(?:png|jpe?g|gif|webp|svg|ico|avif)\b/gi)) problems.push(`${file}: the directory refuses a text that names a picture (${name})`);
 }
 for (const file of files.filter((name) => /^(plugin|code)\//.test(name))) if (fs.statSync(file).size > 256 * 1024) problems.push(`${file}: too large for the plugin`);

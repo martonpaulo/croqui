@@ -138,6 +138,6 @@ Read [the architecture](docs/architecture.md) and [how to contribute](CONTRIBUTI
 
 ## Credits
 
-Croqui includes guides by [Emil Kowalski](https://github.com/emilkowalski/skills) and [Jakub Krehel](https://github.com/jakubkrehel/skills), and learned from [many other projects](plugin/NOTICE.md).
+Croqui includes guides by [Emil Kowalski](https://github.com/emilkowalski/skills) and [Jakub Krehel](https://github.com/jakubkrehel/skills), and learned from [many other projects](plugin/LICENSE).
 For what Croqui does not do, see the [projects worth knowing](docs/known-extras.md).
 Found a problem or have an idea? [Tell us](https://github.com/martonpaulo/croqui/issues). MIT license.

@@ -25,7 +25,7 @@ Properties of the finished ramp, checkable against any output in any notation:
 
 ## Use a color library
 
-Never compute these by hand or by eye. Color libraries such as Culori, Color.js and chroma.js all convert between notations, measure perceived lightness and interpolate perceptually. Read the brand color in whatever format it arrives, do the math in a perceptual space and emit the project's notation.
+Never compute these by hand or by eye. Color libraries, such as Culori, convert between notations, measure perceived lightness and interpolate perceptually. Read the brand color in whatever format it arrives, do the math in a perceptual space and emit the project's notation.
 
 This is a starting point. Linear sampling spaces lightness evenly within each segment, so check the output against the properties above and tighten `50`–`200` by hand.
 

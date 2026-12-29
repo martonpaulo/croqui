@@ -23,4 +23,4 @@ Both stay until you delete them, also after you uninstall Croqui.
 ## Help
 
 [Report a problem](https://github.com/martonpaulo/croqui/issues), or read the [examples](https://croqui.martonpaulo.com/examples/), the [privacy page](https://croqui.martonpaulo.com/privacy/) and the
-[terms](https://croqui.martonpaulo.com/terms/). The [credits](https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md) name the authors of two groups of guides. MIT license.
+[terms](https://croqui.martonpaulo.com/terms/). The [credits](https://github.com/martonpaulo/croqui/blob/main/plugin/LICENSE) name the authors of two groups of guides. MIT license.

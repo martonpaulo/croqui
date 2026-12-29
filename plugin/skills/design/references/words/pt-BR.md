@@ -1,6 +1,6 @@
 # Words to avoid: Brazilian Portuguese
 
-Parts of this list are adapted from `nem-parece-ia` (MIT). See `NOTICE.md`.
+Parts of this list are adapted from `nem-parece-ia` (MIT), named in the credits of Croqui.
 
 | Evite | Escreva |
 | --- | --- |

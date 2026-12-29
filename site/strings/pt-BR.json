@@ -540,7 +540,7 @@
       },
       {
         "q": "O que vem junto?",
-        "a": "Duas coleções de outros autores, também com licença MIT: animação, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e cor, tipografia, layout e acessibilidade, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. O Croqui usa só as partes de design, em uma versão fixa. Os projetos que o inspiraram estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">créditos</a>."
+        "a": "Duas coleções de outros autores, também com licença MIT: animação, de <a href=\"https://github.com/emilkowalski/skills\">Emil Kowalski</a>, e cor, tipografia, layout e acessibilidade, de <a href=\"https://github.com/jakubkrehel/skills\">Jakub Krehel</a>. O Croqui usa só as partes de design, em uma versão fixa. Os projetos que o inspiraram estão nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/LICENSE\">créditos</a>."
       },
       {
         "q": "Preciso do Figma?",
@@ -1444,7 +1444,7 @@
       "parts": [
         {
           "title": "O que você pode fazer",
-          "text": "Usar, copiar, mudar e compartilhar o Croqui, também em trabalho pago, pela <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">licença MIT</a>. Mantenha a licença em cada cópia. Os guias de dois outros autores que vêm dentro dele têm licenças próprias, listadas nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/NOTICE.md\">créditos</a>."
+          "text": "Usar, copiar, mudar e compartilhar o Croqui, também em trabalho pago, pela <a href=\"https://github.com/martonpaulo/croqui/blob/main/LICENSE\">licença MIT</a>. Mantenha a licença em cada cópia. Os guias de dois outros autores que vêm dentro dele têm licenças próprias, listadas nos <a href=\"https://github.com/martonpaulo/croqui/blob/main/plugin/LICENSE\">créditos</a>."
         },
         {
           "title": "O que você faz é seu",

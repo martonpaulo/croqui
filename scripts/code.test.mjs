@@ -22,12 +22,14 @@ test("the words that the directory of Claude refuses, in the texts of both plugi
   assert.deepEqual(refused("code/skills/check/SKILL.md", "${HOME}"), ["${"]);
 });
 test("each class of text that stops an update in the directory, with a case that is found and one that is not", () => {
-  const found = { "code block": "```css", "web address": "See https://example.com/a", "code that looks like an address": "window.top", "link in code": '<a href="#main">', "link that is not plain": "[a](b c.md)",
+  const found = { "code block": "```css", "web address": "See https://example.com/a", "file name": "tokens defined in guide.md.", "listing field or top file": "the repository of Croqui", "code that looks like an address": "window.top", "link in code": '<a href="#main">', "link that is not plain": "[a](b c.md)",
     "install or download": "Install it", "package manager": "npm", "shell command": "git clone", "settings or credentials file": "settings.json", "variable": "$TOKEN and ${user_config.name}", "hook": "SessionStart",
     "agent file": "CLAUDE.md", "option of Claude Code": "--allowedTools", "another agent": "start an agent", "character code": "&#39;" };
   assert.deepEqual(Object.keys(found), Object.keys(CLASSES));
   for (const [name, text] of Object.entries(found)) assert.ok(flagged(text).some(([one]) => one === name), name);
-  assert.deepEqual(flagged("See [accessibility](accessibility.md#focus), `--ease-out`, `design/taste.md` and one action per screen. In document.md, the source is clear."), []);
+  assert.deepEqual(flagged("(c) SOMEONE.SYSTEMS"), [["web address", "SOMEONE.SYSTEMS"]]);
+  assert.deepEqual(flagged("(c) SOMEONE.SYSTEMS", true), []);
+  assert.deepEqual(flagged("See [accessibility](accessibility.md#focus), `--ease-out`, `design/taste.md` and one action per screen. See [forms.md](forms.md), in the documentation."), []);
 });
 test("the behaviors that the directory holds for a person's approval, with the sentences of 3.3.4", () => {
   for (const text of ["- Publish, send, add a plugin or delete only after a yes for that exact action.", "3. A missing ability is an outside plugin.",

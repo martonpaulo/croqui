@@ -107,7 +107,8 @@ the known sentences of that kind in `plugin/`. It cannot know every wording, so 
 
 A third check matches words. It refused 4.0.0, because it accepts no change of any text while the plugin has a code block, a web address, an install step or another of its classes, also in a file that did not change.
 `CLASSES` in `scripts/directory.mjs` holds them, `scripts/check.mjs` refuses each one in `plugin/`, and `node scripts/directory.mjs` counts them. So `scripts/authors.mjs` takes the samples of code and the web addresses
-out of the guides of other authors, and the plugin says code in words. The addresses in `plugin.json` are fields of the listing, and they stay.
+out of the guides of other authors, and the plugin says code in words. The addresses in the link fields of `plugin.json` stay. The credits are in `plugin/LICENSE`, after the license of Croqui: a top-level license can hold a name that reads as an address,
+while no other text names that file or a link field. The record of the copied guides is in `scripts/authors/`, outside the plugin.
 
 [Each plugin folder is a submission of its own](https://claude.com/docs/plugins/submit), with its own branch, not `main`. So a change of the site, or a release of the other plugin, never restarts a review.
 After a release, move the branch of that plugin, and only that one:

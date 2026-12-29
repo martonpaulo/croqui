@@ -16,7 +16,7 @@ const core = JSON.parse(fs.readFileSync("plugin/.claude-plugin/plugin.json", "ut
 /** Packs one host, checks what is true for all of them, and gives back its manifest and its files. */
 function packed(t, host, extra = []) {
   const { folder, zip } = pack(host, temporary(t)), files = tree(folder), manifest = JSON.parse(fs.readFileSync(path.join(folder, "plugin.json"), "utf8"));
-  assert.deepEqual(files, ["LICENSE", "NOTICE.md", "assets/icon.png", "plugin.json", ...extra, ...tree("plugin/skills").map((file) => `skills/${file}`)].sort());
+  assert.deepEqual(files, ["LICENSE", "assets/icon.png", "plugin.json", ...extra, ...tree("plugin/skills").map((file) => `skills/${file}`)].sort());
   for (const file of tree("plugin/skills")) assert.ok(fs.readFileSync(path.join("plugin/skills", file)).equals(fs.readFileSync(path.join(folder, "skills", file))), `${file} differs from the core`);
   const inside = execFileSync("unzip", ["-Z1", zip], { encoding: "utf8" }).split("\n").filter((name) => name && !name.endsWith("/")).sort();
   assert.deepEqual(inside, files, "the ZIP has the files of the folder, with the manifest at its root");
