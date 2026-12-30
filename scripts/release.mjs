@@ -22,9 +22,9 @@ git("fetch", "--quiet", "origin");
 if (!holds("merge-base", "--is-ancestor", commit, "origin/main")) stop(`${tag} is not on main.`);
 const inside = JSON.parse(git("show", `${commit}:${folder}/.claude-plugin/plugin.json`)).version;
 if (inside !== version) stop(`${tag} holds version ${inside}.`);
-if (holds("rev-parse", "--verify", `origin/${branch}`) && !holds("merge-base", "--is-ancestor", `origin/${branch}`, commit)) stop(`${tag} is older than the branch ${branch}, or beside it.`);
 const found = reviewed(folder, commit);
 if (found.length) stop([`The directory would refuse ${tag}. The branch ${branch} did not move.`, ...found.map(({ reason, file, piece }) => `${folder}/${file}: ${reason}. ${piece}`)].join("\n"));
+if (holds("rev-parse", "--verify", `origin/${branch}`) && !holds("merge-base", "--is-ancestor", `origin/${branch}`, commit)) stop(`${tag} is older than the branch ${branch}, or beside it.`);
 // The official validator reads files, so it gets the folder as it is in the tag.
 const temporary = fs.mkdtempSync(path.join(os.tmpdir(), "croqui-release-"));
 try {
