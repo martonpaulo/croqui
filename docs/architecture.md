@@ -168,6 +168,8 @@ one. After the checks pass on `main`, tag the commit as `croqui--v<version>` or 
 
 ## Checks
 
+`node scripts/gate.mjs` runs every check that CI runs, read from `.github/workflows/validate.yml`. Run it before a push. The last three below need Claude Code on your computer, so CI does not run them.
+
 ```sh
 node scripts/check.mjs
 node scripts/directory.mjs review plugin

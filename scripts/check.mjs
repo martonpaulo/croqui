@@ -5,6 +5,7 @@ import path from "node:path";
 import { HOME, SOURCES, hash, record } from "./authors.mjs";
 import { LINK_FIELDS, flagged, needsPerson, refused } from "./directory.mjs";
 import { unscoped } from "./hosts.mjs";
+import { WORKFLOW, steps } from "./gate.mjs";
 
 const problems = [];
 const walk = (folder) => fs.readdirSync(folder, { withFileTypes: true }).flatMap((entry) =>
@@ -93,6 +94,12 @@ const signs = [...read(`${GUIDES}/generic.md`).matchAll(/^\| (?!Sign |---)(.+?) 
 for (const [row, sign, instead] of signs) if (!instead.trim() || signs.filter(([, other]) => other === sign).length > 1) problems.push(`generic.md: ${row} needs one sign and what to use instead`);
 for (const sign of [/default palette/, /glows/, /card inside a card/, /title set apart/, /window frame/, /middle dots/, /mailing list/, /nothing was sent/, /quotes from customers/, /^Monospace/])
   if (!signs.some(([, name]) => sign.test(name))) problems.push(`generic.md: the sign ${sign.source} is missing`);
+
+// The gate before a push runs what CI runs: AGENTS.md names it, and it reads each step of the workflow, on one line.
+if (!/^- Gate: `node scripts\/gate\.mjs`/m.test(read("AGENTS.md"))) problems.push("AGENTS.md: the line - Gate: `node scripts/gate.mjs` is missing");
+const commands = steps(read(WORKFLOW));
+if (!commands.includes("node scripts/check.mjs")) problems.push(`${WORKFLOW}: the gate finds no step that runs scripts/check.mjs`);
+for (const command of commands) if (/^[|>]/.test(command)) problems.push(`${WORKFLOW}: a step of many lines, "${command}", that the gate cannot run. Write it on one line`);
 
 const css = read("docs/styles/main.css"), mark = css.indexOf("/* 2. Base */"), outside = css.slice(mark);
 // A switcher never moves the page: every panel keeps its place in the one cell of its stack, and the ones not chosen are only invisible.

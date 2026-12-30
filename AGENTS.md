@@ -17,6 +17,7 @@
 - Published branch: `directory`. It holds `plugin/`; the directory of Claude reads it, so no cleanup deletes it. [How it moves](docs/architecture.md#the-directory-of-claude).
 - Published branch: `directory-code`. It holds `code/` from its first submission, under the same rule.
 - Commits: Conventional Commits, one subject each.
+- Gate: `node scripts/gate.mjs`, every check that `.github/workflows/validate.yml` runs, in its order.
 - Versioning: semantic, in the `plugin.json` of `plugin/` and of `code/`. Raise it when the plugin changes, because installed copies update only then.
 
 ## Rules
