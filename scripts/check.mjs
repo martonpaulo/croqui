@@ -83,6 +83,10 @@ for (const file of files.filter((name) => name.startsWith("plugin/skills/") && n
 
 // The notebook starts with headings only: it never carries an opinion that the person did not give.
 if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");
+// A reference is read as trade-offs, and only what the person chooses reaches the notebook (#24).
+const reference = /^## Read a reference$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(read(`${GUIDES}/discover.md`))?.[1] ?? "";
+for (const [part, rule] of [["the rejected choice", /choice it rejected/], ["a restraint", /restraint/], ["the person's choice", /Nothing they did not choose reaches the notebook/]])
+  if (!rule.test(reference)) problems.push(`discover.md: "Read a reference" lost ${part}`);
 
 // The signs of generated work: every row names a sign and what to use instead, once each, and the ten that hallmark named stay (#23).
 const signs = [...read(`${GUIDES}/generic.md`).matchAll(/^\| (?!Sign |---)(.+?) \| (.*?) \|$/gm)];
