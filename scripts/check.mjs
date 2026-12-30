@@ -84,6 +84,12 @@ for (const file of files.filter((name) => name.startsWith("plugin/skills/") && n
 // The notebook starts with headings only: it never carries an opinion that the person did not give.
 if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) problems.push("notebook-template.md: it must start with no rules");
 
+// The signs of generated work: every row names a sign and what to use instead, once each, and the ten that hallmark named stay (#23).
+const signs = [...read(`${GUIDES}/generic.md`).matchAll(/^\| (?!Sign |---)(.+?) \| (.*?) \|$/gm)];
+for (const [row, sign, instead] of signs) if (!instead.trim() || signs.filter(([, other]) => other === sign).length > 1) problems.push(`generic.md: ${row} needs one sign and what to use instead`);
+for (const sign of [/default palette/, /glows/, /card inside a card/, /title set apart/, /window frame/, /middle dots/, /mailing list/, /nothing was sent/, /quotes from customers/, /^Monospace/])
+  if (!signs.some(([, name]) => sign.test(name))) problems.push(`generic.md: the sign ${sign.source} is missing`);
+
 const css = read("docs/styles/main.css"), mark = css.indexOf("/* 2. Base */"), outside = css.slice(mark);
 // A switcher never moves the page: every panel keeps its place in the one cell of its stack, and the ones not chosen are only invisible.
 for (const [, selectors, body] of css.matchAll(/([^{}]+)\{([^{}]*)\}/g))
