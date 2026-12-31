@@ -11,6 +11,9 @@ import test from "node:test";
 import { pathToFileURL } from "node:url";
 
 const CHROME = [process.env.CHROME_PATH, "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"].find((file) => file && fs.existsSync(file));
+// Where bench-browser is installed, it gives the browser a turn and a CPU limit, and it can wait for a free place.
+const LAUNCHER = path.join(os.homedir(), ".local/bin/bench-browser");
+const [START, FIRST, LIMIT] = fs.existsSync(LAUNCHER) ? [LAUNCHER, [`--bench-program=${CHROME}`, "--bench-draw=software"], 240000] : [CHROME, [], 60000];
 const PAGES = ["docs/index.html", "docs/pt-br/index.html"];
 const WIDTHS = [390, 600, 1280];
 
@@ -42,7 +45,7 @@ function measure(page, width, folder) {
     .replace("</body>", `<pre id="croqui-out"></pre><script>${MEASURE}</script></body>`);
   const file = path.join(folder, `${page.replace(/\W/g, "-")}-${width}.html`);
   fs.writeFileSync(file, html);
-  const run = spawnSync(CHROME, ["--headless", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", `--user-data-dir=${path.join(folder, "profile")}`, `--window-size=${width},900`, "--virtual-time-budget=10000", "--dump-dom", pathToFileURL(file).href], { encoding: "utf8", timeout: 60000 });
+  const run = spawnSync(START, [...FIRST, "--headless", "--no-sandbox", "--disable-gpu", "--allow-file-access-from-files", `--user-data-dir=${path.join(folder, "profile")}`, `--window-size=${width},900`, "--virtual-time-budget=10000", "--dump-dom", pathToFileURL(file).href], { encoding: "utf8", timeout: LIMIT });
   const out = /<pre id="croqui-out">([^<]*)<\/pre>/.exec(run.stdout ?? "");
   assert.ok(out?.[1], `${page} at ${width} px: the browser gave no result: ${run.stderr}`);
   return JSON.parse(out[1].replace(/&quot;/g, '"').replace(/&gt;/g, ">").replace(/&lt;/g, "<").replace(/&amp;/g, "&"));

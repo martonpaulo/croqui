@@ -139,8 +139,11 @@ async function address(target) {
 }
 
 const profile = fs.mkdtempSync(path.join(os.tmpdir(), "croqui-"));
+// Where the bench-browser launcher is installed, it gives the browser a turn and a CPU limit. Most computers have no such file, and the browser starts by itself.
+const LAUNCHER = path.join(os.homedir(), ".local/bin/bench-browser"), launcher = fs.existsSync(LAUNCHER);
+const START = launcher ? 180 : 30; // seconds; the launcher can wait for a free place
 // The browser of a person asks for updates and lists when it starts. This one stays quiet.
-const browser = spawn(CHROME, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--use-mock-keychain", "--password-store=basic", "--hide-scrollbars", "--mute-audio", ...(process.env.CI || process.getuid?.() === 0 ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const browser = spawn(launcher ? LAUNCHER : CHROME, [...(launcher ? [`--bench-program=${CHROME}`] : []), "--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profile}`, "--no-first-run", "--no-default-browser-check", "--disable-background-networking", "--disable-component-update", "--disable-sync", "--use-mock-keychain", "--password-store=basic", "--hide-scrollbars", "--mute-audio", ...(process.env.CI || process.getuid?.() === 0 ? ["--no-sandbox"] : []), "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
 const gone = new Promise((done) => { browser.once("exit", done); browser.once("error", done); }), wait = (time) => new Promise((done) => setTimeout(done, time));
 let quit = () => browser.kill();
 // The browser ends its own child processes when it is asked to close. A temporary folder that stays never changes the result.
@@ -157,7 +160,7 @@ for (const signal of ["SIGINT", "SIGTERM", "SIGHUP"]) process.once(signal, () =>
 async function connect() {
   const socketAddress = await new Promise((done, fail) => {
     let text = "";
-    const late = setTimeout(() => fail(new Error("The browser did not answer in 30 seconds.")), 30000);
+    const late = setTimeout(() => fail(new Error(`The browser did not answer in ${START} seconds.`)), START * 1000);
     browser.stderr.on("data", (data) => { text += data; const match = /ws:\/\/\S+/.exec(text); if (match) { clearTimeout(late); done(match[0]); } });
     gone.then(() => fail(new Error(`The browser closed before it opened a page: ${CHROME}`)));
   });
