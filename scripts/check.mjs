@@ -138,6 +138,8 @@ const KINDS = new Set(["button", "button strong", "button strong big", "button i
 for (const file of files.filter((name) => /^docs\/(?!examples\/\w+-)(.*\/)?index\.html$/.test(name))) {
   const html = read(file);
   for (const [tag] of html.matchAll(/<button[^>]*>/g)) { const kind = /class="([^"]*)"/.exec(tag)?.[1]; if (!(kind ? KINDS.has(kind) : tag.includes("aria-pressed"))) strange.add(`${file}: ${tag} is not one of the buttons`); }
+  // The main button installs from the first screen: it opens the directory, and never jumps to the section that links to it (martonpaulo/workbench#3535).
+  if (/<a class="button strong[^>]*href="[^"]*#install"/.test(html)) strange.add(`${file}: the main button jumps to the Install section. Link it to the directory`);
   for (const [, kind] of html.matchAll(/class="(button(?: [^"]*)?)"/g)) if (!KINDS.has(kind)) strange.add(`${file}: "${kind}" is not one of the buttons`);
 }
 problems.push(...strange);

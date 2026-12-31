@@ -44,6 +44,8 @@ const GLOBE = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="1
 const PLUGIN = '<svg viewBox="0 0 24 24" width="1.2em" height="1.2em" aria-hidden="true"><path d="M5 8h4.2a2.6 2.6 0 1 1 4.6 0H18v4.2a2.6 2.6 0 1 1 0 4.6V21H5v-4.2a2.6 2.6 0 1 0 0-4.6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const CHEVRON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6l6-6"/></svg>';
 const external = (href, label, t, cls = "") => `<a${cls && ` class="${cls}"`} href="${href}" target="_blank" rel="noopener">${cls.startsWith("button") ? `<span>${ending(label)}</span>` : ending(label)}<span class="hidden">, ${t.newTab}</span></a>`;
+// The first screen and the end of every page open the page of Croqui in the directory, never the section below: a jump to it asks for a second click (martonpaulo/workbench#3535).
+const installButton = (t, size = "") => external(`${SITE}install/`, t.hero.install, t, `button strong${size}`);
 // Links written inside the text files get the same symbol and the same attributes. A page of this site and an email address are plain links.
 const links = (html, t) => html.replace(/<a href="([^"]+)">(.*?)<\/a>/g, (_, href, label) => /^https?:/.test(href) ? external(href, label, t) : `<a href="${href}"><span class="label">${label}</span></a>`);
 const pressed = (on) => `aria-pressed="${on}"`;
@@ -101,7 +103,7 @@ const BODY = {
   home(t, up) {
     const { hero: h, teaser, optical, ask, taste, install, faq } = t;
     return [`<h1>${h.title}</h1><p>${h.text}</p>
-<div class="actions"><a class="button strong big" href="#install">${h.install}</a></div>
+<div class="actions">${installButton(t, " big")}</div>
 <p class="soft">${h.need}</p>
 <div class="stage">${hero(h, art)}</div>`,
     `${section("water", "sample", teaser, `<div class="shots">${list(teaser.items, (item) => tryIt(item, t, up, item.name))}</div><p class="more"><a class="button" href="${up}${address(t, "examples")}">${teaser.more}</a></p>`)}
@@ -145,8 +147,8 @@ ${section("lilac", "code", n.code, `<div class="card">${switcher({ label: n.code
   terms: (t) => legal(t, "terms"),
 };
 const legal = (t, id) => [`<div class="intro"><div><h1>${t.legal[id].title}</h1><p>${t.legal[id].text}</p><p class="soft">${t.legal[id].updated}</p></div>${spot(id === "privacy" ? "interview" : "talk")}</div>`, `<section class="band paper"><div class="in legal">${list(t.legal[id].parts, (part) => `<article><h2>${part.title}</h2><p>${links(part.text, t)}</p></article>`)}</div></section>`];
-const opening = (part, drawing, t, up) => `<div class="intro"><div><h1>${part.title}</h1><p>${part.text}</p><p><a class="button strong" href="${up}${t.path}#install">${t.hero.install}</a></p></div>${spot(drawing)}</div>`;
-const closing = (t, up) => `<section class="band night"><div class="in closing"><div><h2>${t.closing.title}</h2><p>${t.closing.text}</p></div><a class="button strong big" href="${up}${t.path}#install">${t.hero.install}</a></div></section>`;
+const opening = (part, drawing, t, up) => `<div class="intro"><div><h1>${part.title}</h1><p>${part.text}</p><p>${installButton(t)}</p></div>${spot(drawing)}</div>`;
+const closing = (t, up) => `<section class="band night"><div class="in closing"><div><h2>${t.closing.title}</h2><p>${t.closing.text}</p></div>${installButton(t, " big")}</div></section>`;
 
 function page(t, id) {
   groups = 0;
