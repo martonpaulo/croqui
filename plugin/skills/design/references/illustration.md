@@ -39,6 +39,25 @@ the palette from the tokens, the proportions and the face.
 - Neighbor shapes have different tones, for example an arm in front of the body.
 - Keep each part that can move in its own group, with the pivot at the joint. Names inside a file are unique in the page.
 
+### When it must look like a real person
+
+For a character that somebody must recognize. Say first that an illustrator, or an image model with reference pictures, gives a closer
+result, as [extras](extras.md) says. Follow this part when the person still wants it drawn here.
+
+1. **Ask for two or three pictures from the front.** Read them on the person's computer and send them nowhere.
+2. **Find the shape of the head first,** and the level of its widest point: the forehead, the cheeks or the jaw. Never start from a ready oval.
+3. **Place the features before you draw them.** Compare the distances between the eyes, the nose and the mouth with an average face: the head is about five eyes wide, with one eye
+   between the two eyes.
+4. **Add the hairline, the brows, the beard and the glasses,** each one as its own piece, with its own edge.
+5. **Choose the three traits that differ most from an average face,** and push those a little. Invent none. When one feature moves, its neighbors move too.
+6. **Write two lists:** what never changes, and what is never added.
+7. **Show one sheet of faces** in the same framing, where each face changes one thing. The person points at what brings the drawing closer, and the next round starts there.
+
+When it does not look like the person, look for these first: a default oval, features at average distances, thin brows, a hairline drawn as a straight cap, a beard as
+one dark mass, glasses sized by habit, and a long neck on a stocky body.
+
+The order comes from two tutorials of Tom Richmond, on the five shapes and on the relationship of features.
+
 ## 4. Four looks
 
 Render it, at the real size and four times larger on faces, hands and overlaps. List the weakest points as the art director of a

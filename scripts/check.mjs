@@ -88,6 +88,11 @@ if (/^- /m.test(read("plugin/skills/taste/references/notebook-template.md"))) pr
 const reference = /^## Read a reference$([\s\S]*?)(?=^## |(?![\s\S]))/m.exec(read(`${GUIDES}/discover.md`))?.[1] ?? "";
 for (const [part, rule] of [["the rejected choice", /choice it rejected/], ["a restraint", /restraint/], ["the person's choice", /Nothing they did not choose reaches the notebook/]])
   if (!rule.test(reference)) problems.push(`discover.md: "Read a reference" lost ${part}`);
+// A likeness has a method: its order, its two lists and its usual failures (#25).
+const likeness = /^### When it must look like a real person$([\s\S]*?)(?=^## )/m.exec(read(`${GUIDES}/illustration.md`))?.[1] ?? "";
+for (const [part, rule] of [["the better answer", /illustrator[\s\S]*\(extras\.md\)/], ["the pictures that stay on the computer", /send them nowhere/], ["the head before the features", /shape of the head first[\s\S]*Place the features/],
+  ["the three traits", /three traits[\s\S]*Invent none/], ["the two lists", /what never changes, and what is never added/], ["the sheet of faces", /each face changes one thing/], ["the usual failures", /default oval[\s\S]*stocky body/], ["its source", /Tom Richmond/]])
+  if (!rule.test(likeness)) problems.push(`illustration.md: "When it must look like a real person" lost ${part}`);
 
 // The signs of generated work: every row names a sign and what to use instead, once each, and the ten that hallmark named stay (#23).
 const signs = [...read(`${GUIDES}/generic.md`).matchAll(/^\| (?!Sign |---)(.+?) \| (.*?) \|$/gm)];
