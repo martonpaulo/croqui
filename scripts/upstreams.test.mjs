@@ -55,7 +55,7 @@ test("a source that moved has exactly one issue, and a refused change is not rep
   };
   try {
     fs.mkdirSync(bin); fs.writeFileSync(path.join(bin, "gh"), FAKE_GH, { mode: 0o755 });
-    fs.writeFileSync(stateFile, JSON.stringify({ issues: [], calls: [], labels: ["type: maintenance", "priority: P3", "effort: XS", "effort: S"] }));
+    fs.writeFileSync(stateFile, JSON.stringify({ issues: [], calls: [], labels: ["type: maintenance", "priority: P2", "effort: XS", "effort: S"] }));
     fs.mkdirSync(upstream); git("init", "-q", "-b", "main");
     const first = commit("skills/guide/guide.md", "one");
     pin({ commit: first });
@@ -79,7 +79,7 @@ test("a source that moved has exactly one issue, and a refused change is not rep
     assert.match(issue.title, /^Upstream sample changed: 1 commit since/);
     assert.match(issue.body, /Upstream paths: `skills\/guide`/);
     assert.match(issue.body, /change skills\/guide\/guide\.md/);
-    assert.deepEqual(issue.labels.filter((label) => !label.startsWith("effort: ")), ["type: maintenance", "priority: P3"]);
+    assert.deepEqual(issue.labels.filter((label) => !label.startsWith("effort: ")), ["type: maintenance", "priority: P2"]);
 
     // The next week: the same issue, never a second one, and no label is created.
     run = week();
