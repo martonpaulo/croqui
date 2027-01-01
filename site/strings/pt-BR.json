@@ -1433,7 +1433,7 @@
         },
         {
           "title": "Dúvidas",
-          "text": "Escreva para <a href=\"mailto:info@martonpaulo.com\">info@martonpaulo.com</a>."
+          "text": "Escreva para <a href=\"mailto:info+croqui@martonpaulo.com\">info+croqui@martonpaulo.com</a>."
         }
       ]
     },
@@ -1464,7 +1464,7 @@
         },
         {
           "title": "Dúvidas",
-          "text": "Escreva para <a href=\"mailto:info@martonpaulo.com\">info@martonpaulo.com</a>. Para um problema de segurança, use o <a href=\"https://github.com/martonpaulo/croqui/security/advisories/new\">aviso privado</a> no GitHub."
+          "text": "Escreva para <a href=\"mailto:info+croqui@martonpaulo.com\">info+croqui@martonpaulo.com</a>. Para um problema de segurança, use o <a href=\"https://github.com/martonpaulo/croqui/security/advisories/new\">aviso privado</a> no GitHub."
         }
       ]
     }
