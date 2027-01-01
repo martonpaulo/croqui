@@ -1,5 +1,7 @@
 {
   "id": "croqui",
+  "form": "public-site",
+  "paths": ["/", "/privacy/", "/404.html", "/robots.txt", "/sitemap.xml", "/.well-known/security.txt", "/build.txt"],
   "model": "install",
   "colors": {
     "action": {
